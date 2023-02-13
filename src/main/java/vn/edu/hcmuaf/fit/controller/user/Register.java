@@ -49,9 +49,10 @@ public class Register extends HttpServlet {
             user.setPhone(numberPhone);
             user.setAddress(address);
             user.setEmail(email);
+            user.setMethod(Variable.Global.PASS.toString());
             user.setPassword(pass);
             user.setPermission(Variable.Global.USER.toString());
-            user.setUser_stateId(1);
+            user.setUserState("CHUA ACTIVE");
             new UserDAO().save(user);
             String code = UUID.randomUUID().toString();
             MailVerify.send(email, userName, email, code);

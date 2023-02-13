@@ -60,6 +60,21 @@
                     <div class="table-wrapper">
                         <!--Table-->
                         <form id="form">
+<input hidden name="id" value="<%=image.getId() %>" >
+                            <img width="50" height="50" id="image" src="<%=image.getLink()%>"
+                                 class="w-full h-full align-middle"/>
+                            <div class="absolute top-5 right-2">
+                                <div class="p-1 bg-white shadow-sm rounded-full border-solid border-2 border-white cursor-pointer">
+                                    <label for="image-upload" class="cursor-pointer">
+                                        <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                                             viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                  stroke-width="2"
+                                                  d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                        </svg>
+                                    </label>
+                                </div>
+                            </div>
                             <table class="table table-hover border">
                                 <thead>
 
@@ -68,8 +83,9 @@
                                 <tr>
                                     <th>link</th>
                                     <td>
-                                        <input type="file" name="link"
-                                               value="<%=(image.getLink()!=null)?image.getLink():""%>">
+                                        <input type='file' value="<%=(image.getLink()!=null)?image.getLink():""%>"
+                                               id="image-upload" accept=".png, .jpg, .jpeg"
+                                               name="link"/>
                                     </td>
 
                                 </tr>
@@ -101,12 +117,29 @@
 
             $('form#form').submit(function (event) {
                 event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['id'] = <%=image.getId()%>;
-                update(j, "/api/image");
+                $.ajax({
+                    method: "PUT",
+                    url: "/api/image",
+                    miniType: "multipart/form-data",
+                    data: new FormData(document.getElementById("form")),
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                }).done(function (data) {
+                    alert('thanh cong')
+                })
             });
+            var currenAvatar = $("#image").attr("src")
+            var file;
+            $("#image-upload").on('change', function (e) {
+                if (file) {
+                    URL.revokeObjectURL(file.preview);
+                }
+                file = e.target.files[0];
+                file.preview = URL.createObjectURL(file);
+                $("#image").attr("src", file.preview);
+                $("#buttonHandleAvatarContainer").removeClass("hidden")
+            })
 
         })
     </script>

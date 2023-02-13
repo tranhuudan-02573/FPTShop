@@ -36,6 +36,15 @@ public class CookieUntil {
         return cookie;
     }
 
+    public static Cookie addM(String name, String value, int hours, HttpServletResponse response) {
+        Cookie cookie = new Cookie(name, value);
+        cookie.setMaxAge(60 * hours);
+        cookie.setPath("/");
+        response.addCookie(cookie);
+
+        return cookie;
+    }
+
     public static Cookie message(String name, String value, int hours, HttpServletResponse response) {
 
         Cookie cookie = new Cookie(name, value);

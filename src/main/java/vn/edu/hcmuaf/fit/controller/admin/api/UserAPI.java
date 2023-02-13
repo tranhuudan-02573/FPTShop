@@ -56,7 +56,8 @@ public class UserAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         User user = HttpUtil.of(request.getReader()).toModel(User.class);
-        new UserDAO().delete(user);
+        new UserDAO().deleteSoftUser(user);
+
         mapper.writeValue(response.getOutputStream(), user);
 
     }

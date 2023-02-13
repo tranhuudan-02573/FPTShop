@@ -25,12 +25,12 @@
 <%@include file="/common/web/js.jsp" %>
 
 <dec:getProperty property="page.local_script"/>
-<%if (SessionUntil.get(request, Variable.Global.MESSAGE.toString()) != null) { %>
+<%if (request.getAttribute("message")!=null) { %>
 <script type="text/javascript">
     Swal.fire({
         position: 'top-end',
-        icon: '<%=SessionUntil.get(request,Variable.Global.TYPE.toString())%>',
-        title: '<%=SessionUntil.get(request,Variable.Global.MESSAGE.toString())%>',
+        icon: '<%=request.getAttribute("type")%>',
+        title: '<%=request.getAttribute("message")%>',
         showConfirmButton: false,
         timer: 1500
     })
@@ -41,7 +41,9 @@
     SessionUntil.delItem(request, Variable.Global.MESSAGE.toString());
 
 %>
+
 <script type="text/javascript">
+
     $(document).ready(function () {
         $('#modalLoginForm .modal-footer button').click(function () {
             const ckFEmail = $('#defaultForm-email').hasClass('invalid') ? true : false;

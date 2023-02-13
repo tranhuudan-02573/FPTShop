@@ -10,11 +10,19 @@ public class PhoneDAO extends AbstractDAO<Phone> {
         super("phones");
     }
 
+    public void updateDelete(Phone phone) {
+        if (new PhoneDAO().get(" and id=" + phone.getId(), Phone.class, null).get().getIsDelete()) {
+            phone.setRestored_at(new Timestamp(System.currentTimeMillis()));
+            update("update phones set restored_by=:t.restored_by,restored_at=:t.restored_at,isDelete=false where id=:t.id", phone);
+
+        }
+    }
+
     public int savePhone(Phone phone) {
         phone.setCreated_at(new Timestamp(System.currentTimeMillis()));
         phone.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into phones (`name`,typeId,price,content,created_at,updated_at,total,thumbnail,`desc`,brandId,modelId,saleId,capId,created_by,updated_by) " +
-                "values (:t.name,:t.typeId,:t.price,:t.content,:t.created_at,:t.updated_at,:t.total,:t.thumbnail,:t.desc,:t.brandId,:t.modelId,:t.saleId,:t.capId,:t.created_by,:t.updated_by)", phone);
+        return insertWithId("insert into phones (`name`,typeId,price,content,created_at,updated_at,total,thumbnail,`desc`,brandId,modelId,saleId,capId,created_by,updated_by,phone_stateId,isNew) " +
+                "values (:t.name,:t.typeId,:t.price,:t.content,:t.created_at,:t.updated_at,:t.total,:t.thumbnail,:t.desc,:t.brandId,:t.modelId,:t.saleId,:t.capId,:t.created_by,:t.updated_by,:t.phone_stateId,:t.isNew)", phone);
     }
 
     public void deletePhone(Phone phone) {
@@ -23,26 +31,28 @@ public class PhoneDAO extends AbstractDAO<Phone> {
 
     public void updatePhone(Phone phone) {
         phone.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-
         update("update phones set `name` = :t.name," +
                 "typeId=:t.typeId," +
                 "price=:t.price," +
-                "content=:t.content," +
-                "created_at=:t.created_at," +
+                "content=:t.content,isNew=:t.new," +
                 "updated_at=:t.updated_at," +
                 "total=:t.total," +
                 "thumbnail=:t.thumbnail," +
                 "`desc`=:t.desc," +
-                "stateId=:t.stateId," +
                 "brandId=:t.brandId," +
                 "modelId=:t.modelId," +
-                "saleId=:t.saleId " +
+                "saleId=:t.saleId , capId=:t.capId, updated_by=:t.updated_by,phone_stateId=:t.phone_stateId" +
                 "  where id = :t.id", phone);
     }
 
+
     public void deleteSoftPhone(Phone phone) {
-        phone.setDeleted_at(new Timestamp(System.currentTimeMillis()));
-        update("update phones set status = 'da xoa' , deleted_at =:t.deleted_at,delete_by=:t.delete_by where id = :t.id ", phone);
+        Boolean b = new PhoneDAO().get(" and id=" + phone.getId(), Phone.class, null).get().getIsDelete();
+        System.out.println(b);
+        if (b == null || !b) {
+            phone.setDeleted_at(new Timestamp(System.currentTimeMillis()));
+            update("update phones set  isDelete=true,deleted_at =:t.deleted_at,deleted_by=:t.deleted_by where id = :t.id ", phone);
+        }
     }
 
     public void delete(Phone phone) {

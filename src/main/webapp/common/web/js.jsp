@@ -63,8 +63,12 @@
         $.ajax({
             type: 'POST', url: url,
             dataType: 'json',
+            miniType: "multipart/form-data",
             contentType: 'application/json',
-            data: JSON.stringify(data)
+            data: JSON.stringify(data),
+            cache: false,
+            contentType: false,
+            processData: false,
         }).done(function (responseText) {
             alert('thanh cong')
         }).fail(function (jqXHR, status, error) {

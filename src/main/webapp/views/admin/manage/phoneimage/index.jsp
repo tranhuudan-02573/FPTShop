@@ -49,7 +49,10 @@
                     </tr>
                     <tr>
                         <th>link</th>
-                        <td class="font-weight-normal align-left-10 detail-link"></td>
+                        <td class="font-weight-normal align-left-10 ">
+
+                            <img width="50" height="50" src="" class="detail-link">
+                        </td>
                     </tr>
                     <tr>
                         <th>desc</th>
@@ -96,7 +99,7 @@
 
             <!--Body-->
             <div class="modal-body">
-                <form id="form">
+                <form id="form-add" enctype="multipart/form-data">
                     <table class="table table-hover border">
                         <thead>
 
@@ -106,16 +109,25 @@
 
                         <tr>
                             <th>link</th>
-                            <td><input id="link" type="file" name="link"
-                                       class="form-control">
-                                <label for="link"></label></td>
+                            <td>
+                                <div class="mb-6">
+                                    <label class="block mb-2 text-sm font-medium text-gray-900" for="images">Upload
+                                        image</label>
+                                    <input id="images"
+                                    <%--                                           accept="image/png, image/jpeg"--%>
+                                           type="file" name="link"
+                                           multiple
+                                           class="block w-full text-sm text-gray-900 bg-gray-50 rounded-lg border border-gray-300 cursor-pointer dark:text-gray-400 focus:outline-none focus:border-transparent">
+                                </div>
+                            </td>
                         </tr>
                         <tr>
                             <th>desc</th>
                             <td><input id="desc" type="text" name="desc" class="form-control">
                                 <label for="desc"></label></td>
                         </tr>
-
+                        <input id="phoneId" hidden value="<%=phone.getId()%>" type="text" name="phoneId"
+                               class="form-control">
 
                         </tbody>
                     </table>
@@ -124,7 +136,7 @@
 
             <!--Footer-->
             <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
+                <a type="button" onclick="$('#form-add').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
                 <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
                    data-dismiss="modal">Hủy</a>
             </div>
@@ -225,7 +237,7 @@
                                 </td>
                                 <td><%=iamges.get(i).getDesc()%>
                                 </td>
-                                <td><%=iamges.get(i).getLink()%>
+                                <td><img width="50" height="50" src="<%=iamges.get(i).getLink()%>">
                                 </td>
                                 <td><%=iamges.get(i).getUpdated_at()%>
                                 </td>
@@ -261,13 +273,19 @@
     <script>
         $(document).ready(function () {
 
-            $('form#form').submit(function (event) {
+            $('form#form-add').submit(function (event) {
                 event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>
-                    add(j, "/api/image");
+                $.ajax({
+                    method: "POST",
+                    url: "/api/image",
+                    miniType: "multipart/form-data",
+                    data: new FormData(document.getElementById("form-add")),
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                }).done(function (data) {
+                  alert('thanh cong')
+                })
             });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
@@ -297,7 +315,7 @@
                 }).done(function (responseText) {
                     $('#viewDetail').modal();
                     $('#viewDetail .detail-id').text(responseText.id);
-                    $('#viewDetail .detail-link').text(responseText.link);
+                    $('#viewDetail .detail-link').attr('src', responseText.link);
                     $('#viewDetail .detail-desc').text(responseText.desc);
                     $('#viewDetail .detail-phoneId').text(responseText.phoneId);
                     $('#viewDetail .detail-created').text(responseText.created_at);

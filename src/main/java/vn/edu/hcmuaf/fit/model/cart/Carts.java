@@ -2,7 +2,7 @@ package vn.edu.hcmuaf.fit.model.cart;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import vn.edu.hcmuaf.fit.model.phone.Base;
+import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.model.phone.Color;
 import vn.edu.hcmuaf.fit.model.phone.PhoneColor;
 

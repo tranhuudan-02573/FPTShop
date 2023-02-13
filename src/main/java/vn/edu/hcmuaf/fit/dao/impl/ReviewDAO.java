@@ -19,9 +19,10 @@ public class ReviewDAO extends AbstractDAO<Review> {
     }
 
 
-    public void delete(int parseInt) {
-        update(" delete from reviews where id= " + parseInt, null);
+    public void delete(Review parseInt) {
+        update(" delete from reviews where id=:t.id ", parseInt);
     }
+
 
     public boolean updateReview(Review r) {
         r.setUpdated_at(new Timestamp(System.currentTimeMillis()));

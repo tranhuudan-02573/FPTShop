@@ -8,9 +8,9 @@ package vn.edu.hcmuaf.fit.model.phone;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
-import java.sql.Timestamp;
 
 @AllArgsConstructor
 @NoArgsConstructor

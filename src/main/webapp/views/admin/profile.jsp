@@ -42,6 +42,38 @@
                         <div class="card-body">
                             <div class="row w-100 mx-auto">
                                 <div class="col-12">
+                                    <div class="rounded-full border-solid border-4 border-blue-400 w-[200px] h-[200px] overflow-hidden">
+                                        <img width="50" height="50" src='<%=(user.getAvatar()!=null && !user.getAvatar().equals(
+                                                ""))?user.getAvatar():"/assets/images/no-image.png"%>' id="avatar"
+                                             class="w-full h-full align-middle"/>
+                                        <div class="absolute top-5 right-2">
+                                            <div class="p-1 bg-white shadow-sm rounded-full border-solid border-2 border-white cursor-pointer">
+                                                <label for="image-avatar-upload" class="cursor-pointer">
+                                                    <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                                                         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                              stroke-width="2"
+                                                              d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                                    </svg>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <form enctype="multipart/form-data" id="form-avatar">
+                                            <div class="avatar-edit" style="display: block">
+                                                <input type='file' id="image-avatar-upload" accept=".png, .jpg, .jpeg"
+                                                       name="avatar"/>
+                                            </div>
+                                        </form>
+                                        <button type="button" id="buttonSaveAvatar"
+                                                class="flex items-center text-white bg-green-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 text-center mr-2 mb-2">
+                                            <span class="text-md">Save</span>
+                                        </button>
+                                        <button type="button" id="buttonCancelAvatar"
+                                                class="flex items-center text-white bg-gray-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-3 py-2 text-center mr-2 mb-2">
+                                            <span class="text-md">Cancel</span>
+                                        </button>
+                                    </div>
+
                                     <form id="form">
                                         <!-- Grid row -->
                                         <div class="form-row">
@@ -162,7 +194,7 @@
 <content tag="local_script">
 
 
-    <script src="/src/js/admin/form.js"></script>
+    <script src="/js/admin/form.js"></script>
     <script>
         $(document).ready(function () {
 
@@ -176,6 +208,48 @@
                 j['id'] = <%=user.getId()%>;
                 update(j, "/api/user");
             });
+
+            var currenAvatar = $("#avatar").attr("src")
+            var file;
+            $("#image-avatar-upload").on('change', function (e) {
+                if (file) {
+                    URL.revokeObjectURL(file.preview);
+                }
+                file = e.target.files[0];
+                file.preview = URL.createObjectURL(file);
+                $("#avatar").attr("src", file.preview);
+                $("#buttonHandleAvatarContainer").removeClass("hidden")
+            })
+
+            $("#buttonSaveAvatar").on('click', function () {
+                console.log('dán')
+                $.ajax({
+                    method: "POST",
+                    url: "/admin/users/edit-avatar",
+                    miniType: "multipart/form-data",
+                    data: new FormData(document.getElementById("form-avatar")),
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                }).done(function (data) {
+                    console.log(data)
+                    URL.revokeObjectURL(file.preview);
+                    $("#avatar").attr("src",  data?.avatar)
+                    $("#buttonHandleAvatarContainer").addClass("hidden")
+                })
+
+            })
+
+            $("#buttonCancelAvatar").on('click', function () {
+                $("#avatar").attr("src", currenAvatar)
+                $("#buttonHandleAvatarContainer").addClass("hidden")
+                URL.revokeObjectURL(file.preview);
+            })
+
+            window.onbeforeunload = function (e) {
+                URL.revokeObjectURL(file.preview);
+            };
+
             // SideNav Initialization
             $(".button-collapse").sideNav({
                 slim: true

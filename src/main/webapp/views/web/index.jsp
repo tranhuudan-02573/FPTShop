@@ -93,8 +93,8 @@
                 </div>
                 <div class="col-xl-4 col-lg-4 col-md-5 d-none d-sm-block">
                     <div class="homeslider-right">
-                        <a href="#" title=""><img src="/images/anh7.jpg" alt="" class="img-fluid w-100"></a>
-                        <a href="#" title=""><img src="/images/anh8.png" alt=""
+                        <a href="#" title=""><img src="/assets/images/anh7.jpg" alt="" class="img-fluid w-100"></a>
+                        <a href="#" title=""><img src="/assets/images/anh8.png" alt=""
                                                   class="pt-1 img-fluid w-100"></a>
                         <div class="news pt-1">
                             <div class="d-flex justify-content-between align-items-center"><span
@@ -103,7 +103,7 @@
                             <ul class="list-unstyled m-0">
                                 <li class="media justify-content-center align-items-center  pb-1 ">
                                     <div class="bg-white mr-3 h-100">
-                                        <img src="/images/anh9.jpg" class="" alt="...">
+                                        <img src="/assets/images/anh9.jpg" class="" alt="...">
                                     </div>
                                     <div class="media-body  ">
                                         Đánh giá Galaxy Note 10+: Đẳng cấp “át chủ bài” của Samsung .
@@ -111,14 +111,14 @@
                                 </li>
                                 <li
                                         class="media justify-content-center align-items-center pt-1 border-top border-danger pb-1">
-                                    <img src="/images/anh10.jpg" class="mr-3" alt="...">
+                                    <img src="/assets/images/anh10.jpg" class="mr-3" alt="...">
                                     <div class="media-body">
                                         Tech Offline: Khám phá siêu phẩm Samsung Galaxy Note 10 | Note 10+ cùng
                                     </div>
                                 </li>
                                 <li
                                         class="media justify-content-center align-items-center pt-1 border-top border-danger ">
-                                    <img src="/images/anh10.jpg" class="mr-3" alt="...">
+                                    <img src="/assets/images/anh10.jpg" class="mr-3" alt="...">
                                     <div class="media-body">
                                         Tech Offline: Khám phá siêu phẩm Samsung Galaxy Note 10 | Note 10+ cùng
                                     </div>
@@ -130,7 +130,7 @@
             </div>
         </section>
         <div class="homeads">
-            <a href=""><img src="/images/Vui tuu truong.png" class="img-fluid w-100" style="height: 150px;"></a>
+            <a href=""><img src="/assets/images/Vui tuu truong.png" class="img-fluid w-100" style="height: 150px;"></a>
         </div>
         <section class="my-5 bg-light  ">
             <div class="card-header white-text danger-color text-center">
@@ -251,15 +251,15 @@
                                         </p>
                                         <p class="separate">:</p></li>
                                     <li>
-                                        <p class="time hourse"><%=  s.getEnd_at().getHours() - new Timestamp(System.currentTimeMillis()).getHours()  %>
+                                        <p class="time hourse"><%=  Math.abs(s.getEnd_at().getHours() - new Timestamp(System.currentTimeMillis()).getHours())  %>
                                         </p>
                                         <p class="separate">:</p></li>
                                     <li>
-                                        <p class="time minutes"><%=  s.getEnd_at().getMinutes() - new Timestamp(System.currentTimeMillis()).getMinutes() %>
+                                        <p class="time minutes"><%=  Math.abs(s.getEnd_at().getMinutes() - new Timestamp(System.currentTimeMillis()).getMinutes()) %>
                                         </p>
                                         <p class="separate">:</p></li>
                                     <li>
-                                        <p class="time second"><%=  s.getEnd_at().getSeconds() - new Timestamp(System.currentTimeMillis()).getSeconds()  %>
+                                        <p class="time second"><%=  Math.abs(s.getEnd_at().getSeconds() - new Timestamp(System.currentTimeMillis()).getSeconds())  %>
                                         </p>
                                         <p class="separate" style="margin: unset;"></p></li>
                                 </ul>
@@ -453,7 +453,7 @@
             <div class="row row-md">
                 <div class="col-6" style="border-right : 1px solid #e6e6e6; border-bottom : 1px solid #e6e6e6">
                     <div class="card rounded-0 border-0">
-                        <a href="#" title="" class="mt-2"><img src="/images/mobile2.jpg" class=" img-fluid"
+                        <a href="#" title="" class="mt-2"><img src="/assets/images/mobile2.jpg" class=" img-fluid"
                                                                alt="..." style="width: 130px;height: 130px"></a>
                         <div class="card-body">
                             <h3><a href="#" title="" class="text-dark">SAMSUNG GALAXY</a></h3>
@@ -473,7 +473,7 @@
                 </div>
                 <div class="col-6">
                     <div class="card rounded-0 border-0">
-                        <a href="#" title="" class="mt-2"><img src="/images/mobile1.jpg" class=" img-fluid"
+                        <a href="#" title="" class="mt-2"><img src="/assets/images/mobile1.jpg" class=" img-fluid"
                                                                alt="..." style="width: 130px;height: 130px"></a>
                         <div class="card-body">
                             <h3><a href="#" title="" class="text-dark">SAMSUNG GALAXY</a></h3>
@@ -493,7 +493,7 @@
                 </div>
                 <div class="col-6" style="border-right : 1px solid #e6e6e6">
                     <div class="card rounded-0 border-0">
-                        <a href="#" title="" class="mt-2"><img src="/images/mobile3.jpg" class=" img-fluid"
+                        <a href="#" title="" class="mt-2"><img src="/assets/images/mobile3.jpg" class=" img-fluid"
                                                                alt="..." style="width: 130px;height: 130px"></a>
                         <div class="card-body">
                             <h3><a href="#" title="" class="text-dark">SAMSUNG GALAXY</a></h3>
@@ -513,7 +513,7 @@
                 </div>
                 <div class="col-6" style="border-top : 1px solid #e6e6e6">
                     <div class="card rounded-0 border-0">
-                        <a href="#" title="" class="mt-2"><img src="/images/mobile4.jpg" class=" img-fluid"
+                        <a href="#" title="" class="mt-2"><img src="/assets/images/mobile4.jpg" class=" img-fluid"
                                                                alt="..." style="width: 130px;height: 130px"></a>
                         <div class="card-body">
                             <h3><a href="#" title="" class="text-dark">SAMSUNG GALAXY</a></h3>
@@ -539,7 +539,7 @@
                 <h2><a href="">Lap bán chạy</a></h2>
             </div>
             <div class="media">
-                <a href="#" title=""><img src="/images/lap10.jpg" class="align-self-center mr-3" alt="..."
+                <a href="#" title=""><img src="/assets/images/lap10.jpg" class="align-self-center mr-3" alt="..."
                                           style="width: 126px;height: 126px"></a>
                 <div class="media-body">
                     <h3><a href="#" title="">Macbook Air 13 128GB 2018</a></h3>
@@ -609,7 +609,7 @@
             </div>
             <hr>
             <div class="media">
-                <a href="#" title=""><img src="/images/lap12.jpg" class="align-self-center mr-3" alt="..."
+                <a href="#" title=""><img src="/assets/images/lap12.jpg" class="align-self-center mr-3" alt="..."
                                           style="width: 126px;height: 126px"></a>
                 <div class="media-body">
                     <h3><a href="#" title="">Macbook Air 13 128GB 2018</a></h3>
@@ -679,7 +679,7 @@
             </div>
             <hr>
             <div class="media">
-                <a href="#" title=""><img src="/images/lap13.jpg" class="align-self-center mr-3" alt="..."
+                <a href="#" title=""><img src="/assets/images/lap13.jpg" class="align-self-center mr-3" alt="..."
                                           style="width: 126px;height: 126px"></a>
                 <div class="media-body">
                     <h3><a href="#" title="">Macbook Air 13 128GB 2018</a></h3>
@@ -749,7 +749,7 @@
             </div>
             <hr>
             <div class="media">
-                <a href="#" title=""><img src="/images/lap15.jpg" class="align-self-center mr-3" alt="..."
+                <a href="#" title=""><img src="/assets/images/lap15.jpg" class="align-self-center mr-3" alt="..."
                                           style="width: 126px;height: 126px"></a>
                 <div class="media-body">
                     <h3><a href="#" title="">Macbook Air 13 128GB 2018</a></h3>
@@ -830,35 +830,35 @@
             </div>
             <div class="row row-smm">
                 <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/images/mob2.PNG" alt=""></a>
+                    <a href="#" title=""><img src="/assets/images/mob2.PNG" alt=""></a>
                     <h6 class="text-center">Dán màn hình</h6>
                 </div>
                 <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/images/sac.png" alt=""></a>
+                    <a href="#" title=""><img src="/assets/images/sac.png" alt=""></a>
                     <h6 class="text-center">Sạc</h6>
                 </div>
                 <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/images/accessories6.PNG" alt=""></a>
+                    <a href="#" title=""><img src="/assets/images/accessories6.PNG" alt=""></a>
                     <h6 class="text-center">Phụ kiện khác</h6>
                 </div>
                 <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/images/memory.png" alt=""></a>
+                    <a href="#" title=""><img src="/assets/images/memory.png" alt=""></a>
                     <h6 class="text-center">Thẻ nhớ</h6>
                 </div>
                 <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/images/accessories6.PNG" alt=""></a>
+                    <a href="#" title=""><img src="/assets/images/accessories6.PNG" alt=""></a>
                     <h6 class="text-center">Phụ kiện khác</h6>
                 </div>
                 <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/images/memory.png" alt=""></a>
+                    <a href="#" title=""><img src="/assets/images/memory.png" alt=""></a>
                     <h6 class="text-center">Thẻ nhớ</h6>
                 </div>
                 <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/images/sac.png" alt=""></a>
+                    <a href="#" title=""><img src="/assets/images/sac.png" alt=""></a>
                     <h6 class="text-center">Sạc</h6>
                 </div>
                 <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/images/mob2.PNG" alt=""></a>
+                    <a href="#" title=""><img src="/assets/images/mob2.PNG" alt=""></a>
                     <h6 class="text-center">Dán màn hình</h6>
                 </div>
             </div>
@@ -867,13 +867,13 @@
         <section class="card-phone d-block d-sm-none mt-3">
             <div class="row">
                 <div class="col-4">
-                    <a href="#" title=""><img src="/images/egift (1).png" class="img-fluid"></a>
+                    <a href="#" title=""><img src="/assets/images/egift (1).png" class="img-fluid"></a>
                 </div>
                 <div class="col-4">
-                    <a href="#" title=""><img src="/images/the-cao (1).png" class="img-fluid"></a>
+                    <a href="#" title=""><img src="/assets/images/the-cao (1).png" class="img-fluid"></a>
                 </div>
                 <div class="col-4">
-                    <a href="#" title=""><img src="/images/sim-so (1).png" class="img-fluid"></a>
+                    <a href="#" title=""><img src="/assets/images/sim-so (1).png" class="img-fluid"></a>
                 </div>
             </div>
         </section>
@@ -884,21 +884,21 @@
             </div>
             <ul class="list-unstyled">
                 <li class="media">
-                    <img src="/images/anh11.PNG" class="mr-3" alt="...">
+                    <img src="/assets/images/anh11.PNG" class="mr-3" alt="...">
                     <div class="media-body">
                         <h5 class="mt-0 mb-1" style="font-size: 14px">Đây là 5 lý do bạn nên mua ngay siêu phẩm
                             Samsung Galaxy Note 10</h5>
                     </div>
                 </li>
                 <li class="media">
-                    <img src="/images/anh11.PNG" class="mr-3" alt="...">
+                    <img src="/assets/images/anh11.PNG" class="mr-3" alt="...">
                     <div class="media-body">
                         <h5 class="mt-0 mb-1" style="font-size: 14px">Đây là 5 lý do bạn nên mua ngay siêu phẩm
                             Samsung Galaxy Note 10</h5>
                     </div>
                 </li>
                 <li class="media">
-                    <img src="/images/anh11.PNG" class="mr-3" alt="...">
+                    <img src="/assets/images/anh11.PNG" class="mr-3" alt="...">
                     <div class="media-body">
                         <h5 class="mt-0 mb-1" style="font-size: 14px">Đây là 5 lý do bạn nên mua ngay siêu phẩm
                             Samsung Galaxy Note 10</h5>

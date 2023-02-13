@@ -1,24 +1,25 @@
 package vn.edu.hcmuaf.fit.controller.web.phone.detail;
 
+import vn.edu.hcmuaf.fit.common.VerifyRecaptcha;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.CustomerDAO;
 import vn.edu.hcmuaf.fit.dao.impl.ReviewDAO;
-import vn.edu.hcmuaf.fit.dao.impl.VoteDAO;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.review.QuestionType;
 import vn.edu.hcmuaf.fit.model.review.Review;
-import vn.edu.hcmuaf.fit.model.review.Vote;
 import vn.edu.hcmuaf.fit.model.user.Customer;
 import vn.edu.hcmuaf.fit.model.user.User;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.io.PrintWriter;
 import java.util.List;
 
 @WebServlet(urlPatterns = {"/phone-detail"})
@@ -115,41 +116,17 @@ public class PhoneDetailController extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
+// get reCAPTCHA request param
+        String gRecaptchaResponse = request
+                .getParameter("g-recaptcha-response");
+        System.out.println(gRecaptchaResponse);
+        boolean verify = VerifyRecaptcha.verify(gRecaptchaResponse);
         User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
 
         String action = request.getParameter("action");
         String phoneId = request.getParameter("phoneId");
 
         if (user != null) {
-            if (action.equals("like")) {
-                String reviewId = request.getParameter("reviewId");
-                Vote v = new Vote();
-                v.setUserId(user.getId());
-                v.setCommentId(Integer.parseInt(reviewId));
-                v.setLike(true);
-                new VoteDAO().save(v);
-                SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-                SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da thich thanh cong");
-            }
-            if (action.equals("dislike")) {
-                String reviewId = request.getParameter("reviewId");
-                Vote v = new Vote();
-                v.setUserId(user.getId());
-                v.setCommentId(Integer.parseInt(reviewId));
-                v.setLike(false);
-
-                new VoteDAO().save(v);
-                SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-                SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da ko thich thanh cong");
-
-            }
-            if (action.equals("delete")) {
-                String reviewId = request.getParameter("reviewId");
-                new ReviewDAO().delete(Integer.parseInt(reviewId));
-                SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-                SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da xoa thanh cong");
-            }
             if (action.equals("review")) {
                 String content = request.getParameter("content");
                 Review r = new Review();
@@ -166,19 +143,27 @@ public class PhoneDetailController extends HttpServlet {
                 SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong review");
             }
             if (action.equals("question")) {
-                String content = request.getParameter("content");
-                Review r = new Review();
-                r.setUserId(user.getId());
-                r.setPhoneId(Integer.parseInt(phoneId));
-                r.setContent(content);
-                String questionId = request.getParameter("questionType");
-                r.setQuestion(true);
-                r.setReply(false);
-                r.setTypeId(Integer.parseInt(questionId));
+                if (verify) {
+                    String content = request.getParameter("content");
+                    Review r = new Review();
+                    r.setUserId(user.getId());
+                    r.setPhoneId(Integer.parseInt(phoneId));
+                    r.setContent(content);
+                    String questionId = request.getParameter("questionType");
+                    r.setQuestion(true);
+                    r.setReply(false);
+                    r.setTypeId(Integer.parseInt(questionId));
+                    new ReviewDAO().save(r);
+                    SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
+                    SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong question");
+                } else {
+                    RequestDispatcher rd = getServletContext().getRequestDispatcher(
+                            "/views/web/product.html");
+                    PrintWriter out = response.getWriter();
+                    out.println("<font color=red>You missed the Captcha.</font>");
+                    rd.include(request, response);
+                }
 
-                new ReviewDAO().save(r);
-                SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-                SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong question");
             }
         } else {
             if (action.equals("delete")) {
@@ -186,28 +171,38 @@ public class PhoneDetailController extends HttpServlet {
                 SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "ko the xoa");
             }
             if (action.equals("review")) {
-                String content = request.getParameter("content");
-                Review r = new Review();
+                if (verify) {
 
-                String name = request.getParameter("name");
-                String phone = request.getParameter("phone");
-                String email = request.getParameter("email");
-                Customer customer = new Customer();
-                customer.setPhone(phone);
-                customer.setEmail(email);
-                customer.setName(name);
-                int id = new CustomerDAO().save(customer);
-                r.setCustomerId(id);
-                r.setPhoneId(Integer.parseInt(phoneId));
-                r.setContent(content);
-                String star = request.getParameter("star");
-                r.setQuestion(false);
-                r.setReply(false);
-                r.setStar(Integer.parseInt(star));
 
-                new ReviewDAO().save(r);
-                SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-                SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong review");
+                    String content = request.getParameter("content");
+                    Review r = new Review();
+
+                    String name = request.getParameter("name");
+                    String phone = request.getParameter("phone");
+                    String email = request.getParameter("email");
+                    Customer customer = new Customer();
+                    customer.setPhone(phone);
+                    customer.setEmail(email);
+                    customer.setName(name);
+                    int id = new CustomerDAO().save(customer);
+                    r.setCustomerId(id);
+                    r.setPhoneId(Integer.parseInt(phoneId));
+                    r.setContent(content);
+                    String star = request.getParameter("star");
+                    r.setQuestion(false);
+                    r.setReply(false);
+                    r.setStar(Integer.parseInt(star));
+
+                    new ReviewDAO().save(r);
+                    SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
+                    SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong review");
+                } else {
+                    RequestDispatcher rd = getServletContext().getRequestDispatcher(
+                            "/views/web/product.html");
+                    PrintWriter out = response.getWriter();
+                    out.println("<font color=red>You missed the Captcha.</font>");
+                    rd.include(request, response);
+                }
             }
             if (action.equals("question")) {
                 String content = request.getParameter("content");

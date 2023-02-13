@@ -6,11 +6,13 @@ import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.CartItemDAO;
-import vn.edu.hcmuaf.fit.dao.impl.UserStateDAO;
+import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
+import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 import vn.edu.hcmuaf.fit.model.cart.CartItem;
 import vn.edu.hcmuaf.fit.model.cart.Carts;
+import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.model.order.Order;
-import vn.edu.hcmuaf.fit.model.phone.Base;
+import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.review.Review;
 import vn.edu.hcmuaf.fit.model.review.Vote;
@@ -27,15 +29,31 @@ import java.util.*;
 public class User extends Base<User> implements Serializable, HttpSessionBindingListener {
     private String name;
     private String password;
+    private Boolean isDelete;
+    private Integer restored_by;
+    private Integer deleted_by;
+    private Timestamp deleted_at;
+    private Timestamp restored_at;
     private String avatar;
     private String phone;
     private String address;
     private boolean gender;
     private boolean active;
+    private String method;
     private Integer user_stateId;
     private String email;
 
     private String permission;
+
+    public User _deleteBy() {
+        return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
+    }
+
+
+
+    public void setUserState(String state) {
+        this.user_stateId = new StateDAO().get(" and name='" + state + "'", State.class, null).get().getId();
+    }
 
     public Carts listToCarts() {
         return new Carts(cartItemIntegerMap());
@@ -52,8 +70,8 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     }
 
-    public UserState _userState() {
-        return new UserStateDAO().get(" and id=" + this.user_stateId, UserState.class, null).get();
+    public State _userState() {
+        return new StateDAO().get(" and id=" + this.user_stateId, State.class, null).get();
     }
 
 

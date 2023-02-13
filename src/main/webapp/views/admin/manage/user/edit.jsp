@@ -1,7 +1,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.UserState" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -21,7 +21,7 @@
 
 <%
     User user = (User) request.getAttribute("u");
-    List<UserState> us = (List<UserState>) request.getAttribute("us");
+    List<State> us = (List<State>) request.getAttribute("us");
 %>
 
 <!--Main Layout-->
@@ -61,6 +61,8 @@
                     </div>
 
                 </div>
+
+
                 <!--/Card image-->
                 <form id="form">
                     <div class="px-4">
@@ -162,7 +164,7 @@
                                         <select data-value-type="number" class="mdb-select md-form" name="user_stateId">
                                             <%
 
-                                                for (UserState pc : us
+                                                for (State pc : us
                                                 ) {
                                             %>
                                             <option <%=(user.getUser_stateId() != null && user.getUser_stateId() == pc.getId()) ? "selected" : ""%>
@@ -195,7 +197,6 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
-
 
 
             $('form#form').submit(function (event) {

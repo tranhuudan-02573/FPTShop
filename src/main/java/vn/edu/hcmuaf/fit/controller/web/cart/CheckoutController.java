@@ -1,17 +1,14 @@
 package vn.edu.hcmuaf.fit.controller.web.cart;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.*;
 import vn.edu.hcmuaf.fit.mail.MailReceipt;
 import vn.edu.hcmuaf.fit.model.cart.CartItem;
 import vn.edu.hcmuaf.fit.model.cart.Carts;
 import vn.edu.hcmuaf.fit.model.order.Order;
 import vn.edu.hcmuaf.fit.model.order.OrderDetail;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.user.Customer;
 import vn.edu.hcmuaf.fit.model.user.User;
-import vn.edu.hcmuaf.fit.until.FormUtil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -20,11 +17,8 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.sql.Timestamp;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 @WebServlet(name = "checkout", urlPatterns = {"/checkout"})
 public class CheckoutController extends HttpServlet {
@@ -38,9 +32,7 @@ public class CheckoutController extends HttpServlet {
         }
 
 
-
-
-            request.getRequestDispatcher("/views/web/checkout.jsp").forward(request, response);
+        request.getRequestDispatcher("/views/web/checkout.jsp").forward(request, response);
 
     }
 
@@ -74,6 +66,7 @@ public class CheckoutController extends HttpServlet {
             order.setCustomerId(idcus);
         }
         order.setTotal(carts.total());
+        order.setState("DANG XU LY");
         int id = new OrderDAO().save(order);
         List<CartItem> cartItemList = carts.carts();
 

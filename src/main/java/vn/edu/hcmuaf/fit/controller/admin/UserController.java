@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin;
 
-import vn.edu.hcmuaf.fit.dao.impl.UserStateDAO;
-import vn.edu.hcmuaf.fit.model.user.UserState;
+import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
+import vn.edu.hcmuaf.fit.model.common.State;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -16,7 +16,7 @@ public class UserController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        List<UserState> userStateList = new UserStateDAO().list("", UserState.class, null, null, null, null);
+        List<State> userStateList = new StateDAO().list("", State.class, null, null, null, null);
 
         request.setAttribute("userStates", userStateList);
         request.getRequestDispatcher("/views/admin/profile.jsp").forward(request, response);

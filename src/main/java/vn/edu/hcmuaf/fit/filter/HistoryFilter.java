@@ -11,8 +11,7 @@ import javax.servlet.*;
 import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
 @WebFilter(urlPatterns = {"/phone-detail"}, filterName = "HistoryFilter")
 public class HistoryFilter implements Filter {
@@ -31,25 +30,26 @@ public class HistoryFilter implements Filter {
                 Set<Phone> phones = (Set<Phone>) SessionUntil.get((HttpServletRequest) request, Variable.Global.HISTORY_PHONE.toString());
                 Set<Brand> phoneBrand = (Set<Brand>) SessionUntil.get((HttpServletRequest) request, Variable.Global.HISTORY_BRAND.toString());
                 Set<Model> phoneModel = (Set<Model>) SessionUntil.get((HttpServletRequest) request, Variable.Global.HISTORY_MODEL.toString());
-
                 if (phones != null) {
-                    if (phones.size() < 6) {
-                        phones.add(phone);
-                        SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_PHONE.toString(), phones);
+                    phones.add(phone);
+                    phoneModel.add(phone._model());
+                    phoneBrand.add(phone._brand());
+                    if (phones.size() >= 6) {
+                        phones.remove(phones.iterator().next());
                     }
-                    if (phoneBrand.size() < 6) {
-                        phoneBrand.add(phone._brand());
-                        SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
-
+                    SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_PHONE.toString(), phones);
+                    SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
+                    SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
+                    if (phoneBrand.size() >= 6) {
+                        phoneBrand.remove(phoneBrand.iterator().next());
                     }
                     if (phoneBrand.size() < 6 && phone.getModelId() != null) {
-                        phoneModel.add(phone._model());
-                        SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
+                        phoneModel.remove(phoneModel.iterator().next());
                     }
                 } else {
-                    phones = new HashSet<>();
-                    phoneBrand = new HashSet<>();
-                    phoneModel = new HashSet<>();
+                    phones = new LinkedHashSet<>();
+                    phoneBrand = new LinkedHashSet<>();
+                    phoneModel = new LinkedHashSet<>();
                     phones.add(phone);
                     phoneBrand.add(phone._brand());
                     if (phone.getModelId() != null) {
@@ -58,6 +58,11 @@ public class HistoryFilter implements Filter {
                     }
                     SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
                     SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_PHONE.toString(), phones);
+                }
+                for (Phone p : phones
+                ) {
+                    System.out.println(p.getId());
+
                 }
             }
         }

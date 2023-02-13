@@ -99,6 +99,8 @@
 
                         </div>
                         <div class="card-footer">
+                            <div class="d-flex justify-content-between">
+                            </div>
                             <div class=" d-flex justify-content-between align-items-center">
 											<span>Bạn đã có tài khoản? <a href="/login"
                                                                           target="_parent"

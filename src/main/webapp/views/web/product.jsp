@@ -1310,86 +1310,71 @@
                                                             font-size: 10px;
                                                         }
                                                     </style>
-                                                    <span class="text-light text-weight-500 "><%=FormatTime.format(r.getCreated_at(), true)%>
-                                                        <button
-                                                                class="like pr-2 pl-2"
-                                                                onclick="document.getElementById('like-<%=r.getId()%>').submit()"
-                                                                href="">thích
-                                                            <form action="/phone-detail" method="post"
-                                                                  id="like-<%=r.getId()%>">
-                                                    <input hidden name="reviewId" value="<%=r.getId()%>">
-                                                    <input hidden name="action" value="like">
-                                                    <input hidden name="phoneId" value="<%=p.getId()%>">
-                                                    </form>
-																	<span>(<%=r._like().size()%>)</span>
-																</button>
-                                                         <button
-                                                                 class="like pr-2 pl-2"
-                                                                 onclick="document.getElementById('dislike-<%=r.getId()%>').submit()"
-                                                                 href="">khong thich
-                                                             <form action="/phone-detail" method="post"
-                                                                   id="dislike-<%=r.getId()%>">
-                                                    <input hidden name="reviewId" value="<%=r.getId()%>">
-                                                    <input hidden name="action" value="dislike">
-                                                    <input hidden name="phoneId" value="<%=p.getId()%>">
+                                                    <a class="text-light text-weight-500 " href="#" ><%=FormatTime.format(r.getCreated_at(), true)%>
+                                                    </a>
+                                                    <a
 
-                                                              </form>
-																	<span>(<%=r._dislike().size()%>)</span>
-																</button>
-                                                        <button class="rep pr-2 pl-2" href="">trả lời</button>
-                                                            <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
-                                                               <button class="rep pr-2 pl-2" href="">chinh sua
-<%--                                                                 <div class="modal fade show" id="modalUpdate"--%>
-<%--                                                                      tabindex="-1" role="dialog"--%>
-<%--                                                                      aria-labelledby="myModalLabel" aria-modal="true"--%>
-<%--                                                                      style="padding-right: 17px; display: none;">--%>
-<%--                            <div class="modal-dialog" role="document">--%>
-<%--                                <div class="modal-content">--%>
-<%--                                    <form action="/phone-detail" method="post">--%>
-<%--                                        <div class="modal-header text-center pt-1 pb-1">--%>
-<%--                                            <h4 class="modal-title w-100 font-weight-bold text-uppercase">chinh sua--%>
-<%--                                                sản phẩm</h4>--%>
-<%--                                            <button type="button" class="close" data-dismiss="modal"--%>
-<%--                                                    aria-label="Close">--%>
-<%--                                                <span aria-hidden="true">×</span>--%>
-<%--                                            </button>--%>
-<%--                                        </div>--%>
-<%--                                        <input hidden name="action" value="update">--%>
-<%--                                        <input hidden name="phoneId" value="<%=p.getId()%>">--%>
-<%--                        <div class="modal-body mx-3">--%>
-<%--                            <div class="md-form  pink-textarea active-pink-textarea mb-0">--%>
-<%--													<textarea name="content" --%>
-<%--                                                              class="md-textarea form-control validate mb-0 pb-0"--%>
-<%--                                                              style="padding-top: 30px;" rows="3">--%>
-<%--                                                        --%>
-<%--                                                        --%>
-<%--                                                    </textarea>--%>
-<%--                                                <label for="form18">chinh sua</label>--%>
-<%--                                            </div>--%>
-<%--                        </div>--%>
-<%--                                        <div class="modal-footer d-flex justify-content-center pt-1 pb-1">--%>
-<%--                                            <button type="submit" class="btn btn-danger ">Gửi</button>--%>
-<%--                                        </div>--%>
-<%--                                    </form>--%>
-<%--                                </div>--%>
-<%--                            </div>--%>
-<%--                        </div>--%>
+                                                            class=" like like5 pr-2 pl-2" val="<%=r.getId()%>"
+                                                            val2="1"
+                                                    >thích
+                                                        <span  >(<%=r._like().size()%>)</span>
+                                                    </a>
+                                                    <a
 
-                                                               </button>
+                                                            class="like dislike5 pr-2 pl-2" val="<%=r.getId()%>"
+                                                            val2="-1"
+                                                    >khong thich
+                                                        <span>(<%=r._dislike().size()%>)</span>
+                                                    </a>
+                                                    <a class="rep pr-2 pl-2" >trả lời</a>
+                                                    <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
+                                                    <a class="rep pr-2 pl-2" href="">chinh sua
+                                                        <%--                                                                 <div class="modal fade show" id="modalUpdate"--%>
+                                                        <%--                                                                      tabindex="-1" role="dialog"--%>
+                                                        <%--                                                                      aria-labelledby="myModalLabel" aria-modal="true"--%>
+                                                        <%--                                                                      style="padding-right: 17px; display: none;">--%>
+                                                        <%--                            <div class="modal-dialog" role="document">--%>
+                                                        <%--                                <div class="modal-content">--%>
+                                                        <%--                                    <form action="/phone-detail" method="post">--%>
+                                                        <%--                                        <div class="modal-header text-center pt-1 pb-1">--%>
+                                                        <%--                                            <h4 class="modal-title w-100 font-weight-bold text-uppercase">chinh sua--%>
+                                                        <%--                                                sản phẩm</h4>--%>
+                                                        <%--                                            <button type="button" class="close" data-dismiss="modal"--%>
+                                                        <%--                                                    aria-label="Close">--%>
+                                                        <%--                                                <span aria-hidden="true">×</span>--%>
+                                                        <%--                                            </button>--%>
+                                                        <%--                                        </div>--%>
+                                                        <%--                                        <input hidden name="action" value="update">--%>
+                                                        <%--                                        <input hidden name="phoneId" value="<%=p.getId()%>">--%>
+                                                        <%--                        <div class="modal-body mx-3">--%>
+                                                        <%--                            <div class="md-form  pink-textarea active-pink-textarea mb-0">--%>
+                                                        <%--													<textarea name="content" --%>
+                                                        <%--                                                              class="md-textarea form-control validate mb-0 pb-0"--%>
+                                                        <%--                                                              style="padding-top: 30px;" rows="3">--%>
+                                                        <%--                                                        --%>
+                                                        <%--                                                        --%>
+                                                        <%--                                                    </textarea>--%>
+                                                        <%--                                                <label for="form18">chinh sua</label>--%>
+                                                        <%--                                            </div>--%>
+                                                        <%--                        </div>--%>
+                                                        <%--                                        <div class="modal-footer d-flex justify-content-center pt-1 pb-1">--%>
+                                                        <%--                                            <button type="submit" class="btn btn-danger ">Gửi</button>--%>
+                                                        <%--                                        </div>--%>
+                                                        <%--                                    </form>--%>
+                                                        <%--                                </div>--%>
+                                                        <%--                            </div>--%>
+                                                        <%--                        </div>--%>
 
-                                                              <button class="rep pr-2 pl-2"
-                                                                      onclick="document.getElementById('delete-<%=r.getId()%>').submit()">
- <form action="/phone-detail" method="post" id="delete-<%=r.getId()%>">
-                                                    <input hidden name="reviewId" value="<%=r.getId()%>">
-                                                    <input hidden name="action" value="delete">
-                                                    <input hidden name="phoneId" value="<%=p.getId()%>">
+                                                    </a>
 
-                        </form>
-                                                                   xoa
-                        </button>
+                                                    <a
+                                                            class="rep delete5 pr-2 pl-2" val="<%=r.getId()%>"
+                                                    >
+                                                        xoa
+                                                    </a>
 
-                        <%}%>
-                        </span>
+                                                    <%}%>
+
                                                 </div>
 
                                             </div>
@@ -1564,41 +1549,22 @@
 
                                                 </style>
                                                 <span class="text-light text-weight-500 "><%=FormatTime.format(r.getCreated_at(), false)%>
-                                                    <button
-                                                            class="like pr-2 pl-2"
-                                                            onclick="document.getElementById('like2-<%=r.getId()%>').submit()"
-                                                            href="">thích<form action="/phone-detail" method="post"
-                                                                               id="like2-<%=r.getId()%>">
-                                                    <input hidden name="reviewId" value="<%=r.getId()%>">
-                                                    <input hidden name="action" value="like">
-                                                    <input hidden name="phoneId" value="<%=p.getId()%>">
-                                                    </form>
+                                                    <a val="<%=r.getId()%>" val2="1"
+                                                            class="like like5 pr-2 pl-2"
+                                                           >thích
                                                     <span>(<%=r._like().size()%>)</span>
-															</button>
-                                                     <button onclick="document.getElementById('dislike2-<%=r.getId()%>').submit()"
-                                                             class="like pr-2 pl-2"
-                                                             href="">khong thich  <form action="/phone-detail"
-                                                                                        method="post"
-                                                                                        id="dislike2-<%=r.getId()%>">
-                                                    <input hidden name="reviewId" value="<%=r.getId()%>">
-                                                    <input hidden name="action" value="dislike">
-                                                    <input hidden name="phoneId" value="<%=p.getId()%>">
-
-                                                            </form><span>(<%=r._dislike().size()%>)</span>
-															</button> <button class="rep" href="">trả lời</button>
+															</a>
+                                                     <a  val="<%=r.getId()%>" val2="-1"
+                                                             class="like dislike5 pr-2 pl-2"
+                                                            >khong thich  <span>(<%=r._dislike().size()%>)</span>
+															</a> <button class="rep" href="">trả lời</button>
                                                  <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
                                                                <a class="rep pr-2 pl-2" href="">chinh sua
                                                                </a>
-                                                              <button class="rep pr-2 pl-2"
-                                                                      onclick="document.getElementById('delete2-<%=r.getId()%>').submit()">
- <form action="/phone-detail" method="post" id="delete2-<%=r.getId()%>">
-                                                    <input hidden name="reviewId" value="<%=r.getId()%>">
-                                                    <input hidden name="action" value="delete">
-                                                    <input hidden name="phoneId" value="<%=p.getId()%>">
-
-                        </form>
+                                                              <a val="<%=r.getId()%>"  class="rep delete5 pr-2 pl-2"
+                                                                     >
                                                                    xoa
-                        </button>
+                        </a>
                                                     <%}%>
                                                 </span>
                                             </div>
@@ -1956,6 +1922,7 @@
                             <div class="modal-dialog" role="document">
                                 <div class="modal-content">
                                     <form action="/phone-detail" method="post">
+
                                         <div class="modal-header text-center pt-1 pb-1">
                                             <h4 class="modal-title w-100 font-weight-bold text-uppercase">Đánh giá
                                                 sản phẩm</h4>
@@ -2026,7 +1993,8 @@
                                             </div>
                                             <%}%>
                                         </div>
-
+                                        <div class="g-recaptcha"
+                                             data-sitekey="6LeQZmskAAAAAIuJZWnku_qrQug47ka2h80Kbunl"></div>
                                         <div class="modal-footer d-flex justify-content-center pt-1 pb-1">
                                             <button type="submit" class="btn btn-danger ">Gửi</button>
                                         </div>
@@ -2041,6 +2009,7 @@
                             <div class="modal-dialog" role="document">
                                 <div class="modal-content">
                                     <form action="/phone-detail" method="post">
+
                                         <div class="modal-header text-center pt-1 pb-1">
                                             <h4 class="modal-title w-100 font-weight-bold text-uppercase">dat cau hoi
                                                 sản phẩm</h4>
@@ -2106,7 +2075,8 @@
                                             </div>
                                             <%}%>
                                         </div>
-
+                                        <div class="g-recaptcha"
+                                             data-sitekey="6LeQZmskAAAAAIuJZWnku_qrQug47ka2h80Kbunl"></div>
                                         <div class="modal-footer d-flex justify-content-center pt-1 pb-1">
                                             <button type="submit" class="btn btn-danger ">Gửi</button>
                                         </div>
@@ -2446,7 +2416,9 @@
                                         <%}%>
                                     </div>
                                 </div>
-                                <%}%>
+                                <%
+                                    }
+                                %>
 
                                 <div class="text-center my-2 ">
                                     <button class="btn btn-danger px-5 text-white hvr-grow btn-md">Xem tất
@@ -2467,12 +2439,53 @@
 </div>
 <!--homeContent-->
 <content tag="local_script">
-
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script>
         // Material Select Initialization
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
+
+            $('a.like5').click(function (e) {
+                e.preventDefault();
+                // Your code here
+                <%if(user==null){%>
+
+                $('#modalLoginForm').modal();
+                <%}else{%>
+                data = {
+
+                    userId: <%= user.getId()%>,
+                    commentId: $(this).attr('val'),
+                    like: $(this).attr('val2')
+                }
+                add(data, "/api/vote");
+                <%}%>
+            })
+            $("a.delete5").click(function (e) {
+                // Your code here
+
+                data = {
+                    id: $(this).attr('val')
+                }
+                dele(data, "/api/review");
+            })
+            $("a.dislike5").click(function (e) {
+                e.preventDefault();
+                <%if(user==null){%>
+
+                $('#modalLoginForm').modal();
+                <%}else{%>
+                data = {
+
+                    userId: <%= user.getId()%>,
+                    commentId: $(this).attr('val'),
+                    like: $(this).attr('val2')
+                }
+                add(data, "/api/vote");
+                <%}%>
+            })
         });
+
 
     </script>
 
