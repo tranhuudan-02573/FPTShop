@@ -37,7 +37,18 @@ public class VoteAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Vote vote = HttpUtil.of(request.getReader()).toModel(Vote.class);
-        new VoteDAO().save(vote);
+        Vote v = new VoteDAO().get(" and userId=:t.userId and commentId=:t.commentId ", Vote.class, vote).orElse(null);
+
+        if (v == null) {
+            new VoteDAO().save(vote);
+        } else {
+
+            if (vote.getLike() + v.getLike() == 0) {
+                new VoteDAO().toggle(vote);
+            } else {
+                new VoteDAO().delete(vote);
+            }
+        }
         mapper.writeValue(response.getOutputStream(), vote);
     }
 

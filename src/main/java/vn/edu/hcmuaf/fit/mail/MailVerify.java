@@ -1,10 +1,7 @@
 package vn.edu.hcmuaf.fit.mail;
 
-import vn.edu.hcmuaf.fit.model.cart.CartItem;
-
 import javax.mail.*;
 import javax.mail.internet.*;
-import java.util.List;
 import java.util.Properties;
 
 
@@ -129,8 +126,8 @@ public class MailVerify {
                 "<form action='http://localhost:8088/active' method='post' >" +
                 "" +
                 "" +
-                "<input type=\"hidden \"  name='email' value=" + email + " >" +
-                "<input type=\"hidden \"  name='key' value=" + key + " hidden>  <button\n  type='submit'   style=\"font-family:'Google Sans',Roboto,RobotoDraft,Helvetica,Arial,sans-serif;cursor: pointer;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px\"\n" +
+                "<input type=\"hidden\"  name='email' value=" + email + " >" +
+                "<input type=\"hidden\"  name='key' value=" + key + " hidden>  <button\n  type='submit'   style=\"font-family:'Google Sans',Roboto,RobotoDraft,Helvetica,Arial,sans-serif;cursor: pointer;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px\"\n" +
                 "                target=\"_blank\"\n" +
                 "               >Kích\n" +
                 "            hoạt tài khoản</button>" +

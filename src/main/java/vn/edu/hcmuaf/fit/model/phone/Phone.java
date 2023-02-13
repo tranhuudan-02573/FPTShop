@@ -5,7 +5,11 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
+import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
+import vn.edu.hcmuaf.fit.model.common.Base;
+import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.model.order.OrderDetail;
 import vn.edu.hcmuaf.fit.model.review.Review;
 import vn.edu.hcmuaf.fit.model.user.User;
@@ -32,17 +36,35 @@ public class Phone extends Base<Phone> implements Serializable {
     private Integer specId;
     private String desc;
     private Integer total;
+    private Boolean isDelete;
+    private Integer restored_by;
+    private Timestamp restored_at;
     private Integer phone_stateId;
     private String thumbnail;
     private Integer saleId;
     private Integer capId;
-    private String status;
     private Integer brandId;
     private Integer modelId;
     private Integer created_by;
     private Integer deleted_by;
     private Timestamp deleted_at;
     private boolean isNew;
+
+    public boolean getNew() {
+        return this.isNew;
+    }
+//
+//    public void setIsNew(boolean i) {
+//        this.isNew = i;
+//    }
+
+    public Phone _deleteBy() {
+        return new PhoneDAO().get(" and id=" + this.deleted_by, Phone.class, null).orElse(null);
+    }
+
+    public void setState(String s) {
+        this.phone_stateId = new StateDAO().get(" and name='" + s + "'", State.class, null).get().getId();
+    }
 
     public User _createdBy() {
         return new UserDAO().get(" and id=" + created_by, User.class, null).orElse(null);
@@ -106,8 +128,8 @@ public class Phone extends Base<Phone> implements Serializable {
         return new AbstractDAO<OrderDetail>("order_detail").list(" and phoneId =" + this.id, OrderDetail.class, null, null, null, null);
     }
 
-    public PhoneState _phoneState() {
-        return new AbstractDAO<PhoneState>("phone_states").get(" and id=" + this.phone_stateId, PhoneState.class, null).get();
+    public State _phoneState() {
+        return new StateDAO().get(" and id=" + this.phone_stateId, State.class, null).get();
     }
 
     public List<Image> _images() {

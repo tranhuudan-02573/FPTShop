@@ -2,10 +2,11 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.UserState" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -28,6 +29,8 @@
     List<Sale> sales = (List<Sale>) request.getAttribute("sales");
     List<Cap> caps = (List<Cap>) request.getAttribute("caps");
     List<Model> models = (List<Model>) request.getAttribute("models");
+    List<State> phoneStates = (List<State>) request.getAttribute("state");
+
 %>
 
 <div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -47,6 +50,7 @@
             <!--Body-->
             <div class="modal-body">
                 <form id="form">
+                    <input hidden name="created_by" value="<%=user.getId()%>">
                     <table class="table table-hover border">
                         <thead>
 
@@ -56,22 +60,148 @@
 
                         <tr>
                             <th>name</th>
-                            <td><input id="name" type="text" name="name" class="form-control">
+                            <td><input id="name" type="text" name="name" class="form-control"/>
                                 <label for="name"></label></td>
                         </tr>
                         <tr>
-                            <th>img</th>
-                            <td><input id="img" type="file" name="img" class="form-control">
-                                <label for="img"></label></td>
+                            <th>price</th>
+                            <td><input id="price" type="text" name="price" class="form-control"/>
+                                <label for="price"></label></td>
+                        </tr>
+                        <tr>
+                            <th>desc</th>
+                            <td><input id="desc" type="text" name="desc" class="form-control"/>
+                                <label for="desc"></label></td>
+                        </tr>
+
+
+                        <tr>
+                            <th>content</th>
+                            <td>
+                                <div class="hidden mb-6">
+                                                                        <textarea rows="" cols="" id="editor"
+                                                                                  name="content"
+                                                                                 ></textarea>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>total</th>
+                            <td><input id="total" data-value-type="number" type="number" name="total"
+                                       class="form-control"/>
+                                <label for="total"></label></td>
+                        </tr>
+
+
+                        <tr>
+                            <th>typeId</th>
+                            <td>
+                                <select data-value-type="number" class="mdb-select md-form" name="typeId">
+                                    <%
+
+                                        for (Type pc : types
+                                        ) {
+                                    %>
+                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
+                                    </option>
+                                    <%
+                                        }
+                                    %>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>is new</th>
+                            <td>
+                                <div class="custom-control custom-switch">
+                                    <input type="checkbox" name="isNew" class="custom-control-input"
+                                           data-value-type="number" value="1" id="licensed" data-unchecked-value="0">
+                                    <label class="custom-control-label" for="licensed"></label>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>thumbnail</th>
+                            <td><input id="thumbnail" multiple type="file" name="thumbnail" class="form-control">
+                                <label for="thumbnail"></label></td>
                         </tr>
 
                         <tr>
                             <th>brandId</th>
                             <td>
-                                <select type="text" class="mdb-select md-form" name="brandId">
+                                <select data-value-type="number" class="mdb-select md-form" name="brandId">
                                     <%
 
                                         for (Brand pc : brands
+                                        ) {
+                                    %>
+                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
+                                    </option>
+                                    <%
+                                        }
+                                    %>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>model</th>
+                            <td>
+                                <select data-value-type="number" class="mdb-select md-form" name="modelId">
+                                    <%
+
+                                        for (Model pc : models
+                                        ) {
+                                    %>
+                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
+                                    </option>
+                                    <%
+                                        }
+                                    %>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>sale</th>
+                            <td>
+                                <select data-value-type="number" class="mdb-select md-form" name="saleId">
+                                    <%
+
+                                        for (Sale pc : sales
+                                        ) {
+                                    %>
+                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
+                                    </option>
+                                    <%
+                                        }
+                                    %>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>cap</th>
+                            <td>
+                                <select data-value-type="number" class="mdb-select md-form" name="capId">
+                                    <%
+
+                                        for (Cap pc : caps
+                                        ) {
+                                    %>
+                                    <option value="<%=pc.getId()%>"><%=pc.getCap() + " " + pc.getUnit()%>
+                                    </option>
+                                    <%
+                                        }
+                                    %>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>state</th>
+                            <td>
+                                <select data-value-type="number" class="mdb-select md-form" name="phone_stateId">
+                                    <%
+
+                                        for (State pc : phoneStates
                                         ) {
                                     %>
                                     <option value="<%=pc.getId()%>"><%=pc.getName()%>
@@ -149,7 +279,10 @@
                     </tr>
                     <tr>
                         <th>thumbnail</th>
-                        <td class="font-weight-normal align-left-10 detail-thumbnail"></td>
+                        <td class="font-weight-normal align-left-10 ">
+                            <img src="" class="detail-thumbnail" width="50" height="50">
+
+                        </td>1
                     </tr>
                     <tr>
                         <th>desc</th>
@@ -347,6 +480,7 @@
                 </div>
 
             </div>
+
             <!-- Table with panel -->
         </div>
     </div>
@@ -355,27 +489,49 @@
     <script src="/js/admin/form.js"></script>
     <script src="/lib/ckfinder/ckfinder.js"></script>
     <script>
+
+
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
+            // ClassicEditor
+            //     .create(document.querySelector('#editor'))
+            //     .catch(error => {
+            //         console.error(error);
+            //     });
+            // var content = CKEDITOR.replace('editor');
+
+
             $('form#form').submit(function (event) {
                 event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                add(j, "/api/phone");
+                // j['content'] = content.getData();
+
+
+                $.ajax({
+                    method: "POST",
+                    url: "/api/phone",
+                    miniType: "multipart/form-data",
+                    data: new FormData(document.getElementById("form")),
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                }).done(function (data) {
+                    alert('thanh cong')
+                })
             });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
 
-                    id: $(this).attr('val')
+                    id: $(this).attr('val'),
+                    deleted_by:<%=user.getId()%>
                 }
                 dele(data, "/api/phone");
             });
             $('#delete').on('click', function () {
                 data = {
 
-                    id: $(this).attr('val')
+                    id: $(this).attr('val'),
+                    deleted_by:<%=user.getId()%>
                 }
                 dele(data, "/api/phone");
             })
@@ -401,7 +557,7 @@
                     $('#viewDetail .detail-created_at').text(responseText.created_at);
                     $('#viewDetail .detail-updated_at').text(responseText.updated_at);
                     $('#viewDetail .detail-total').text(responseText.total);
-                    $('#viewDetail .detail-thumbnail').text(responseText.thumbnail);
+                    $('#viewDetail .detail-thumbnail').attr('src',responseText.thumbnail)
                     $('#viewDetail .detail-desc').text(responseText.desc);
                     $('#viewDetail .detail-brandId').text(responseText.brandId);
                     $('#viewDetail .detail-modelId').text(responseText.modelId);
@@ -430,6 +586,7 @@
             });
             $('.dataTables_length').addClass('bs-select');
             // SideNav Initialization
+
         })
     </script>
 </content>

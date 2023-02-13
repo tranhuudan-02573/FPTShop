@@ -6,12 +6,23 @@
         String password = (String) request.getAttribute("password");
         String username = (String) request.getAttribute("username");
         User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+        String n = CookieUntil.get("failedAttempts", request);
+        if (n == null) n = "0";
     %>
     <div class="modal fade" id="modalLoginForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
+                <%
+                    int nn = Integer.parseInt(n);
+                    if (nn == 5) {
 
+                %>
+                <span> bạn đã đăng nhập sai quá 5 lần. hãy trở lại sau 15 phút. </span>
+
+                <%
+                } else {
+                %>
                 <form action="/login" method="post" class="needs-validation2" novalidate>
 
                     <div class="modal-header text-center">
@@ -40,11 +51,17 @@
                             <label data-error="wrong" data-success="right" for="defaultForm-pass">Mật khẩu</label>
 
                         </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="https://accounts.google.com/o/oauth2/auth?scope=profile+email&redirect_uri=http://localhost:8088/login-google&response_type=code
+		&client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Login
+                                With Google</a>
+                            <a href="https://www.facebook.com/dialog/oauth?client_id=577448040948895&redirect_uri=http://localhost:8088/login-facebook">Login
+                                Facebook</a>
+                        </div>
                         <div class="d-flex justify-content-between">
                             <!-- Material checked -->
-                            <!-- Material checked -->
                             <div class="form-check p-0">
-
                                 <input type="checkbox" name="remember" class="form-check-input"
                                        id="remember"
                                     <%=(username!=null&&password!=null)?"checked":""%>>
@@ -52,12 +69,14 @@
                             </div>
                             <a href="/reset-pass" class="text-danger">Quên mật khẩu</a>
                         </div>
+                        <!-- Material checked -->
                     </div>
                     <div class="modal-footer d-flex justify-content-between">
                         <span>Bạn chưa có tài khoản? <a href="/register" class="text-danger">Đăng ký</a></span>
                         <button type="submit" class="btn btn-danger ">Đăng nhập</button>
                     </div>
                 </form>
+                <%}%>
             </div>
         </div>
     </div>

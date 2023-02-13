@@ -3,6 +3,7 @@ package vn.edu.hcmuaf.fit.controller.admin.api;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import vn.edu.hcmuaf.fit.dao.impl.ReviewDAO;
 import vn.edu.hcmuaf.fit.model.review.Review;
+import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -29,4 +30,14 @@ public class ReviewAPI extends HttpServlet {
 
     }
 
+    @Override
+    protected void doDelete(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        ObjectMapper mapper = new ObjectMapper();
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json");
+        Review promot = HttpUtil.of(request.getReader()).toModel(Review.class);
+        new ReviewDAO().delete(promot);
+        mapper.writeValue(response.getOutputStream(), promot);
+    }
 }

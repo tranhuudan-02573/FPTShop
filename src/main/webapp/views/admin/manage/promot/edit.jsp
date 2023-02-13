@@ -49,7 +49,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-repeat"></i>
                         </button>
-                        <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
+                        <button type="button" onclick="$('form#form').submit()" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-regular fa-floppy-disk"></i>
                         </button>
                     </div>

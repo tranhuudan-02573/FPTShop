@@ -2,6 +2,8 @@ package vn.edu.hcmuaf.fit.controller.web;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
+import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.model.phone.Brand;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.phone.Sale;
@@ -12,7 +14,10 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @WebServlet(urlPatterns = {"/home"})
 public class Home extends HttpServlet {
@@ -26,7 +31,7 @@ public class Home extends HttpServlet {
         differentList.put(" and phone_promot.promotId =1 ", "tra gop");
         differentList.put(" and phones.isNew is true ", "moi");
         String different = request.getParameter("different");
-        String sql = "";
+        String sql = " and phone_stateId <>" + new StateDAO().get(" and name='DA XOA'", State.class, null).get().getId();
         List<String> keys3 = new ArrayList<>(differentList.keySet());
         if (different != null) {
             for (String key : keys3

@@ -1,10 +1,12 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.UserState" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.Type" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.Cap" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -23,6 +25,7 @@
 <%
     List<User> users = (List<User>) request.getAttribute("users");
 
+    User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
 
 %>
 
@@ -136,7 +139,7 @@
                             <td>
                                 <select data-value-type="number" class="mdb-select md-form" name="user_stateId">
                                     <%
-                                        List<UserState> us = (List<UserState>) request.getAttribute("us");
+                                        List<State> us = (List<State>) request.getAttribute("us");
                                         for (int i = 0; i < us.size(); i++) {
 
                                     %>
@@ -410,13 +413,15 @@
 
             $(' tbody').on('click', 'i.fa-trash-alt ', function () {
                 data = {
-                    id: $(this).attr('val')
+                    id: $(this).attr('val'),
+                    deleted_by:<%=user.getId()%>
                 }
                 dele(data, "/api/user");
             });
             $('#delete').on('click', function () {
                 data = {
-                    id: $(this).attr('val')
+                    id: $(this).attr('val'),
+                    deleted_by:<%=user.getId()%>
                 }
                 dele(data, "/api/user");
             })

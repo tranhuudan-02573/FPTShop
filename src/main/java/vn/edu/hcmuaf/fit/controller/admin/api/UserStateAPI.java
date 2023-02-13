@@ -1,8 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.admin.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import vn.edu.hcmuaf.fit.dao.impl.UserStateDAO;
-import vn.edu.hcmuaf.fit.model.user.UserState;
+import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
+import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.ServletException;
@@ -23,7 +23,7 @@ public class UserStateAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            UserState users = new UserStateDAO().get(" and id= " + id, UserState.class, null).get();
+            State users = new StateDAO().get(" and id= " + id, State.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -34,7 +34,7 @@ public class UserStateAPI extends HttpServlet {
         ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
-        UserState user = HttpUtil.of(request.getReader()).toModel(UserState.class);
+        State user = HttpUtil.of(request.getReader()).toModel(State.class);
 
         mapper.writeValue(response.getOutputStream(), user);
     }

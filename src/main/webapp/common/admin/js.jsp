@@ -9,6 +9,29 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.2.3/jspdf.plugin.autotable.js"></script>
 <script src="/lib/export-table-json-csv-txt-pdf/src/tableHTMLExport.js"></script>
 <script>
+    window.fbAsyncInit = function () {
+        FB.init({
+            appId: '{your-app-id}',
+            cookie: true,
+            xfbml: true,
+            version: '{api-version}'
+        });
+
+        FB.AppEvents.logPageView();
+
+    };
+
+    (function (d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0];
+        if (d.getElementById(id)) {
+            return;
+        }
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "https://connect.facebook.net/en_US/sdk.js";
+        fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+
     function dele(data, url) {
         Swal.fire({
             title: 'Are you sure?',
@@ -33,8 +56,40 @@
                         warningAlert(jqXHR.responseText);
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
                 })
+
             }
         })
+
+    }
+
+    function restore(data, url) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, restore it!'
+        }).then((result) => {
+            if (result.value === true) {
+                $.ajax({
+                    type: 'PUT', url: url,
+                    dataType: 'json',
+                    contentType: 'application/json',
+                    data: JSON.stringify(data)
+                }).done(function (responseText) {
+                    alert('khoi phuc Thành Công');
+                    row.remove().draw();
+                }).fail(function (jqXHR, status, error) {
+                    if (jqXHR.status !== 500) {
+                        warningAlert(jqXHR.responseText);
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                })
+
+            }
+        })
+
     }
 
     function warningAlert(mes) {
@@ -53,11 +108,13 @@
             data: JSON.stringify(data)
         }).done(function (responseText) {
             alert('thanh cong')
+
         }).fail(function (jqXHR, status, error) {
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
         })
+
     }
 
     function add(data, url) {
@@ -68,11 +125,13 @@
             data: JSON.stringify(data)
         }).done(function (responseText) {
             alert('thanh cong')
+
         }).fail(function (jqXHR, status, error) {
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
         })
+
     }
 
 
@@ -88,6 +147,7 @@
             showCancelButton: false,
             // confirmButtonText: 'Yes!'
         })
+        location.reload();
     }
 
     $('i.fa-arrow-left-long').on('click', function () {
@@ -147,3 +207,4 @@
         })
     })
 </script>
+

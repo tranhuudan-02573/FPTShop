@@ -17,7 +17,7 @@ public class AbstractDAO<T> {
             "from phones  \n" +
             "LEFT JOIN types  on phones.typeId = types.id\n" +
             "LEFT JOIN sales \ton phones.saleId = sales.id\n" +
-            "LEFT JOIN phone_states  on phones.phone_stateId = phone_states.id\n" +
+            "LEFT JOIN states  on phones.phone_stateId = states.id\n" +
             "LEFT JOIN models  on phones.modelId = models.id\n" +
             "LEFT JOIN brands on phones.brandId = brands.id\n" +
             "LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId\n" +
@@ -46,7 +46,7 @@ public class AbstractDAO<T> {
         String j = "";
         if (gl != null) {
             if (gl.equals(Variable.Global.JOIN_PHONE)) {
-                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN phone_states  on phones.phone_stateId = phone_states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
+                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN states  on phones.phone_stateId = states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
             }
             if (gl.equals(Variable.Global.JOIN_ORDER)) {
             }
@@ -79,7 +79,7 @@ public class AbstractDAO<T> {
         String j = "";
         if (gl != null) {
             if (gl.equals(Variable.Global.JOIN_PHONE)) {
-                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN phone_states  on phones.phone_stateId = phone_states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
+                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN states  on phones.phone_stateId = states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
             }
             if (gl.equals(Variable.Global.JOIN_ORDER)) {
             }
@@ -119,7 +119,7 @@ public class AbstractDAO<T> {
         String j = "";
         if (gl != null) {
             if (gl.equals(Variable.Global.JOIN_PHONE)) {
-                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN phone_states  on phones.phone_stateId = phone_states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
+                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN states  on phones.phone_stateId = states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
             }
             if (gl.equals(Variable.Global.JOIN_ORDER)) {
             }
@@ -179,8 +179,8 @@ public class AbstractDAO<T> {
         String q = "select distinct " + this.table + ".* from <TABLE> where 0=0 " + sql;
         return JDBiConnector.get().withHandle(handle -> {
             Query query = handle.createQuery(q).define("TABLE", this.table);
-            if (t2 == null) return query.mapToBean(t).findOne();
-            else return query.bindBean("t", t2).mapToBean(t).findOne();
+            if (t2 == null) return query.mapToBean(t).findFirst();
+            else return query.bindBean("t", t2).mapToBean(t).findFirst();
         });
     }
 
@@ -197,7 +197,7 @@ public class AbstractDAO<T> {
         String j = "";
         if (gl != null) {
             if (gl.equals(Variable.Global.JOIN_PHONE)) {
-                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN phone_states  on phones.phone_stateId = phone_states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
+                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN states  on phones.phone_stateId = states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
             }
             if (gl.equals(Variable.Global.JOIN_PHONE_CAP)) {
                 j = " LEFT JOIN phone_cap  on phones.id = phone_cap.phoneId ";

@@ -1,5 +1,12 @@
+<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
+<%@ page import="java.util.List" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,19 +16,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
-
 <body class="fixed-sn mdb-skin">
+
+<%
+    Phone phone = (Phone) request.getAttribute("phone");
+    User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+    List<Type> types = (List<Type>) request.getAttribute("types");
+    List<Brand> brands = (List<Brand>) request.getAttribute("brands");
+    List<Sale> sales = (List<Sale>) request.getAttribute("sales");
+    List<Cap> caps = (List<Cap>) request.getAttribute("caps");
+    List<Model> models = (List<Model>) request.getAttribute("models");
+    List<State> phoneStates = (List<State>) request.getAttribute("state");
+%>
 
 <!--Double navigation-->
 <!--/.Double navigation-->
 
 <!--Main Layout-->
 <main class="mt-1">
-    <div class="container-fluid h-100">
+    <div class="container-fluid panel-scroll">
 
-        <div id="container h-100">
+        <div id="container">
             <!-- Table with panel -->
-            <div class="card h-100 card-cascade narrower mb-5">
+            <div class="card card-cascade narrower">
 
                 <!--Card image-->
                 <div
@@ -35,7 +52,7 @@
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
-                    <a href="" class="white-text mx-3 text-uppercase ">chỉnh sửa điện thoại</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">sửa thông tin người dùng</a>
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
@@ -43,437 +60,228 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-repeat"></i>
                         </button>
-                        <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
+                        <button type="button" onclick="$('form#form').submit()"
+                                class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-regular fa-floppy-disk"></i>
                         </button>
                     </div>
 
                 </div>
                 <!--/Card image-->
-                <style>
-                    .ck.ck-reset.ck-editor, .ck.ck-editor__main, .ck.ck-content {
-                        height: 95%;
-                    }
 
-                </style>
-                <div class="px-4 mt-4  ">
-                    <ul class="stepper horizontal" id="horizontal-stepper" style="height: 100vh;">
-                        <li class="step active">
-                            <div class="step-title waves-effect waves-dark">cơ bản</div>
-                            <div class="step-new-content">
-                                <!--Table-->
-                                <div class="row">
-                                    <div class="col-3">
-                                        tên
-                                    </div>
-                                    <div class="col-9">
-                                        <input id="input-char-counter1" type="text" length="10" class="form-control">
-                                        <label for="input-char-counter1">tên điện thoại</label>
-                                    </div>
-                                    <div class="col-3">loại</div>
-                                    <div class="col-9"><select class="mdb-select md-form" editable="true"
-                                                               searchable="Search and add here..."
-                                                               data-stop-refresh="false">
-                                        <option value="" disabled selected>chọn loại</option>
-                                        <option value="1">Option 1</option>
-                                        <option value="2">Option 2</option>
-                                        <option value="3">Option 3</option>
-                                    </select></div>
-                                    <div class="col-3">trạng thái</div>
-                                    <div class="col-9"><select class="mdb-select md-form" editable="true"
-                                                               searchable="Search and add here..."
-                                                               data-stop-refresh="false">
-                                        <option value="" disabled selected>chọn trạng thái</option>
-                                        <option value="1">Option 1</option>
-                                        <option value="2">Option 2</option>
-                                        <option value="3">Option 3</option>
-                                    </select></div>
-                                    <div class="col-3">giảm giá</div>
-                                    <div class="col-9"><select class="mdb-select md-form" editable="true"
-                                                               searchable="Search and add here..."
-                                                               data-stop-refresh="false">
-                                        <option value="" disabled selected>chọn giảm giá</option>
-                                        <option value="1">Option 1</option>
-                                        <option value="2">Option 2</option>
-                                        <option value="3">Option 3</option>
-                                    </select></div>
-                                    <div class="col-3">hãng</div>
-                                    <div class="col-9"><select class="mdb-select md-form" editable="true"
-                                                               searchable="Search and add here..."
-                                                               data-stop-refresh="false">
-                                        <option value="" disabled selected>chọn hãng</option>
-                                        <option value="1">Option 1</option>
-                                        <option value="2">Option 2</option>
-                                        <option value="3">Option 3</option>
-                                    </select></div>
-                                    <div class="col-3">dòng</div>
-                                    <div class="col-9"><select class="mdb-select md-form" editable="true"
-                                                               searchable="Search and add here..."
-                                                               data-stop-refresh="false">
-                                        <option value="" disabled selected>chọn dòng</option>
-                                        <option value="1">Option 1</option>
-                                        <option value="2">Option 2</option>
-                                        <option value="3">Option 3</option>
-                                    </select></div>
-                                    <div class="col-3">người tạo</div>
-                                    <div class="col-9"><select class="mdb-select md-form" editable="true"
-                                                               searchable="Search and add here..."
-                                                               data-stop-refresh="false">
-                                        <option value="" disabled selected>chọn người tạo</option>
-                                        <option value="1">Option 1</option>
-                                        <option value="2">Option 2</option>
-                                        <option value="3">Option 3</option>
-                                    </select></div>
-                                    <div class="col-3">
-                                        giá
-                                    </div>
-                                    <div class="col-9">
-                                        <input id="input-char-counter1" type="number" length="10" class="form-control">
-                                        <label for="input-char-counter1">giá</label>
-                                    </div>
-                                    <div class="col-3">mô tả</div>
-                                    <div class="col-9"><textarea id="textarea-char-counter"
-                                                                 class="form-control md-textarea" length="120"
-                                                                 rows="3"></textarea>
-                                        <label for="textarea-char-counter">mô tả</label></div>
-                                    <div class="col-3">
-                                        tổng số lượng
-                                    </div>
-                                    <div class="col-9">
-                                        <input id="input-char-counter1" type="number" length="10" class="form-control">
-                                        <label for="input-char-counter1">tổng</label>
-                                    </div>
-                                    <div class="col-3">hình đại diện</div>
-                                    <div class="col-9">
-                                        <form class="md-form">
-                                            <div class="file-field">
+                <div class="px-4">
 
-                                                <div class="file-path-wrapper">
-                                                    <input class="file-path validate" type="text"
-                                                           placeholder="Upload your file">
-                                                </div>
-                                                <div class="btn btn-primary btn-sm float-left">
-                                                    <span>chọn hình</span>
-                                                    <input type="file">
-                                                </div>
-                                            </div>
-                                        </form>
+                    <div class="table-wrapper">
+                        <!--Table-->
+                        <form id="form">
+                            <input hidden name="updated_by" value="<%=user.getId()%>">
+                            <input hidden name="id" value="<%=phone.getId()%>">
+                            <table class="table table-hover border">
+                                <thead>
 
-                                    </div>
-
-                                    <!--Table-->
-
-                                </div>
-
-                            </div>
-
-                        </li>
-                        <li class="step ">
-                            <div class="step-title waves-effect waves-dark">nội dung</div>
-                            <div class="step-new-content">
-                                <div class="px-4 h-100">
-                                    <div id="editor" class="h-100 mb-4"></div>
-
-                                </div>
-
-                            </div>
-                        </li>
-                        <li class="step">
-                            <div class="step-title waves-effect waves-dark">hình ảnh</div>
-                            <div class="step-new-content">
-                                <div class="px-4">
-                                    <div class="row align-items-center">
-                                        <div class="col-3">
-                                            mô tả
-                                        </div>
-                                        <div class="col-9"><textarea id="textarea-char-counter"
-                                                                     class="form-control md-textarea" length="120"
-                                                                     rows="3"></textarea>
-                                            <label for="textarea-char-counter">Type your text</label></div>
-                                        <div class="col-3">ảnh</div>
-                                        <div class="col-9">
-                                            <form class="md-form">
-                                                <div class="file-field">
-
-                                                    <div class="file-path-wrapper">
-                                                        <input class="file-path validate" type="text"
-                                                               placeholder="Upload your file">
-                                                    </div>
-                                                    <div class="btn btn-primary btn-sm float-left">
-                                                        <span>Choose file</span>
-                                                        <input type="file">
-                                                    </div>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </li>
-                        <li class="step">
-                            <div class="step-title waves-effect waves-dark">bộ nhớ</div>
-                            <div class="step-new-content">
-                                <div class="px-4">
-                                    <div class="row align-items-center">
-                                        <div class="col-3">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">128GB</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-9"><select class="mdb-select md-form" editable="true"
-                                                                   searchable="Search and add here..."
-                                                                   data-stop-refresh="false">
-                                            <option value="" disabled selected>chọn link điện thoại</option>
-                                            <option value="1">Option 1</option>
-                                            <option value="2">Option 2</option>
-                                            <option value="3">Option 3</option>
-                                        </select></div>
-                                        <div class="col-3">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">128GB</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-9"><select class="mdb-select md-form" editable="true"
-                                                                   searchable="Search and add here..."
-                                                                   data-stop-refresh="false">
-                                            <option value="" disabled selected>chọn link điện thoại</option>
-                                            <option value="1">Option 1</option>
-                                            <option value="2">Option 2</option>
-                                            <option value="3">Option 3</option>
-                                        </select></div>
-                                        <div class="col-3">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">128GB</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-9"><select class="mdb-select md-form" editable="true"
-                                                                   searchable="Search and add here..."
-                                                                   data-stop-refresh="false">
-                                            <option value="" disabled selected>chọn link điện thoại</option>
-                                            <option value="1">Option 1</option>
-                                            <option value="2">Option 2</option>
-                                            <option value="3">Option 3</option>
-                                        </select></div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </li>
-                        <li class="step">
-                            <div class="step-title waves-effect waves-dark">màu sắc</div>
-                            <div class="step-new-content">
-                                <div class="px-4">
-                                    <div class="row align-items-center ">
-                                        <div class="col-3">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">màu đỏ</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-3"><input id="input-char-counter1" type="number" length="10"
-                                                                  class="form-control">
-                                            <label for="input-char-counter1">số lượng</label></div>
-                                        <div class="col-6">
-                                            <form class="md-form">
-                                                <div class="file-field">
-
-                                                    <div class="file-path-wrapper">
-                                                        <input class="file-path validate" type="text"
-                                                               placeholder="Upload your file">
-                                                    </div>
-                                                    <div class="btn btn-primary btn-sm float-left">
-                                                        <span>chọn ảnh</span>
-                                                        <input type="file">
-                                                    </div>
-                                                </div>
-                                            </form>
-                                        </div>
-                                        <div class="col-3">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">màu đỏ</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-3"><input id="input-char-counter1" type="number" length="10"
-                                                                  class="form-control">
-                                            <label for="input-char-counter1">số lượng</label></div>
-                                        <div class="col-6">
-                                            <form class="md-form">
-                                                <div class="file-field">
-
-                                                    <div class="file-path-wrapper">
-                                                        <input class="file-path validate" type="text"
-                                                               placeholder="Upload your file">
-                                                    </div>
-                                                    <div class="btn btn-primary btn-sm float-left">
-                                                        <span>chọn ảnh</span>
-                                                        <input type="file">
-                                                    </div>
-                                                </div>
-                                            </form>
-                                        </div>
-                                        <div class="col-3">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">màu đỏ</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-3"><input id="input-char-counter1" type="number" length="10"
-                                                                  class="form-control">
-                                            <label for="input-char-counter1">số lượng</label></div>
-                                        <div class="col-6">
-                                            <form class="md-form">
-                                                <div class="file-field">
-
-                                                    <div class="file-path-wrapper">
-                                                        <input class="file-path validate" type="text"
-                                                               placeholder="Upload your file">
-                                                    </div>
-                                                    <div class="btn btn-primary btn-sm float-left">
-                                                        <span>chọn ảnh</span>
-                                                        <input type="file">
-                                                    </div>
-                                                </div>
-                                            </form>
-                                        </div>
+                                </thead>
+                                <tbody>
 
 
-                                    </div>
-                                </div>
+                                <tr>
+                                    <th>name</th>
+                                    <td><input id="name" type="text" value="<%=phone.getName()%>" name="name"
+                                               class="form-control"/>
+                                        <label for="name"></label></td>
+                                </tr>
+                                <tr>
+                                    <th>price</th>
+                                    <td><input id="price" type="text" value="<%=phone.getPrice()%>" name="price"
+                                               class="form-control"/>
+                                        <label for="price"></label></td>
+                                </tr>
+                                <tr>
+                                    <th>desc</th>
+                                    <td><input id="desc" type="text" name="desc" value="<%=phone.getDesc()%>"
+                                               class="form-control"/>
+                                        <label for="desc"></label></td>
+                                </tr>
 
-                            </div>
-                        </li>
-                        <li class="step">
-                            <div class="step-title waves-effect waves-dark">khuyến mãi</div>
-                            <div class="step-new-content">
-                                <div class="px-4">
-                                    <div class="row  align-items-center ">
-                                        <div class="col-4">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">trả góp
-                                                    0%</label>
-                                            </div>
+
+                                <tr>
+                                    <th>content</th>
+                                    <td>
+                                        <div class="hidden mb-6">
+                                                                        <textarea rows="" cols="" id="editor"
+                                                                                  name="content"
+                                                                        >
+
+                                                                            <%=phone.getContent()%>
+                                                                        </textarea>
                                         </div>
-                                        <div class="col-4">
-                                            <div class="md-form md-outline input-with-post-icon datepicker">
-                                                <input placeholder="Select date" type="date" id="example"
-                                                       class="form-control">
-                                                <label for="example">ngày bắt đầu</label>
-                                            </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>total</th>
+                                    <td><input id="total" value="<%=phone.getTotal()%>" data-value-type="number"
+                                               type="number" name="total"
+                                               class="form-control"/>
+                                        <label for="total"></label></td>
+                                </tr>
+
+
+                                <tr>
+                                    <th>typeId</th>
+                                    <td>
+                                        <select data-value-type="number" class="mdb-select md-form" name="typeId">
+                                            <%
+
+                                                for (Type pc : types
+                                                ) {
+                                            %>
+                                            <option <%=pc.getId() == phone.getTypeId() ? "selected" : ""%>
+                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
+                                            </option>
+                                            <%
+                                                }
+                                            %>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>is new</th>
+                                    <td>
+                                        <div class="custom-control custom-switch">
+                                            <input type="checkbox" name="isNew" class="custom-control-input"
+                                                   value="1"                                                <%=phone.getNew()?"checked":""%>
+                                                   id="licensed"
+                                            >
+                                            <label class="custom-control-label" for="licensed"></label>
                                         </div>
-                                        <div class="col-4">
-                                            <div class="md-form md-outline input-with-post-icon datepicker">
-                                                <input placeholder="Select date" type="date" id="example"
-                                                       class="form-control">
-                                                <label for="example">ngày kết thúc</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-4">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">trả góp
-                                                    0%</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-4">
-                                            <div class="md-form md-outline input-with-post-icon datepicker">
-                                                <input placeholder="Select date" type="date" id="example"
-                                                       class="form-control">
-                                                <label for="example">ngày bắt đầu</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-4">
-                                            <div class="md-form md-outline input-with-post-icon datepicker">
-                                                <input placeholder="Select date" type="date" id="example"
-                                                       class="form-control">
-                                                <label for="example">ngày kết thúc</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-4">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">trả góp
-                                                    0%</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-4">
-                                            <div class="md-form md-outline input-with-post-icon datepicker">
-                                                <input placeholder="Select date" type="date" id="example"
-                                                       class="form-control">
-                                                <label for="example">ngày bắt đầu</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-4">
-                                            <div class="md-form md-outline input-with-post-icon datepicker">
-                                                <input placeholder="Select date" type="date" id="example"
-                                                       class="form-control">
-                                                <label for="example">ngày kết thúc</label>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th>thumbnail</th>
+                                    <td>
+                                        <img width="50" height="50" id="image" src="<%=phone.getThumbnail()%>"
+                                             class="w-full h-full align-middle"/>
+                                        <div class="absolute top-5 right-2">
+                                            <div class="p-1 bg-white shadow-sm rounded-full border-solid border-2 border-white cursor-pointer">
+                                                <label for="image-upload" class="cursor-pointer">
+                                                    <svg class="w-6 h-6" fill="none" stroke="currentColor"
+                                                         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                              stroke-width="2"
+                                                              d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
+                                                    </svg>
+                                                </label>
                                             </div>
                                         </div>
 
+                                        <input type='file' multiple
+                                               value="<%=(phone.getThumbnail()!=null)?phone.getThumbnail():""%>"
+                                               id="image-upload" accept=".png, .jpg, .jpeg"
+                                               name="thumbnail"/>
 
-                                    </div>
-                                </div>
+                                    </td>
+                                </tr>
 
-                            </div>
-                        </li>
+                                <tr>
+                                    <th>brandId</th>
+                                    <td>
+                                        <select data-value-type="number" class="mdb-select md-form" name="brandId">
+                                            <%
 
-                        <li class="step">
-                            <div class="step-title waves-effect waves-dark">thông số</div>
-                            <div class="step-new-content">
-                                <div class="mx-4">
-                                    <div class="row  align-items-center ">
-                                        <div class="col-5">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">RAM</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-7"><input type="text" class="form-control" id="name">
-                                            <label for="name">giá trị</label></div>
+                                                for (Brand pc : brands
+                                                ) {
+                                            %>
+                                            <option <%=pc.getId() == phone.getBrandId() ? "selected" : ""%>
+                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
+                                            </option>
+                                            <%
+                                                }
+                                            %>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>model</th>
+                                    <td>
+                                        <select data-value-type="number" class="mdb-select md-form" name="modelId">
+                                            <%
 
-                                        <div class="col-5">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">màn hình</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-7"><input type="text" class="form-control" id="name">
-                                            <label for="name">giá trị</label></div>
+                                                for (Model pc : models
+                                                ) {
+                                            %>
+                                            <option <%=pc.getId() == phone.getModelId() ? "selected" : ""%>
+                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
+                                            </option>
+                                            <%
+                                                }
+                                            %>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>sale</th>
+                                    <td>
+                                        <select data-value-type="number" class="mdb-select md-form" name="saleId">
+                                            <%
 
-                                        <div class="col-5">
-                                            <div class="form-check  ">
-                                                <input type="checkbox" class="form-check-input" id="materialChecked2"
-                                                       checked>
-                                                <label class="form-check-label" for="materialChecked2">chip</label>
-                                            </div>
-                                        </div>
-                                        <div class="col-7"><input type="text" class="form-control" id="name">
-                                            <label for="name">giá trị</label></div>
+                                                for (Sale pc : sales
+                                                ) {
+                                            %>
+                                            <option <%=pc.getId() == phone.getSaleId() ? "selected" : ""%>
+                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
+                                            </option>
+                                            <%
+                                                }
+                                            %>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>cap</th>
+                                    <td>
+                                        <select data-value-type="number" class="mdb-select md-form" name="capId">
+                                            <%
 
-                                    </div>
-                                </div>
+                                                for (Cap pc : caps
+                                                ) {
+                                            %>
+                                            <option <%=pc.getId() == phone.getCapId() ? "selected" : ""%>
+                                                    value="<%=pc.getId()%>"><%=pc.getCap() + " " + pc.getUnit()%>
+                                            </option>
+                                            <%
+                                                }
+                                            %>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>state</th>
+                                    <td>
+                                        <select data-value-type="number" name="phone_stateId" class="mdb-select md-form"
+                                        >
+                                            <%
 
-                            </div>
-                        </li>
-                    </ul>
+                                                for (State pc : phoneStates
+                                                ) {
+                                            %>
+                                            <option <%=pc.getId() == phone.getPhone_stateId() ? "selected" : ""%>
+                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
+                                            </option>
+                                            <%
+                                                }
+                                            %>
+                                        </select>
+                                    </td>
+                                </tr>
+
+                                </tbody>
+                            </table>
+                        </form>
+                        <!--Table-->
+                    </div>
+
                 </div>
+
             </div>
             <!-- Table with panel -->
         </div>
@@ -481,24 +289,45 @@
     </div>
 </main>
 <content tag="local_script">
-    <script src="https://cdn.ckeditor.com/ckeditor5/35.3.2/classic/ckeditor.js"></script>
-    <script src="/src/lib/mdb4/js/addons-pro/steppers.min.js"></script>
-    <script src="/src/lib/ckfinder/ckfinder.js"></script>
     <script>
-
         $(document).ready(function () {
-            $('.mdb-select').materialSelect({});
-            // SideNav Initialization
-            $('.stepper').mdbStepper();
-
-        })
-
-        ClassicEditor
-            .create(document.querySelector('#editor'))
-            .catch(error => {
-                console.error(error);
+            $('.mdb-select').materialSelect();
+            $('form#form').submit(function (event) {
+                event.preventDefault();
+                console.log(Object.fromEntries(new FormData(document.getElementById("form")).entries()))
+                $.ajax({
+                    method: "PUT",
+                    url: "/api/phone",
+                    miniType: "multipart/form-data",
+                    data: new FormData(document.getElementById("form")),
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                }).done(function (data) {
+                    alert('thanh cong')
+                })
             });
+            // SideNav Initialization
+            $(".button-collapse").sideNav({
+                slim: true
+            });
+            new WOW().init();
 
+            $('#dtBasicExample').DataTable();
+            $('.dataTables_length').addClass('bs-select');
+
+            var currenAvatar = $("#image").attr("src")
+            var file;
+            $("#image-upload").on('change', function (e) {
+                if (file) {
+                    URL.revokeObjectURL(file.preview);
+                }
+                file = e.target.files[0];
+                file.preview = URL.createObjectURL(file);
+                $("#image").attr("src", file.preview);
+                $("#buttonHandleAvatarContainer").removeClass("hidden")
+            })
+        })
     </script>
 </content>
 </body>

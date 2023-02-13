@@ -30,37 +30,63 @@ public class Login extends HttpServlet {
         String userPass = request.getParameter("fPass");
         String remember = request.getParameter("remember");
 
+
         User user = new UserDAO().get(" and email='" + userName + "'", User.class, null, null).orElse(null);
         if (user != null) {
 
             if (BCrypt.checkpw(userPass, user.getPassword())) {
+                if (user.getMethod().equals(Variable.Global.PASS.toString())) {
 
-                if (!user.isActive()) {
-                    SessionUntil.set(request, "messErr", "Vui lòng xác thực tài khoản trong email của bạn");
-                    String code = UUID.randomUUID().toString();
-                    response.sendRedirect("/active?email=" + userName + "&key=" + code + "&name=" + user.getName());
+
+                    if (!user.isActive()) {
+                        SessionUntil.set(request, "messErr", "Vui lòng xác thực tài khoản trong email của bạn");
+                        String code = UUID.randomUUID().toString();
+                        response.sendRedirect("/active?email=" + userName + "&key=" + code + "&name=" + user.getName());
+                    } else {
+                        if (remember != null) {
+                            CookieUntil.add("username", userName, 3, response);
+                            CookieUntil.add("password", userPass, 3, response);
+                        }
+                        if (remember == null) {
+                            CookieUntil.add("username", userName, 0, response);
+                            CookieUntil.add("password", userPass, 0, response);
+                        }
+                        SessionUntil.set(request, Variable.Global.USER.toString(), user);
+                        if (user.getPermission().equals(Variable.Global.ADMIN.toString()))
+                            response.sendRedirect("/admin/home");
+                        else response.sendRedirect("/home?page=1&different=moi");
+                    }
+                } else if (user.getMethod().equals(Variable.Global.GOOGLE.toString())) {
+                    if (!user.isActive()) {
+                        SessionUntil.set(request, "messErr", "Vui lòng xác thực tài khoản");
+                        response.sendRedirect("/signup");
+                    } else {
+                        SessionUntil.set(request, Variable.Global.USER.toString(), user);
+                        if (user.getPermission().equals(Variable.Global.ADMIN.toString()))
+                            response.sendRedirect("/admin/home");
+                        else response.sendRedirect("/home?page=1&different=moi");
+                    }
                 } else {
-                    if (remember != null) {
-                        CookieUntil.add("username", userName, 3, response);
-                        CookieUntil.add("password", userPass, 3, response);
-                    }
-                    if (remember == null) {
-                        CookieUntil.add("username", userName, 0, response);
-                        CookieUntil.add("password", userPass, 0, response);
-                    }
-                    SessionUntil.set(request, Variable.Global.USER.toString(), user);
-                    if (user.getPermission().equals(Variable.Global.ADMIN.toString()))
-                        response.sendRedirect("/admin/home");
-                    else response.sendRedirect("/home?page=1&different=moi");
+                    request.setAttribute("email", userName);
+                    request.setAttribute("messErr", "email khong dung");
+                    request.getRequestDispatcher("/views/web/signup.jsp").forward(request, response);
                 }
+
             } else {
-                request.setAttribute("email", userName);
-                request.setAttribute("messErr", "mat khau khong dung");
+                String failedAttempts = CookieUntil.get("failedAttempts", request);
+                System.out.println(failedAttempts);
+                if (failedAttempts != null) {
+                    int n = Integer.parseInt(failedAttempts);
+                    n++;
+                    CookieUntil.addM("failedAttempts", n + "", 15, response);
+                } else {
+
+                    CookieUntil.addM("failedAttempts", "1", 15, response);
+
+                }
+                request.setAttribute("messErr", "email ko ton tai hoac mk sai ");
                 request.getRequestDispatcher("/views/web/signup.jsp").forward(request, response);
             }
-        } else {
-            request.setAttribute("messErr", "email ko ton tai");
-            request.getRequestDispatcher("/views/web/signup.jsp").forward(request, response);
         }
 
 

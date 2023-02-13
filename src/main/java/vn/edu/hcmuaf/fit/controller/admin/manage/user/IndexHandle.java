@@ -2,12 +2,12 @@ package vn.edu.hcmuaf.fit.controller.admin.manage.user;
 
 import vn.edu.hcmuaf.fit.dao.impl.ActionDAO;
 import vn.edu.hcmuaf.fit.dao.impl.PermissionActionDAO;
+import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
-import vn.edu.hcmuaf.fit.dao.impl.UserStateDAO;
+import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.model.user.Action;
 import vn.edu.hcmuaf.fit.model.user.PermissionAction;
 import vn.edu.hcmuaf.fit.model.user.User;
-import vn.edu.hcmuaf.fit.model.user.UserState;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -43,8 +43,8 @@ public class IndexHandle extends HttpServlet {
 
             }
         } else {
-            List<UserState> us = new UserStateDAO().list("", UserState.class, null, null, null, null);
-            List<User> users = new UserDAO().list("", User.class, null, null, null, null);
+            List<State> us = new StateDAO().list(" and `table`='users'", State.class, null, null, null, null);
+            List<User> users = new UserDAO().list(" and isDelete = 0 or isDelete is null", User.class, null, null, null, null);
             request.setAttribute("users", users);
             request.setAttribute("us", us);
             page = "/views/admin/manage/user/index.jsp";

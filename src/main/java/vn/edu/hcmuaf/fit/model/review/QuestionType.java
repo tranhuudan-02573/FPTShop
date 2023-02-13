@@ -3,7 +3,7 @@ package vn.edu.hcmuaf.fit.model.review;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import vn.edu.hcmuaf.fit.model.phone.Base;
+import vn.edu.hcmuaf.fit.model.common.Base;
 
 @Data
 @NoArgsConstructor

@@ -28,7 +28,7 @@ public class FileManage {
                 outputFilePath = new File(Paths.get(path.toString(), file).toString());
             }
             inputStream = part.getInputStream();
-            outputStream = new FileOutputStream(outputFilePath);
+            outputStream = Files.newOutputStream(outputFilePath.toPath());
             int read = 0;
             final byte[] bytes = new byte[1024];
             while ((read = inputStream.read(bytes)) != -1) {
@@ -50,26 +50,32 @@ public class FileManage {
 
     public void delete(String fileName, String folder) throws IOException {
         Path path = Paths.get(folder);
+        System.out.println(path);
         try {
             File file = new File(Paths.get(path.toString(), fileName).toString());
+            System.out.println(file.getCanonicalFile());
             file.delete();
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
+
     public List<String> uploadFiles(String UPLOAD_DIR, HttpServletRequest request) {
-        List<String> fileNames = new ArrayList<String>();
+        List<String> fileNames = new ArrayList<>();
         try {
             List<Part> parts = (List<Part>) request.getParts();
-            if (parts.size() <= 0) return new ArrayList<String>();
+            if (parts.size() == 0) return new ArrayList<>();
             for (Part part : parts) {
                 System.out.println(part.getName());
-                if (part.getName().equalsIgnoreCase("images")) {
+                if (part.getName().equalsIgnoreCase("link")) {
                     String fileName = getFileName(part);
-                    if (fileName == null || fileName.equals("") || fileName.isEmpty()) return new ArrayList<String>();
+                    System.out.println(fileName);
+                    if (fileName == null || fileName.isEmpty()) return new ArrayList<String>();
                     String applicationPath = request.getServletContext().getRealPath("");
-                    String basePath = applicationPath + File.separator + UPLOAD_DIR + File.separator;
+                    System.out.println(applicationPath);
+                    String basePath = applicationPath + UPLOAD_DIR + File.separator;
+                    System.out.println(basePath);
                     InputStream inputStream = null;
                     OutputStream outputStream = null;
                     try {
@@ -77,14 +83,17 @@ public class FileManage {
                         if (outputFilePath.exists()) {
                             Random random = new Random();
                             fileName = random.nextInt(1000000000) + "-" + fileName.replaceAll("\\s+", "-");
+                            System.out.println(fileName);
                             outputFilePath = new File(basePath + fileName);
                         }
                         fileNames.add(fileName);
+                        System.out.println(fileNames);
                         inputStream = part.getInputStream();
                         outputStream = new FileOutputStream(outputFilePath);
                         int read = 0;
                         final byte[] bytes = new byte[1024];
                         while ((read = inputStream.read(bytes)) != -1) {
+                            System.out.println("asd");
                             outputStream.write(bytes, 0, read);
                         }
                     } catch (Exception ex) {

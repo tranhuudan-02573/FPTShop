@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.model.phone.Base;
+import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.user.Customer;
 import vn.edu.hcmuaf.fit.model.user.User;
@@ -54,11 +54,11 @@ public class Review extends Base<Review> implements Serializable {
     }
 
     public List<Vote> _like() {
-        return new AbstractDAO<Vote>("votes").list(" and `like`=true and commentId=" + this.id, Vote.class, null, null, null, null);
+        return new AbstractDAO<Vote>("votes").list(" and `like`=1 and commentId=" + this.id, Vote.class, null, null, null, null);
     }
 
     public List<Vote> _dislike() {
-        return new AbstractDAO<Vote>("votes").list(" and `like`=false and commentId=" + this.id, Vote.class, null, null, null, null);
+        return new AbstractDAO<Vote>("votes").list(" and `like`=-1 and commentId=" + this.id, Vote.class, null, null, null, null);
     }
 
 
