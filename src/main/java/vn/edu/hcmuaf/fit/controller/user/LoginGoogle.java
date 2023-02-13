@@ -44,6 +44,7 @@ public class LoginGoogle extends HttpServlet {
                 user1.setMethod(Variable.Global.GOOGLE.toString());
                 user1.setPermission(Variable.Global.USER.toString());
                 user1.setUserState("CHUA ACTIVE");
+                user1.setEnable(false);
                 user1.setActive(false);
                 new UserDAO().save(user1);
                 request.setAttribute("email", googlePojo.getEmail());
@@ -52,10 +53,8 @@ public class LoginGoogle extends HttpServlet {
                 if (user.isActive()) {
                     user.setUserState("DANG HOAT DONG");
                     SessionUntil.set(request, Variable.Global.USER.toString(), user);
-//                    SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
                     request.setAttribute("type", "success");
                     request.setAttribute("message", " dang nhap thanh cong");
-//                    SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "dang nhap thanh cong");
                     request.getRequestDispatcher("/home?page=1&different=moi").forward(request, response);
                 } else {
                     request.setAttribute("email", googlePojo.getEmail());

@@ -38,7 +38,7 @@ public class UserDAO extends AbstractDAO<User> {
 
     public boolean update(User u) {
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return update(" update users set method=:t.method ,phone=:t.phone,name=:t.name,address=:t.address,active=:t.active5,gender=:t.gender,email=:t.email,updated_at=:t.updated_at where id=" + u.getId(), u);
+        return update(" update users set enable=:t.enable, method=:t.method ,phone=:t.phone,name=:t.name,address=:t.address,active=:t.active5,gender=:t.gender,email=:t.email,updated_at=:t.updated_at where id=" + u.getId(), u);
     }
 
     public void active(String mail) {
@@ -49,14 +49,15 @@ public class UserDAO extends AbstractDAO<User> {
         u.setCreated_at(new Timestamp(System.currentTimeMillis()));
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         u.setPassword(BCrypt.hashpw(u.getPassword(), BCrypt.gensalt(10)));
-        return insertWithId(" insert into users(method,phone,password,`name`,address,gender,email,created_at,updated_at,active,permission,user_stateId)" +
-                " values(:t.method,:t.phone,:t.password,:t.name,:t.address,false,:t.email,:t.created_at,:t.updated_at,0,:t.permission,:t.user_stateId)  ", u);
+        return insertWithId(" insert into users(enable,method,phone,password,`name`,address,gender,email,created_at,updated_at,active,permission,user_stateId)" +
+                " values(:t.enable,:t.method,:t.phone,:t.password,:t.name,:t.address,false,:t.email,:t.created_at,:t.updated_at,0,:t.permission,:t.user_stateId)  ", u);
     }
+
     public int save2(User u) {
         u.setCreated_at(new Timestamp(System.currentTimeMillis()));
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId(" insert into users(method,phone,`name`,address,gender,email,created_at,updated_at,active,permission,user_stateId)" +
-                " values(:t.method,:t.phone,:t.name,:t.address,false,:t.email,:t.created_at,:t.updated_at,0,:t.permission,:t.user_stateId)  ", u);
+        return insertWithId(" insert into users(enable,method,phone,`name`,address,gender,email,created_at,updated_at,active,permission,user_stateId)" +
+                " values(enable,:t.method,:t.phone,:t.name,:t.address,false,:t.email,:t.created_at,:t.updated_at,0,:t.permission,:t.user_stateId)  ", u);
     }
 
     public User findAccount(String email, String pass) {

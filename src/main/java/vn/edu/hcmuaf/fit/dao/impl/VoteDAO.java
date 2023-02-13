@@ -17,16 +17,16 @@ public class VoteDAO extends AbstractDAO<Vote> {
     }
 
     public void delete(Vote v) {
-        delete(" delete from votes where id=:t.id", v);
+        delete(" delete from votes where userId=:t.userId and commentId=:t.commentId and `like`=:t.like", v);
     }
 
     public void toggle(Vote v) {
         v.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         if (v.getLike() == 1) {
-            update(" update votes set like =-1 where userId=:t.userId and commentId=:t.commentId and like=:t.like", v);
+            update(" update votes set `like` =-1 where userId=:t.userId and commentId=:t.commentId and `like`=:t.like", v);
         }
         if (v.getLike() == -1) {
-            update(" update votes set like =1 where userId=:t.userId and commentId=:t.commentId and like=:t.like", v);
+            update(" update votes set `like` =1 where userId=:t.userId and commentId=:t.commentId and `like`=:t.like", v);
         }
 
 

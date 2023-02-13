@@ -19,9 +19,9 @@ public class SignUp extends HttpServlet {
         String email = (String) request.getAttribute("email");
         User user = new UserDAO().get(" and email ='" + email + "'", User.class, null).orElse(null);
         if (user == null) {
-            SessionUntil.set(request, Variable.Global.TYPE.toString(), "error");
-            SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "mail nay ko ton tai");
-            response.sendRedirect("/home?page=1&different=moi");
+            request.setAttribute("type", "error");
+            request.setAttribute("message", "mail nay ko ton tai");
+            request.getRequestDispatcher("/home?page=1&different=moi").include(request, response);
         } else {
             if (!user.getMethod().equals(Variable.Global.PASS.toString()) && !user.isActive()) {
                 request.setAttribute("user", user);
@@ -43,16 +43,17 @@ public class SignUp extends HttpServlet {
             user.setPhone(numberPhone);
             user.setAddress(address);
             user.setActive(true);
+            user.setEnable(true);
             user.setUserState("DANG HOAT DONG");
             new UserDAO().update(user);
             SessionUntil.set(request, Variable.Global.USER.toString(), user);
-            SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-            SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "dang nhap thanh cong");
-            response.sendRedirect("/home?page=1&different=moi");
+            request.setAttribute("type", "success");
+            request.setAttribute("message", "dang nhap thanh cong");
+            request.getRequestDispatcher("/home?page=1&different=moi").forward(request, response);
         } else {
-            request.setAttribute("address", address);
-            request.setAttribute("error1", "sdt đã tồn tại vui lòng nhập sdt khác");
-            request.getRequestDispatcher("/views/web/signup.jsp").forward(request, response);
+            request.setAttribute("type", "error");
+            request.setAttribute("message", "sdt đã tồn tại vui lòng nhập sdt khác");
+            request.getRequestDispatcher("/views/web/signup.jsp").include(request, response);
         }
 
 

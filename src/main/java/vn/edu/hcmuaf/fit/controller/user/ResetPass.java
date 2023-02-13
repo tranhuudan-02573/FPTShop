@@ -1,12 +1,10 @@
 package vn.edu.hcmuaf.fit.controller.user;
 
 import org.mindrot.jbcrypt.BCrypt;
-import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.impl.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 import vn.edu.hcmuaf.fit.mail.MailVerify;
 import vn.edu.hcmuaf.fit.model.user.User;
-import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -16,7 +14,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.UUID;
 
-@WebServlet(  value = "/reset-pass")
+@WebServlet(value = "/reset-pass")
 public class ResetPass extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -47,9 +45,8 @@ public class ResetPass extends HttpServlet {
             String code = UUID.randomUUID().toString();
             MailVerify.send(email, user.getName(), user.getEmail(), code, BCrypt.hashpw(pass, BCrypt.gensalt(10)));
             new ConfirmationTokenDAO().save(code);
-            SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-            SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "kiem tra mail cua ban");
-
+            request.setAttribute("type", "success");
+            request.setAttribute("message", "kiem tra mail cua ban");
         }
         request.getRequestDispatcher("/views/web/signup.jsp").forward(request, response);
     }

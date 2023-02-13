@@ -118,6 +118,17 @@
                             </td>
                         </tr>
                         <tr>
+                            <th>enable</th>
+                            <td>
+                                <div class="custom-control custom-switch">
+                                    <input type="checkbox" name="enable" data-value-type="number" value="1"
+                                           data-unchecked-value="0" checked
+                                           class="custom-control-input" id="customSwitches2">
+                                    <label class="custom-control-label" for="customSwitches2"></label>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
                             <th>permission</th>
                             <td>
                                 <div class="form-check form-check-inline">
@@ -278,6 +289,10 @@
                                     <tr>
                                         <th>Active</th>
                                         <td class="font-weight-normal align-left-10 detail-active"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>enable</th>
+                                        <td class="font-weight-normal align-left-10 detail-enable"></td>
                                     </tr>
                                     <th>Permission</th>
                                     <td class="font-weight-normal align-left-10 detail-permission"></td>
@@ -448,6 +463,7 @@
                     $('#viewDetail .detail-created').text(responseText.created_at);
                     $('#viewDetail .detail-updated').text(responseText.updated_at);
                     $('#viewDetail .detail-active').text(responseText.active);
+                    $('#viewDetail .detail-enable').text(responseText.enable);
                     $('#viewDetail .detail-permission').text(responseText.permission);
                     $('#viewDetail .detail-status').text(responseText.user_stateId);
                     $('#viewDetail #edit').attr('href', '/admin/manage/user/edit?id=' + responseText.id);
