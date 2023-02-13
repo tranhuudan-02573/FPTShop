@@ -5,7 +5,6 @@ import vn.edu.hcmuaf.fit.dao.impl.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 import vn.edu.hcmuaf.fit.mail.MailVerify;
 import vn.edu.hcmuaf.fit.model.user.User;
-import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -57,8 +56,8 @@ public class Register extends HttpServlet {
             String code = UUID.randomUUID().toString();
             MailVerify.send(email, userName, email, code);
             new ConfirmationTokenDAO().save(code);
-            SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-            SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "kiem tra mail cua ban");
+            request.setAttribute("type", "success");
+            request.setAttribute("message", "kiem tra mail cua ban");
         }
         request.getRequestDispatcher("/views/web/signup.jsp").forward(request, response);
     }

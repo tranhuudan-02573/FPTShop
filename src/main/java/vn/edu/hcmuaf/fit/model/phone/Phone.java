@@ -43,6 +43,8 @@ public class Phone extends Base<Phone> implements Serializable {
     private String thumbnail;
     private Integer saleId;
     private Integer capId;
+
+    private Boolean enable;
     private Integer brandId;
     private Integer modelId;
     private Integer created_by;

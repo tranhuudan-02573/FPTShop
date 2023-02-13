@@ -81,7 +81,18 @@
                                 <div class="hidden mb-6">
                                                                         <textarea rows="" cols="" id="editor"
                                                                                   name="content"
-                                                                                 ></textarea>
+                                                                        ></textarea>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>enable</th>
+                            <td>
+                                <div class="custom-control custom-switch">
+                                    <input type="checkbox" name="enable" data-value-type="number" value="1"
+                                           data-unchecked-value="0" checked
+                                           class="custom-control-input" id="customSwitches2">
+                                    <label class="custom-control-label" for="customSwitches2"></label>
                                 </div>
                             </td>
                         </tr>
@@ -282,7 +293,8 @@
                         <td class="font-weight-normal align-left-10 ">
                             <img src="" class="detail-thumbnail" width="50" height="50">
 
-                        </td>1
+                        </td>
+                        1
                     </tr>
                     <tr>
                         <th>desc</th>
@@ -295,6 +307,10 @@
                     <tr>
                         <th>modelId</th>
                         <td class="font-weight-normal align-left-10 detail-modelId"></td>
+                    </tr>
+                    <tr>
+                        <th>enable</th>
+                        <td class="font-weight-normal align-left-10 detail-enable"></td>
                     </tr>
                     <tr>
                         <th>saleId</th>
@@ -557,12 +573,13 @@
                     $('#viewDetail .detail-created_at').text(responseText.created_at);
                     $('#viewDetail .detail-updated_at').text(responseText.updated_at);
                     $('#viewDetail .detail-total').text(responseText.total);
-                    $('#viewDetail .detail-thumbnail').attr('src',responseText.thumbnail)
+                    $('#viewDetail .detail-thumbnail').attr('src', responseText.thumbnail)
                     $('#viewDetail .detail-desc').text(responseText.desc);
                     $('#viewDetail .detail-brandId').text(responseText.brandId);
                     $('#viewDetail .detail-modelId').text(responseText.modelId);
                     $('#viewDetail .detail-saleId').text(responseText.saleId);
                     $('#viewDetail .detail-created_by').text(responseText.created_by);
+                    $('#viewDetail .detail-enable').text(responseText.enable);
                     $('#viewDetail .detail-capId').text(responseText.capId);
                     $('#viewDetail .detail-updated_by').text(responseText.updated_by);
                     $('#viewDetail .detail-deleted_at').text(responseText.deleted_at);

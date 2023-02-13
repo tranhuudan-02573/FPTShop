@@ -7,6 +7,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.review.QuestionType" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.review.Vote" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -1282,7 +1283,7 @@
                                                             </span>
                                                 </div>
                                                 <div>
-                                                    <h6 class="font-weight-bold"><%=((r.getUserId() != null) ? r._user().getName() : r._customer().getName())%>
+                                                    <h6 class="font-weight-bold"><%=((r.getUserId() != null) ? ((user != null) ? (r.getUserId() == user.getId()) ? "ban" : r._user().getName() : r._user().getName()) : r._customer().getName())%>
                                                     </h6>
                                                     <p class=" text-warning " style="font-size: 12px;">
                                                         <%
@@ -1310,23 +1311,27 @@
                                                             font-size: 10px;
                                                         }
                                                     </style>
-                                                    <a class="text-light text-weight-500 " href="#" ><%=FormatTime.format(r.getCreated_at(), true)%>
+                                                    <a class="text-light text-weight-500 "
+                                                       href="#"><%=FormatTime.format(r.getCreated_at(), true)%>
                                                     </a>
                                                     <a
 
-                                                            class=" like like5 pr-2 pl-2" val="<%=r.getId()%>"
+                                                            class=" <%=(user!=null&&user.like(r))?"text-primary":""%> like like5 pr-2 pl-2"
+                                                            val="<%=r.getId()%>"
                                                             val2="1"
                                                     >thích
-                                                        <span  >(<%=r._like().size()%>)</span>
+                                                        <span>(<%=r._like().size()%>)</span>
                                                     </a>
+
                                                     <a
 
-                                                            class="like dislike5 pr-2 pl-2" val="<%=r.getId()%>"
+                                                            class="like <%=(user!=null&&user.dislike(r))?"text-primary":""%> dislike5 pr-2 pl-2"
+                                                            val="<%=r.getId()%>"
                                                             val2="-1"
                                                     >khong thich
                                                         <span>(<%=r._dislike().size()%>)</span>
                                                     </a>
-                                                    <a class="rep pr-2 pl-2" >trả lời</a>
+                                                    <a class="rep pr-2 pl-2">trả lời</a>
                                                     <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
                                                     <a class="rep pr-2 pl-2" href="">chinh sua
                                                         <%--                                                                 <div class="modal fade show" id="modalUpdate"--%>
@@ -1548,21 +1553,22 @@
                                                     }
 
                                                 </style>
-                                                <span class="text-light text-weight-500 "><%=FormatTime.format(r.getCreated_at(), false)%>
+                                                <span class="text-danger text-weight-500 "><%=FormatTime.format(r.getCreated_at(), false)%>
                                                     <a val="<%=r.getId()%>" val2="1"
-                                                            class="like like5 pr-2 pl-2"
-                                                           >thích
+                                                       class="like <%=(user!=null&&user.like(r))?"text-primary":""%> like5 pr-2 pl-2"
+
+                                                    >thích
                                                     <span>(<%=r._like().size()%>)</span>
 															</a>
-                                                     <a  val="<%=r.getId()%>" val2="-1"
-                                                             class="like dislike5 pr-2 pl-2"
-                                                            >khong thich  <span>(<%=r._dislike().size()%>)</span>
+                                                     <a val="<%=r.getId()%>" val2="-1"
+                                                        class="like <%=(user!=null&&user.dislike(r))?"text-primary":""%> dislike5 pr-2 pl-2"
+                                                     >khong thich  <span>(<%=r._dislike().size()%>)</span>
 															</a> <button class="rep" href="">trả lời</button>
                                                  <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
                                                                <a class="rep pr-2 pl-2" href="">chinh sua
                                                                </a>
-                                                              <a val="<%=r.getId()%>"  class="rep delete5 pr-2 pl-2"
-                                                                     >
+                                                              <a val="<%=r.getId()%>" class="rep delete5 pr-2 pl-2"
+                                                              >
                                                                    xoa
                         </a>
                                                     <%}%>
@@ -1608,7 +1614,7 @@
                                                     }
 
                                                 </style>
-                                                <span class="text-light text-weight-500 "><%=FormatTime.format(reply.getCreated_at(), false)%>
+                                                <span class="text-danger text-weight-500 "><%=FormatTime.format(reply.getCreated_at(), false)%>
                                                     <button
                                                             class="like pr-2 pl-2"
                                                             onclick="document.getElementById('like3-<%=reply.getReplyId()%>').submit()">thích

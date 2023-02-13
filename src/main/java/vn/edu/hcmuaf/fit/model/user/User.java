@@ -8,6 +8,7 @@ import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.CartItemDAO;
 import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
+import vn.edu.hcmuaf.fit.dao.impl.VoteDAO;
 import vn.edu.hcmuaf.fit.model.cart.CartItem;
 import vn.edu.hcmuaf.fit.model.cart.Carts;
 import vn.edu.hcmuaf.fit.model.common.State;
@@ -32,6 +33,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     private Boolean isDelete;
     private Integer restored_by;
     private Integer deleted_by;
+    private Boolean enable;
     private Timestamp deleted_at;
     private Timestamp restored_at;
     private String avatar;
@@ -45,10 +47,30 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     private String permission;
 
+    public boolean like(Review r) {
+        Optional<Vote> v = new VoteDAO().get(" and userId=" + this.id + " and commentId=" + r.getId(), Vote.class, null);
+        boolean b = v.isPresent();
+        if (b) return v.get().getLike() == 1;
+        return false;
+
+    }
+
+    public boolean dislike(Review r) {
+        Optional<Vote> v = new VoteDAO().get(" and userId=" + this.id + " and commentId=" + r.getId(), Vote.class, null);
+        boolean b = v.isPresent();
+        if (b) return v.get().getLike() == -1;
+        return false;
+
+    }
+
+
     public User _deleteBy() {
         return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
     }
 
+    public List<Vote> votes() {
+        return new VoteDAO().list(" and userId=" + this.id, Vote.class, null, null, null, null);
+    }
 
 
     public void setUserState(String state) {
