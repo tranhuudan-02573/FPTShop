@@ -16,7 +16,7 @@ public class UserController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        List<State> userStateList = new StateDAO().list("", State.class, null, null, null, null);
+        List<State> userStateList = new StateDAO().list(" and table='users'", State.class, null, null, null, null);
 
         request.setAttribute("userStates", userStateList);
         request.getRequestDispatcher("/views/admin/profile.jsp").forward(request, response);

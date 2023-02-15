@@ -122,7 +122,7 @@
                         <div class="row row-md">
                             <div class="col-8">
                                 <a href="${pageContext.request.contextPath}/home" title="" class=""><img
-                                        src="/images/fptshop-logo.png" class="img-fluid"></a>
+                                        src="/assets/images/fptshop-logo.png" class="img-fluid"></a>
                             </div>
                             <div class="col-4 d-flex justify-content-end">
                                 <i class="fa fa-times text-white" aria-hidden="true"></i>
@@ -380,7 +380,7 @@
                     <div class="col-2 position-absolute overplay"></div>
                     <div class="col-xl-2 col-lg-2 col-md-2 col-4 p-0 ">
                         <a href="${pageContext.request.contextPath}/home?page=1&different=moi" title=""><img
-                                src="/images/fptshop-logo.png"
+                                src="/assets/images/fptshop-logo.png"
                                 class="img-fluid"></a>
                     </div>
                     <div class="col-7 pull-right d-flex justify-content-end align-items-center d-sm-none text-white"><i
