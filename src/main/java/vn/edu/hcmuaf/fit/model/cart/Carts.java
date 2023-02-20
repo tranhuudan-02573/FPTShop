@@ -70,15 +70,18 @@ public class Carts extends Base<Carts> {
         ) {
             rs.add(pc._color());
         }
+        if (!cartItem.isEmpty()) {
 
-        for (int i = 0; i < rs.size(); i++) {
-            for (CartItem ci : cartItem
-            ) {
-                if (ci.getColorId() == rs.get(i).getId()) {
-                    rs.remove(i);
+
+            for (int i = 0; i < rs.size(); i++) {
+                for (CartItem ci : cartItem
+                ) {
+                    if (ci.getColorId() == rs.get(i).getId()) {
+                        rs.remove(i);
+                    }
                 }
-            }
 
+            }
         }
         rs.add(c._color());
         return rs;
@@ -91,7 +94,7 @@ public class Carts extends Base<Carts> {
         for (CartItem c : cart
         ) {
             if (!c.getSave()) {
-                rs += Integer.parseInt(c.getPrice()) * getCartItemIntegerMap().get(c);
+                rs += c.getPrice() * getCartItemIntegerMap().get(c);
             }
 
         }
@@ -156,6 +159,23 @@ public class Carts extends Base<Carts> {
         }
     }
 
+    public void update(CartItem cartItem, CartItem colorIdU) {
+
+        if (get(cartItem) != null) {
+            cartItemIntegerMap.remove(get(cartItem));
+            cartItemIntegerMap.put(colorIdU, colorIdU.getQuantity());
+        }
+    }
+
+
+    public void updateQuantity(CartItem cartItem, CartItem parseInt) {
+        if (get(cartItem) != null) {
+            cartItemIntegerMap.remove(get(cartItem));
+            cartItem.setQuantity(parseInt.getQuantity());
+            cartItemIntegerMap.put(cartItem, parseInt.getQuantity());
+        }
+    }
+
     public List<CartItem> carts() {
         List<CartItem> rs = new ArrayList<>();
 
@@ -170,12 +190,5 @@ public class Carts extends Base<Carts> {
 
     }
 
-    public void updateQuantity(CartItem cartItem, int parseInt) {
-        if (get(cartItem) != null) {
-            cartItemIntegerMap.remove(get(cartItem));
-            cartItem.setQuantity(parseInt);
-            cartItemIntegerMap.put(cartItem, parseInt);
 
-        }
-    }
 }

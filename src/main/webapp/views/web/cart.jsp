@@ -144,7 +144,7 @@
                         <div class="card-body">
                             <%
                                 List<CartItem> cartItems = new ArrayList<>(carts.getCartItemIntegerMap().keySet());
-                                if (carts.cartItems()!=0  ) {
+                                if (carts.cartItems() != 0) {
                             %>
 
                             <table id="dtMaterialDesignExample" class="table " cellspacing="0"
@@ -169,103 +169,82 @@
                                         if (!cartItems.get(i).getSave()) {
                                 %>
 
-                                    <tr>
+                                <tr>
 
-                                        <td scope="row" class="align-middle justify-content-center"><%=i%>
-                                        </td>
-                                        <td class="align-middle justify-content-center" style="max-width: 15%;">
-                                            <%=cartItems.get(i)._phone().getName()  %>
-                                        </td>
-                                        <td><img style="width: 70px; height: 70px;"
-                                                 src="<%=cartItems.get(i)._phone().getThumbnail()%>"
-                                                 alt=""></td>
-                                        <td class="align-middle justify-content-center">
-                                            <form action="/add-carts" method="post" id="update2-<%=i%>">
-                                                <input hidden name="name" value="carts" >
-                                                <input hidden name="num" value="<%=carts.getCartItemIntegerMap().get(cartItems.get(i))%>">
-                                                <input hidden name="action" value="updateColor" >
-                                                <input hidden name="colorId" value="<%=cartItems.get(i).getColorId()%>" >
-                                                <input hidden name="phoneId" value="<%=cartItems.get(i).getPhoneId()%>">
-                                            <select onchange="document.getElementById('update2-<%=i%>').submit()" name="colorIdU">
-                                                <%
-                                                    List<Color> colors = carts.colors(cartItems.get(i));
-                                                    for (Color pc : colors
-                                                    ) {
-                                                %>
-                                                <option value="<%=pc.getId()%>" <%=(pc.getId() == cartItems.get(i).getColorId()) ? "selected" : ""%> ><%=pc.getName()%>
-                                                </option>
-                                                <%
-                                                    }
-                                                %>
-                                            </select>
-                                            </form>
-                                        </td>
-                                        <td class="align-middle justify-content-center"><%= cartItems.get(i).getPrice() %>
-                                            VND
-                                        </td>
-                                        <td class="align-middle justify-content-center">
-                                            <form action="/add-carts" method="post" id="update-<%=i%>">
-                                                <input hidden name="name" value="carts" >
-                                                <input hidden name="action" value="updateQuantity" >
-                                                <input hidden name="num" value="<%=carts.getCartItemIntegerMap().get(cartItems.get(i))%>" >
-                                                <input hidden name="colorId" value="<%=cartItems.get(i).getColorId()%>" >
-                                                <input hidden name="phoneId" value="<%=cartItems.get(i).getPhoneId()%>">
-                                            <div class="def-number-input number-input safari_only">
-                                                <button
-                                                        onclick="this.parentNode.querySelector('input[type=number]').stepDown()"
-                                                        class="minus btn-sm"></button>
-                                                <input class="quantity form-control-sm" min="0" name="numN"
-                                                       value="<%=carts.getCartItemIntegerMap().get(cartItems.get(i))%>" onchange="document.getElementById('update-<%=i%>').submit()"
-                                                       type="number">
-                                                <button
-                                                        onclick="this.parentNode.querySelector('input[type=number]').stepUp()"
-                                                        class="plus btn-sm"></button>
-                                            </div>
-                                            </form>
-                                        </td>
-                                        <td class="align-middle justify-content-center"><%=cartItems.get(i)._phone()._phoneState().getName()%>
-                                        </td>
-                                        <td class="justify-content-center align-middle group-selectBTN">
-                                            <a onclick="document.getElementById('form-<%=i%>').submit()"
+                                    <td scope="row" class="align-middle justify-content-center"><%=i%>
+                                    </td>
+                                    <td class="align-middle justify-content-center" style="max-width: 15%;">
+                                        <%=cartItems.get(i)._phone().getName()  %>
+                                    </td>
+                                    <td><img style="width: 70px; height: 70px;"
+                                             src="<%=cartItems.get(i)._phone().getThumbnail()%>"
+                                             alt=""></td>
+                                    <td class="align-middle justify-content-center">
+                                        <select val="<%=cartItems.get(i).getPhoneId()%>"
+                                                val2="<%=cartItems.get(i).getColorId()%>" id="colorIdU" name="colorIdU">
+                                            <%
+                                                List<Color> colors = carts.colors(cartItems.get(i));
+                                                for (Color pc : colors
+                                                ) {
+                                            %>
+                                            <option value="<%=pc.getId()%>" <%=(pc.getId() == cartItems.get(i).getColorId()) ? "selected" : ""%> ><%=pc.getName()%>
+                                            </option>
+                                            <%
+                                                }
+                                            %>
+                                        </select>
+                                    </td>
+                                    <td class="align-middle justify-content-center" id="price"
+                                        val="<%= cartItems.get(i).getPrice() %>"><%= cartItems.get(i).getPrice() %>
+                                        VND
+                                    </td>
+                                    <td class="align-middle justify-content-center">
+                                        <%--                                        <div class="def-number-input number-input safari_only">--%>
+                                        <%--                                            <button--%>
+                                        <%--                                                    onclick="this.parentNode.querySelector('input[type=number]').stepDown()"--%>
+                                        <%--                                                    class="minus btn-sm"></button>--%>
+                                        <input val="<%=cartItems.get(i).getPhoneId()%>"
+                                               val2="<%=cartItems.get(i).getColorId()%>"
+                                               val3="<%=carts.getCartItemIntegerMap().get(cartItems.get(i))%>"
+                                               class="quantity form-control-sm" min="0" name="numN"
+                                               value="<%=carts.getCartItemIntegerMap().get(cartItems.get(i))%>"
+                                               type="number">
+                                        <%--                                            <button--%>
+                                        <%--                                                    onclick="this.parentNode.querySelector('input[type=number]').stepUp()"--%>
+                                        <%--                                                    class="plus btn-sm"></button>--%>
+                                        <%--                                        </div>--%>
+                                    </td>
+                                    <td class="align-middle justify-content-center"><%=cartItems.get(i)._phone()._phoneState().getName()%>
+                                    </td>
+                                    <td class="justify-content-center align-middle group-selectBTN">
+                                        <a id="add-wish" val="<%=cartItems.get(i).getPhoneId()%>"
+                                           val2="<%=cartItems.get(i).getColorId()%>"
+                                           class="ILB mr-3"
+                                           style="display: inline-block; cursor: pointer;">
+                                            <i class="fa-regular fa-heart mr-1"></i>
+                                            Yêu thích
+                                        </a>
+                                        <div class="ILB" style="display: inline-block; cursor: pointer;">
+                                            <a id="delete-cart" val="<%=cartItems.get(i).getPhoneId()%>"
+                                               val2="<%=cartItems.get(i).getColorId()%>"
+
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
-                                                <form action="/add-carts" method="post" id="form-<%=i%>">
-                                                    <input hidden name="phoneId" value="<%=cartItems.get(i).getPhoneId()%>">
-                                                    <input hidden name="name" value="carts">
-                                                    <input hidden name="colorId" value="<%=cartItems.get(i).getColorId()%>">
-                                                    <input hidden name="num" value="<%=carts.getCartItemIntegerMap().get(cartItems.get(i))%>">
-                                                    <input hidden name="action" value="wishes" >
-
-                                                </form>
-                                                <i class="fa-regular fa-heart mr-1"></i>
-                                                Yêu thích
+                                                <i class="fa-regular fa-trash-can mr-1"></i>
+                                                Xóa
                                             </a>
-                                            <div class="ILB" style="display: inline-block; cursor: pointer;">
-                                                <a onclick="document.getElementById('form2-<%=i%>').submit()"
-                                                   class="ILB mr-3"
-                                                   style="display: inline-block; cursor: pointer;">
-                                                    <form action="/add-carts" method="post" id="form2-<%=i%>">
-                                                        <input hidden name="phoneId" value="<%=cartItems.get(i).getPhoneId()%>">
-                                                        <input hidden name="name" value="carts">
-                                                        <input hidden name="colorId" value="<%=cartItems.get(i).getColorId()%>">
-                                                        <input hidden name="num" value="<%=carts.getCartItemIntegerMap().get(cartItems.get(i))%>">
-                                                        <input hidden name="action"  value="delete">
-                                                    </form>
-                                                    <i class="fa-regular fa-trash-can mr-1"></i>
-                                                    Xóa
-                                                </a>
-                                            </div>
-                                            <div class="ILB" style="display: inline-block; cursor: pointer;">
-                                                <a href="/phone-detail?num=<%=carts.getCartItemIntegerMap().get(cartItems.get(i))%>&colorId=<%=cartItems.get(i).getColorId()%>&id=<%=cartItems.get(i).getPhoneId()%>&page=1&page2=1"
-                                                   class="ILB mr-3"
-                                                   style="display: inline-block; cursor: pointer;">
-                                                    <i class="fa-solid fa-up-right-from-square mr-1"></i>
-                                                    toi
-                                                </a>
-                                            </div>
-                                        </td>
+                                        </div>
+                                        <div class="ILB" style="display: inline-block; cursor: pointer;">
+                                            <a href="/phone-detail?num=<%=carts.getCartItemIntegerMap().get(cartItems.get(i))%>&colorId=<%=cartItems.get(i).getColorId()%>&id=<%=cartItems.get(i).getPhoneId()%>&page=1&page2=1"
+                                               class="ILB mr-3"
+                                               style="display: inline-block; cursor: pointer;">
+                                                <i class="fa-solid fa-up-right-from-square mr-1"></i>
+                                                toi
+                                            </a>
+                                        </div>
+                                    </td>
 
-                                    </tr>
+                                </tr>
 
 
                                 <%
@@ -296,7 +275,7 @@
         <%
             if
             (
-                   carts.cartItems()!=0
+                    carts.cartItems() != 0
 
             ) {
         %>
@@ -355,6 +334,77 @@
                 "paging": true,
                 "pagingType": "full_numbers"
             });
+            $('#colorIdU').on('change', function () {
+                data = [{
+                    phoneId: parseInt($(this).attr('val')),
+                    colorId: parseInt($(this).attr('val2')),
+                    quantity: parseInt($('input[name="numN"]').val()),
+                    price: parseInt($('#price').attr('val')),
+                    isSave: false
+
+                },
+                    {
+                        phoneId: parseInt($(this).attr('val')),
+                        colorId: parseInt($(this).find(":checked").val()),
+                        quantity: parseInt($('input[name="numN"]').val()),
+                        price: parseInt($('#price').attr('val')),
+                        isSave: false
+
+                    },]
+                console.log(data)
+                update(data, "/api/cart");
+            });
+            $('input[name=numN]').on('input', function () {
+                data = [{
+                    phoneId: parseInt($(this).attr('val')),
+                    colorId: parseInt($(this).attr('val2')),
+                    quantity: parseInt($(this).attr('val3')),
+                    price: parseInt($('#price').attr('val')),
+                    isSave: false
+
+                },
+                    {
+                        phoneId: parseInt($(this).attr('val')),
+                        colorId: parseInt($(this).attr('val2')),
+                        quantity: parseInt($('input[name="numN"]').val()),
+                        price: parseInt($('#price').attr('val')),
+                        isSave: false
+
+                    },]
+                console.log(data)
+                update(data, "/api/cart");
+            });
+
+            $('a#add-wish').click(function (e) {
+                e.preventDefault();
+                // Your code here
+                data = {
+                    phoneId: $(this).attr('val'),
+                    colorId: $(this).attr('val2'),
+                    quantity: parseInt($('input[name="numN"]').val()),
+                    price: parseInt($('#price').attr('val')),
+                    isSave: true,
+
+                }
+                console.log(data)
+                add(data, "/api/cart");
+            })
+            $('a#delete-wish').click(function (e) {
+                e.preventDefault();
+                // Your code here
+                data = {
+                    phoneId: $(this).attr('val'),
+                    colorId: $(this).attr('val2'),
+                    quantity: parseInt($('input[name="numN"]').val()),
+                    price: parseInt($('#price').attr('val')),
+                    isSave: false,
+
+                }
+                console.log(data)
+                dele(data, "/api/cart");
+            })
+
+
             $('#dtMaterialDesignExample_wrapper').find('label').each(function () {
                 $(this).parent().append($(this).children());
             });

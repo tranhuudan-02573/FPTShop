@@ -40,7 +40,7 @@ public class PhoneAPI extends HttpServlet {
         response.setContentType("application/json");
         Phone phone = new Phone();
         phone.setName(request.getParameter("name"));
-        phone.setPrice(request.getParameter("price"));
+        phone.setPrice(Integer.parseInt(request.getParameter("price")));
         phone.setDesc(request.getParameter("desc"));
         phone.setContent(request.getParameter("content"));
         phone.setTotal(Integer.parseInt(request.getParameter("total")));
@@ -73,7 +73,7 @@ public class PhoneAPI extends HttpServlet {
         System.out.println(id);
         Phone phone = new PhoneDAO().get(" and id = " + id, Phone.class, null).get();
         phone.setName(request.getParameter("name"));
-        phone.setPrice(request.getParameter("price"));
+        phone.setPrice(Integer.parseInt(request.getParameter("price")));
         phone.setDesc(request.getParameter("desc"));
         phone.setContent(request.getParameter("content"));
         phone.setTotal(Integer.parseInt(request.getParameter("total")));

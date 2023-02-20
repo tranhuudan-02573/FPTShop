@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.user;
 
+import org.apache.commons.validator.routines.EmailValidator;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 import vn.edu.hcmuaf.fit.model.user.User;
@@ -11,6 +12,8 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 @WebServlet(urlPatterns = {"/user-profile"})
 public class UserController extends HttpServlet {
@@ -28,6 +31,17 @@ public class UserController extends HttpServlet {
         String email = request.getParameter("email");
         String phone = request.getParameter("phone");
         String address = request.getParameter("address");
+        Map<String, String> map = new HashMap<>();
+
+        if (!EmailValidator.getInstance().isValid(email))
+            map.put("email", "email ko dung dinh dang");
+        if (new UserDAO().hasEmail(email)) {
+            map.put("email", "mail da ton tai");
+        }
+        if (new UserDAO().hasPhone(phone)) {
+            map.put("phone", "phone da ton tai");
+        }
+
 
         u.setName(name);
         u.setGender((Integer.parseInt(gender) == 1));
@@ -37,11 +51,8 @@ public class UserController extends HttpServlet {
 
 
         if (new UserDAO().update(u)) {
-            SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-            SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da cap nhat thanh cong");
-        } else {
-            SessionUntil.set(request, Variable.Global.TYPE.toString(), "error");
-            SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "cap nhat that bai");
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "message", "da cap nhat thanh cong");
         }
         response.sendRedirect("/user-profile");
     }

@@ -65,7 +65,7 @@
                                                                           target="_parent"
                                                                           class="text-danger">Đăng nhập</a></span>
                                 <button type="submit" class="btn btn-danger waves-effect" id="btn-register">
-                                  tiep tuc
+                                    tiep tuc
                                 </button>
                                 <c:if test="${requestScope.messActive!=null}">
                                     <script>

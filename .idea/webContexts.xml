@@ -4,6 +4,7 @@
     <option name="state">
       <map>
         <entry key="file://$PROJECT_DIR$/src/main/webapp/common/web/header.jsp" value="file://$PROJECT_DIR$/src/main/webapp/common/web" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/common/web/js.jsp" value="file://$PROJECT_DIR$/src/main/webapp/common/web" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/brand/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/brand" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/color/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/color" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/model/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/model" />

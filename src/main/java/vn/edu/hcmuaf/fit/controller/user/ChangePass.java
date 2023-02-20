@@ -28,24 +28,26 @@ public class ChangePass extends HttpServlet {
         if (new UserDAO().checkPass(u, passOld)) {
             if (!new UserDAO().checkPass(u, passN)) {
                 if (new UserDAO().updatePass(u, BCrypt.hashpw(passN, BCrypt.gensalt(10)))) {
-                    SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-                    SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da cap nhat thanh cong");
-                    page = "/user-profile";
+                    SessionUntil.set(request, "type", "success");
+                    SessionUntil.set(request, "message", "da cap nhat thanh cong");
+                    if (log == null)
+                        page = "/logout";
+                    else
+                        page = "/user-profile";
                 } else {
-                    SessionUntil.set(request, Variable.Global.TYPE.toString(), "error");
-                    SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "cap nhat that bai");
+                    SessionUntil.set(request, "type", "error");
+                    SessionUntil.set(request, "message", "cap nhat that bai");
                     page = "/user-profile";
                 }
-                if (log == null) page = "/logout";
 
             } else {
-                SessionUntil.set(request, Variable.Global.TYPE.toString(), "error");
-                SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "mat khau moi khong dc trung mat khau cu");
+                SessionUntil.set(request, "type", "error");
+                SessionUntil.set(request, "message", "mat khau moi khong dc trung mat khau cu");
                 page = "/user-profile";
             }
         } else {
-            SessionUntil.set(request, Variable.Global.TYPE.toString(), "error");
-            SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "mat khau cu ko dung");
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "mat khau cu ko dung");
             page = "/user-profile";
         }
         response.sendRedirect(page);

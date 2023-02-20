@@ -1,12 +1,11 @@
 package vn.edu.hcmuaf.fit.until;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.Data;
 
 import java.io.BufferedReader;
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 @Data
 public class HttpUtil {
@@ -27,14 +26,9 @@ public class HttpUtil {
     }
 
 
-    public <T> List<T> listModel(Class<T> tClass) {
-        List<T> list = new ArrayList<>();
-        try {
-            list.add(new ObjectMapper().readValue(value, tClass));
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
-        }
-        return list;
+    public <T> T[] listModel(Class<T[]> tClass) throws JsonProcessingException {
+        return new ObjectMapper().readValue(value, tClass);
+
     }
 
     public static HttpUtil of(BufferedReader reader) {
@@ -49,4 +43,6 @@ public class HttpUtil {
         }
         return new HttpUtil(sb.toString());
     }
+
+
 }

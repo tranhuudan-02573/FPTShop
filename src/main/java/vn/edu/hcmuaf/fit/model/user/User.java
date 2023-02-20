@@ -175,10 +175,6 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     @Override
     public void valueUnbound(HttpSessionBindingEvent event) {
-        System.out.println("-- HttpSessionBindingEvent#valueUnbound() --");
-        System.out.printf("removed attribute name: %s, value:%s %n",
-                event.getName(), event.getValue());
-
         String attributeName = event.getName();
         Object attributeValue = event.getValue();
         if (attributeName.equals(Variable.Global.USER.toString())) {

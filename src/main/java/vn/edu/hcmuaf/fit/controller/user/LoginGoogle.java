@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.user;
 
+import org.apache.log4j.Logger;
 import vn.edu.hcmuaf.fit.common.GooglePojo;
 import vn.edu.hcmuaf.fit.common.GoogleUtils;
 import vn.edu.hcmuaf.fit.constant.Variable;
@@ -19,6 +20,7 @@ import java.io.IOException;
 @WebServlet("/login-google")
 public class LoginGoogle extends HttpServlet {
     private static final long serialVersionUID = 1L;
+    static final Logger LOGGER = Logger.getLogger(LoginGoogle.class);
 
     public LoginGoogle() {
         super();
@@ -27,14 +29,13 @@ public class LoginGoogle extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String code = request.getParameter("code");
-
+        String page = "";
         if (code == null || code.isEmpty()) {
             RequestDispatcher dis = request.getRequestDispatcher("/home?page=1&different=moi");
             dis.forward(request, response);
         } else {
             String accessToken = GoogleUtils.getToken(code);
             GooglePojo googlePojo = GoogleUtils.getUserInfo(accessToken);
-            System.out.println(googlePojo);
             User user = new UserDAO().get(" and email='" + googlePojo.getEmail() + "' and method='GOOGLE'", User.class, null).orElse(null);
             if (user == null) {
                 User user1 = new User();
@@ -46,22 +47,25 @@ public class LoginGoogle extends HttpServlet {
                 user1.setUserState("CHUA ACTIVE");
                 user1.setEnable(false);
                 user1.setActive(false);
-                new UserDAO().save(user1);
-                request.setAttribute("email", googlePojo.getEmail());
-                request.getRequestDispatcher("signup-google").forward(request, response);
+                new UserDAO().save2(user1);
+                SessionUntil.set(request, "GOOGLE", googlePojo.getEmail());
+                page = "/signup-google";
             } else {
                 if (user.isActive()) {
                     user.setUserState("DANG HOAT DONG");
                     SessionUntil.set(request, Variable.Global.USER.toString(), user);
-                    request.setAttribute("type", "success");
-                    request.setAttribute("message", " dang nhap thanh cong");
-                    request.getRequestDispatcher("/home?page=1&different=moi").forward(request, response);
+                    SessionUntil.set(request, "type", "success");
+                    SessionUntil.set(request, "message", " dang nhap thanh cong");
+
+                    LOGGER.info("logined ");
+                    page = "/home?page=1&different=moi";
                 } else {
-                    request.setAttribute("email", googlePojo.getEmail());
-                    request.getRequestDispatcher("signup-google").forward(request, response);
+                    SessionUntil.set(request, "GOOGLE", googlePojo.getEmail());
+                    page = "/signup-google";
                 }
             }
         }
+        response.sendRedirect(page);
 
     }
 

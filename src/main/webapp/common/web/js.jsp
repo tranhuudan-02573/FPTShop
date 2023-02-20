@@ -8,6 +8,7 @@
 <script src="<c:url value='/lib/sweetAlert2/sweetalert2.js'/>"></script>
 <script src="<c:url value='/lib/jquery.serializejson.js'/>"></script>
 <script type="text/javascript">
+
     function dele(data, url) {
         Swal.fire({
             title: 'Are you sure?',
@@ -25,9 +26,10 @@
                     contentType: 'application/json',
                     data: JSON.stringify(data)
                 }).done(function (responseText) {
-                    alert('Xóa Thành Công');
+                    alert('Xóa Thành Công','success');
                     row.remove().draw();
                 }).fail(function (jqXHR, status, error) {
+                    alert('that bai','warning')
                     if (jqXHR.status !== 500) {
                         warningAlert(jqXHR.responseText);
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
@@ -51,8 +53,9 @@
             contentType: 'application/json',
             data: JSON.stringify(data)
         }).done(function (responseText) {
-            alert('thanh cong')
+            alert('thanh cong','success')
         }).fail(function (jqXHR, status, error) {
+            alert('that bai','warning')
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
@@ -70,8 +73,9 @@
             contentType: false,
             processData: false,
         }).done(function (responseText) {
-            alert('thanh cong')
+            alert('thanh cong','success')
         }).fail(function (jqXHR, status, error) {
+            alert('that bai','warning')
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
@@ -80,17 +84,21 @@
 
 
     function alert(mes, type) {
-        Swal.fire({
-            position: 'top',
-            title: 'THÔNG BÁO',
-            html: mes,
-            icon: type != null ? type : 'success',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            showCancelButton: false,
-            // confirmButtonText: 'Yes!'
+        Toast.fire({
+            icon: type,
+            title: mes
         })
     }
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 7000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    })
 
 </script>

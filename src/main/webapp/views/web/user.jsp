@@ -363,36 +363,25 @@
                                     </td>
                                     <td class="justify-content-center align-middle group-selectBTN">
                                         <div class="ILB mr-3" style="display: inline-block; cursor: pointer;">
-                                            <a onclick="document.getElementById('form2-<%=i%>').submit()"
+                                            <a id="add-cart" val="<%=keys.get(i).getPhoneId()%>"
+                                               val2="<%=keys.get(i).getColorId()%>"
+                                               val3="<%=keys.get(i).getQuantity()%>"
+                                               val4="<%=keys.get(i).getPrice()%>"
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
-                                                <form action="/add-carts" method="post" id="form2-<%=i%>">
-                                                    <input hidden name="phoneId" value="<%=keys.get(i).getPhoneId()%>">
-                                                    <input hidden name="name" value="user">
-                                                    <input hidden name="num"
-                                                           value="<%=carts.getCartItemIntegerMap().get(keys.get(i))%>">
-                                                    <input hidden name="colorId" value="<%=keys.get(i).getColorId()%>">
-                                                    <input hidden name="action" value="carts" id="action">
-
-                                                </form>
 
                                                 <i class="fa-solid fa-cart-plus mr-1"></i>
                                                 Thêm
                                             </a>
                                         </div>
                                         <div class="ILB" style="display: inline-block; cursor: pointer;">
-                                            <a onclick="document.getElementById('form-<%=i%>').submit()"
+                                            <a id="delete-wish" val="<%=keys.get(i).getPhoneId()%>"
+                                               val2="<%=keys.get(i).getColorId()%>"
+                                               val3="<%=keys.get(i).getQuantity()%>"
+                                               val4="<%=keys.get(i).getPrice()%>"
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
-                                                <form action="/add-carts" method="post" id="form-<%=i%>">
-                                                    <input hidden name="phoneId" value="<%=keys.get(i).getPhoneId()%>">
-                                                    <input hidden name="name" value="user">
-                                                    <input hidden name="num"
-                                                           value="<%=carts.getCartItemIntegerMap().get(keys.get(i))%>">
-                                                    <input hidden name="colorId" value="<%=keys.get(i).getColorId()%>">
-                                                    <input hidden name="action" value="delete2">
 
-                                                </form>
                                                 <i class="fa-regular fa-trash-can mr-1"></i>
                                                 Xóa
                                             </a>
@@ -465,6 +454,33 @@
                 history.replaceState(null, null, newUrl);
             });
 
+            $('a#add-cart').click(function (e) {
+                e.preventDefault();
+                // Your code here
+                data = {
+                    phoneId: $(this).attr('val'),
+                    colorId: $(this).attr('val2'),
+                    quantity: $(this).attr('val3'),
+                    price: $(this).attr('val4'),
+                    isSave: false,
+
+                }
+                console.log(data)
+                add(data, "/api/cart");
+            })
+            $('a#delete-wish').click(function (e) {
+                e.preventDefault();
+                // Your code here
+                data = {
+                    phoneId: $(this).attr('val'),
+                    colorId: $(this).attr('val2'),
+                    quantity: $(this).attr('val3'),
+                    price: $(this).attr('val4'),
+                    isSave: true,
+                }
+                console.log(data)
+                dele(data, "/api/cart");
+            })
 
             $('#dtMaterialDesignExample').DataTable();
             $('#dtMaterialDesignExample2').DataTable();
