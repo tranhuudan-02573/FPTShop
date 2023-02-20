@@ -26,9 +26,9 @@ public class ActiveEmail extends HttpServlet {
         String userName = request.getParameter("name");
         MailVerify.send(email, userName, email, key);
         new ConfirmationTokenDAO().save(key);
-        SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-        SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "kiem tra mail cua ban");
-        request.getRequestDispatcher("/views/web/signup.jsp").forward(request, response);
+        SessionUntil.set(request, "type", "success");
+        SessionUntil.set(request, "message", "kiem tra mail cua ban");
+        request.getRequestDispatcher("/home?page=1&different=moi").forward(request, response);
 
     }
 
@@ -36,22 +36,29 @@ public class ActiveEmail extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String email = request.getParameter("email");
         String key = request.getParameter("key");
+        String page = "";
         ConfirmationToken confirmationToken = new AbstractDAO<ConfirmationToken>("confirmationtoken").get(" and token='" + key + "'", ConfirmationToken.class, null).orElse(null);
         if (confirmationToken != null && confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
-            SessionUntil.set(request, Variable.Global.TYPE.toString(), "error");
-            SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "token da het han vui long ban dang nhap lai");
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "token da het han vui long ban dang nhap lai");
+            page = "/home?page=1&different=moi";
         } else if (confirmationToken != null && confirmationToken.getConfirmed_at() != null) {
-            SessionUntil.set(request, Variable.Global.TYPE.toString(), "error");
-            SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "token da sd vui long ban dang nhap lai");
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "token da sd vui long ban dang nhap lai");
+            page = "/home?page=1&different=moi";
         } else {
 
             new ConfirmationTokenDAO().active(key);
             new UserDAO().active(email);
 
             SessionUntil.delItem(request, Variable.Global.USER.toString());
+
             SessionUntil.set(request, Variable.Global.USER.toString(), new UserDAO().get(" and email='" + email + "'", User.class, null, null).get());
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "message", "ban da dang nhap thanh cong");
+            page = "/user-profile";
         }
-        response.sendRedirect("/home?page=1&different=moi");
+        response.sendRedirect(page);
     }
 
 }

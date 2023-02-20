@@ -3,7 +3,6 @@ package vn.edu.hcmuaf.fit.controller.web.phone.filter;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.*;
-import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.model.phone.*;
 
 import javax.servlet.ServletException;
@@ -33,7 +32,7 @@ public class PhoneFilterController extends HttpServlet {
 
         Brand f = null;
         List<Phone> phones = null;
-        String sql = " and phones.phone_stateId <>" + new StateDAO().get(" and name=' DA XOA'", State.class, null).get().getId();
+        String sql = " and phones.isDelete =false and isDelete is not null ";
         Map<String, List<Object>> map = new HashMap<>();
         List<Cap> capList = new AbstractDAO<Cap>("caps").list("", Cap.class, null, null, null, null);
         List<Type> typeList = new AbstractDAO<Type>("types").list("", Type.class, null, null, null, null);

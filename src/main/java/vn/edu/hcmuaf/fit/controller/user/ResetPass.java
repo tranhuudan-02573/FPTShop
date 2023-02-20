@@ -5,6 +5,7 @@ import vn.edu.hcmuaf.fit.dao.impl.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 import vn.edu.hcmuaf.fit.mail.MailVerify;
 import vn.edu.hcmuaf.fit.model.user.User;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -18,18 +19,6 @@ import java.util.UUID;
 public class ResetPass extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-//        String email = (String) request.getParameter("email");
-//        String passOld = (String) request.getParameter("pass-old");
-//
-//        if (!User.hasInfoAccount(email, passOld)) {
-//            request.setAttribute("email", email);
-//            request.setAttribute("err", "Tài khoản chưa được đăng ki hoặc mật khẩu cũ không chính xác");
-//            request.getRequestDispatcher("views/web/resetpass.jsp").forward(request, response);
-//        }
-//        // has account
-//        String pass = (String) request.getParameter("pass");
-//        User.changePass(email, pass);
-//        request.getRequestDispatcher("/home").forward(request, response);
 
         request.getRequestDispatcher("/views/web/resetpass.jsp").forward(request, response);
     }
@@ -45,9 +34,9 @@ public class ResetPass extends HttpServlet {
             String code = UUID.randomUUID().toString();
             MailVerify.send(email, user.getName(), user.getEmail(), code, BCrypt.hashpw(pass, BCrypt.gensalt(10)));
             new ConfirmationTokenDAO().save(code);
-            request.setAttribute("type", "success");
-            request.setAttribute("message", "kiem tra mail cua ban");
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "message", "kiem tra mail cua ban");
         }
-        request.getRequestDispatcher("/views/web/signup.jsp").forward(request, response);
+        response.sendRedirect("/views/web/signup.jsp");
     }
 }

@@ -18,10 +18,12 @@ public class Logout extends HttpServlet {
         User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
         if (user != null) {
             SessionUntil.delItem(request, Variable.Global.USER.toString());
-            request.setAttribute("type", "success");
-            request.setAttribute("message", "ban da thoat");
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "dang xuat thanh cong");
+            SessionUntil.delItem(request, "CART");
+
         }
-        request.getRequestDispatcher("/home?page=1&different=moi").forward(request, response);
+        response.sendRedirect("/home?page=1&different=moi");
     }
 
     @Override

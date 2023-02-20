@@ -410,7 +410,8 @@
                                     }
                                 %>
                                 <div class="d-flex align-items-center mb-2">
-                                    <strong class="prices text-danger"><%=p.getPrice()%> <sup>đ</sup></strong>
+                                    <strong val="<%=p.getPrice()%>" id="price"
+                                            class="prices text-danger"><%=p.getPrice()%> <sup>đ</sup></strong>
                                     <strong class="pl-2" style="text-decoration: line-through;">34.500.000đ</strong>
                                 </div>
 
@@ -448,94 +449,85 @@
                                         <%}%>
                                     </div>
                                 </form>
-                                <form action="/add-carts">
-                                    <input hidden name="name" value="detail">
-                                    <input hidden name="phoneId" value="<%=phoneP.getId()%>">
-                                    <input hidden name="capId" value="<%=capId%>">
-                                    <strong class="font-weight-bold">Chọn màu để xem giá và chi nhánh có hàng</strong>
-                                    <div class="style-product mb-3 w-100 mx-auto row  ">
-                                        <%
-                                            List<PhoneColor> colors = p._colors();
-                                            for (int i = 0; i < colors.size(); i++) {
-                                        %>
-                                        <div class="p-1  col-4 ">
-                                            <div class="form-check p-0 rounded">
-                                                <input type="radio" class="form-check-input"
-                                                       id="color-<%=colors.get(i).getColorId()%>"
-                                                       value="<%=colors.get(i).getColorId()%>"
-                                                       name="colorId" <%=((colorId!=null)?((Integer.parseInt(colorId)==colors.get(i).getColorId())?"checked":""):(i==0?"checked":""))%>  >
-                                                <label class="form-check-label  px-1 " style=" height: 100%; "
-                                                       for="color-<%=colors.get(i).getColorId()%>">
-                                                    <div class="d-flex justify-content-center align-items-center  ">
-                                                        <img src="<%=colors.get(i).getImg()%>"
-                                                             alt="" class="img-fluid">
-                                                        <div class="">
-                                                            <div class="d-block text-start">
-                                                                <strong class="font-weight-bold  "
-                                                                        style="font-size: 12px;"><%=colors.get(i)._color().getName()%>
-                                                                </strong>
-                                                            </div>
-                                                            <span class="font-weight-light"
-                                                                  style="font-size: 12px;"><%=p.getPrice()%>đ</span>
+                                <strong class="font-weight-bold">Chọn màu để xem giá và chi nhánh có hàng</strong>
+                                <div class="style-product mb-3 w-100 mx-auto row  ">
+                                    <%
+                                        List<PhoneColor> colors = p._colors();
+                                        for (int i = 0; i < colors.size(); i++) {
+                                    %>
+                                    <div class="p-1  col-4 ">
+                                        <div class="form-check p-0 rounded">
+                                            <input type="radio" class="form-check-input"
+                                                   id="color-<%=colors.get(i).getColorId()%>"
+                                                   value="<%=colors.get(i).getColorId()%>"
+                                                   name="colorId" <%=((colorId!=null)?((Integer.parseInt(colorId)==colors.get(i).getColorId())?"checked":""):(i==0?"checked":""))%>  >
+                                            <label class="form-check-label  px-1 " style=" height: 100%; "
+                                                   for="color-<%=colors.get(i).getColorId()%>">
+                                                <div class="d-flex justify-content-center align-items-center  ">
+                                                    <img src="<%=colors.get(i).getImg()%>"
+                                                         alt="" class="img-fluid">
+                                                    <div class="">
+                                                        <div class="d-block text-start">
+                                                            <strong class="font-weight-bold  "
+                                                                    style="font-size: 12px;"><%=colors.get(i)._color().getName()%>
+                                                            </strong>
                                                         </div>
+                                                        <span class="font-weight-light"
+                                                              style="font-size: 12px;"><%=p.getPrice()%>đ</span>
                                                     </div>
+                                                </div>
 
-                                                </label>
-                                            </div>
-                                        </div>
-                                        <%}%>
-                                    </div>
-                                    <div class="mb-4  ">
-                                        <strong class=" font-weight-bold  ">Số lượng đặt hàng </strong>
-                                        <div class="def-number-input number-input safari_only">
-                                            <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()"
-                                                    class="minus"></button>
-                                            <input class="quantity" min="0" name="num" value="<%=(num!=null)?num:1%>"
-                                                   type="number">
-                                            <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()"
-                                                    class="plus"></button>
+                                            </label>
                                         </div>
                                     </div>
+                                    <%}%>
+                                </div>
+                                <div class="mb-4  ">
+                                    <strong class=" font-weight-bold  ">Số lượng đặt hàng </strong>
+                                    <div class="def-number-input number-input safari_only">
+                                        <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()"
+                                                class="minus"></button>
+                                        <input class="quantity" min="0" name="num" value="<%=(num!=null)?num:1%>"
+                                               type="number">
+                                        <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()"
+                                                class="plus"></button>
+                                    </div>
+                                </div>
 
-                                    <div class="card mb-4 border  " style="box-shadow: unset;">
-                                        <div class="card-header bg-danger text-start text-white text-uppercase ">
-                                            Thông tin sản phẩm
-                                        </div>
-                                        <div class="card-body">
-                                            <%=p.getDesc()%>
-                                        </div>
+                                <div class="card mb-4 border  " style="box-shadow: unset;">
+                                    <div class="card-header bg-danger text-start text-white text-uppercase ">
+                                        Thông tin sản phẩm
                                     </div>
-                                    <ul class="nav text-center mt-2 ">
-                                        <li class="nav-item w-100 bg-danger mb-2 hvr-round-corners">
-                                            <a class="nav-link text-white " href="#">
-                                                <h6>MUA NGAY</h6>
-                                                <span class="font-text">Giao hàng trong 1 giờ hoặc nhận tại
+                                    <div class="card-body">
+                                        <%=p.getDesc()%>
+                                    </div>
+                                </div>
+                                <ul class="nav text-center mt-2 ">
+                                    <li class="nav-item w-100 bg-danger mb-2 hvr-round-corners">
+                                        <a class="nav-link text-white " href="#">
+                                            <h6>MUA NGAY</h6>
+                                            <span class="font-text">Giao hàng trong 1 giờ hoặc nhận tại
 														shop</span>
-                                            </a>
-                                        </li>
+                                        </a>
+                                    </li>
 
-                                        <li class="nav-item bg-primary   card-shop hvr-round-corners d-inline-block mr-auto"
-                                            style="width: 49%">
-                                            <a class="nav-link text-white p-2 " href="#"
-                                               onclick="document.getElementById('wish-form').click()">
-                                                <input hidden type="radio" name="action" value="wishes"
-                                                       onclick="this.form.submit()" id="wish-form">
-                                                <h6>yeu thich</h6>
-                                                <span class="font-text">Visa , Master card, JCB</span>
-                                            </a>
-                                        </li>
-                                        <li class="nav-item bg-primary ml-auto  d-inline-block card-shop hvr-round-corners"
-                                            style="width: 49%">
-                                            <a class="nav-link text-white p-2  "
-                                               onclick="document.getElementById('cart-form').click()">
-                                                <input hidden type="radio" name="action" value="carts"
-                                                       onclick="this.form.submit()" id="cart-form">
-                                                <h6>THÊM VÀO GIỎ HÀNG</h6>
-                                                <span class="font-text">thanh toán sau</span>
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </form>
+                                    <li class="nav-item bg-primary   card-shop hvr-round-corners d-inline-block mr-auto"
+                                        style="width: 49%">
+                                        <a class="nav-link text-white p-2 " href="#" id="add-wish"
+                                        >
+                                            <h6>yeu thich</h6>
+                                            <span class="font-text">Visa , Master card, JCB</span>
+                                        </a>
+                                    </li>
+                                    <li class="nav-item bg-primary ml-auto  d-inline-block card-shop hvr-round-corners"
+                                        style="width: 49%">
+                                        <a class="nav-link text-white p-2  " id="add-cart"
+                                        >
+                                            <h6>THÊM VÀO GIỎ HÀNG</h6>
+                                            <span class="font-text">thanh toán sau</span>
+                                        </a>
+                                    </li>
+                                </ul>
                             </div>
 
                             <!--end col-xl-5-->
@@ -2451,6 +2443,7 @@
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
 
+
             $('a.like5').click(function (e) {
                 e.preventDefault();
                 // Your code here
@@ -2466,6 +2459,37 @@
                 }
                 add(data, "/api/vote");
                 <%}%>
+            })
+
+
+            $('a#add-cart').click(function (e) {
+                e.preventDefault();
+                // Your code here
+                data = {
+
+                    phoneId:<%=p.getId()%>,
+                    colorId: parseInt($('input[name="colorId"]:checked').val()),
+                    quantity: parseInt($('input[name=num]').val()),
+                    price: parseInt($('#price').attr('val')),
+                    isSave: false,
+
+                }
+                console.log(data)
+                add(data, "/api/cart");
+            })
+            $('a#add-wish').click(function (e) {
+                e.preventDefault();
+                // Your code here
+                data = {
+                    phoneId:<%=p.getId()%>,
+                    colorId: parseInt($('input[name="colorId"]:checked').val()),
+                    quantity: parseInt($('input[name=num]').val()),
+                    price: parseInt($('#price').attr('val')),
+                    isSave: true,
+
+                }
+                console.log(data)
+                add(data, "/api/cart");
             })
             $("a.delete5").click(function (e) {
                 // Your code here

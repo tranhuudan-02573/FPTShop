@@ -1,6 +1,9 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -17,6 +20,8 @@
     <%
         String error1 = (String) request.getAttribute("error1");
         String error2 = (String) request.getAttribute("error2");
+
+        Map<String, String> map = (Map<String, String>) request.getAttribute("error");
 
 
         String name = (String) request.getAttribute("name");
@@ -35,7 +40,9 @@
                         <div class="card-header text-white text-center bg-danger text-uppercase font-weight-bold ">
                             <h4 class="mt-2"> đăng ký tài khoản</h4>
                         </div>
-
+            <%if(map!=null){
+                List<String> s = new ArrayList<>(map.keySet());
+            }%>
                         <div class="card-body">
                             <div class="md-form mb-5">
                                 <i class="fas fa-user prefix text-danger"></i>

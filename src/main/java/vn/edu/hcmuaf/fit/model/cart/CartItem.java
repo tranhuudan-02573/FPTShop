@@ -15,12 +15,12 @@ public class CartItem extends Base<CartItem> {
     private int phoneId;
     private int colorId;
     private int quantity;
-    private String price;
-    private boolean isSave;
+    private int price;
+    private Boolean isSave;
     private Integer userId;
 
 
-    public CartItem(int phoneId, int colorId, String price, boolean isSave) {
+    public CartItem(int phoneId, int colorId, int price, boolean isSave) {
         this.phoneId = phoneId;
         this.colorId = colorId;
         this.price = price;
@@ -45,7 +45,7 @@ public class CartItem extends Base<CartItem> {
         return Objects.hash(super.hashCode(), phoneId, colorId, quantity, price, isSave);
     }
 
-    public CartItem(int phoneId, int colorId, int num, String price, boolean isSave) {
+    public CartItem(int phoneId, int colorId, int num, Integer price, boolean isSave) {
         this.phoneId = phoneId;
         this.colorId = colorId;
         this.price = price;

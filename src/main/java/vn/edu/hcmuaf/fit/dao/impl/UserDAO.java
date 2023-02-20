@@ -38,7 +38,7 @@ public class UserDAO extends AbstractDAO<User> {
 
     public boolean update(User u) {
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return update(" update users set enable=:t.enable, method=:t.method ,phone=:t.phone,name=:t.name,address=:t.address,active=:t.active5,gender=:t.gender,email=:t.email,updated_at=:t.updated_at where id=" + u.getId(), u);
+        return update(" update users set enable=:t.enable, method=:t.method ,phone=:t.phone,name=:t.name,address=:t.address,active=:t.active,gender=:t.gender,email=:t.email,updated_at=:t.updated_at where id=" + u.getId(), u);
     }
 
     public void active(String mail) {

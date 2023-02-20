@@ -1,5 +1,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.List" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
@@ -16,7 +19,29 @@
 
 <%@include file="/common/web/header.jsp" %>
 <!-- header -->
+<%
+    if (SessionUntil.get(request, "error") != null) {
+        Map<String, String> map = (Map<String, String>) SessionUntil.get(request, "error");
+        List<String> keys = new ArrayList<>(map.keySet());
 
+%>
+<div class="alert alert-warning alert-dismissible fade show" role="alert">
+    <%
+        for (String s : keys
+        ) {
+
+    %>
+    <strong><%=s%>
+    </strong> <%=map.get(s)%>
+    </br>
+    <%}%>
+    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+        <span aria-hidden="true">&times;</span>
+    </button>
+</div>
+<%
+        SessionUntil.delItem(request,"error");
+    }%>
 <dec:body/>
 
 <!-- footer -->
@@ -25,24 +50,34 @@
 <%@include file="/common/web/js.jsp" %>
 
 <dec:getProperty property="page.local_script"/>
-<%if (request.getAttribute("message")!=null) { %>
+
 <script type="text/javascript">
-    Swal.fire({
+    const Toast = Swal.mixin({
+        toast: true,
         position: 'top-end',
-        icon: '<%=request.getAttribute("type")%>',
-        title: '<%=request.getAttribute("message")%>',
         showConfirmButton: false,
-        timer: 1500
+        timer: 7000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
     })
-</script>
+<%if (SessionUntil.get(request, "message") != null) { %>
+
+
+    Toast.fire({
+        icon: '<%=SessionUntil.get(request,"type") %>',
+        title: '<%=SessionUntil.get(request,"message") %>'
+    })
+
 <%
+
+        SessionUntil.delItem(request, "message");
     }
-    SessionUntil.delItem(request, Variable.Global.TYPE.toString());
-    SessionUntil.delItem(request, Variable.Global.MESSAGE.toString());
 
 %>
 
-<script type="text/javascript">
 
     $(document).ready(function () {
         $('#modalLoginForm .modal-footer button').click(function () {

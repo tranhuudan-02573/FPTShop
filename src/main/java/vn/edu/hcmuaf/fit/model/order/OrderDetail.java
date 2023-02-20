@@ -23,7 +23,7 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
     private int orderId;
     private int phoneId;
     private int quantity;
-    private double price;
+    private int price;
     private int discount;
     private int colorId;
 

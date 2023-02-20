@@ -29,7 +29,7 @@ import java.util.Set;
 
 public class Phone extends Base<Phone> implements Serializable {
     private String name;
-    private String price;
+    private Integer price;
     private Integer typeId;
     private Integer updated_by;
     private String content;

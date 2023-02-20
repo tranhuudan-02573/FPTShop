@@ -51,10 +51,7 @@ public class EditAvatar extends HttpServlet {
             response.setCharacterEncoding("UTF-8");
             response.getWriter().write(json);
         } catch (Exception e) {
-            String json = new Gson().toJson(new Error(e.getMessage()));
-            response.setContentType("application/json");
-            response.setCharacterEncoding("UTF-8");
-            response.getWriter().write(json);
+            System.out.println(e.getMessage());
         }
     }
 }

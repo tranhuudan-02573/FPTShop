@@ -384,14 +384,15 @@
                                                     </div>
                                                 </a>
                                                 <div class="mt-2  d-flex justify-content-between ">
-                                                    <a href="" class=" d-block  align-middle"
+                                                    <a  val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" val3="<%=phone.getPrice()%>" class="add-cart d-block  align-middle"
                                                        style="font-size:14px ;">
                                                         <i class="fa-regular fa-square-plus fa-sm"></i>
-                                                        so sánh
+                                                        gio hang
                                                     </a>
 
-                                                    <a href="${pageContext.request.contextPath}/add-carts?name=home&action=wishes&phoneId=<%=phone.getId()%>"
-                                                       class="d-block  align-middle"
+                                                    <a  val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>"
+                                                        val3="<%=phone.getPrice()%>"
+                                                       class="add-wish d-block  align-middle"
                                                        style="font-size:14px ;">
                                                         <i class="fa-regular fa-heart fa-sm"></i> yêu
                                                         thích
@@ -1074,12 +1075,11 @@
                                                         </div>
                                                     </a>
                                                     <div class="mt-2  d-flex justify-content-between ">
-                                                        <a href="" class=" d-block  align-middle"
+                                                        <a val3="<%=phone.getPrice()%>" val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class=" add-cart d-block  align-middle"
                                                            style="font-size:14px ;">
-                                                            <i class="fa-regular fa-square-plus fa-sm"></i> so sánh
+                                                            <i class="fa-regular fa-square-plus fa-sm"></i> gio hang
                                                         </a>
-                                                        <a href="${pageContext.request.contextPath}/add-carts?name=home&action=wishes&phoneId=<%=phone.getId()%>"
-                                                           class="d-block  align-middle"
+                                                        <a  val3="<%=phone.getPrice()%>" val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class=" add-wish d-block  align-middle"
                                                            style="font-size:14px ;">
                                                             <i class="fa-regular fa-heart fa-sm"></i> yêu thích
                                                         </a>
@@ -1106,12 +1106,8 @@
                         </form>
                         <%}%>
                     </div>
-
-
                     <%}%>
                 </div>
-
-
             </div>
 
 
@@ -1284,13 +1280,11 @@
                                                     </div>
                                                 </a>
                                                 <div class="mt-2  d-flex justify-content-between ">
-                                                    <a href="${pageContext.request.contextPath}/add-carts?name=home&action=carts&phoneId=<%=phone.getId()%>"
-                                                       class=" d-block  align-middle" style="font-size:14px ;">
+                                                    <a val3="<%=phone.getPrice()%>"  val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class=" add-cart d-block  align-middle" style="font-size:14px ;">
                                                         <i class="fa-regular fa-square-plus fa-sm"></i> cart
                                                     </a>
 
-                                                    <a href="${pageContext.request.contextPath}/add-carts?name=home&action=wishes&phoneId=<%=phone.getId()%>"
-                                                       class="d-block  align-middle" style="font-size:14px ;">
+                                                    <a val3="<%=phone.getPrice()%>" val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class="add-wish d-block  align-middle" style="font-size:14px ;">
                                                         <i class="fa-regular fa-heart fa-sm"></i> yêu thích
                                                     </a>
                                                 </div>
@@ -1354,6 +1348,34 @@
         // $('.brand').click(function () {
         //     $(this.form).submit();
         // });
+        $('a.add-wish').click(function (e) {
+            e.preventDefault();
+            // Your code here
+            data = {
+                phoneId:parseInt($(this).attr('val')),
+                colorId: parseInt($(this).attr('val2')),
+                quantity: 1,
+                price: parseInt($('#price').attr('val3')),
+                isSave: true,
+
+            }
+            console.log(data)
+            add(data, "/api/cart");
+        })
+        $('a.add-cart').click(function (e) {
+            e.preventDefault();
+            // Your code here
+            data = {
+                phoneId:parseInt($(this).attr('val')),
+                colorId: parseInt($(this).attr('val2')),
+                quantity: 1,
+                price: parseInt($('#price').attr('val3')),
+                isSave: false,
+
+            }
+            console.log(data)
+            add(data, "/api/cart");
+        })
 
         $('.mdb-select').materialSelect();
         $('.my-owl-carousel').owlCarousel({
