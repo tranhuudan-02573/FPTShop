@@ -33,24 +33,31 @@ public class UserController extends HttpServlet {
         String address = request.getParameter("address");
         Map<String, String> map = new HashMap<>();
 
-        if (!EmailValidator.getInstance().isValid(email))
-            map.put("email", "email ko dung dinh dang");
-        if (new UserDAO().hasEmail(email)) {
-            map.put("email", "mail da ton tai");
+        if (u.getMethod().equals("PASS")) {
+
+
+            if (new UserDAO().hasEmailP(email)) {
+                map.put("email", "mail da ton tai");
+            }
+            if (new UserDAO().hasPhoneP(phone)) {
+                map.put("phone", "phone da ton tai");
+            }
+        } else {
+            if (new UserDAO().hasEmail(email)) {
+                map.put("email", "mail da ton tai");
+            }
+            if (new UserDAO().hasPhone(phone)) {
+                map.put("phone", "phone da ton tai");
+            }
         }
-        if (new UserDAO().hasPhone(phone)) {
-            map.put("phone", "phone da ton tai");
-        }
 
-
-        u.setName(name);
-        u.setGender((Integer.parseInt(gender) == 1));
-        u.setEmail(email);
-        u.setPhone(phone);
-        u.setAddress(address);
-
-
-        if (new UserDAO().update(u)) {
+        if (map.isEmpty()) {
+            u.setName(name);
+            u.setGender((Integer.parseInt(gender) == 1));
+            u.setEmail(email);
+            u.setPhone(phone);
+            u.setAddress(address);
+            new UserDAO().update(u);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "da cap nhat thanh cong");
         }
