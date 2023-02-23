@@ -22,6 +22,7 @@
 <%
     if (SessionUntil.get(request, "error") != null) {
         Map<String, String> map = (Map<String, String>) SessionUntil.get(request, "error");
+        if(!map.isEmpty()){
         List<String> keys = new ArrayList<>(map.keySet());
 
 %>
@@ -41,6 +42,7 @@
 </div>
 <%
         SessionUntil.delItem(request,"error");
+    }
     }%>
 <dec:body/>
 
@@ -52,17 +54,7 @@
 <dec:getProperty property="page.local_script"/>
 
 <script type="text/javascript">
-    const Toast = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        showConfirmButton: false,
-        timer: 7000,
-        timerProgressBar: true,
-        didOpen: (toast) => {
-            toast.addEventListener('mouseenter', Swal.stopTimer)
-            toast.addEventListener('mouseleave', Swal.resumeTimer)
-        }
-    })
+
 <%if (SessionUntil.get(request, "message") != null) { %>
 
 
@@ -77,8 +69,9 @@
     }
 
 %>
+</script>
 
-
+<script type="text/javascript">
     $(document).ready(function () {
         $('#modalLoginForm .modal-footer button').click(function () {
             const ckFEmail = $('#defaultForm-email').hasClass('invalid') ? true : false;

@@ -16,6 +16,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.Timestamp;
+import java.util.HashMap;
+import java.util.Map;
 
 @WebServlet(urlPatterns = {"/active"}, name = "active")
 public class ActiveEmail extends HttpServlet {
@@ -37,15 +39,18 @@ public class ActiveEmail extends HttpServlet {
         String email = request.getParameter("email");
         String key = request.getParameter("key");
         String page = "";
+        Map<String, String> map = new HashMap<>();
         ConfirmationToken confirmationToken = new AbstractDAO<ConfirmationToken>("confirmationtoken").get(" and token='" + key + "'", ConfirmationToken.class, null).orElse(null);
         if (confirmationToken != null && confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
-            SessionUntil.set(request, "type", "error");
-            SessionUntil.set(request, "message", "token da het han vui long ban dang nhap lai");
-            page = "/home?page=1&different=moi";
+//            SessionUntil.set(request, "type", "error");
+//            SessionUntil.set(request, "message", "token da het han vui long ban dang nhap lai");
+//            page = "/home?page=1&different=moi";
+            map.put("Token"," đã hết hạn vui lòng bạn đăng nhập lại" );
         } else if (confirmationToken != null && confirmationToken.getConfirmed_at() != null) {
-            SessionUntil.set(request, "type", "error");
-            SessionUntil.set(request, "message", "token da sd vui long ban dang nhap lai");
-            page = "/home?page=1&different=moi";
+//            SessionUntil.set(request, "type", "error");
+//            SessionUntil.set(request, "message", "token da sd vui long ban dang nhap lai");
+//            page = "/home?page=1&different=moi";
+            map.put("Token"," đã sử dụng vui lòng bạn đăng nhập lại" );
         } else {
 
             new ConfirmationTokenDAO().active(key);
@@ -56,6 +61,12 @@ public class ActiveEmail extends HttpServlet {
             SessionUntil.set(request, Variable.Global.USER.toString(), new UserDAO().get(" and email='" + email + "'", User.class, null, null).get());
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "ban da dang nhap thanh cong");
+        }
+        SessionUntil.set(request, "error", map);
+        if(map.isEmpty()){
+            page = "/home?page=1&different=moi";
+
+        }else{
             page = "/user-profile";
         }
         response.sendRedirect(page);
