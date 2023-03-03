@@ -65,19 +65,11 @@ public class UserDAO extends AbstractDAO<User> {
     }
 
     public boolean hasEmail(String email) {
-        return get(" and email='" + email + "'  and method !='PASS'", User.class, null).orElse(null) != null;
+        return get(" and email='" + email + "'", User.class, null).orElse(null) != null;
     }
 
     public boolean hasPhone(String phone) {
-        return get(" and phone='" + phone+"' and method!='PASS'", User.class, null).orElse(null) != null;
-    }
-
-    public boolean hasEmailP(String email) {
-        return get(" and email='" + email + "' and method='PASS'", User.class, null).orElse(null) != null;
-    }
-
-    public boolean hasPhoneP(String phone) {
-        return get(" and phone='" + phone+"' and method='PASS'", User.class, null).orElse(null) != null;
+        return get(" and phone=" + phone, User.class, null).orElse(null) != null;
     }
 
     public void delete(User s) {

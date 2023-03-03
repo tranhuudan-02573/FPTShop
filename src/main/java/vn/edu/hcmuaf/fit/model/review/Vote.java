@@ -15,7 +15,6 @@ import java.io.Serializable;
 public class Vote extends Base<Vote> implements Serializable {
     private Integer userId;
     private Integer commentId;
-    private Integer like;
 
     public User _user() {
         return new AbstractDAO<User>("users").get(" and id =" + this.userId, User.class, null).get();

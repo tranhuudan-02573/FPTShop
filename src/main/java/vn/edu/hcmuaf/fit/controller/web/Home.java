@@ -2,11 +2,14 @@ package vn.edu.hcmuaf.fit.controller.web;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.dao.impl.LogDAO;
 import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
 import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.model.phone.Brand;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.phone.Sale;
+import vn.edu.hcmuaf.fit.model.user.User;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -21,7 +24,6 @@ import java.util.Map;
 
 @WebServlet(urlPatterns = {"/home"})
 public class Home extends HttpServlet {
-
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -39,7 +41,6 @@ public class Home extends HttpServlet {
                 if (differentList.get(key).equals(different)) {
                     sql += key;
                 }
-
             }
         }
         String page = request.getParameter("page");
@@ -56,6 +57,8 @@ public class Home extends HttpServlet {
         List<Brand> brandList = new AbstractDAO<Brand>("brands").list("", Brand.class, null, 14, null, null);
         List<Phone> phones = new AbstractDAO<Phone>("phones").list0(sql, Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5 * pagen, 0);
 
+
+        new LogDAO().saveLogInfo((User) SessionUntil.get(request, "USER"), Home.class, request);
         request.setAttribute("differentList", differentList);
         request.setAttribute("different", different);
         request.setAttribute("phones", phones);

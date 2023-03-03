@@ -117,6 +117,24 @@
 
     }
 
+    function get(data, url) {
+        $.ajax({
+            type: 'get', url: url,
+            dataType: 'json',
+            contentType: 'application/json',
+            data: JSON.stringify(data)
+        }).done(function (responseText) {
+            alert('thanh cong')
+
+        }).fail(function (jqXHR, status, error) {
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+
+    }
+
+
     function add(data, url) {
         $.ajax({
             type: 'POST', url: url,

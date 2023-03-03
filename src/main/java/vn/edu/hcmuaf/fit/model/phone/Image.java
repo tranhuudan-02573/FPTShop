@@ -8,6 +8,7 @@ package vn.edu.hcmuaf.fit.model.phone;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
@@ -18,7 +19,10 @@ import java.io.Serializable;
 public class Image extends Base<Image> implements Serializable {
     private Integer phoneId;
     private String link;
-    private String desc;
+
+    public Phone _phone(){
+        return new PhoneDAO().get("and id= "+ this.phoneId, Phone.class, null).get();
+    }
 
 
 }

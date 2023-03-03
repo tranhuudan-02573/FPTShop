@@ -28,13 +28,17 @@ public class Sale extends Base<Sale> implements Serializable {
         return new AbstractDAO<Phone>("phones").list(" and saleId = " + this.id, Phone.class, null, null, null, null);
     }
 
+    public static void main(String[] args) {
+        Sale s =new Sale();
+        s.setId(1);
+        System.out.println(s._phones());
+    }
+
     public Period period() {
 
         return Period.between(new Timestamp(System.currentTimeMillis()).toLocalDateTime().toLocalDate(), end_at.toLocalDateTime().toLocalDate());
     }
 
-    public static void main(String[] args) {
 
-    }
 
 }

@@ -5,9 +5,9 @@ import vn.edu.hcmuaf.fit.model.cart.Carts;
 
 import java.sql.Timestamp;
 
-public class CartDao  extends AbstractDAO<Carts> {
+public class CartDAO extends AbstractDAO<Carts> {
 
-    public CartDao() {
+    public CartDAO() {
         super("carts");
     }
 

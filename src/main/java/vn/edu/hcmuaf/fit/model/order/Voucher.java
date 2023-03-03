@@ -13,16 +13,22 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class Code extends Base<Code> implements Serializable {
+public class Voucher extends Base<Voucher> implements Serializable {
     private String code;
     private Integer value;
     private Timestamp start_at;
+
     private Timestamp end_at;
-    private String unit;
+    private Integer total;
+
 
     public List<Order> _orders() {
-        return new AbstractDAO<Order>("orders").list(" and codeId=" + this.id, Order.class, null, null,null,null);
+        return new AbstractDAO<Order>("orders").list(" and codeId=" + this.id, Order.class, null, null, null, null);
     }
+
+//public CodeType _codeType (){
+//
+//}
 
 
 }
