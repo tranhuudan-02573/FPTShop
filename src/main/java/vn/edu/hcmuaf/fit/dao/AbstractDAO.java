@@ -43,6 +43,7 @@ public class AbstractDAO<T> {
 
     public List<T> list(String sql, Class<T> t, T t2, Integer num, Map<String, List<Object>> map, Variable.Global gl) {
 
+
         String j = "";
         if (gl != null) {
             if (gl.equals(Variable.Global.JOIN_PHONE)) {

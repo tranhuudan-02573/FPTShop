@@ -14,8 +14,8 @@ public class ReviewDAO extends AbstractDAO<Review> {
         r.setCreated_at(new Timestamp(System.currentTimeMillis()));
         r.setUpdated_at(new Timestamp(System.currentTimeMillis()));
 
-        return insertWithId(" insert into reviews(phoneId,content,star,created_at,updated_at,isQuestion,isReply,customerId,userId) " +
-                "values(:t.phoneId,:t.content,:t.star,:t.created_at,:t.updated_at,:t.question,:t.reply,:t.customerId,:t.userId) ", r);
+        return insertWithId(" insert into reviews(phoneId,content,star,created_at,updated_at,reviewerId,userId) " +
+                "values(:t.phoneId,:t.content,:t.star,:t.created_at,:t.updated_at,:t.reviewerId,:t.userId) ", r);
     }
 
 

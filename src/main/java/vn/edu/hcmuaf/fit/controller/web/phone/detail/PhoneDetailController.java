@@ -4,6 +4,7 @@ import vn.edu.hcmuaf.fit.common.VerifyRecaptcha;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.CustomerDAO;
+import vn.edu.hcmuaf.fit.dao.impl.LogDAO;
 import vn.edu.hcmuaf.fit.dao.impl.ReviewDAO;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.review.QuestionType;
@@ -117,6 +118,7 @@ public class PhoneDetailController extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 // get reCAPTCHA request param
+
         String gRecaptchaResponse = request
                 .getParameter("g-recaptcha-response");
         System.out.println(gRecaptchaResponse);
@@ -137,7 +139,7 @@ public class PhoneDetailController extends HttpServlet {
                 r.setQuestion(false);
                 r.setReply(false);
                 r.setStar(Integer.parseInt(star));
-
+                new LogDAO().saveLogALERT((User) SessionUntil.get(request, "USER"), PhoneDetailController.class, r, request);
                 new ReviewDAO().save(r);
                 SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
                 SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong review");
@@ -152,7 +154,11 @@ public class PhoneDetailController extends HttpServlet {
                     String questionId = request.getParameter("questionType");
                     r.setQuestion(true);
                     r.setReply(false);
+
                     r.setTypeId(Integer.parseInt(questionId));
+
+                    new LogDAO().saveLogALERT((User) SessionUntil.get(request, "USER"), PhoneDetailController.class, r, request);
+
                     new ReviewDAO().save(r);
                     SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
                     SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong question");

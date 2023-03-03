@@ -18,7 +18,7 @@ public class ActionDAO extends AbstractDAO<Action> {
 
     public boolean update(Action a) {
         a.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return update(" update actions set `code` =:t.code,`group`=:t.group where id=:t.id", a);
+        return update(" update actions set `code` =:t.code,`group`=:t.group,`updated_at`=:t.updated_at where id=:t.id", a);
     }
 
     public void delete(Action a) {

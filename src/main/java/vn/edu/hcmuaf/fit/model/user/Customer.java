@@ -8,19 +8,17 @@ package vn.edu.hcmuaf.fit.model.user;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
-import java.sql.Timestamp;
 import java.util.StringTokenizer;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 
-public class Customer implements Serializable {
-    private int id;
-    private Timestamp created_at;
-    private Timestamp updated_at;
+public class Customer extends Base<Customer> implements Serializable {
+
     private String name;
     private String gender;
     private String phone;

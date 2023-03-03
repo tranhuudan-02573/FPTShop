@@ -44,22 +44,19 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     private String method;
     private Integer user_stateId;
     private String email;
+    private Boolean method_pass;
 
     private String permission;
 
     public boolean like(Review r) {
-        Optional<Vote> v = new VoteDAO().get(" and userId=" + this.id + " and commentId=" + r.getId(), Vote.class, null);
-        boolean b = v.isPresent();
-        if (b) return v.get().getLike() == 1;
-        return false;
+        return new VoteDAO().get(" and userId=" + this.id + " and commentId=" + r.getId(), Vote.class, null).orElse(null) != null;
+
 
     }
 
     public boolean dislike(Review r) {
-        Optional<Vote> v = new VoteDAO().get(" and userId=" + this.id + " and commentId=" + r.getId(), Vote.class, null);
-        boolean b = v.isPresent();
-        if (b) return v.get().getLike() == -1;
-        return false;
+
+        return new VoteDAO().get(" and userId=" + this.id + " and commentId=" + r.getId(), Vote.class, null).orElse(null) != null;
 
     }
 

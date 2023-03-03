@@ -14,8 +14,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 
 @WebServlet(name = "register", value = "/register")
@@ -29,39 +27,36 @@ public class Register extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-//        Validate v = new Validate();
+        Validate v = new Validate();
 
 //        String email = request.getParameter("email");
 //        String userName = request.getParameter("name");
 //        String numberPhone = request.getParameter("phone");
         String address = request.getParameter("address");
 //        String pass = request.getParameter("pass");
-//xam
+//
 
-        String email = request.getParameter("email");
-        String userName = request.getParameter("name");
-        String numberPhone = request.getParameter("phone");
-        Map<String, String> map = new HashMap<>();
+        String email = v.getField(request, "email", "email", true);
+        String userName = v.getField(request, "name", "name", true);
+        String numberPhone = v.getField(request, "phone", "phone", true);
 //        email=  v.getField(request,"email","email",true);
-        String pass = request.getParameter("pass");
-        if (new UserDAO().hasPhoneP(numberPhone)) {
+        String pass = v.getField(request, "pass", "pass", true);
+
+        if (new UserDAO().hasPhone(numberPhone)) {
             request.setAttribute("name", userName);
             request.setAttribute("address", address);
             request.setAttribute("email", email);
-//            SessionUntil.set(request, "type", "error");
-//            SessionUntil.set(request, "message", "sdt đã tồn tại vui lòng nhập sdt khác");
-            map.put("số điện thoại", " " +numberPhone+ "đã tồn tại");
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "sdt đã tồn tại vui lòng nhập sdt khác");
         }
-        if (new UserDAO().hasEmailP(email)) {
+        if (new UserDAO().hasEmail(email)) {
             request.setAttribute("name", userName);
             request.setAttribute("address", address);
             request.setAttribute("phone", numberPhone);
-//            SessionUntil.set(request, "type", "error");
-//            SessionUntil.set(request, "message", "email đã tồn tại vui lòng nhập email khác");
-            map.put("email ", " "+email+ "đã tồn taị");
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "email đã tồn tại vui lòng nhập email khác");
         }
-        String page = "/views/web/signup.jsp";
-        if (map.isEmpty()) {
+        if (!new UserDAO().hasPhone(numberPhone) && !new UserDAO().hasEmail(email)) {
             User user = new User();
             user.setName(userName);
             user.setPhone(numberPhone);
@@ -77,20 +72,18 @@ public class Register extends HttpServlet {
             new ConfirmationTokenDAO().save(code);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "kiem tra mail cua ban");
-            page = "/home?page=1&different=moi";
         }
-        SessionUntil.set(request, "error", map);
+        String page = "";
+        if (v.getMap().isEmpty()) {
+            page = "/home?page=1&different=moi";
+        } else {
+            SessionUntil.set(request, "error", v.getMap());
+            request.setAttribute("error",v.getMap());
+            page = "/views/web/signup.jsp";
+        }
 
-//        if (v.getMap().isEmpty()) {
-//            page = "/home?page=1&different=moi";
-//        } else {
-//            SessionUntil.set(request, "error", v.getMap());
-//            request.setAttribute("error", v.getMap());
-//            page = "/views/web/signup.jsp";
-//        }
+        request.getRequestDispatcher(page).forward(request, response);
 
-// thay ko be dùng requestDispatcher no ko di nữa đó trong post phải dùng sendredirect d
-        response.sendRedirect(page);
     }
 
 }
