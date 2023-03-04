@@ -6,7 +6,7 @@ import vn.edu.hcmuaf.fit.model.order.OrderDetail;
 import java.sql.Timestamp;
 
 public class OrderDetailDAO extends AbstractDAO<OrderDetail> {
-    public OrderDetailDAO( ) {
+    public OrderDetailDAO() {
         super("order_detail");
     }
 

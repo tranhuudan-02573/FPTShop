@@ -12,10 +12,10 @@ public class ExportInvoiceDetailDAO extends AbstractDAO<ExportInvoiceDetail> {
 
     }
 
-    public int save(ExportInvoiceDetail ex) {
+    public void save(ExportInvoiceDetail ex) {
         ex.setCreated_at(new Timestamp(System.currentTimeMillis()));
         ex.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into export_invoice_detail(import_invoiceId, phoneId, total, price, expiration_date,created_at, updated_at, colorId)" +
+        insert("insert into export_invoice_detail(import_invoiceId, phoneId, total, price, expiration_date,created_at, updated_at, colorId)" +
                 " values (:t.import_invoiceId, :t.phoneId, :t.total, :t.price, :t.expiration_date, :t.created_at, :t.updated_at, :t.colorId)", ex);
     }
 
