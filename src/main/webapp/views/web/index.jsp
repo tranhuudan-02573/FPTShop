@@ -349,34 +349,14 @@
                                                             <b class="d-inline-block price-new "></b>
                                                         </div>
                                                         <strong
-                                                                class="fw-bold d-block mb-1 text-danger"><%=phone.getPrice()%>
+                                                                class="fw-bold d-block mb-1 text-danger"><>
                                                             đ</strong>
 
+
                                                         <div class=" mb-1 d-flex flex-end">
-                                                            <p class=" text-warning "
-                                                               style="font-size: 12px;">
-                                                                <%
-                                                                    double avg = phone.avg();
-                                                                    for (int i = 1; i <= 5; i++) {
-                                                                        if (i <= avg) {
-                                                                %>
-                                                                <i class=" fa-solid fa-star "></i>
-                                                                <%
-                                                                } else if (Math.ceil(avg) != Math.floor(avg)) {
-                                                                    avg = Math.ceil(avg);
-                                                                %>
-                                                                <i class="fa-solid fa-star-half-stroke "></i>
-                                                                <%
-                                                                } else {
-                                                                %>
-                                                                <i class=" fa-regular fa-star"></i>
-                                                                <%
-                                                                        }
-                                                                    }
-                                                                %>
-                                                            </p>
+
                                                             <p class="ms-1 fw-light d-inline-block align-middle "
-                                                               style="font-size: 12px;"><%=phone.count()%>
+                                                               style="font-size: 12px;">
                                                             </p>
                                                         </div>
 
@@ -384,14 +364,14 @@
                                                     </div>
                                                 </a>
                                                 <div class="mt-2  d-flex justify-content-between ">
-                                                    <a  val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" val3="<%=phone.getPrice()%>" class="add-cart d-block  align-middle"
+                                                    <a  val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" val3="<>" class="add-cart d-block  align-middle"
                                                        style="font-size:14px ;">
                                                         <i class="fa-regular fa-square-plus fa-sm"></i>
                                                         gio hang
                                                     </a>
 
                                                     <a  val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>"
-                                                        val3="<%=phone.getPrice()%>"
+                                                        val3=""
                                                        class="add-wish d-block  align-middle"
                                                        style="font-size:14px ;">
                                                         <i class="fa-regular fa-heart fa-sm"></i> yêu
@@ -1045,41 +1025,20 @@
                                                             <strong class="fw-bold d-block mb-1 text-danger">38.990.000đ</strong>
 
                                                             <div class=" mb-1 d-flex flex-end">
-                                                                <p class=" text-warning "
-                                                                   style="font-size: 12px;">
-                                                                    <%
-                                                                        double avg = phone.avg();
-                                                                        for (int i = 1; i <= 5; i++) {
-                                                                            if (i <= avg) {
-                                                                    %>
-                                                                    <i class=" fa-solid fa-star "></i>
-                                                                    <%
-                                                                    } else if (Math.ceil(avg) != Math.floor(avg)) {
-                                                                        avg = Math.ceil(avg);
-                                                                    %>
-                                                                    <i class="fa-solid fa-star-half-stroke "></i>
-                                                                    <%
-                                                                    } else {
-                                                                    %>
-                                                                    <i class=" fa-regular fa-star"></i>
-                                                                    <%
-                                                                            }
-                                                                        }
-                                                                    %>
-                                                                </p>
+
                                                                 <p class="ms-1 fw-light d-inline-block align-middle "
-                                                                   style="font-size: 12px;"><%=phone.count()%>
+                                                                   style="font-size: 12px;">
                                                                 </p>
                                                             </div>
 
                                                         </div>
                                                     </a>
                                                     <div class="mt-2  d-flex justify-content-between ">
-                                                        <a val3="<%=phone.getPrice()%>" val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class=" add-cart d-block  align-middle"
+                                                        <a val3="" val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class=" add-cart d-block  align-middle"
                                                            style="font-size:14px ;">
                                                             <i class="fa-regular fa-square-plus fa-sm"></i> gio hang
                                                         </a>
-                                                        <a  val3="<%=phone.getPrice()%>" val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class=" add-wish d-block  align-middle"
+                                                        <a  val3="" val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class=" add-wish d-block  align-middle"
                                                            style="font-size:14px ;">
                                                             <i class="fa-regular fa-heart fa-sm"></i> yêu thích
                                                         </a>
@@ -1239,11 +1198,7 @@
                                                         <div class="mb-1">
                                                             <i class=" d-inline-block text-decoration-line-through price-old"
                                                                style="text-decoration: line-through">
-                                                                <%=phone
-                                                                        .
-                                                                        getPrice
-                                                                                (
-                                                                                )%>đ</i>
+                                                             đ</i>
                                                             <span class="badge badge-default peach-gradient">-25%</span>
                                                             <b class="d-inline-block price-new "></b>
                                                         </div>
@@ -1252,39 +1207,26 @@
                                                         <div class=" mb-1 d-flex flex-end">
                                                             <p class=" text-warning "
                                                                style="font-size: 12px;">
-                                                                <%
-                                                                    double avg = phone.avg();
-                                                                    for (int i = 1; i <= 5; i++) {
-                                                                        if (i <= avg) {
-                                                                %>
+
                                                                 <i class=" fa-solid fa-star "></i>
-                                                                <%
-                                                                } else if (Math.ceil(avg) != Math.floor(avg)) {
-                                                                    avg = Math.ceil(avg);
-                                                                %>
+
                                                                 <i class="fa-solid fa-star-half-stroke "></i>
-                                                                <%
-                                                                } else {
-                                                                %>
+
                                                                 <i class=" fa-regular fa-star"></i>
-                                                                <%
-                                                                        }
-                                                                    }
-                                                                %>
                                                             </p>
 
                                                             <p class="ms-1 fw-light d-inline-block align-middle "
-                                                               style="font-size: 12px;"><%=phone.count()%>
+                                                               style="font-size: 12px;">
                                                             </p>
                                                         </div>
                                                     </div>
                                                 </a>
                                                 <div class="mt-2  d-flex justify-content-between ">
-                                                    <a val3="<%=phone.getPrice()%>"  val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class=" add-cart d-block  align-middle" style="font-size:14px ;">
+                                                    <a val3=""  val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class=" add-cart d-block  align-middle" style="font-size:14px ;">
                                                         <i class="fa-regular fa-square-plus fa-sm"></i> cart
                                                     </a>
 
-                                                    <a val3="<%=phone.getPrice()%>" val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class="add-wish d-block  align-middle" style="font-size:14px ;">
+                                                    <a val3="" val="<%=phone.getId()%>" val2="<%=phone._colors().get(0).getColorId()%>" class="add-wish d-block  align-middle" style="font-size:14px ;">
                                                         <i class="fa-regular fa-heart fa-sm"></i> yêu thích
                                                     </a>
                                                 </div>

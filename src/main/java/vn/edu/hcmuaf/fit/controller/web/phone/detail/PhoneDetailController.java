@@ -58,7 +58,7 @@ public class PhoneDetailController extends HttpServlet {
         String star = request.getParameter("star");
         Phone phone = new AbstractDAO<Phone>("phones").get(sql, Phone.class, null).get();
         String bought = request.getParameter("bought");
-        String ss = " and isReply =false and star is not null and isQuestion=false and phoneId =" +
+        String ss = " and phoneId =" +
                 phone.getId();
         if (star != null) {
             if (Integer.parseInt(star) != 0)
@@ -68,7 +68,7 @@ public class PhoneDetailController extends HttpServlet {
         if (bought != null) {
 
         }
-        String ss2 = " and isReply =false and star is null  and isQuestion=true and phoneId =" +
+        String ss2 = " and phoneId =" +
                 phone.getId();
         String key = request.getParameter("key");
         if (key != null) {

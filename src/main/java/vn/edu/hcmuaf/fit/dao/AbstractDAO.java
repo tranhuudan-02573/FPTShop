@@ -79,7 +79,7 @@ public class AbstractDAO<T> {
         String j = "";
         if (gl != null) {
             if (gl.equals(Variable.Global.JOIN_PHONE)) {
-                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN states  on phones.phone_stateId = states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
+                j = " LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN states  on phones.phone_stateId = states.id LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId left join phone_cap  on phones.id = phone_cap.phoneId";
             }
             if (gl.equals(Variable.Global.JOIN_ORDER)) {
             }

@@ -139,8 +139,6 @@
             List<Cap> capList = (List<Cap>) request.getAttribute("capList");
             List<Cap> capCheckList = (List<Cap>) request.getAttribute("capCheckList");
 
-            List<Type> typeList = (List<Type>) request.getAttribute("typeList");
-            List<Type> typeCheckList = (List<Type>) request.getAttribute("typeCheckList");
 
             List<Promot> promotList = (List<Promot>) request.getAttribute("promotList");
             List<Promot> promotCheckList = (List<Promot>) request.getAttribute("promotCheckList");
@@ -205,21 +203,7 @@
 
                                 <% }
                                 }%>
-                                <%
-                                    if (typeCheckList != null) {
-                                        for (Type c : typeCheckList
-                                        ) {
 
-                                %>
-
-                                <div class="chip pink lighten-4">
-                                    <%=c.getName()%>
-                                    <i class="close fas fa-times"
-                                       onclick="document.getElementById('typeId-<%=c.getId()%>').click()"></i>
-                                </div>
-
-                                <% }
-                                }%>
                                 <%
                                     if (promotCheckList != null) {
                                         for (Promot c : promotCheckList
@@ -397,37 +381,6 @@
                                         <%=(capCheck[i])?"checked":""%> >
                                     <label class="form-check-label w-100"
                                            for="capId-<%=capList.get(i).getId()%>"><%=capList.get(i).getCap() + capList.get(i).getUnit()%>
-                                    </label>
-                                </div>
-                                <%
-                                        }
-                                    }
-                                %>
-                            </div>
-                        </div>
-                        <div class="cdt-filter__block mb-3">
-                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">loai</div>
-                            <div class="filter row ml-0">
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
-                                    <input type="checkbox" class="form-check-input" name=""
-                                           id="typeId-all"
-                                           value=""
-                                        <%=(typeCheckList == null ) ? "checked" : ""%>>
-                                    <label class="form-check-label w-100"
-                                           for="typeId-all">all
-                                    </label>
-                                </div>
-                                <%
-                                    if (typeList != null) {
-                                        for (int i = 0; i < typeList.size(); i++) {
-                                %>
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
-                                    <input type="checkbox" class="form-check-input" name="typeCheck"
-                                           id="typeId-<%=typeList.get(i).getId()%>" onclick="this.form.submit()"
-                                           value="<%=typeList.get(i).getId()%>"
-                                        <%=(typeCheck[i])?"checked":""%> >
-                                    <label class="form-check-label w-100"
-                                           for="typeId-<%=typeList.get(i).getId()%>"><%=typeList.get(i).getName() %>
                                     </label>
                                 </div>
                                 <%
@@ -914,11 +867,7 @@
                                                                 <b class="d-inline-block price-new "></b>
                                                             </div>
                                                             <strong
-                                                                    class="fw-bold d-block mb-1 text-danger"><%=phone
-                                                                    .
-                                                                    getPrice
-                                                                            (
-                                                                            )%>
+                                                                    class="fw-bold d-block mb-1 text-danger">
                                                                 đ</strong>
 
                                                             <div class=" mb-1 d-flex flex-end">
@@ -1926,7 +1875,7 @@
                                                     <b class="d-inline-block price-new ">-25%</b>
                                                 </div>
                                                 <strong
-                                                        class="fw-bold d-block mb-1 text-danger"><%=pp.getPrice()%>
+                                                        class="fw-bold d-block mb-1 text-danger">
                                                     đ</strong>
 
                                                 <div class=" mb-1 d-flex flex-end">

@@ -137,7 +137,7 @@
                         <div class="card-header text-danger text-uppercase     ">
                             <div class="d-flex justify-content-between   align-items-center  ">
                                 <strong>giỏ hàng</strong>
-                                <span><%=(user == null) ? "so luong trong cart: " + carts.cartItems() : "ngày cuối thêm vào: " + FormatTime.format(user.nearBuy(), false)%></span>
+                                <span><%=(user == null) ? "so luong trong cart: " + carts.cartItems() : (user.nearBuy()!=null)?("ngày cuối thêm vào: " + FormatTime.format(user.nearBuy(), false)):""%></span>
                             </div>
                         </div>
 
