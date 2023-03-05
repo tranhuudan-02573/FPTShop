@@ -1,6 +1,5 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.UserState" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.Type" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.Cap" %>
@@ -155,7 +154,7 @@
                                     </tr>
                                     <tr>
                                         <th>code</th>
-                                        <td class="font-weight-normal align-left-10 detail-code">code</td>
+                                        <td class="font-weight-normal align-left-10 detail-code"></td>
                                     </tr>
                                     <tr>
                                         <th>group</th>
@@ -292,7 +291,7 @@
 
                     id: $(this).attr('val')
                 }
-                dele(data);
+                dele(data, "/api/action");
             });
 
             $('#delete').on('click', function () {
@@ -300,7 +299,7 @@
 
                     id: $(this).attr('val')
                 }
-                dele(data);
+                dele(data, "/api/action");
             })
 
 
@@ -312,17 +311,15 @@
             function view(id) {
                 $.ajax({
                     type: 'GET', url: "/api/action" + "?id=" + id
-
-
                 }).done(function (responseText) {
                     $('#viewDetail').modal();
-                    $('#viewDetail .detail-id').text(responseText.id);
-                    $('#viewDetail .detail-code').text(responseText.code);
-                    $('#viewDetail .detail-group').text(responseText.group);
-                    $('#viewDetail .detail-created').text(responseText.created_at);
-                    $('#viewDetail .detail-updated').text(responseText.updated_at);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/action/edit?id=' + responseText.id);
-                    $('#viewDetail #delete').attr('val', responseText.id);
+                    $('#viewDetail .detail-id').text(responseText?.id);
+                    $('#viewDetail .detail-code').text(responseText?.code);
+                    $('#viewDetail .detail-group').text(responseText?.group);
+                    $('#viewDetail .detail-created').text(responseText?.created_at);
+                    $('#viewDetail .detail-updated').text(responseText?.updated_at);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/action/edit?id=' + responseText?.id);
+                    $('#viewDetail #delete').attr('val', responseText?.id);
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');

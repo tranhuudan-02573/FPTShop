@@ -136,8 +136,8 @@ public class PhoneDetailController extends HttpServlet {
                 r.setPhoneId(Integer.parseInt(phoneId));
                 r.setContent(content);
                 String star = request.getParameter("star");
-                r.setQuestion(false);
-                r.setReply(false);
+//                r.setQuestion(false);
+//                r.setReply(false);
                 r.setStar(Integer.parseInt(star));
                 new LogDAO().saveLogALERT((User) SessionUntil.get(request, "USER"), PhoneDetailController.class, r, request);
                 new ReviewDAO().save(r);
@@ -152,10 +152,10 @@ public class PhoneDetailController extends HttpServlet {
                     r.setPhoneId(Integer.parseInt(phoneId));
                     r.setContent(content);
                     String questionId = request.getParameter("questionType");
-                    r.setQuestion(true);
-                    r.setReply(false);
-
-                    r.setTypeId(Integer.parseInt(questionId));
+//                    r.setQuestion(true);
+//                    r.setReply(false);
+//
+//                    r.setTypeId(Integer.parseInt(questionId));
 
                     new LogDAO().saveLogALERT((User) SessionUntil.get(request, "USER"), PhoneDetailController.class, r, request);
 
@@ -191,12 +191,12 @@ public class PhoneDetailController extends HttpServlet {
                     customer.setEmail(email);
                     customer.setName(name);
                     int id = new CustomerDAO().save(customer);
-                    r.setCustomerId(id);
+//                    r.setCustomerId(id);
                     r.setPhoneId(Integer.parseInt(phoneId));
                     r.setContent(content);
                     String star = request.getParameter("star");
-                    r.setQuestion(false);
-                    r.setReply(false);
+//                    r.setQuestion(false);
+//                    r.setReply(false);
                     r.setStar(Integer.parseInt(star));
 
                     new ReviewDAO().save(r);
@@ -221,13 +221,13 @@ public class PhoneDetailController extends HttpServlet {
                 customer.setEmail(email);
                 customer.setName(name);
                 int id = new CustomerDAO().save(customer);
-                r.setCustomerId(id);
+//                r.setCustomerId(id);
                 r.setPhoneId(Integer.parseInt(phoneId));
                 r.setContent(content);
                 String questionId = request.getParameter("questionType");
-                r.setQuestion(true);
-                r.setReply(false);
-                r.setTypeId(Integer.parseInt(questionId));
+//                r.setQuestion(true);
+//                r.setReply(false);
+//                r.setTypeId(Integer.parseInt(questionId));
                 new ReviewDAO().save(r);
                 SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
                 SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong question");

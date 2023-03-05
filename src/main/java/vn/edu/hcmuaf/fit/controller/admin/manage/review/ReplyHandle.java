@@ -39,8 +39,8 @@ public class ReplyHandle extends HttpServlet {
 
         Review review = new Review();
         review.setContent(content);
-        review.setReply(true);
-        review.setQuestion(false);
+//        review.setReply(true);
+//        review.setQuestion(false);
         review.setUserId(Integer.parseInt(userId));
         review.setPhoneId(Integer.parseInt(phoneId));
 

@@ -59,7 +59,7 @@ public class MailReceipt {
             tempCarts+=  " <tr>\n" +
                      " <td>"+cart._phone().getName()+"</td>\n" +
                      " <td>"+cart.getQuantity()+"</td>\n" +
-                     " <td>"+cart._phone().getPrice()+"</td>\n" +
+//                     " <td>"+cart._phone().getPrice()+"</td>\n" +
                      " </tr>\n" ;
    }
             System.out.println(tempCarts);

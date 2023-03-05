@@ -29,7 +29,7 @@
                     alert('Xóa Thành Công','success');
                     row.remove().draw();
                 }).fail(function (jqXHR, status, error) {
-                    alert('that bai','warning')
+                    alert('thất bại','warning')
                     if (jqXHR.status !== 500) {
                         warningAlert(jqXHR.responseText);
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
@@ -73,9 +73,9 @@
             contentType: false,
             processData: false,
         }).done(function (responseText) {
-            alert('thanh cong','success')
+            alert('thành công','success')
         }).fail(function (jqXHR, status, error) {
-            alert('that bai','warning')
+            alert('thất bại','warning')
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
@@ -89,6 +89,7 @@
             title: mes
         })
     }
+
     const Toast = Swal.mixin({
         toast: true,
         position: 'top-end',

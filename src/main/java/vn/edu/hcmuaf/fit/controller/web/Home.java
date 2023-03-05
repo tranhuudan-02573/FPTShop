@@ -29,9 +29,9 @@ public class Home extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         Map<String, String> differentList = new HashMap<>();
-        differentList.put(" and phones.saleId is not null ", "giam gia");
-        differentList.put(" and phone_promot.promotId =1 ", "tra gop");
-        differentList.put(" and phones.isNew is true ", "moi");
+        differentList.put(" and phones.saleId is not null ", "giảm giá");
+        differentList.put(" and phone_promot.promotId =1 ", "trả góp");
+        differentList.put(" and phones.isNew is true ", "mới");
         String different = request.getParameter("different");
         String sql = " and phone_stateId <>" + new StateDAO().get(" and name='DA XOA'", State.class, null).get().getId();
         List<String> keys3 = new ArrayList<>(differentList.keySet());
