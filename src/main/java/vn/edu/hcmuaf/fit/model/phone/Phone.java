@@ -29,13 +29,9 @@ import java.util.Set;
 
 public class Phone extends Base<Phone> implements Serializable {
     private String name;
-    private Integer price;
-    private Integer typeId;
     private Integer updated_by;
     private String content;
-    private Integer specId;
     private String desc;
-    private Integer total;
     private Boolean isDelete;
     private Integer restored_by;
     private Timestamp restored_at;
@@ -181,9 +177,6 @@ public class Phone extends Base<Phone> implements Serializable {
         return new AbstractDAO<Model>("models").get(" and id=" + this.modelId, Model.class, null).get();
     }
 
-    public Type _type() {
-        return new AbstractDAO<Type>("types").get(" and id=" + this.typeId, Type.class, null).get();
-    }
 
     public Cap _cap() {
         return new AbstractDAO<Cap>("caps").get(" and id = " + this.capId, Cap.class, null).get();

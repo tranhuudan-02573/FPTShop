@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 
 import java.io.Serializable;
 import java.sql.Timestamp;
@@ -17,6 +18,7 @@ public class ConfirmationToken implements Serializable {
     private Timestamp created_at;
     private Timestamp expired_at;
     private Timestamp confirmed_at;
+    private Integer userId;
 
 
     public static void delActiveCode(String code) {
@@ -31,6 +33,9 @@ public class ConfirmationToken implements Serializable {
         System.out.println(confirmationToken);
         if (confirmationToken.getExpired_at().after(new Timestamp(System.currentTimeMillis()))) return true;
         return false;
+    }
+    public User _user(){
+        return new UserDAO().get("and id= "+ this.userId,User.class, null).get();
     }
 
 

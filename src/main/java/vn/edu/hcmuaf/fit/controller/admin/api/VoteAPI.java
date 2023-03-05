@@ -17,53 +17,24 @@ public class VoteAPI extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ObjectMapper mapper = new ObjectMapper();
-        request.setCharacterEncoding("UTF-8");
-        response.setContentType("application/json");
-        String id = request.getParameter("userId");
-        String id2 = request.getParameter("actionId");
-        String like = request.getParameter("like");
-
-        if (id != null && id2 != null) {
-            Vote permissionAction = new VoteDAO().get(" and userId=" + id + " and commentId=" + id2 + " and like =" + like, Vote.class, null).get();
-            mapper.writeValue(response.getOutputStream(), permissionAction);
-        } else
-            mapper.writeValue(response.getOutputStream(), "{}");
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
+
         response.setContentType("application/json");
         Vote vote = HttpUtil.of(request.getReader()).toModel(Vote.class);
-        Vote v = new VoteDAO().get(" and userId=:t.userId and commentId=:t.commentId ", Vote.class, vote).orElse(null);
+        Vote v = new VoteDAO().get(" and userId =" + vote.getUserId() + " and commentId =" + vote.getCommentId(), Vote.class, null).orElse(null);
 
-        if (v == null) {
-            new VoteDAO().save(vote);
+        if (v != null) {
+            new VoteDAO().delete(vote);
         } else {
-
-            if (vote.getLike() + v.getLike() == 0) {
-                new VoteDAO().toggle(vote);
-            } else {
-                new VoteDAO().delete(vote);
-            }
+            new VoteDAO().save(vote);
         }
-        mapper.writeValue(response.getOutputStream(), vote);
-    }
 
-    @Override
-    protected void doPut(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ObjectMapper mapper = new ObjectMapper();
-        request.setCharacterEncoding("UTF-8");
-        response.setContentType("application/json");
-        Vote vote = HttpUtil.of(request.getReader()).toModel(Vote.class);
-
-    }
-
-    @Override
-    protected void doDelete(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        super.doDelete(req, resp);
+        mapper.writeValue(response.getOutputStream(), new VoteDAO().list(" and commentId =" + vote.getCommentId(), Vote.class, null, null, null, null).size() + 1);
     }
 
 }

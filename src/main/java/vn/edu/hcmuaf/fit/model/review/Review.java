@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.dao.impl.ReviewerDAO;
+import vn.edu.hcmuaf.fit.model.Reviewer;
 import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.user.Customer;
@@ -22,25 +24,14 @@ public class Review extends Base<Review> implements Serializable {
     private Integer star;
     private Integer userId;
     private Integer phoneId;
-    private Integer customerId;
-    private boolean isReply;
-    private boolean isQuestion;
-    private String status;
-    private Integer typeId;
+    private Integer reviewerId;
+    public Reviewer _reviewer(){
+        return new ReviewerDAO().get("and id= "+ this.reviewerId, Reviewer.class, null).get();
+    }
     public Period period(){
 
         return Period.between(updated_at.toLocalDateTime().toLocalDate(),new Timestamp(System.currentTimeMillis()).toLocalDateTime().toLocalDate());
     }
-
-
-    public QuestionType _questionType() {
-        return new AbstractDAO<QuestionType>("question_types").get(" and id =" + this.typeId, QuestionType.class, null).get();
-    }
-
-    public Customer _customer() {
-        return new AbstractDAO<Customer>("customers").get(" and id =" + this.customerId, Customer.class, null).get();
-    }
-
     public User _user() {
         return new AbstractDAO<User>("users").get(" and id =" + this.userId, User.class, null).get();
     }
@@ -54,11 +45,11 @@ public class Review extends Base<Review> implements Serializable {
     }
 
     public List<Vote> _like() {
-        return new AbstractDAO<Vote>("votes").list(" and `like`=1 and commentId=" + this.id, Vote.class, null, null, null, null);
+        return new AbstractDAO<Vote>("votes").list(" and commentId=" + this.id, Vote.class, null, null, null, null);
     }
 
     public List<Vote> _dislike() {
-        return new AbstractDAO<Vote>("votes").list(" and `like`=-1 and commentId=" + this.id, Vote.class, null, null, null, null);
+        return new AbstractDAO<Vote>("votes").list("  and commentId=" + this.id, Vote.class, null, null, null, null);
     }
 
 

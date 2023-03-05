@@ -40,11 +40,11 @@ public class PhoneAPI extends HttpServlet {
         response.setContentType("application/json");
         Phone phone = new Phone();
         phone.setName(request.getParameter("name"));
-        phone.setPrice(Integer.parseInt(request.getParameter("price")));
+//        phone.setPrice(Integer.parseInt(request.getParameter("price")));
         phone.setDesc(request.getParameter("desc"));
         phone.setContent(request.getParameter("content"));
-        phone.setTotal(Integer.parseInt(request.getParameter("total")));
-        phone.setTypeId(Integer.parseInt(request.getParameter("typeId")));
+//        phone.setTotal(Integer.parseInt(request.getParameter("total")));
+//        phone.setTypeId(Integer.parseInt(request.getParameter("typeId")));
         phone.setNew(Integer.parseInt(request.getParameter("isNew")) == 1);
         phone.setBrandId(Integer.parseInt(request.getParameter("brandId")));
         phone.setModelId(Integer.parseInt(request.getParameter("modelId")));
@@ -55,10 +55,8 @@ public class PhoneAPI extends HttpServlet {
         phone.setPhone_stateId(Integer.parseInt(request.getParameter("phone_stateId")));
         Part part = request.getPart("thumbnail");
         String folder = request.getServletContext().getRealPath("/assets/images/phone");
-
         FileManage fileManage = new FileManage();
         String file = fileManage.upLoad(part, folder);
-        System.out.println(file + "filedsad");
         phone.setThumbnail("/assets/images/phone/" + file);
         new PhoneDAO().savePhone(phone);
         mapper.writeValue(response.getOutputStream(), "");
@@ -70,14 +68,13 @@ public class PhoneAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         String id = request.getParameter("id");
-        System.out.println(id);
         Phone phone = new PhoneDAO().get(" and id = " + id, Phone.class, null).get();
         phone.setName(request.getParameter("name"));
-        phone.setPrice(Integer.parseInt(request.getParameter("price")));
+//        phone.setPrice(Integer.parseInt(request.getParameter("price")));
         phone.setDesc(request.getParameter("desc"));
         phone.setContent(request.getParameter("content"));
-        phone.setTotal(Integer.parseInt(request.getParameter("total")));
-        phone.setTypeId(Integer.parseInt(request.getParameter("typeId")));
+//        phone.setTotal(Integer.parseInt(request.getParameter("total")));
+//        phone.setTypeId(Integer.parseInt(request.getParameter("typeId")));
         phone.setNew(request.getParameter("isNew") != null && Integer.parseInt(request.getParameter("isNew")) == 1);
         phone.setBrandId(Integer.parseInt(request.getParameter("brandId")));
         phone.setModelId(Integer.parseInt(request.getParameter("modelId")));

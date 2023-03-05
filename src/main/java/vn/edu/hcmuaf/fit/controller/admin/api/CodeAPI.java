@@ -1,8 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.admin.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import vn.edu.hcmuaf.fit.dao.impl.CodeDAO;
-import vn.edu.hcmuaf.fit.model.order.Code;
+import vn.edu.hcmuaf.fit.dao.impl.VoucherDAO;
+import vn.edu.hcmuaf.fit.model.order.Voucher;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.ServletException;
@@ -23,7 +23,7 @@ public class CodeAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            Code users = new CodeDAO().get(" and id= " + id, Code.class, null).get();
+            Voucher users = new VoucherDAO().get(" and id= " + id, Voucher.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -35,7 +35,7 @@ public class CodeAPI extends HttpServlet {
         ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
-        Code code = HttpUtil.of(request.getReader()).toModel(Code.class);
+        Voucher code = HttpUtil.of(request.getReader()).toModel(Voucher.class);
 
     }
 

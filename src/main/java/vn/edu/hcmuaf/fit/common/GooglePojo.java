@@ -18,5 +18,4 @@ public class GooglePojo {
     private String link;
     private String picture;
 
-
 }

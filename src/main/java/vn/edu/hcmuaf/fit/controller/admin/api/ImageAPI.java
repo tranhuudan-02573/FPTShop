@@ -48,7 +48,7 @@ public class ImageAPI extends HttpServlet {
         for (String file : listFiles) {
             Image image = new Image();
             image.setLink("/assets/images/phone/" + file.toString());
-            image.setDesc(des);
+//            image.setDesc(des);
             image.setPhoneId(Integer.parseInt(phoneId));
             new ImageDAO().insertImage(image);
         }
@@ -77,7 +77,7 @@ public class ImageAPI extends HttpServlet {
         if (filename != null) {
             image.setLink("/assets/images/phone/" + filename);
         }
-        image.setDesc(des);
+//        image.setDesc(des);
         new ImageDAO().updateImage(image);
         mapper.writeValue(response.getOutputStream(), "");
     }

@@ -1310,18 +1310,12 @@
 
                                                             class=" <%=(user!=null&&user.like(r))?"text-primary":""%> like like5 pr-2 pl-2"
                                                             val="<%=r.getId()%>"
-                                                            val2="1"
+
                                                     >thích
                                                         <span>(<%=r._like().size()%>)</span>
                                                     </a>
 
-                                                    <a
 
-                                                            class="like <%=(user!=null&&user.dislike(r))?"text-primary":""%> dislike5 pr-2 pl-2"
-                                                            val="<%=r.getId()%>"
-                                                            val2="-1"
-                                                    >khong thich
-                                                        <span>(<%=r._dislike().size()%>)</span>
                                                     </a>
                                                     <a class="rep pr-2 pl-2">trả lời</a>
                                                     <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
@@ -1493,16 +1487,9 @@
                                         <input type="text" name=""
                                                placeholder="Viết bình luận của bạn (Vui lòng viết tiếng việt có dấu)"
                                                class="w-75 text-comment">
-                                        <form action="/phone-detail">
-                                            <input hidden name="id" value="<%=phoneP.getId()%>">
-                                            <input hidden name="capId" value="<%=capId%>">
-                                            <input hidden name="page" value="<%=paginationnum%>">
-                                            <input hidden name="page2" value="1">
-                                            <input hidden name="star" value="<%=(star!=null)?star:0%>">
-                                            <input type="text" name="key" oninput="this.form.submit()"
-                                                   placeholder="search" value="<%=(key!=null)?key:""%>"
-                                                   class="w-100 text-comment">
-                                        </form>
+                                        <input type="text" name="key" id="search-question"
+                                               placeholder="search" value="<%=(key!=null)?key:""%>"
+                                               class="w-100 text-comment">
                                     </div>
 
                                     <div class="d-flex justify-content-between  align-items-center mt-4  ">
@@ -1545,26 +1532,26 @@
                                                     }
 
                                                 </style>
-                                                <span class="text-danger text-weight-500 "><%=FormatTime.format(r.getCreated_at(), false)%>
-                                                    <a val="<%=r.getId()%>" val2="1"
-                                                       class="like <%=(user!=null&&user.like(r))?"text-primary":""%> like5 pr-2 pl-2"
+                                                <span class="text-light text-weight-500 "><%=FormatTime.format(r.getCreated_at(), false)%>
+                                                      </span>
+                                                <a val="<%=r.getId()%>"
+                                                   class="like <%=(user!=null&&user.like(r))?"text-primary":""%> like5 pr-2 pl-2"
 
-                                                    >thích
+                                                >thích
                                                     <span>(<%=r._like().size()%>)</span>
-															</a>
-                                                     <a val="<%=r.getId()%>" val2="-1"
-                                                        class="like <%=(user!=null&&user.dislike(r))?"text-primary":""%> dislike5 pr-2 pl-2"
-                                                     >khong thich  <span>(<%=r._dislike().size()%>)</span>
-															</a> <button class="rep" href="">trả lời</button>
-                                                 <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
-                                                               <a class="rep pr-2 pl-2" href="">chinh sua
-                                                               </a>
-                                                              <a val="<%=r.getId()%>" class="rep delete5 pr-2 pl-2"
-                                                              >
-                                                                   xoa
-                        </a>
-                                                    <%}%>
-                                                </span>
+                                                </a>
+
+                                                </a>
+                                                <a class="rep" href="">trả lời</a>
+                                                <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
+                                                <a class="rep pr-2 pl-2" href="">chinh sua
+                                                </a>
+                                                <a val="<%=r.getId()%>" class="rep delete5 pr-2 pl-2"
+                                                >
+                                                    xoa
+                                                </a>
+                                                <%}%>
+
                                             </div>
                                         </div>
                                         <%
@@ -2444,6 +2431,26 @@
             $('.mdb-select').materialSelect();
 
 
+            $('#search-question').on('input', function (e) {
+                event.preventDefault();
+
+                // Lấy từ khóa tìm kiếm từ form
+                var query = $(this).val();
+
+                $.getJSON("search", {query: query}, function (data) {
+                    // Xử lý kết quả trả về
+                    var results = $("#searchResults");
+                    results.empty();
+                    if (data.length > 0) {
+                        $.each(data, function (index, item) {
+                            results.append("<div>" + item + "</div>");
+                        });
+                    } else {
+                        results.append("<div>No results found.</div>");
+                    }
+                });
+            })
+
             $('a.like5').click(function (e) {
                 e.preventDefault();
                 // Your code here
@@ -2455,9 +2462,25 @@
 
                     userId: <%= user.getId()%>,
                     commentId: $(this).attr('val'),
-                    like: $(this).attr('val2')
+
                 }
-                add(data, "/api/vote");
+
+                $.ajax({
+                    type: 'POST', url: "/api/vote",
+                    dataType: 'json',
+                    contentType: 'application/json',
+                    data: JSON.stringify(data)
+                }).done(function (responseText) {
+                    alert('thanh cong')
+                    console.log(responseText)
+                    $(this).textContent =responseText;
+
+                }).fail(function (jqXHR, status, error) {
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                })
+
                 <%}%>
             })
 
@@ -2499,21 +2522,7 @@
                 }
                 dele(data, "/api/review");
             })
-            $("a.dislike5").click(function (e) {
-                e.preventDefault();
-                <%if(user==null){%>
 
-                $('#modalLoginForm').modal();
-                <%}else{%>
-                data = {
-
-                    userId: <%= user.getId()%>,
-                    commentId: $(this).attr('val'),
-                    like: $(this).attr('val2')
-                }
-                add(data, "/api/vote");
-                <%}%>
-            })
         });
 
 

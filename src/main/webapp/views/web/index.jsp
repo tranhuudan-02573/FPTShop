@@ -273,8 +273,6 @@
                             <%
                                 List<Phone> phones = s._phones();
                                 for (Phone phone : phones) {
-
-
                             %>
                             <div class="item">
 

@@ -29,7 +29,5 @@ public class AdminFilter implements Filter {
             SessionUntil.set((HttpServletRequest) request, Variable.Global.MESSAGE.toString(), " ban ko co quyen");
             response1.sendRedirect("/home?page=1&different=moi");
         }
-
-
     }
 }

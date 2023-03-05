@@ -32,7 +32,7 @@ public class BrandDAO extends AbstractDAO<Brand> {
     public int insertBrand(Brand br) {
         br.setCreated_at(new Timestamp(System.currentTimeMillis()));
         br.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into brands (name,logo,created_at,updated_at, country)" +
+        return insertWithId("insert into brands (`name`,`logo`,created_at,updated_at, `country`)" +
                         " values(:t.name,:t.logo,:t.created_at,:t.updated_at, :t.country)",
                 br);
     }
@@ -44,7 +44,7 @@ public class BrandDAO extends AbstractDAO<Brand> {
 
     public void updateBrand(Brand b) {
         b.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        update("update brands set name = :t.name,logo = :t.logo,updated_at = :t.updated_at, country = :t.country  where id = :t.id", b);
+        update("update brands set `name` = :t.name,`logo` = :t.logo,updated_at = :t.updated_at, `country` = :t.country  where id = :t.id", b);
 
     }
 }

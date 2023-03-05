@@ -34,6 +34,7 @@ public class AbstractDAO<T> {
 
     //
 //
+    // trả ra danh sách select 1 field trong bảng là String value và sql là câu query
     public List<?> listValue(String value, String sql, Class<?> t) {
         return JDBiConnector.get().withHandle(handle -> {
             return handle.createQuery("select distinct " + value + " from " + this.table + " where 1=1 " + sql).define("TABLE", this.table).mapTo(t).list();
@@ -42,6 +43,7 @@ public class AbstractDAO<T> {
 
 
     public List<T> list(String sql, Class<T> t, T t2, Integer num, Map<String, List<Object>> map, Variable.Global gl) {
+
 
         String j = "";
         if (gl != null) {
@@ -154,6 +156,8 @@ public class AbstractDAO<T> {
         });
     }
 
+    // trả ra 1 giá trị duy nhất select 1 field trong bảng là String value và sql là câu query
+    // ví dụ phone của ng dùng email của ng dùng là duy nhất
     public String getCustom(String custom, String sql) {
         String q = "select " + custom + " from <TABLE> " + "where 0=0 " + sql;
         return JDBiConnector.get().withHandle(handle -> {
@@ -161,6 +165,7 @@ public class AbstractDAO<T> {
         });
     }
 
+    // đếm số dòng dữ liệu của 1 câu query trong bảng đó thay vì trả ra list và .size
     public int count(String count, String sql) {
         String q = "select count(" + count + ")" + " from <TABLE>" + " where 0=0 " + sql;
         return (int) JDBiConnector.get().withHandle(handle -> {
@@ -168,6 +173,7 @@ public class AbstractDAO<T> {
         });
     }
 
+    // trả ra giá trị lớn nhất của 1 field là String max theo câu query ví dụ mấy max ngày max tuổi
     public int max(String max, String sql) {
         String q = "select max(" + max + ")" + " from <TABLE>" + " where 0=0 " + sql;
         return (int) JDBiConnector.get().withHandle(handle -> {
@@ -175,6 +181,7 @@ public class AbstractDAO<T> {
         });
     }
 
+    // lấy hết các trường ko trùng lặp nhau của câu query trả ra 1 dòng ví dụ lấy theo id
     public Optional<T> get(String sql, Class<T> t, T t2) {
         String q = "select distinct " + this.table + ".* from <TABLE> where 0=0 " + sql;
         return JDBiConnector.get().withHandle(handle -> {
@@ -184,6 +191,9 @@ public class AbstractDAO<T> {
         });
     }
 
+    // join order
+    // get(where order.id=1 and user.id=1, join order on order.id= user.orderId, Class<T> t, T t2)
+    // y chang ở trên nhưng có thể lấy where theo join ví dụ join user vs order trả ra order vs order where order.id=1 and user.id=1 trả ra user
     public Optional<T> get(String sql, String join, Class<T> t, T t2) {
         String q = "select distinct " + this.table + ".* from <TABLE> " + join + " where 0=0 " + sql;
         return JDBiConnector.get().withHandle(handle -> {
@@ -193,6 +203,7 @@ public class AbstractDAO<T> {
         });
     }
 
+    // join nhiều bảng theo biến
     public Optional<T> get(String sql, Class<T> t, T t2, Variable.Global gl) {
         String j = "";
         if (gl != null) {
@@ -203,6 +214,7 @@ public class AbstractDAO<T> {
                 j = " LEFT JOIN phone_cap  on phones.id = phone_cap.phoneId ";
             }
             if (gl.equals(Variable.Global.JOIN_USER)) {
+
             }
         }
         String q = "select distinct " + this.table + ".* from <TABLE>" + j + " where true " + sql;
@@ -213,6 +225,7 @@ public class AbstractDAO<T> {
         });
     }
 
+    // insert 1 dòng dữ liệu trong bảng và trả ra id của  ảng nếu có
     public int insertWithId(String sql, T t) {
         return JDBiConnector.get().withHandle(handle -> {
             Update rb = handle.createUpdate(sql);
@@ -222,12 +235,13 @@ public class AbstractDAO<T> {
         });
     }
 
-
+    // insert dùng cho bảng ko có id chỉ trả ra có insert thành công hay thât bại
     public boolean insert(String sql, T t) {
         return update(sql, t);
     }
 
 
+    //
     public boolean update(String sql, T t) {
         int i = JDBiConnector.get().withHandle(handle -> {
             Update u = handle.createUpdate(sql);
@@ -244,10 +258,13 @@ public class AbstractDAO<T> {
 
     }
 
+    // trả ra list giá trị trong câu query ví dụ list String name của phone có cap =56
+    // máp dùng trong này giống in trong sql ví dụ phone.cap in (56,512,1000) sẽ trả ra 1 là list mình tự định nghĩa 2 là trả ra list object
     public List<?> listCustom(String sql, Class<T> t, Integer num, Map<String, List<Object>> map, Class<?> v) {
         String s = SELECT_ALL_PHONE + sql;
         if (num != null) s += " limit " + num;
         String finalS = s;
+
         return JDBiConnector.get().withHandle(handle -> {
             Query query = handle.createQuery(finalS);
 
