@@ -21,7 +21,6 @@
 <%
     Phone phone = (Phone) request.getAttribute("phone");
     User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
-    List<Type> types = (List<Type>) request.getAttribute("types");
     List<Brand> brands = (List<Brand>) request.getAttribute("brands");
     List<Sale> sales = (List<Sale>) request.getAttribute("sales");
     List<Cap> caps = (List<Cap>) request.getAttribute("caps");
@@ -91,7 +90,7 @@
                                 </tr>
                                 <tr>
                                     <th>price</th>
-                                    <td><input id="price" type="text" value="<%=phone.getPrice()%>" name="price"
+                                    <td><input id="price" type="text" value="" name="price"
                                                class="form-control"/>
                                         <label for="price"></label></td>
                                 </tr>
@@ -118,31 +117,13 @@
                                 </tr>
                                 <tr>
                                     <th>total</th>
-                                    <td><input id="total" value="<%=phone.getTotal()%>" data-value-type="number"
+                                    <td><input id="total" value="" data-value-type="number"
                                                type="number" name="total"
                                                class="form-control"/>
                                         <label for="total"></label></td>
                                 </tr>
 
 
-                                <tr>
-                                    <th>typeId</th>
-                                    <td>
-                                        <select data-value-type="number" class="mdb-select md-form" name="typeId">
-                                            <%
-
-                                                for (Type pc : types
-                                                ) {
-                                            %>
-                                            <option <%=pc.getId() == phone.getTypeId() ? "selected" : ""%>
-                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
-                                            </option>
-                                            <%
-                                                }
-                                            %>
-                                        </select>
-                                    </td>
-                                </tr>
                                 <tr>
                                     <th>is new</th>
                                     <td>

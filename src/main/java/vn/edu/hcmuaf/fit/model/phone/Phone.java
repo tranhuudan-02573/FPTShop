@@ -70,15 +70,16 @@ public class Phone extends Base<Phone> implements Serializable {
 
 
     public List<Review> question() {
-        return new AbstractDAO<Review>("reviews").list1(" count(id) as sl, ", "and isReply =false and star is null and typeId is not null  and isQuestion=true and phoneId =" + this.id + " group by typeId\n", Review.class, null, null, Variable.Global.JOIN_PHONE_REVIEW, "sl desc", 3, 0);
+//        return new AbstractDAO<Review>("reviews").list1(" count(id) as sl, ", " and star is null and typeId is not null and phoneId =" + this.id + " group by typeId\n", Review.class, null, null, Variable.Global.JOIN_PHONE_REVIEW, "sl desc", 3, 0);
+        return null;
     }
 
     public List<Review> _reviews() {
-        return new AbstractDAO<Review>("reviews").list(" and isReply =false and star is not null and isQuestion=false and phoneId =" + this.id, Review.class, null, null, null, null);
+        return new AbstractDAO<Review>("reviews").list(" and star is not null and phoneId =" + this.id, Review.class, null, null, null, null);
     }
 
     public List<Review> _question() {
-        return new AbstractDAO<Review>("reviews").list(" and isReply =false and star is null  and isQuestion=true and phoneId =" + this.id, Review.class, null, null, null, null);
+        return new AbstractDAO<Review>("reviews").list(" and star is null and phoneId =" + this.id, Review.class, null, null, null, null);
     }
 
     public int questionHasReply() {
@@ -94,11 +95,11 @@ public class Phone extends Base<Phone> implements Serializable {
 
     public int count(int i) {
 
-        return Integer.parseInt(new AbstractDAO<Review>("reviews").getCustom("count(id)", " and isReply =false and isQuestion=false and star=" + i + " and phoneId=" + this.id));
+        return Integer.parseInt(new AbstractDAO<Review>("reviews").getCustom("count(id)", " and star=" + i + " and phoneId=" + this.id));
     }
 
     public int count() {
-        return Integer.parseInt(new AbstractDAO<Review>("reviews").getCustom(" count(id) ", " and isReply =false and isQuestion=false and phoneId=" + this.id));
+        return Integer.parseInt(new AbstractDAO<Review>("reviews").getCustom(" count(id) ", "    and phoneId=" + this.id));
     }
 
     public double avg(int i) {

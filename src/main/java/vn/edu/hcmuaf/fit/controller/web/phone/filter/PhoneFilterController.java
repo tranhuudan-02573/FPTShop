@@ -35,7 +35,6 @@ public class PhoneFilterController extends HttpServlet {
         String sql = " and phones.isDelete =false and isDelete is not null ";
         Map<String, List<Object>> map = new HashMap<>();
         List<Cap> capList = new AbstractDAO<Cap>("caps").list("", Cap.class, null, null, null, null);
-        List<Type> typeList = new AbstractDAO<Type>("types").list("", Type.class, null, null, null, null);
         List<Promot> promotList = new AbstractDAO<Promot>("promots").list("", Promot.class, null, null, null, null);
         List<Brand> brandList = new AbstractDAO<Brand>("brands").list("", Brand.class, null, null, null, null);
         Map<String, String> priceList = new HashMap<>();
@@ -69,7 +68,6 @@ public class PhoneFilterController extends HttpServlet {
         boolean[] priceCheck2 = new boolean[keys.size()];
         boolean[] differentCheck2 = new boolean[keys3.size()];
         boolean[] capCheck2 = new boolean[capList.size()];
-        boolean[] typeCheck2 = new boolean[typeList.size()];
         boolean[] promotCheck2 = new boolean[promotList.size()];
 
         if (promotCheck != null) {
@@ -81,15 +79,7 @@ public class PhoneFilterController extends HttpServlet {
             request.setAttribute("promotCheckList", promotCheckList);
         }
 
-        if (typeCheck != null) {
-            int[] typeId = convert(typeCheck);
-            List<Type> typeCheckList = new TypeDAO().list(typeId);
 
-            typeCheck2 = checkType(typeList, typeCheckList);
-            sql += " and phones.typeId in (<typeCheck>)";
-            map.put("typeCheck", Arrays.asList(typeCheck));
-            request.setAttribute("typeCheckList", typeCheckList);
-        }
         if (capCheck != null) {
             int[] capId = convert(capCheck);
             List<Cap> capCheckList = new CapDAO().list(capId);
@@ -197,8 +187,6 @@ public class PhoneFilterController extends HttpServlet {
         request.setAttribute("differentList", differentList);
         request.setAttribute("differentCheck", differentCheck2);
         request.setAttribute("capCheck", capCheck2);
-        request.setAttribute("typeList", typeList);
-        request.setAttribute("typeCheck", typeCheck2);
         request.setAttribute("search", search);
         request.setAttribute("brandList", brandList);
         request.setAttribute("priceList", priceList);
@@ -232,16 +220,7 @@ public class PhoneFilterController extends HttpServlet {
         return rs;
     }
 
-    private boolean[] checkType(List<Type> s, List<Type> ss) {
-        boolean[] rs = new boolean[s.size()];
-        for (int i = 0; i < rs.length; i++) {
-            for (Type b : ss
-            ) {
-                if (s.get(i).getId() == b.getId()) rs[i] = true;
-            }
-        }
-        return rs;
-    }
+
 
     private boolean[] checkCap(List<Cap> s, List<Cap> ss) {
         boolean[] rs = new boolean[s.size()];

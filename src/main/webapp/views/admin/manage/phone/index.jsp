@@ -24,7 +24,6 @@
 <%
     List<Phone> phones = (List<Phone>) request.getAttribute("phones");
     User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
-    List<Type> types = (List<Type>) request.getAttribute("types");
     List<Brand> brands = (List<Brand>) request.getAttribute("brands");
     List<Sale> sales = (List<Sale>) request.getAttribute("sales");
     List<Cap> caps = (List<Cap>) request.getAttribute("caps");
@@ -104,23 +103,6 @@
                         </tr>
 
 
-                        <tr>
-                            <th>typeId</th>
-                            <td>
-                                <select data-value-type="number" class="mdb-select md-form" name="typeId">
-                                    <%
-
-                                        for (Type pc : types
-                                        ) {
-                                    %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
-                                    </option>
-                                    <%
-                                        }
-                                    %>
-                                </select>
-                            </td>
-                        </tr>
                         <tr>
                             <th>is new</th>
                             <td>

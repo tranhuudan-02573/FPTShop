@@ -24,13 +24,11 @@ public class EditHandle extends HttpServlet {
             if (ids != 0) {
                 Phone u = new PhoneDAO().get(" and id = " + ids, Phone.class, null).get();
                 request.setAttribute("phone", u);
-                List<Type> types = new TypeDAO().list("", Type.class, null, null, null, null);
                 List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
                 List<Model> models = new ModelDAO().list("", Model.class, null, null, null, null);
                 List<State> phoneStates = new StateDAO().list(" and table = 'phones'", State.class, null, null, null, null);
 
                 List<Cap> caps = new CapDAO().list("", Cap.class, null, null, null, null);
-                request.setAttribute("types", types);
                 List<Sale> sales = new SaleDAO().list("", Sale.class, null, null, null, null);
                 request.setAttribute("sales", sales);
                 request.setAttribute("brands", brands);

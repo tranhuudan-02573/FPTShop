@@ -22,7 +22,8 @@ public class Model extends Base<Model> implements Serializable {
     }
 
     public String _minPrice() {
-        return new AbstractDAO<Phone>("phones").getCustom(" min(price)", " and modelId =" + this.id);
+//        return new AbstractDAO<Phone>("phones").getCustom(" min(price)", " and modelId =" + this.id);
+        return "";
     }
 
     public List<Phone> _phones() {

@@ -410,8 +410,8 @@
                                     }
                                 %>
                                 <div class="d-flex align-items-center mb-2">
-                                    <strong val="<%=p.getPrice()%>" id="price"
-                                            class="prices text-danger"><%=p.getPrice()%> <sup>đ</sup></strong>
+                                    <strong val="213213" id="price"
+                                            class="prices text-danger">34324324 <sup>đ</sup></strong>
                                     <strong class="pl-2" style="text-decoration: line-through;">34.500.000đ</strong>
                                 </div>
 
@@ -441,7 +441,7 @@
                                                             </strong>
                                                         </div>
                                                         <span class="font-weight-light"
-                                                              style="font-size: 12px;"><%=pcs.get(i)._phoneCap().getPrice()%>đ</span>
+                                                              style="font-size: 12px;">432432đ</span>
                                                     </div>
                                                 </label>
                                             </div>
@@ -473,7 +473,7 @@
                                                             </strong>
                                                         </div>
                                                         <span class="font-weight-light"
-                                                              style="font-size: 12px;"><%=p.getPrice()%>đ</span>
+                                                              style="font-size: 12px;">43324đ</span>
                                                     </div>
                                                 </div>
 
@@ -1269,13 +1269,13 @@
 															<span
                                                                     style="font-weight: 500; font-size: 20px; line-height: 47px; margin: 0 auto;">
 
-                                                                <%=((r.getUserId() != null) ? r._user().avatar() : r._customer().avatar())%>
+                                                                <%=((r.getUserId() != null) ? r._user().avatar() : r.getUserId())%>
 
 
                                                             </span>
                                                 </div>
                                                 <div>
-                                                    <h6 class="font-weight-bold"><%=((r.getUserId() != null) ? ((user != null) ? (r.getUserId() == user.getId()) ? "ban" : r._user().getName() : r._user().getName()) : r._customer().getName())%>
+                                                    <h6 class="font-weight-bold"><%=((r.getUserId() != null) ? ((user != null) ? (r.getUserId() == user.getId()) ? "ban" : r._user().getName() : r._user().getName()) : r.getReviewerId())%>
                                                     </h6>
                                                     <p class=" text-warning " style="font-size: 12px;">
                                                         <%
@@ -1513,10 +1513,10 @@
                                             <div class=" d-flex justify-content-center align-items-center  rounded-circle mr-3"
                                                  style="background-color: #cbd1d6; color: #fff; width: 48px; height: 48px; align-items: center; justify-content: center; display: inline-block;">
 														<span
-                                                                style="font-weight: 500; font-size: 20px; line-height: 47px;"><%=(r.getUserId() != null) ? r._user().avatar() : r._customer().avatar()%></span>
+                                                                style="font-weight: 500; font-size: 20px; line-height: 47px;"><%=(r.getUserId() != null) ? r._user().avatar() : r.getReviewerId()%></span>
                                             </div>
                                             <div>
-                                                <h6 class="font-weight-bold"><%=(r.getUserId() != null) ? r._user().getName() : r._customer().getName()%>
+                                                <h6 class="font-weight-bold"><%=(r.getUserId() != null) ? r._user().getName() : r.getReviewerId()%>
                                                 </h6>
                                                 <p><%=r.getContent() %>
                                                 </p>
@@ -1835,9 +1835,9 @@
                                                         <h3 class="nameApple"><%=ps.getName()%>
                                                         </h3>
                                                         <b class="size text-dark"
-                                                           style="text-decoration: line-through;"><%=ps.getPrice()%>
+                                                           style="text-decoration: line-through;">
                                                             ₫</b>
-                                                        <b class="text-danger size"><%=ps.getPrice()%> ₫</b>
+                                                        <b class="text-danger size">232132 ₫</b>
                                                     </a>
                                                 </div>
                                             </li>
@@ -2208,7 +2208,7 @@
                                                                         <b class="d-inline-block price-new "></b>
                                                                     </div>
                                                                     <strong
-                                                                            class="fw-bold d-block mb-1 text-danger"><%=phone.getPrice()%>
+                                                                            class="fw-bold d-block mb-1 text-danger">123213
                                                                         đ</strong>
 
                                                                     <div class=" mb-1 d-flex flex-end">
@@ -2347,7 +2347,7 @@
                                                                         %>
                                                                     </div>
                                                                     <strong
-                                                                            class="fw-bold d-block mb-1 text-danger"><%=phone.getPrice()%>
+                                                                            class="fw-bold d-block mb-1 text-danger">344324
                                                                         đ</strong>
 
                                                                     <div class=" mb-1 d-flex flex-end">

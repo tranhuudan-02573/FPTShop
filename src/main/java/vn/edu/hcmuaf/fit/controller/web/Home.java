@@ -52,13 +52,12 @@ public class Home extends HttpServlet {
         }
 
 
-        List<Sale> saleList = new AbstractDAO<Sale>("sales").list(" and now() between start_at and end_at and unit ='%' and value >40 ", Sale.class, null, null, null, null);
+        List<Sale> saleList = new AbstractDAO<Sale>("sales").list(" and now() between start_at and end_at and value >40 ", Sale.class, null, null, null, null);
         List<Sale> saleListCarousel = new AbstractDAO<Sale>("sales").list(" and now() between start_at and end_at ", Sale.class, null, 6, null, null);
         List<Brand> brandList = new AbstractDAO<Brand>("brands").list("", Brand.class, null, 14, null, null);
         List<Phone> phones = new AbstractDAO<Phone>("phones").list0(sql, Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5 * pagen, 0);
 
 
-        new LogDAO().saveLogInfo((User) SessionUntil.get(request, "USER"), Home.class, request);
         request.setAttribute("differentList", differentList);
         request.setAttribute("different", different);
         request.setAttribute("phones", phones);
@@ -66,6 +65,7 @@ public class Home extends HttpServlet {
         request.setAttribute("saleList", saleList);
         request.setAttribute("saleListCarousel", saleListCarousel);
         request.getRequestDispatcher("/views/web/index.jsp").forward(request, response);
+
     }
 
     @Override
