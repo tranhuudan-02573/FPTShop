@@ -28,6 +28,7 @@ public class PhoneAPI extends HttpServlet {
 
         if (id != null) {
             Phone users = new PhoneDAO().get(" and id= " + id, Phone.class, null).get();
+           users.setBrand(users._brand());
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");

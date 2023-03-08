@@ -18,7 +18,7 @@ public class Model extends Base<Model> implements Serializable {
     private int brandId;
 
     public Brand _brand() {
-        return new AbstractDAO<Brand>("brands").get(" and id = " + this.brandId, Brand.class, null).get();
+        return new AbstractDAO<Brand>("brands").get(" and id = " + this.brandId, Brand.class, null).orElse(null);
     }
 
     public String _minPrice() {
@@ -28,10 +28,6 @@ public class Model extends Base<Model> implements Serializable {
 
     public List<Phone> _phones() {
         return new AbstractDAO<Phone>("phones").list(" and modelId = " + this.id, Phone.class, null, null, null, null);
-    }
-
-    public static void main(String[] args) {
-        System.out.println(new AbstractDAO<Phone>("phones").getCustom(" min(price)", " and modelId =1" ));
     }
 
 }
