@@ -1,13 +1,13 @@
 package vn.edu.hcmuaf.fit.model.phone;
 
-import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
+import vn.edu.hcmuaf.fit.dao.impl.QuestionDAO;
 import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
+import vn.edu.hcmuaf.fit.model.Question;
 import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.model.order.OrderDetail;
@@ -24,9 +24,7 @@ import java.util.List;
 import java.util.Set;
 
 @Data
-@AllArgsConstructor
 @NoArgsConstructor
-
 public class Phone extends Base<Phone> implements Serializable {
     private String name;
     private Integer updated_by;
@@ -47,6 +45,17 @@ public class Phone extends Base<Phone> implements Serializable {
     private Integer deleted_by;
     private Timestamp deleted_at;
     private boolean isNew;
+    private Boolean installment;
+
+    private Brand brand;
+    private Model model;
+    private List<PhoneColor> colors;
+    private Cap cap;
+    private Sale sale;
+    private List<Image> images;
+    private List<Review> reviews;
+    private List<Question> questions;
+
 
     public boolean getNew() {
         return this.isNew;
@@ -55,6 +64,17 @@ public class Phone extends Base<Phone> implements Serializable {
 //    public void setIsNew(boolean i) {
 //        this.isNew = i;
 //    }
+
+    public void api() {
+        this.brand = _brand();
+        this.model = _model();
+        this.colors = _colors();
+        this.cap = _cap();
+        this.sale = _sale();
+        this.images = _images();
+        this.reviews = _reviews();
+        this.questions = _question();
+    }
 
     public Phone _deleteBy() {
         return new PhoneDAO().get(" and id=" + this.deleted_by, Phone.class, null).orElse(null);
@@ -78,18 +98,12 @@ public class Phone extends Base<Phone> implements Serializable {
         return new AbstractDAO<Review>("reviews").list(" and star is not null and phoneId =" + this.id, Review.class, null, null, null, null);
     }
 
-    public List<Review> _question() {
-        return new AbstractDAO<Review>("reviews").list(" and star is null and phoneId =" + this.id, Review.class, null, null, null, null);
+    public List<Question> _question() {
+        return new QuestionDAO().list(" and star is null and phoneId =" + this.id, Question.class, null, null, null, null);
     }
 
     public int questionHasReply() {
-        List<Review> reviews = _question();
-        int rs = 0;
-        for (Review r : reviews
-        ) {
-            if (!r._reply().isEmpty()) rs++;
-        }
-        return rs;
+        return new QuestionDAO().count("id", " and isReply is false");
     }
 
 
