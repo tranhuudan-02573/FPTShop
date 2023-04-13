@@ -3,54 +3,78 @@ package vn.edu.hcmuaf.fit.model.cart;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.dao.impl.CapDAO;
+import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
+import vn.edu.hcmuaf.fit.model.phone.Cap;
 import vn.edu.hcmuaf.fit.model.phone.Color;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
-
-import java.util.Objects;
 
 @Data
 @NoArgsConstructor
 public class CartItem extends Base<CartItem> {
-    private int phoneId;
-    private int colorId;
-    private int quantity;
-    private int price;
+    private Integer phoneId;
+    private Integer colorId;
+    private Integer quantity;
     private Boolean isSave;
     private Integer userId;
+    private Integer capId;
 
 
-    public CartItem(int phoneId, int colorId, int price, boolean isSave) {
+    public Cap getCap() {
+        return _cap();
+    }
+
+    public CartItem(int phoneId, int colorId, boolean isSave, int capId) {
         this.phoneId = phoneId;
         this.colorId = colorId;
-        this.price = price;
         this.isSave = isSave;
+        this.capId = capId;
+    }
+
+
+    public int price() {
+        return new PhoneDAO().get(" and id=" + this.phoneId, Phone.class, null).get().getPriceSale();
+    }
+
+    public String buidName() {
+
+        StringBuilder sb = new StringBuilder();
+
+        sb.append(this.phoneId);
+        sb.append("-");
+        sb.append(this.colorId);
+        sb.append("-");
+        sb.append(this.capId);
+        sb.append("-");
+        sb.append(this.isSave);
+        sb.append("-");
+
+
+        return sb.toString();
+
+
     }
 
     public boolean getSave() {
         return isSave;
     }
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        if (!super.equals(o)) return false;
-        CartItem cartItem = (CartItem) o;
-        return phoneId == cartItem.phoneId && colorId == cartItem.colorId && quantity == cartItem.quantity && price == cartItem.price && isSave == cartItem.isSave;
+    public String getName() {
+        return this._phone().getName().trim() + "-" + this._cap().getName().trim() + "-" + this.colorId;
     }
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(super.hashCode(), phoneId, colorId, quantity, price, isSave);
+    public Cap _cap() {
+        return new CapDAO().get(" and id=" + this.capId, Cap.class, null).get();
     }
 
-    public CartItem(int phoneId, int colorId, int num, Integer price, boolean isSave) {
+
+    public CartItem(int phoneId, int colorId, int num, Integer price, boolean isSave, int capId) {
         this.phoneId = phoneId;
         this.colorId = colorId;
-        this.price = price;
         this.quantity = num;
         this.isSave = isSave;
+        this.capId = capId;
     }
 
 

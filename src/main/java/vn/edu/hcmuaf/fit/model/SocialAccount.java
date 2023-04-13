@@ -8,15 +8,18 @@ import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.model.user.User;
 
 import java.io.Serializable;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class SocialAcount extends Base<SocialAcount> implements Serializable {
+public class SocialAccount extends Base<SocialAccount> implements Serializable {
     private Integer userId;
     private String provider;
     private String providerId;
+    private Boolean active;
     private String access_token;
-    public User _user(){
-        return new UserDAO().get("and id= "+this.userId, User.class,null).get();
+
+    public User _user() {
+        return new UserDAO().get("and id= " + this.userId, User.class, null).get();
     }
 }

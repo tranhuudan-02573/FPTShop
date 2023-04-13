@@ -2,13 +2,10 @@ package vn.edu.hcmuaf.fit.db;
 
 import org.apache.commons.dbcp.BasicDataSource;
 import org.jdbi.v3.core.Jdbi;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
+import org.jdbi.v3.sqlobject.SqlObjectPlugin;
 
-import javax.inject.Inject;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.List;
-import java.util.stream.Collectors;
 
 public class JDBiConnector {
     private static Jdbi jdbi;
@@ -19,6 +16,7 @@ public class JDBiConnector {
 
     public static Jdbi get() {
         if (jdbi == null) create();
+        jdbi.installPlugin(new SqlObjectPlugin());
         return jdbi;
     }
 
@@ -40,9 +38,31 @@ public class JDBiConnector {
     }
 
     public static void main(String[] args) {
-        List<Phone> list = new JDBiConnector().get().withHandle(handle -> {
-            return handle.createQuery("select * from phones where id = :id").bind("id", 2).mapToBean(Phone.class).stream().collect(Collectors.toList());
-        });
-        System.out.println(list);
+//        List<String> COLORS_VIETNAM = Arrays.asList(
+//                "Đỏ",
+//                "Xanh lá cây",
+//                "Xanh dương",
+//                "Vàng",
+//                "Cam",
+//                "Tím",
+//                "Hồng",
+//                "Trắng",
+//                "Đen",
+//                "Nâu"
+//        );
+//
+
+
+//        System.out.println(faker.name().nameWithMiddle());
+
+////        Locale.setDefault(new Locale("vi_VN"));
+//        Jdbi jdbi = JDBiConnector.get();
+////        ColorDAO colorDAO = jdbi.onDemand(ColorDAO.class);
+//
+//        for (int i = 0; i < COLORS_VIETNAM.size(); i++) {
+//            Color c = new Color();
+//            c.setName(COLORS_VIETNAM.get(i));
+//            new ColorDAO().insertColor(c);
+//        }
     }
 }

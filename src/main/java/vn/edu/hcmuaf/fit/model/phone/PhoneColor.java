@@ -17,11 +17,21 @@ public class PhoneColor extends Base<PhoneColor> implements Serializable {
 
     private Integer colorId;
     private String img;
-    private Integer total;
+//    private Phone phone;
+    private Color color;
 
-//    public List<Phone> _phones() {
+//    public Phone getPhone() {
+//        return _phone();
+//    }
+
+    public Color getColor() {
+        return _color();
+    }
+
+    //    public List<Phone> _phones() {
 //        return new AbstractDAO<Phone>("phone_color").list(" and colorId =" + this.id, Phone.class, null, null);
 //    }
+
 
     public Color _color() {
         return new AbstractDAO<Color>("colors").get(" and id = " + this.getColorId(), Color.class, null).get();

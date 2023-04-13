@@ -15,6 +15,8 @@ public class Log extends Base<Log> implements Serializable {
     private String level;
     private String url;
     private String content;
+    private String table;
+    private String method;
     private String src;
     private String ip;
     private Integer userId;

@@ -698,14 +698,7 @@
                                     <div class="card border rounded-0" style="box-shadow: unset;">
                                         <div class="card-body " style="padding: 0.75rem;">
 
-                                            <%--
-                                              Created by IntelliJ IDEA.
-                                              User: dell
-                                              Date: 12/10/2022
-                                              Time: 6:26 PM
-                                              To change this template use File | Settings | File Templates.
-                                            --%>
-
+                                      
                                             <div class=" d-block  overflow-hidden ">
                                                 <style>
                                                     p {
@@ -748,7 +741,7 @@
                                                                                                             (
                                                                                                             )
                                                                                                             .
-                                                                                                    getKey
+                                                                                                    getName
                                                                                                             (
                                                                                                             )
                                                                                     )
@@ -816,7 +809,7 @@
                                                                                                                         (
                                                                                                                         )
                                                                                                                         .
-                                                                                                                getKey
+                                                                                                                getName
                                                                                                                         (
                                                                                                                         )
                                                                                                 )
@@ -831,7 +824,7 @@
                                                                                                                                 (
                                                                                                                                 )
                                                                                                                                 .
-                                                                                                                        getKey
+                                                                                                                        getName
                                                                                                                                 (
                                                                                                                                 )
                                                                                                         )
@@ -1777,7 +1770,7 @@
                                                                                                 (
                                                                                                 )
                                                                                                 .
-                                                                                        getKey
+                                                                                        getName
                                                                                                 (
                                                                                                 )
                                                                         )
@@ -1837,7 +1830,7 @@
                                                                                                             (
                                                                                                             )
                                                                                                             .
-                                                                                                    getKey
+                                                                                                    getName
                                                                                                             (
                                                                                                             )
 
@@ -1864,7 +1857,7 @@
                                                         }
                                                     %>
 
-                                                    <span class="mr-2 badge badge-light"><%=pp._cap().getCap() + " " + pp._cap().getUnit()%></span>
+                                                    <span class="mr-2 badge badge-light"><%=pp._caps().get(0)._cap().getName() + " " + pp._caps().get(0)._cap().getUnit()%></span>
 
                                                 </div>
 

@@ -28,7 +28,7 @@ public class PhoneAPI extends HttpServlet {
 
         if (id != null) {
             Phone users = new PhoneDAO().get(" and id= " + id, Phone.class, null).get();
-           users.setBrand(users._brand());
+//           users.api();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -46,14 +46,14 @@ public class PhoneAPI extends HttpServlet {
         phone.setContent(request.getParameter("content"));
 //        phone.setTotal(Integer.parseInt(request.getParameter("total")));
 //        phone.setTypeId(Integer.parseInt(request.getParameter("typeId")));
-        phone.setNew(Integer.parseInt(request.getParameter("isNew")) == 1);
+//        phone.setNew(Integer.parseInt(request.getParameter("isNew")) == 1);
         phone.setBrandId(Integer.parseInt(request.getParameter("brandId")));
         phone.setModelId(Integer.parseInt(request.getParameter("modelId")));
-        phone.setCapId(Integer.parseInt(request.getParameter("capId")));
+//        phone.setCapId(Integer.parseInt(request.getParameter("capId")));
         phone.setSaleId(Integer.parseInt(request.getParameter("saleId")));
         phone.setCreated_by(Integer.parseInt(request.getParameter("created_by")));
         phone.setUpdated_by(Integer.parseInt(request.getParameter("created_by")));
-        phone.setPhone_stateId(Integer.parseInt(request.getParameter("phone_stateId")));
+//        phone.setPhone_stateId(Integer.parseInt(request.getParameter("phone_stateId")));
         Part part = request.getPart("thumbnail");
         String folder = request.getServletContext().getRealPath("/assets/images/phone");
         FileManage fileManage = new FileManage();
@@ -76,13 +76,13 @@ public class PhoneAPI extends HttpServlet {
         phone.setContent(request.getParameter("content"));
 //        phone.setTotal(Integer.parseInt(request.getParameter("total")));
 //        phone.setTypeId(Integer.parseInt(request.getParameter("typeId")));
-        phone.setNew(request.getParameter("isNew") != null && Integer.parseInt(request.getParameter("isNew")) == 1);
+//        phone.setNew(request.getParameter("isNew") != null && Integer.parseInt(request.getParameter("isNew")) == 1);
         phone.setBrandId(Integer.parseInt(request.getParameter("brandId")));
         phone.setModelId(Integer.parseInt(request.getParameter("modelId")));
-        phone.setCapId(Integer.parseInt(request.getParameter("capId")));
+//        phone.setCapId(Integer.parseInt(request.getParameter("capId")));
         phone.setSaleId(Integer.parseInt(request.getParameter("saleId")));
         phone.setUpdated_by(Integer.parseInt(request.getParameter("updated_by")));
-        phone.setPhone_stateId(Integer.parseInt(request.getParameter("phone_stateId")));
+//        phone.setPhone_stateId(Integer.parseInt(request.getParameter("phone_stateId")));
         Part part = request.getPart("thumbnail");
         FileManage fileManage = new FileManage();
         String folder = request.getServletContext().getRealPath("/assets/images/phone");

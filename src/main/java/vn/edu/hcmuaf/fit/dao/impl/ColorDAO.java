@@ -14,8 +14,8 @@ public class ColorDAO extends AbstractDAO<Color> {
     public int insertColor(Color pp) {
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pp.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into colors (`name`,`key`,created_at,updated_at)" +
-                        " values(:t.name,:t.key,:t.created_at,:t.updated_at)",
+        return insertWithId("insert into colors (`name`,created_at,updated_at)" +
+                        " values(:t.name,:t.created_at,:t.updated_at)",
                 pp);
     }
 

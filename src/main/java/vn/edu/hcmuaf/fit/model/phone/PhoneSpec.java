@@ -18,6 +18,12 @@ public class PhoneSpec extends Base<PhoneSpec> implements Serializable {
     private Integer specId;
     private String value;
 
+    private Spec spec;
+
+    public Spec getSpec() {
+        return _spec();
+    }
+
     public Spec _spec() {
         return new AbstractDAO<Spec>("specs").get(" and id = " + this.getSpecId(), Spec.class, null).get();
     }

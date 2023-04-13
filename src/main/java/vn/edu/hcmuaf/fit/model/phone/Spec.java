@@ -15,7 +15,6 @@ import java.util.List;
 public class Spec extends Base<Spec> implements Serializable {
     private String name;
     private Integer spec_typeId;
-    private String key;
 
     public SpecType _specType() {
         return new AbstractDAO<SpecType>("spec_types").get(" and id=" + this.spec_typeId, SpecType.class, null).get();

@@ -2,8 +2,6 @@ package vn.edu.hcmuaf.fit.controller.web;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
-import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.model.phone.Brand;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.phone.Sale;
@@ -27,14 +25,14 @@ public class Home extends HttpServlet {
         List<Sale> saleListCarousel = new AbstractDAO<Sale>("sales").list(" and now() between start_at and end_at ", Sale.class, null, 6, null, null);
         List<Brand> brandList = new AbstractDAO<Brand>("brands").list("", Brand.class, null, 14, null, null);
 
-        List<Phone> phones = new AbstractDAO<Phone>("phones").list0(" and phones.saleId is not null and phone_stateId <>" + new StateDAO().get(" and name='DA XOA'", State.class, null).get().getId(), Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5, 0);
+        List<Phone> phones = new AbstractDAO<Phone>("phones").list0(" ", Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5, 0);
 
         List<Phone> phones2 = new AbstractDAO<Phone>("phones").list0(
-                " and phones.installment is true and phone_stateId <>" + new StateDAO().get(" and name='DA XOA'", State.class, null).get().getId()
+                ""
                 , Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5, 0);
 
         List<Phone> phones3 = new AbstractDAO<Phone>("phones").list0(
-                "and phones.isNew is true and phone_stateId <>" + new StateDAO().get(" and name='DA XOA'", State.class, null).get().getId()
+                ""
                 , Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5, 0);
 
         request.setAttribute("phones", phones);
@@ -52,9 +50,5 @@ public class Home extends HttpServlet {
 
     }
 
-    public static void main(String[] args) {
-        System.out.println(new AbstractDAO<Phone>("phones").list0(" " , Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5, 0)
-);
-    }
 
 }

@@ -15,8 +15,14 @@ public class Cap extends Base<Cap> {
     private String unit;
     private Integer cap;
 
+
+    public String getName() {
+        return this.cap + this.unit;
+    }
+
     public List<PhoneCap> _phones() {
         return new AbstractDAO<PhoneCap>("phone_cap").list(" and capId=" + this.id, PhoneCap.class, null, null, null, null);
     }
+
 
 }

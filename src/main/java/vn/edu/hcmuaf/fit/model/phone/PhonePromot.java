@@ -7,20 +7,21 @@ import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
-import java.sql.Timestamp;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
 public class PhonePromot extends Base<PhonePromot> implements Serializable {
 
-    private Timestamp end_at;
-    private Timestamp start_at;
 
     private Integer phoneId;
 
     private Integer promotId;
+    private Promot promot;
 
+    public Promot getPromot() {
+        return _promot();
+    }
 
     public Promot _promot() {
         return new AbstractDAO<Promot>("promots").get(" and id = " + this.getPromotId(), Promot.class, null).get();

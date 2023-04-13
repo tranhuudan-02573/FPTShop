@@ -6,6 +6,7 @@ import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor

@@ -23,7 +23,7 @@ public class ActivePass extends HttpServlet {
         String key = request.getParameter("key");
         String pass = request.getParameter("pass");
         String userName = request.getParameter("name");
-        MailVerify.send(email, userName, email, key, pass);
+        MailVerify.send(email, userName, email, key);
         new ConfirmationTokenDAO().save(key);
         SessionUntil.set(request, "type", "success");
         SessionUntil.set(request, "message", "kiem tra mail cua ban");

@@ -9,6 +9,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.dao.impl.UserDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -266,11 +267,11 @@
 
                                         </div>
                                     </td>
-                                    <td class="text-danger"><%=od._phone().getPrice()%>₫</td>
+                                    <td class="text-danger"><%=od.getPrice()%>₫</td>
                                     <td><%=FormatTime.format(od.getCreated_at(), false)%>
                                     </td>
                                     <td class="text-danger">
-                                        <%=o._orderState().getName()%>
+                                        <%=o.getStatus()%>
                                     </td>
                                 </tr>
                                 <%
@@ -304,7 +305,7 @@
                             //                            if (user != null) {
 //                                carts = new Carts(carts.merge(user.listToCarts()));
 //                            }
-                            List<CartItem> keys = new ArrayList<>(carts.getCartItemIntegerMap().keySet());
+                            List<CartItem> keys = new ArrayList<>(carts.getCartItemIntegerMap().values());
 
                         %>
 
@@ -314,11 +315,11 @@
                                 cùng:<%=FormatTime.format(user.nearWish(), false)%>
                             </h5>
                             <%}%>
-                            <h5 class="my-2 h5 text-danger d-inline-block">so luong yeu thich: <%=carts.wishItems()%>
+                            <h5 class="my-2 h5 text-danger d-inline-block">so luong yeu thich: <%=carts.count(true)%>
                             </h5>
                         </div>
                         <div class="card-body">
-                            <%if (carts.wishItems() != 0) {%>
+                            <%if (carts.count(true) != 0) {%>
 
                             <table id="dtMaterialDesignExample2" class="table " cellspacing="0" width="100%">
                                 <thead>
@@ -328,7 +329,6 @@
                                     <th scope="col">Hình ảnh</th>
                                     <th scope="col">Màu sắc</th>
                                     <th scope="col">Giá</th>
-                                    <th scope="col">so luong</th>
                                     <th scope="col">Trạng thái</th>
                                     <th scope="col">Thao tác</th>
 
@@ -353,20 +353,18 @@
                                              alt=""></td>
                                     <td class="align-middle justify-content-center"><%=keys.get(i)._color().getName()%>
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=keys.get(i)._phone().getPrice()%>
+                                    <td class="justify-content-center align-middle"><%=FormatMoney.format(keys.get(i)._phone().getPriceSale())%>
                                         VND
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=carts.getCartItemIntegerMap().get(keys.get(i))%>
 
-                                    </td>
-                                    <td class="justify-content-center align-middle"><%=keys.get(i)._phone()._phoneState().getName()%>
+                                    <td class="justify-content-center align-middle"><%=keys.get(i)._phone().getStatus()%>
                                     </td>
                                     <td class="justify-content-center align-middle group-selectBTN">
                                         <div class="ILB mr-3" style="display: inline-block; cursor: pointer;">
-                                            <a id="add-cart" val="<%=keys.get(i).getPhoneId()%>"
+                                            <a class="add-cart" val="<%=keys.get(i).getPhoneId()%>"
                                                val2="<%=keys.get(i).getColorId()%>"
-                                               val3="<%=keys.get(i).getQuantity()%>"
-                                               val4="<%=keys.get(i).getPrice()%>"
+                                               val3="<%=keys.get(i).getCapId()%>"
+
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
 
@@ -375,10 +373,9 @@
                                             </a>
                                         </div>
                                         <div class="ILB" style="display: inline-block; cursor: pointer;">
-                                            <a id="delete-wish" val="<%=keys.get(i).getPhoneId()%>"
+                                            <a class="delete-wish" val="<%=keys.get(i).getPhoneId()%>"
                                                val2="<%=keys.get(i).getColorId()%>"
-                                               val3="<%=keys.get(i).getQuantity()%>"
-                                               val4="<%=keys.get(i).getPrice()%>"
+                                               val3="<%=keys.get(i).getCapId()%>"
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
 
@@ -454,28 +451,27 @@
                 history.replaceState(null, null, newUrl);
             });
 
-            $('a#add-cart').click(function (e) {
+            $('a.add-cart').click(function (e) {
                 e.preventDefault();
                 // Your code here
                 data = {
                     phoneId: $(this).attr('val'),
                     colorId: $(this).attr('val2'),
-                    quantity: $(this).attr('val3'),
-                    price: $(this).attr('val4'),
+                    capId: $(this).attr('val3'),
+                    quantity: 1,
                     isSave: false,
 
                 }
-                console.log(data)
                 add(data, "/api/cart");
             })
-            $('a#delete-wish').click(function (e) {
+            $('a.delete-wish').click(function (e) {
                 e.preventDefault();
                 // Your code here
                 data = {
                     phoneId: $(this).attr('val'),
                     colorId: $(this).attr('val2'),
-                    quantity: $(this).attr('val3'),
-                    price: $(this).attr('val4'),
+                    capId: $(this).attr('val2'),
+                    quantity: 1,
                     isSave: true,
                 }
                 console.log(data)

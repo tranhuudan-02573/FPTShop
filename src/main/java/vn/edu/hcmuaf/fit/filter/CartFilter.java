@@ -19,9 +19,8 @@ public class CartFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
-        HttpServletRequest request1 = (HttpServletRequest) request;
-        Carts carts = (Carts) SessionUntil.get(request1, Variable.Global.CART.toString());
-        if (carts == null) SessionUntil.set(request1, Variable.Global.CART.toString(), new Carts());
+        Carts carts = (Carts) SessionUntil.get((HttpServletRequest) request, Variable.Global.CART.toString());
+        if (carts == null) SessionUntil.set((HttpServletRequest) request, Variable.Global.CART.toString(), new Carts());
         chain.doFilter(request, response);
     }
 }

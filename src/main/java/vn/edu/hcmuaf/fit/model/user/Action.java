@@ -24,4 +24,6 @@ public class Action extends Base<Action> implements Serializable {
     public List<User> _users() {
         return new AbstractDAO<User>("permission_action").list(" and userId=" + this.id, User.class, null, null, null, null);
     }
+
+
 }

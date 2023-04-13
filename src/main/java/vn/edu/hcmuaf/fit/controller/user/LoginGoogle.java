@@ -4,7 +4,9 @@ import org.apache.log4j.Logger;
 import vn.edu.hcmuaf.fit.common.GooglePojo;
 import vn.edu.hcmuaf.fit.common.GoogleUtils;
 import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.dao.impl.SocialAccountDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
+import vn.edu.hcmuaf.fit.model.SocialAccount;
 import vn.edu.hcmuaf.fit.model.user.User;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -15,6 +17,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.Optional;
 
 
 @WebServlet("/login-google")
@@ -36,34 +39,51 @@ public class LoginGoogle extends HttpServlet {
         } else {
             String accessToken = GoogleUtils.getToken(code);
             GooglePojo googlePojo = GoogleUtils.getUserInfo(accessToken);
-            User user = new UserDAO().get(" and email='" + googlePojo.getEmail() + "' and method='GOOGLE'", User.class, null).orElse(null);
-            if (user == null) {
-                User user1 = new User();
-                user1.setAvatar(googlePojo.getPicture());
-                user1.setEmail(googlePojo.getEmail());
-                user1.setName(googlePojo.getName());
-                user1.setMethod(Variable.Global.GOOGLE.toString());
-                user1.setPermission(Variable.Global.USER.toString());
-                user1.setUserState("CHUA ACTIVE");
-                user1.setEnable(false);
-                user1.setActive(false);
-                new UserDAO().save2(user1);
-                SessionUntil.set(request, "GOOGLE", googlePojo.getEmail());
-                page = "/signup-google";
-            } else {
-                if (user.isActive()) {
-                    user.setUserState("DANG HOAT DONG");
+            Optional<SocialAccount> sa = new SocialAccountDAO().get(" access_token='" + accessToken + "' and provider='GOOGLE' and userId is not null ", SocialAccount.class, null);
+
+            User user = new UserDAO().get(" and email='" + googlePojo.getEmail() + "'", User.class, null).orElse(null);
+
+
+            if (sa.isPresent()) {
+
+                if (sa.get().getActive()) {
+
                     SessionUntil.set(request, Variable.Global.USER.toString(), user);
                     SessionUntil.set(request, "type", "success");
                     SessionUntil.set(request, "message", " dang nhap thanh cong");
-
-                    LOGGER.info("logined ");
                     page = "/home?page=1&different=moi";
                 } else {
-                    SessionUntil.set(request, "GOOGLE", googlePojo.getEmail());
+                    SessionUntil.set(request, "GOOGLE", sa.get().getId());
                     page = "/signup-google";
                 }
+
+
+            } else {
+                SocialAccount socialAccount = new SocialAccount();
+                socialAccount.setProvider("GOOGLE");
+                socialAccount.setAccess_token(accessToken);
+                socialAccount.setActive(false);
+                if (user != null) {
+                    user.setActive(true);
+                    new UserDAO().update(user);
+                    socialAccount.setUserId(user.getId());
+                } else {
+                    user = new User();
+                    user.setAvatar(googlePojo.getPicture());
+                    user.setEmail(googlePojo.getEmail());
+                    user.setName(googlePojo.getName());
+                    user.setPermission(Variable.Global.USER.toString());
+                    user.setEnable(true);
+                    user.setMethod_pass(false);
+                    user.setActive(false);
+                    int id = new UserDAO().save2(user);
+                    socialAccount.setUserId(id);
+                }
+                int id = new SocialAccountDAO().save(socialAccount);
+                SessionUntil.set(request, "GOOGLE", id);
+                page = "/signup-google";
             }
+
         }
         response.sendRedirect(page);
 

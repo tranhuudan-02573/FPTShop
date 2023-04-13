@@ -1,8 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.user;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.dao.impl.SocialAccountDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
-import vn.edu.hcmuaf.fit.model.user.User;
+import vn.edu.hcmuaf.fit.model.SocialAccount;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -18,18 +19,10 @@ import java.util.Map;
 public class SignUp extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String email = (String) SessionUntil.get(request, "GOOGLE");
-
-        User user = new UserDAO().get(" and email ='" + email + "'", User.class, null).orElse(null);
-        if (email != null && user != null && !user.getMethod().equals(Variable.Global.PASS.toString()) && !user.isActive()) {
-            request.setAttribute("user", user);
-            request.getRequestDispatcher("/views/web/signin.jsp").forward(request, response);
-
-        } else {
-            SessionUntil.set(request, "type", "error");
-            SessionUntil.set(request, "message", "loi");
-            response.sendRedirect("/register");
-        }
+        int id = (int) SessionUntil.get(request, "GOOGLE");
+        SocialAccount socialAccount = new SocialAccountDAO().get(" and id=" + id, SocialAccount.class, null).orElse(null);
+        request.setAttribute("user", socialAccount);
+        request.getRequestDispatcher("/views/web/signin.jsp").forward(request, response);
 
     }
 
@@ -37,25 +30,48 @@ public class SignUp extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String numberPhone = request.getParameter("phone");
         String address = request.getParameter("address");
-        String email = request.getParameter("email");
+        int id = Integer.parseInt(request.getParameter("id"));
         Map<String, String> map = new HashMap<>();
         String page = "";
-        User user = new UserDAO().get(" and email='" + email + "' and active =false and method <> 'PASS'", User.class, null).orElse(null);
-        if (user != null && !(new UserDAO().hasPhone(numberPhone))) {
-            user.setPhone(numberPhone);
-            user.setAddress(address);
-            user.setActive(true);
-            user.setEnable(true);
-            user.setUserState("DANG HOAT DONG");
-            new UserDAO().update(user);
-            SessionUntil.delItem(request, "GOOGLE");
-            SessionUntil.set(request, Variable.Global.USER.toString(), user);
+        int idG = (int) SessionUntil.get(request, "GOOGLE");
+        SocialAccount socialAccount = new SocialAccountDAO().get(" and id=" + id, SocialAccount.class, null).orElse(null);
+
+        if (socialAccount != null) {
+
+            if (idG == id) {
+                if (!(new UserDAO().hasPhone(numberPhone))) {
+                    socialAccount._user().setPhone(numberPhone);
+                    socialAccount._user().setAddress(address);
+                    socialAccount.setActive(true);
+                    new UserDAO().update(socialAccount._user());
+                    new SocialAccountDAO().update(socialAccount);
+                    SessionUntil.delItem(request, "GOOGLE");
+                    SessionUntil.set(request, Variable.Global.USER.toString(), socialAccount._user());
+                    SessionUntil.set(request, "type", "success");
+                    SessionUntil.set(request, "message", " dang nhap thanh cong");
+                    page = "/home?page=1&different=moi";
+                } else {
+                    map.put("phone", "sdt đã tồn tại vui lòng nhập sdt khác");
+                    page = "/signup-google";
+                }
+            } else {
+                SessionUntil.set(request, "message", "lỗi email");
+                SessionUntil.set(request, "type", "error");
+            }
+        } else {
+            SessionUntil.set(request, "message", "ko tim thay token");
+            SessionUntil.set(request, "type", "error");
+        }
+
+
+        if (!map.isEmpty()) {
+            SessionUntil.set(request, "error", map);
             page = "/home?page=1&different=moi";
         } else {
-            map.put("phone", "sdt đã tồn tại vui lòng nhập sdt khác");
-            page = "/signup-google";
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "massage", "dang nhap thanh cong");
+            page = "/user-profile";
         }
-        SessionUntil.set(request, "error", map);
         response.sendRedirect(page);
     }
 }

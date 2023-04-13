@@ -20,7 +20,7 @@ import java.util.StringTokenizer;
 public class Customer extends Base<Customer> implements Serializable {
 
     private String name;
-    private String gender;
+    private Boolean gender;
     private String phone;
     private String email;
     private String address;

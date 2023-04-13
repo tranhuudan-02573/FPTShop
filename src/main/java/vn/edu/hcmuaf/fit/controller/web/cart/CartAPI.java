@@ -27,7 +27,6 @@ public class CartAPI extends HttpServlet {
         response.setContentType("application/json");
         CartItem cartItem = HttpUtil.of(request.getReader()).toModel(CartItem.class);
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
-        System.out.println(cartItem);
         carts.add(cartItem);
         SessionUntil.set(request, Variable.Global.CART.toString(), carts);
         mapper.writeValue(response.getOutputStream(), cartItem);
@@ -53,7 +52,7 @@ public class CartAPI extends HttpServlet {
         response.setContentType("application/json");
         CartItem cartItem = HttpUtil.of(request.getReader()).toModel(CartItem.class);
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
-        carts.remove(cartItem);
+        carts.remove(cartItem.buidName());
         SessionUntil.set(request, Variable.Global.CART.toString(), carts);
         mapper.writeValue(response.getOutputStream(), cartItem);
 

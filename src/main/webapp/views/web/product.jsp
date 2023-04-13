@@ -255,7 +255,7 @@
                     <div class="row w-100 mx-auto name-product  bg-white ">
                         <h3 class="mb-0 col-12 col-sm-8 pl-0">
                             <a href="#" title=""
-                               class="text-dark name-products mb-0"><%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>
+                               class="text-dark name-products mb-0"><%=p.buildName()%>
                                 <span class="note border-left-0"><%=p.getId()%></span>
 
                             </a>
@@ -400,7 +400,7 @@
 
                                     for (PhonePromot pp : pps
                                     ) {
-                                        if ("TG0".equalsIgnoreCase(pp._promot().getKey())) {
+                                        if ("TG0".equalsIgnoreCase(pp._promot().getName())) {
                                 %>
                                 <div class="mb-2">
                                     <span href="" class="badge badge-danger"><%=pp._promot().getName()%></span>
@@ -428,8 +428,8 @@
                                             <div class="form-check p-0   rounded">
                                                 <input type="radio" class="form-check-input"
                                                        id="cap-<%=pcs.get(i).getCapId()%>"
-                                                       value="<%=pcs.get(i).getPhone_capId()%>"
-                                                       name="capId" <%=(phoneP.getId()!=p.getId())?(pcs.get(i).getCapId()==p._cap().getId()?"checked":""):((i==0)?"checked":"")%>
+                                                       value="<%=pcs.get(i).getCapId()%>"
+                                                       name="capId" <%=(phoneP.getId()!=p.getId())?(pcs.get(i).getCapId()==p.capDefault().getId()?"checked":""):((i==0)?"checked":"")%>
                                                        onclick="this.form.submit()">
                                                 <label class="form-check-label  px-3 "
                                                        for="cap-<%=pcs.get(i).getCapId()%>"
@@ -638,7 +638,7 @@
                         <div class="card mb-4">
                             <div class="card-header red-text r text-center">
                                 <h5 class="font-weight-500 my-1">Đánh giá chi
-                                    tiết <%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>
+                                    tiết <%=p.buildName()%>
                                 </h5>
                             </div>
                             <div class="card-body">
@@ -1130,7 +1130,7 @@
                         <div class="card mb-4" id="review">
                             <div class="card-header text-danger text-center">
                                 <h5 class="font-weight-500 my-1">Đánh giá & Nhận
-                                    xét <%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>
+                                    xét <%=p.getName() + p.capDefault().getCap() + p.capDefault().getUnit()%>
                                 </h5>
                             </div>
                             <div class="card-body">
@@ -1478,7 +1478,7 @@
                         <div class="card mb-4" id="question">
                             <div class="card-header red-text  text-center">
                                 <h5 class="font-weight-500 my-1">Hỏi Đáp
-                                    về <%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>
+                                    về <%=p.buildName()%>
                                 </h5>
                             </div>
                             <div class="card-body">
@@ -1493,7 +1493,7 @@
                                     </div>
 
                                     <div class="d-flex justify-content-between  align-items-center mt-4  ">
-                                        <span class="bg-light px-2"><%=questions.size()%> hỏi đáp về “<%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>”</span>
+                                        <span class="bg-light px-2"><%=questions.size()%> hỏi đáp về “<%=p.buildName()%>”</span>
 
 
                                         <a href="" data-toggle="modal"
@@ -1924,7 +1924,7 @@
                                                      src="<%=p.getThumbnail()%>"
                                                      alt="alt">
                                                 <div class="mt-2">
-                                                    <span class="font-weight-bold"><%=p.getName() + p._cap().getCap() + p._cap().getUnit()%></span>
+                                                    <span class="font-weight-bold"><%=p.buildName()%></span>
                                                 </div>
                                                 <div class="group-star">
 
@@ -2011,7 +2011,7 @@
                                                      src="<%=p.getThumbnail()%>"
                                                      alt="alt">
                                                 <div class="mt-2">
-                                                    <span class="font-weight-bold"><%=p.getName() + p._cap().getCap() + p._cap().getUnit()%></span>
+                                                    <span class="font-weight-bold"><%=p.buildName()%></span>
                                                 </div>
                                                 <div class="group-star">
                                                     <select class="mdb-select md-form" name="questionType">
@@ -2098,21 +2098,25 @@
                                        id="brand-tab"
                                        data-toggle="tab" href="#phone-brand" role="tab"
                                        aria-controls="home"
-                                       aria-selected="true">san pham cung hang
+                                       aria-selected="true">sản phẩm cùng hãng
                                     </a>
                                 </li>
                                 <%
-                                    if (p.getModelId() != 0 && p.getModelId() != 0) {
+                                    if (p.getModelId() != 0 ) {
+                                        List<Phone> list =  p._model()._phones();
+                                        list.remove(p);
+                                        if(!list.isEmpty()){
                                 %>
                                 <li class="nav-item ">
                                     <a class="nav-link  " style="font-size: 15px;"
                                        id="model-tab"
                                        data-toggle="tab" href="#phone-model" role="tab"
                                        aria-controls="home"
-                                       aria-selected="true">san pham cung dong
+                                       aria-selected="true">sản phẩm cùng loại
                                     </a>
                                 </li>
-                                <%}%>
+                                <%}
+                                }%>
 
                             </ul>
                         </div>
@@ -2135,138 +2139,28 @@
 
                                         <div class="item">
 
-                                            <div class="card   ">
-                                                <div class="card-body rounded-0" style="padding: 0.75rem; ">
-                                                    <div class=" d-block overflow-hidden   ">
-                                                        <style>
-                                                            p {
-                                                                margin: 0;
-
-                                                            }
-
-                                                            .quote::before {
-                                                                content: '●';
-                                                                margin-right: 2px;
-                                                                left: 0;
-                                                                top: 0;
-                                                                color: #333;
-                                                                font-size: 10px;
-                                                            }
-
-                                                        </style>
-                                                        <div class="d-flex flex-column h-100 w-100  ">
-
-                                                            <div class=" align-items-start" style="height: 18px;">
-                                                                <% for (PhonePromot promot : phone._promots()
-                                                                ) {
-                                                                    if ("TG0".equalsIgnoreCase(promot._promot().getKey())) {
-                                                                %>
-                                                                <span class="badge badge-danger mr-1"><%=promot._promot().getName()%></span>
-                                                                <%
-                                                                        }
-                                                                    }
-                                                                %>
-                                                            </div>
-
-                                                            <a href="/phone-detail?id=<%=phone.getId()%>"
-                                                               class="text-dark">
-                                                                <div
-                                                                        class="align-items-start cart-content  h-100">
-                                                                    <div
-                                                                            class="my-2 d-block overflow-hidden item hvr-float ">
-                                                                        <img class="object-cover mw-100 "
-                                                                             src="<%=phone.getThumbnail()%>"
-                                                                             alt="">
-                                                                    </div>
-                                                                    <h3 class="text-ellipsis product-title overflow-hidden  mb-1 fw-normal  text-break "
-                                                                        style="display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;font-size: 14px;">
-                                                                        <%=phone.getName()%>
-                                                                    </h3>
-
-                                                                    <div class="mb-1">
-                                                                        <%
-                                                                            for (PhoneSpec spec : phone._specs()
-                                                                            ) {
-                                                                                if ("LR".equalsIgnoreCase(spec._spec().getKey()) || "TDR".equalsIgnoreCase(spec._spec().getKey())) {
-                                                                        %>
-                                                                        <span class="mr-2 badge badge-light mb-1">
-																				<%=spec.getValue()%>
-																			</span>
-                                                                        <%
-                                                                                }
-                                                                            }
-                                                                        %>
-                                                                    </div>
-                                                                    <div class="mb-1">
-                                                                        <i class=" d-inline-block text-decoration-line-through price-old"
-                                                                           style="text-decoration: line-through">
-                                                                            243242đ</i>
-                                                                        <span
-                                                                                class="badge badge-default peach-gradient">-25%</span>
-                                                                        <b class="d-inline-block price-new "></b>
-                                                                    </div>
-                                                                    <strong
-                                                                            class="fw-bold d-block mb-1 text-danger">123213
-                                                                        đ</strong>
-
-                                                                    <div class=" mb-1 d-flex flex-end">
-                                                                        <p class=" text-warning "
-                                                                           style="font-size: 12px;">
-                                                                            <%
-                                                                                double avg = phone.avg();
-                                                                                for (int i = 1; i <= 5; i++) {
-                                                                                    if (i <= avg) {
-                                                                            %>
-                                                                            <i class=" fa-solid fa-star "></i>
-                                                                            <%
-                                                                            } else if (Math.ceil(avg) != Math.floor(avg)) {
-                                                                                avg = Math.ceil(avg);
-                                                                            %>
-                                                                            <i class="fa-solid fa-star-half-stroke "></i>
-                                                                            <%
-                                                                            } else {
-                                                                            %>
-                                                                            <i class=" fa-regular fa-star"></i>
-                                                                            <%
-                                                                                    }
-                                                                                }
-                                                                            %>
-                                                                        </p>
-                                                                        <p class="ms-1 fw-light d-inline-block align-middle "
-                                                                           style="font-size: 12px;"><%=phone.count()%>
-                                                                        </p>
-                                                                    </div>
-
-                                                                </div>
-                                                            </a>
-                                                            <div
-                                                                    class="mt-2  d-flex justify-content-between align-items-end">
-                                                                <a href="" class=" d-block  align-middle"
-                                                                   style="font-size:14px ;">
-                                                                    <i
-                                                                            class="fa-regular fa-square-plus fa-sm"></i>
-                                                                    so sánh
-                                                                </a>
-
-                                                                <a href="" class="d-block  align-middle"
-                                                                   style="font-size:14px ;">
-                                                                    <i class="fa-regular fa-heart fa-sm"></i>
-                                                                    yêu
-                                                                    thích
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            <jsp:include page="../../common/web/card.jsp">
+                                                <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
+                                                <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
+                                                <jsp:param name="phoneName" value="<%=phone.buildName() %>"/>
+                                                <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
+                                                <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
+                                                <jsp:param name="priceOrigin" value="<%=phone.getPriceOr() %>"/>
+                                                <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
+                                                <jsp:param name="priceSale" value="<%=phone.getPriceSale() %>"/>
+                                                <jsp:param name="avg" value="<%=phone.avg() %>"/>
+                                                <jsp:param name="count" value="<%=phone.count() %>"/>
+                                                <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
+                                            </jsp:include>
                                         </div>
                                         <%}%>
                                     </div>
                                 </div>
                                 <%
                                     if (p.getModelId() != 0 && p.getModelId() != 0) {
+                                        List<Phone> list =  p._model()._phones();
+                                        list.remove(p);
+                                        if(!list.isEmpty()){
                                 %>
                                 <div class="tab-pane fade "
                                      id="phone-model" style="" role="tabpanel"
@@ -2274,7 +2168,7 @@
                                     <div class="owl-carousel owl-theme ">
 
                                         <%
-                                            for (Phone phone : p._model()._phones()
+                                            for (Phone phone : list
                                             ) {
 
                                         %>
@@ -2282,126 +2176,25 @@
 
                                         <div class="item">
 
-                                            <div class="card   ">
-                                                <div class="card-body rounded-0" style="padding: 0.75rem; ">
-                                                    <div class=" d-block overflow-hidden   ">
-                                                        <style>
-                                                            p {
-                                                                margin: 0;
-
-                                                            }
-
-                                                            .quote::before {
-                                                                content: '●';
-                                                                margin-right: 2px;
-                                                                left: 0;
-                                                                top: 0;
-                                                                color: #333;
-                                                                font-size: 10px;
-                                                            }
-
-                                                        </style>
-                                                        <div class="d-flex flex-column h-100 w-100  ">
-
-                                                            <div class=" align-items-start" style="height: 18px;">
-                                                                <% for (PhonePromot promot : phone._promots()
-                                                                ) {
-                                                                    if ("TG0".equalsIgnoreCase(promot._promot().getKey())) {
-                                                                %>
-                                                                <span class="badge badge-danger mr-1"><%=promot._promot().getName()%></span>
-                                                                <%
-                                                                        }
-                                                                    }
-                                                                %>
-                                                            </div>
-
-                                                            <a href="/phone-detail?id=<%=phone.getId()%>"
-                                                               class="text-dark">
-                                                                <div
-                                                                        class="align-items-start cart-content  h-100">
-                                                                    <div
-                                                                            class="my-2 d-block overflow-hidden item hvr-float ">
-                                                                        <img class="object-cover mw-100 "
-                                                                             src="<%=phone.getThumbnail()%>"
-                                                                             alt="">
-                                                                    </div>
-                                                                    <h3 class="text-ellipsis product-title overflow-hidden  mb-1 fw-normal  text-break "
-                                                                        style="display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;font-size: 14px;">
-                                                                        <%=phone.getName()%>
-                                                                    </h3>
-
-                                                                    <div class="mb-1">
-                                                                        <%
-                                                                            for (PhoneSpec spec : phone._specs()
-                                                                            ) {
-                                                                                if ("LR".equalsIgnoreCase(spec._spec().getKey()) || "TDR".equalsIgnoreCase(spec._spec().getKey())) {
-                                                                        %>
-                                                                        <span class="mr-2 badge badge-light mb-1">
-																				<%=spec.getValue()%>
-																			</span>
-                                                                        <%
-                                                                                }
-                                                                            }
-                                                                        %>
-                                                                    </div>
-                                                                    <strong
-                                                                            class="fw-bold d-block mb-1 text-danger">344324
-                                                                        đ</strong>
-
-                                                                    <div class=" mb-1 d-flex flex-end">
-                                                                        <p class=" text-warning "
-                                                                           style="font-size: 12px;">
-                                                                            <%
-                                                                                for (int i = 1; i <= p.avg(); i++) {
-                                                                            %>
-                                                                            <i class=" fa-solid fa-star "></i>
-                                                                            <%
-                                                                                }
-                                                                                if (p.avg() % 2 != 0 || p.avg() % 2 != 1) {
-                                                                            %>
-
-                                                                            <i class="fa-solid fa-star-half-stroke "></i>
-                                                                            <%
-                                                                                }
-                                                                                if (Math.ceil(p.avg()) < 5) {
-                                                                            %>
-                                                                            <i class=" fa-regular fa-star "></i>
-                                                                            <%}%>
-                                                                        </p>
-                                                                        <p class="ms-1 fw-light d-inline-block align-middle "
-                                                                           style="font-size: 12px;"><%=phone.count()%>
-                                                                        </p>
-                                                                    </div>
-
-                                                                </div>
-                                                            </a>
-                                                            <div
-                                                                    class="mt-2  d-flex justify-content-between align-items-end">
-                                                                <a href="" class=" d-block  align-middle"
-                                                                   style="font-size:14px ;">
-                                                                    <i
-                                                                            class="fa-regular fa-square-plus fa-sm"></i>
-                                                                    so sánh
-                                                                </a>
-
-                                                                <a href="" class="d-block  align-middle"
-                                                                   style="font-size:14px ;">
-                                                                    <i class="fa-regular fa-heart fa-sm"></i>
-                                                                    yêu
-                                                                    thích
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            <jsp:include page="../../common/web/card.jsp">
+                                                <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
+                                                <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
+                                                <jsp:param name="phoneName" value="<%=phone.buildName() %>"/>
+                                                <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
+                                                <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
+                                                <jsp:param name="priceOrigin" value="<%=phone.getPriceOr() %>"/>
+                                                <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
+                                                <jsp:param name="priceSale" value="<%=phone.getPriceSale() %>"/>
+                                                <jsp:param name="avg" value="<%=phone.avg() %>"/>
+                                                <jsp:param name="count" value="<%=phone.count() %>"/>
+                                                <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
+                                            </jsp:include>
                                         </div>
                                         <%}%>
                                     </div>
                                 </div>
                                 <%
+                                        }
                                     }
                                 %>
 

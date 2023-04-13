@@ -6,14 +6,11 @@ import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.CartItemDAO;
-import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
-import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 import vn.edu.hcmuaf.fit.dao.impl.VoteDAO;
 import vn.edu.hcmuaf.fit.model.cart.CartItem;
 import vn.edu.hcmuaf.fit.model.cart.Carts;
-import vn.edu.hcmuaf.fit.model.common.State;
-import vn.edu.hcmuaf.fit.model.order.Order;
 import vn.edu.hcmuaf.fit.model.common.Base;
+import vn.edu.hcmuaf.fit.model.order.Order;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.review.Review;
 import vn.edu.hcmuaf.fit.model.review.Vote;
@@ -32,17 +29,13 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     private String password;
     private Boolean isDelete;
     private Integer restored_by;
-    private Integer deleted_by;
     private Boolean enable;
-    private Timestamp deleted_at;
     private Timestamp restored_at;
     private String avatar;
     private String phone;
     private String address;
     private boolean gender;
     private boolean active;
-    private String method;
-    private Integer user_stateId;
     private String email;
     private Boolean method_pass;
 
@@ -61,18 +54,18 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     }
 
 
-    public User _deleteBy() {
-        return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
-    }
+//    public User _deleteBy() {
+//        return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
+//    }
 
     public List<Vote> votes() {
         return new VoteDAO().list(" and userId=" + this.id, Vote.class, null, null, null, null);
     }
 
 
-    public void setUserState(String state) {
-        this.user_stateId = new StateDAO().get(" and name='" + state + "'", State.class, null).get().getId();
-    }
+//    public void setUserState(String state) {
+//        this.user_stateId = new StateDAO().get(" and name='" + state + "'", State.class, null).get().getId();
+//    }
 
     public Carts listToCarts() {
         return new Carts(cartItemIntegerMap());
@@ -89,9 +82,9 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     }
 
-    public State _userState() {
-        return new StateDAO().get(" and id=" + this.user_stateId, State.class, null).get();
-    }
+//    public State _userState() {
+//        return new StateDAO().get(" and id=" + this.user_stateId, State.class, null).get();
+//    }
 
 
     public String avatar() {
@@ -147,10 +140,10 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     }
 
 
-    Map<CartItem, Integer> cartItemIntegerMap() {
-        Map<CartItem, Integer> rs = new HashMap<>();
+    Map<String, CartItem> cartItemIntegerMap() {
+        Map<String, CartItem> rs = new HashMap<>();
         for (CartItem c : _carts()) {
-            rs.put(c, c.getQuantity());
+            rs.put(c.buidName(), c);
         }
         return rs;
     }
@@ -158,9 +151,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     @Override
     public void valueBound(HttpSessionBindingEvent event) {
-        System.out.println("-- HttpSessionBindingListener#valueBound() --");
-        System.out.printf("added attribute name: %s, value:%s %n",
-                event.getName(), event.getValue());
+        UserTracker.addUser(this);
         String attributeName = event.getName();
         Object attributeValue = event.getValue();
         if (attributeName.equals(Variable.Global.USER.toString())) {
@@ -172,12 +163,13 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     @Override
     public void valueUnbound(HttpSessionBindingEvent event) {
+        UserTracker.addUser(this);
         String attributeName = event.getName();
         Object attributeValue = event.getValue();
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
             User user = (User) event.getValue();
-            List<CartItem> cartItems = new ArrayList<>(cart.getCartItemIntegerMap().keySet());
+            List<CartItem> cartItems = new ArrayList<>(cart.getCartItemIntegerMap().values());
             for (CartItem c : cartItems
             ) {
                 c.setUserId(user.getId());

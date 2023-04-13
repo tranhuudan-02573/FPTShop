@@ -1,7 +1,6 @@
 package vn.edu.hcmuaf.fit.mail;
 
 import vn.edu.hcmuaf.fit.model.cart.CartItem;
-import vn.edu.hcmuaf.fit.model.cart.Carts;
 
 import javax.mail.*;
 import javax.mail.internet.*;
@@ -10,7 +9,7 @@ import java.util.Properties;
 
 public class MailReceipt {
 
-    public static void send(String to,int totalNum,int totalPrice,List<CartItem> carts) {
+    public static void send(String to, int totalNum, int totalPrice, List<CartItem> carts) {
         String fromEmail = "sgfdainesend@gmail.com";
         String password = "dtgpcnjxhmifbxxs";
 
@@ -43,7 +42,7 @@ public class MailReceipt {
 
             mess.setSubject("Hóa đơn mua hàng");
             multipart.addBodyPart((BodyPart) textPart);
-            textPart.setContent(receiptEmail(totalNum,totalPrice,carts), "text/html; charset=utf-8");
+            textPart.setContent(receiptEmail(totalNum, totalPrice, carts), "text/html; charset=utf-8");
             mess.setContent(multipart);
             Transport.send(mess);
 
@@ -53,16 +52,16 @@ public class MailReceipt {
         }
     }
 
-    private static  String receiptEmail(int totalNum,int totalPrice,List<CartItem> carts) {
-        String tempCarts= "" ;
-        for (CartItem cart:carts) {
-            tempCarts+=  " <tr>\n" +
-                     " <td>"+cart._phone().getName()+"</td>\n" +
-                     " <td>"+cart.getQuantity()+"</td>\n" +
+    private static String receiptEmail(int totalNum, int totalPrice, List<CartItem> carts) {
+        String tempCarts = "";
+        for (CartItem cart : carts) {
+            tempCarts += " <tr>\n" +
+                    " <td>" + cart._phone().getName() + "</td>\n" +
+                    " <td>" + cart.getQuantity() + "</td>\n" +
 //                     " <td>"+cart._phone().getPrice()+"</td>\n" +
-                     " </tr>\n" ;
-   }
-            System.out.println(tempCarts);
+                    " </tr>\n";
+        }
+        System.out.println(tempCarts);
         return "<!DOCTYPE html>\n" +
                 "<html lang=\"en\">\n" +
                 "\n" +
@@ -106,7 +105,7 @@ public class MailReceipt {
                 "            style=\"font-family:'Google Sans',Roboto,RobotoDraft,Helvetica,Arial,sans-serif;color:rgba(0,0,0,0.87);line-height:32px;padding-bottom:24px;text-align:center;word-break:break-word\">\n" +
                 "            <div style=\"font-size:24px\">Chào bạn</div>\n" +
                 "            <div style=\"font-size:24px\">Đây là danh sách những sẩn phẩm bạn vừa mua từ \n" +
-                    "                <a href=\"http://localhost:8080/home?page=1&different=moi\">FPTShop</a>\n" +
+                "                <a href=\"http://localhost:8080/home?page=1&different=moi\">FPTShop</a>\n" +
                 "            </div>\n" +
                 "            <div style=\"margin-top: 15px;\">\n" +
                 "                <table id=\"customers\">\n" +
@@ -115,11 +114,11 @@ public class MailReceipt {
                 "                      <th>Số lượng</th>\n" +
                 "                      <th>Giá</th>\n" +
                 "                    </tr>\n" +
-                                    tempCarts
-                +  "                </table>\n" +
+                tempCarts
+                + "                </table>\n" +
                 "                <div style=\"text-align: left;padding-top: 12px;\">\n" +
-                "                    <h3>Tổng số sản phẩm đã mua: "+totalNum+"</h3>\n" +
-                "                    <h3>Tổng tiền: "+totalPrice+"</h3>\n" +
+                "                    <h3>Tổng số sản phẩm đã mua: " + totalNum + "</h3>\n" +
+                "                    <h3>Tổng tiền: " + totalPrice + "</h3>\n" +
                 "                </div>\n" +
                 "            </div>\n" +
                 "        </div>\n" +
@@ -131,7 +130,7 @@ public class MailReceipt {
 
     public static void main(String[] args) {
 
-        String tempCarts="";
+        String tempCarts = "";
 
 //        for (int i=1;i<3;i++) {
 //

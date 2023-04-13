@@ -16,6 +16,11 @@ public class Agency extends Base<Agency> implements Serializable {
 
     private Integer userId;
     private String address;
+    private User user;
+
+    public User getUser() {
+        return _user();
+    }
 
     public User _user() {
         return new UserDAO().get(" and id=" + this.userId, User.class, null).get();
