@@ -3,7 +3,9 @@ package vn.edu.hcmuaf.fit.controller.web.phone.filter;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.*;
+import vn.edu.hcmuaf.fit.db.JDBiConnector;
 import vn.edu.hcmuaf.fit.model.phone.*;
+import vn.edu.hcmuaf.fit.model.review.Review;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -28,10 +30,19 @@ public class PhoneFilterController extends HttpServlet {
         if (pagination != null) {
             paginationnum = Integer.parseInt(pagination) - 1;
         }
-
+        List<Review> productPopular = JDBiConnector.get().withHandle(handle -> {
+            return handle.createQuery("select count(s.phoneId) as sl,s.* from (SELECT * FROM `reviews` where star >=4 )as s group by phoneId order by sl asc limit 10 ")
+                    .mapToBean(Review.class)
+                    .list();
+        });
+        List<Phone> phones = new ArrayList<>();
+        for (Review r : productPopular
+        ) {
+            phones.add(r._phone());
+        }
+        request.setAttribute("productPopular", phones);
 
         Brand f = null;
-        List<Phone> phones = null;
         String sql = " and phones.isDelete =false and isDelete is not null ";
         Map<String, List<Object>> map = new HashMap<>();
         List<Cap> capList = new AbstractDAO<Cap>("caps").list("", Cap.class, null, null, null, null);
@@ -168,6 +179,8 @@ public class PhoneFilterController extends HttpServlet {
         } else {
             orderby = keys2.get(0);
         }
+
+
         phones = new AbstractDAO<Phone>("phones").list0(sql, Phone.class, null, map, Variable.Global.JOIN_PHONE, orderby, 8, paginationnum * 8);
         List<Phone> phones2 = new AbstractDAO<Phone>("phones").list0(sql, Phone.class, null, map, Variable.Global.JOIN_PHONE, orderby, null, null);
         double s = phones2.size();
@@ -285,5 +298,8 @@ public class PhoneFilterController extends HttpServlet {
             ServletException, IOException {
         doGet(request, response);
     }
+
+
+
 
 }

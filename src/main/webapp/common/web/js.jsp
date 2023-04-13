@@ -73,7 +73,7 @@
             contentType: false,
             processData: false,
         }).done(function (responseText) {
-            alert('thành công','success')
+            alert('<span>thành công</span>','success',responseText.html)
         }).fail(function (jqXHR, status, error) {
             alert('thất bại','warning')
             if (jqXHR.status !== 500) {
@@ -83,10 +83,11 @@
     }
 
 
-    function alert(mes, type) {
+    function alert(mes, type,html) {
         Toast.fire({
             icon: type,
-            title: mes
+            title: mes,
+            html:html
         })
     }
 
