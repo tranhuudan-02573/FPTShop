@@ -163,7 +163,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     @Override
     public void valueUnbound(HttpSessionBindingEvent event) {
-        UserTracker.addUser(this);
+        UserTracker.removeUser(this);
         String attributeName = event.getName();
         Object attributeValue = event.getValue();
         if (attributeName.equals(Variable.Global.USER.toString())) {

@@ -24,12 +24,12 @@ public class CartAPI extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
-        response.setContentType("application/json");
+        response.setContentType("text/html");
         CartItem cartItem = HttpUtil.of(request.getReader()).toModel(CartItem.class);
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
         carts.add(cartItem);
         SessionUntil.set(request, Variable.Global.CART.toString(), carts);
-        mapper.writeValue(response.getOutputStream(), cartItem);
+        mapper.writeValue(response.getOutputStream(), "<p> bạn đã thêm sản phẩm <a href='phone-detail?id="+cartItem.getPhoneId()+"'>"+cartItem.buidName()+" </a>  </p>");
     }
 
     @Override

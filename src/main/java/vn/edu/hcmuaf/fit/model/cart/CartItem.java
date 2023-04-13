@@ -56,6 +56,10 @@ public class CartItem extends Base<CartItem> {
 
     }
 
+    public String buildName2(){
+        return this._phone().getName()+"-"+_cap().getName()+"-"+_cap().getUnit();
+    }
+
     public boolean getSave() {
         return isSave;
     }

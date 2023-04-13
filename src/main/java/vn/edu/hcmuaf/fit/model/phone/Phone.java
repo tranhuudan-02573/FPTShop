@@ -1,8 +1,11 @@
 package vn.edu.hcmuaf.fit.model.phone;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.dao.impl.CapDAO;
+import vn.edu.hcmuaf.fit.dao.impl.ColorDAO;
 import vn.edu.hcmuaf.fit.dao.impl.QuestionDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 import vn.edu.hcmuaf.fit.model.Question;
@@ -21,6 +24,7 @@ import java.util.List;
 import java.util.Set;
 
 @Data
+@AllArgsConstructor
 @NoArgsConstructor
 public class Phone extends Base<Phone> implements Serializable {
     private String name;
@@ -41,8 +45,8 @@ public class Phone extends Base<Phone> implements Serializable {
     private Boolean isDelete;
     private Integer restored_by;
     private Timestamp restored_at;
-    ;
-
+    private Integer capId;
+    private Integer colorId;
     private Boolean enable;
     private Boolean installment;
     private String status;
@@ -89,6 +93,7 @@ public class Phone extends Base<Phone> implements Serializable {
         return _reviews();
     }
 
+
     public List<Question> getQuestions() {
         return _question();
     }
@@ -96,6 +101,18 @@ public class Phone extends Base<Phone> implements Serializable {
     public boolean getNew() {
         return this.isNew;
     }
+
+
+    public Cap getCap() {
+        return _cap();
+    }
+
+
+    public Color getColor() {
+        return _color();
+    }
+
+
 //
 //    public void setIsNew(boolean i) {
 //        this.isNew = i;
@@ -111,7 +128,6 @@ public class Phone extends Base<Phone> implements Serializable {
     public User _createdBy() {
         return new UserDAO().get(" and id=" + created_by, User.class, null).orElse(null);
     }
-
 
 
     public List<Review> question() {
@@ -201,8 +217,17 @@ public class Phone extends Base<Phone> implements Serializable {
 
     }
 
+    public Cap _cap() {
+        return new CapDAO().get(" and id=" + this.capId, Cap.class, null).orElse(null);
+    }
+
+    public Color _color() {
+        return new ColorDAO().get(" and id=" + this.colorId, Color.class, null).orElse(null);
+    }
+
+
     public String buildName() {
-        return this.name + " " + _caps().get(0)._cap().getName() + " " + _caps().get(0)._cap().getUnit();
+        return this.name + " " + _cap().getName() + " " + _cap().getUnit();
     }
 
     public List<PhoneCap> _caps() {
@@ -243,5 +268,34 @@ public class Phone extends Base<Phone> implements Serializable {
         return new AbstractDAO<Model>("models").get(" and id=" + this.modelId, Model.class, null).get();
     }
 
-
+    @Override
+    public String toString() {
+        return "Phone{" +
+                "name='" + name + '\'' +
+                ", content='" + content + '\'' +
+                ", thumbnail='" + thumbnail + '\'' +
+                ", desc='" + desc + '\'' +
+                ", brandId=" + brandId +
+                ", modelId=" + modelId +
+                ", saleId=" + saleId +
+                ", height=" + height +
+                ", weight=" + weight +
+                ", length=" + length +
+                ", width=" + width +
+                ", created_by=" + created_by +
+                ", updated_by=" + updated_by +
+                ", isNew=" + isNew +
+                ", isDelete=" + isDelete +
+                ", restored_by=" + restored_by +
+                ", restored_at=" + restored_at +
+                ", capId=" + capId +
+                ", colorId=" + colorId +
+                ", enable=" + enable +
+                ", installment=" + installment +
+                ", status='" + status + '\'' +
+                ", priceOr=" + priceOr +
+                ", priceSale=" + priceSale +
+                ", quantity=" + quantity +
+                '}';
+    }
 }

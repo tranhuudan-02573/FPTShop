@@ -5,6 +5,7 @@ import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.CustomerDAO;
 import vn.edu.hcmuaf.fit.dao.impl.LogDAO;
+import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
 import vn.edu.hcmuaf.fit.dao.impl.ReviewDAO;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.review.QuestionType;
@@ -30,6 +31,8 @@ public class PhoneDetailController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         int id = Integer.parseInt(request.getParameter("id").trim());
+
+
         String cap = request.getParameter("capId");
         String sql = " and id = " + id;
         Phone phoneP = new AbstractDAO<Phone>("phones").get(sql, Phone.class, null).get();
@@ -114,7 +117,12 @@ public class PhoneDetailController extends HttpServlet {
 
     }
 
+    protected void doGet2(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        int id = Integer.parseInt(request.getParameter("id").trim());
 
+
+
+    }
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 // get reCAPTCHA request param

@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
 import vn.edu.hcmuaf.fit.dao.impl.ReviewerDAO;
 import vn.edu.hcmuaf.fit.model.Reviewer;
 import vn.edu.hcmuaf.fit.model.common.Base;
@@ -37,8 +38,9 @@ public class Review extends Base<Review> implements Serializable {
     }
 
     public Phone _phone() {
-        return new AbstractDAO<Phone>("phones").get(" and id =" + this.phoneId, Phone.class, null).get();
+        return new PhoneDAO().get(" and id =" + this.phoneId, Phone.class, null).orElse(null);
     }
+
 
     public List<PhoneReview> _reply() {
         return new AbstractDAO<PhoneReview>("phone_review").list("  and commentId =" + this.id, PhoneReview.class, null, null, null, null);

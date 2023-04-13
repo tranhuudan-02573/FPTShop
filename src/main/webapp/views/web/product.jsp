@@ -2138,7 +2138,9 @@
 
 
                                         <div class="item">
+                                            <div class="card  ">
 
+                                            <div class="card-body rounded-0" style="padding: 0.75rem;">
                                             <jsp:include page="../../common/web/card.jsp">
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
@@ -2152,6 +2154,9 @@
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
                                                 <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
                                             </jsp:include>
+                                        </div>
+                                        </div>
+
                                         </div>
                                         <%}%>
                                     </div>
@@ -2175,7 +2180,9 @@
 
 
                                         <div class="item">
+                                            <div class="card  ">
 
+                                            <div class="card-body rounded-0" style="padding: 0.75rem;">
                                             <jsp:include page="../../common/web/card.jsp">
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
@@ -2189,6 +2196,8 @@
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
                                                 <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
                                             </jsp:include>
+                                        </div>
+                                        </div>
                                         </div>
                                         <%}%>
                                     </div>
