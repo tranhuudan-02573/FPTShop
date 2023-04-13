@@ -1,6 +1,5 @@
 package vn.edu.hcmuaf.fit.controller.user;
 
-import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.impl.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 import vn.edu.hcmuaf.fit.mail.MailVerify;
@@ -62,11 +61,14 @@ public class Register extends HttpServlet {
             user.setPhone(numberPhone);
             user.setAddress(address);
             user.setEmail(email);
-            user.setMethod(Variable.Global.PASS.toString());
+//            user.setMethod(Variable.Global.PASS.toString());
             user.setPassword(pass);
-            user.setPermission(Variable.Global.USER.toString());
-            user.setUserState("CHUA ACTIVE");
+
+            user.setMethod_pass(true);
+
+//            user.setUserState("CHUA ACTIVE");
             new UserDAO().save(user);
+
             String code = UUID.randomUUID().toString();
             MailVerify.send(email, userName, email, code);
             new ConfirmationTokenDAO().save(code);

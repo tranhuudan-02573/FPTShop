@@ -9,7 +9,11 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.dao.impl.CapDAO;
+import vn.edu.hcmuaf.fit.dao.impl.ColorDAO;
+import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
+import vn.edu.hcmuaf.fit.model.phone.Cap;
 import vn.edu.hcmuaf.fit.model.phone.Color;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 
@@ -20,19 +24,44 @@ import java.math.BigDecimal;
 @NoArgsConstructor
 @Data
 public class OrderDetail extends Base<OrderDetail> implements Serializable {
-    private int orderId;
-    private int phoneId;
-    private int quantity;
-    private int price;
-    private int discount;
-    private int colorId;
+    private Integer orderId;
+    private Integer quantity;
+    private Integer price;
+    private Integer phoneId;
+    private Integer colorId;
+    private Integer capId;
+    private Cap cap;
+    private Color color;
+    private Phone phone;
+    private Order order;
 
-    public Color _color() {
-        return new AbstractDAO<Color>("colors").get(" and id=" + this.colorId, Color.class, null).get();
+
+    public Order getOrder() {
+        return _order();
+    }
+
+    public Phone getPhone() {
+        return _phone();
+    }
+
+    public Color getColor() {
+        return _color();
+    }
+
+    public Cap getCap() {
+        return _cap();
     }
 
     public Phone _phone() {
-        return new AbstractDAO<Phone>("phones").get(" and id =" + this.phoneId, Phone.class, null).get();
+        return new PhoneDAO().get(" and id=" + this.phoneId, Phone.class, null).get();
+    }
+
+    public Color _color() {
+        return new ColorDAO().get(" and id=" + this.colorId, Color.class, null).get();
+    }
+
+    public Cap _cap() {
+        return new CapDAO().get(" and id=" + this.capId, Cap.class, null).get();
     }
 
     public Order _order() {
@@ -45,9 +74,5 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
         return total;
     }
 
-    public BigDecimal getRealPrice() {
-        BigDecimal total = new BigDecimal(price * quantity - (price * quantity * (double) discount / 100));
-        return total;
-    }
 
 }

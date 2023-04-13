@@ -19,6 +19,7 @@ public class ConfirmationToken implements Serializable {
     private Timestamp expired_at;
     private Timestamp confirmed_at;
     private Integer userId;
+    private String method;
 
 
     public static void delActiveCode(String code) {
@@ -34,8 +35,9 @@ public class ConfirmationToken implements Serializable {
         if (confirmationToken.getExpired_at().after(new Timestamp(System.currentTimeMillis()))) return true;
         return false;
     }
-    public User _user(){
-        return new UserDAO().get("and id= "+ this.userId,User.class, null).get();
+
+    public User _user() {
+        return new UserDAO().get("and id= " + this.userId, User.class, null).get();
     }
 
 

@@ -221,7 +221,6 @@ public class PhoneFilterController extends HttpServlet {
     }
 
 
-
     private boolean[] checkCap(List<Cap> s, List<Cap> ss) {
         boolean[] rs = new boolean[s.size()];
         for (int i = 0; i < rs.length; i++) {
@@ -285,11 +284,6 @@ public class PhoneFilterController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
             ServletException, IOException {
         doGet(request, response);
-    }
-
-    public static void main(String[] args) {
-        System.out.println(Math.ceil((double) 24 / 7));
-        System.out.println(Math.floor((double) 24 / 7));
     }
 
 }

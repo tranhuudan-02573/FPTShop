@@ -56,7 +56,7 @@ public class MailVerify {
         }
     }
 
-    public static void send(String to, String recipient, String email, String key, String pass) {
+    public static void send2(String to, String recipient, String email, String key) {
 
         String fromEmail = "20130218@st.hcmuaf.edu.vn";
         String password = "mymeslmspxoogvoo";
@@ -90,7 +90,7 @@ public class MailVerify {
 
             mess.setSubject("Verity account Email to ShopPhone<");
             multipart.addBodyPart((BodyPart) textPart);
-            textPart.setContent(buildEmail2(recipient, email, key, pass), "text/html; charset=utf-8");
+            textPart.setContent(buildEmail2(recipient, email, key), "text/html; charset=utf-8");
             mess.setContent(multipart);
             Transport.send(mess);
 
@@ -99,6 +99,7 @@ public class MailVerify {
             throw new IllegalStateException("failed to send email");
         }
     }
+
 
     private static String buildEmail(String recipient, String email, String key) {
         return "<!DOCTYPE html>\n" +
@@ -141,7 +142,7 @@ public class MailVerify {
                 "</html>";
     }
 
-    private static String buildEmail2(String recipient, String email, String key, String pass) {
+    private static String buildEmail2(String recipient, String email, String key) {
         return "<!DOCTYPE html>\n" +
                 "<html lang=\"en\">\n" +
                 "\n" +
@@ -164,12 +165,11 @@ public class MailVerify {
                 "        <div style=\"font-size:24px\">Ấn vào nút kích hoạt để tiến hành kích hoạt tài khoản của bạn</div>\n" +
                 "        <div style=\"padding-top:32px;text-align:center\">\n" +
                 "         " +
-                "<form action='http://localhost:8088/activepass' method='post' >" +
+                "<form action='http://localhost:8088/reset-pass2' method='post' >" +
                 "" +
                 "" +
                 "<input type=\"hidden \"  name='email' value=" + email + " >" +
                 "<input type=\"hidden \"  name='key' value=" + key + " >" +
-                " \"<input type=\\\"hidden \\\"  name='pass' value=" + pass + " >" +
                 " <button\n  type='submit'   style=\"font-family:'Google Sans',Roboto,RobotoDraft,Helvetica,Arial,sans-serif;cursor: pointer;line-height:16px;color:#ffffff;font-weight:400;text-decoration:none;font-size:14px;display:inline-block;padding:10px 24px;background-color:#4184f3;border-radius:5px;min-width:90px\"\n" +
                 "                target=\"_blank\"\n" +
                 "               >Kích\n" +

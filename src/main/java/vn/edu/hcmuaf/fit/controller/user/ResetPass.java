@@ -1,6 +1,5 @@
 package vn.edu.hcmuaf.fit.controller.user;
 
-import org.mindrot.jbcrypt.BCrypt;
 import vn.edu.hcmuaf.fit.dao.impl.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
 import vn.edu.hcmuaf.fit.mail.MailVerify;
@@ -27,15 +26,22 @@ public class ResetPass extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         String email = request.getParameter("email");
-        String pass = request.getParameter("pass");
+//        String pass = request.getParameter("pass");
 
         if (new UserDAO().hasEmail(email)) {
             User user = new UserDAO().get(" and email = '" + email + "'", User.class, null).get();
             String code = UUID.randomUUID().toString();
-            MailVerify.send(email, user.getName(), user.getEmail(), code, BCrypt.hashpw(pass, BCrypt.gensalt(10)));
+            MailVerify.send2(email, user.getName(), user.getEmail(), code);
+//            BCrypt.hashpw(pass, BCrypt.gensalt(10))
             new ConfirmationTokenDAO().save(code);
+            SessionUntil.set(request, "MAIL", email);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "kiem tra mail cua ban");
+        } else {
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "email ko ton tai");
+            response.sendRedirect("/reset-pass");
+
         }
         response.sendRedirect("/views/web/signup.jsp");
     }

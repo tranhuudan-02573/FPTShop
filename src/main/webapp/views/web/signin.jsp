@@ -1,6 +1,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.SocialAccount" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -17,7 +18,7 @@
     <%
         String error1 = (String) request.getAttribute("error1");
         String error2 = (String) request.getAttribute("error2");
-        User user = (User) request.getAttribute("user");
+        SocialAccount user = (SocialAccount) request.getAttribute("user");
 
         String address = (String) request.getAttribute("address");
         String phone = (String) request.getAttribute("phone");
@@ -30,9 +31,9 @@
 
                 <div class="card" id="form-register">
                     <form action="/signup-google" method="post" id="form" class="needs-validation" novalidate>
-                        <input hidden name="email" value="<%=user.getEmail()%>"/>
+                        <input hidden name="id" value="<%=user.getId()%>"/>
                         <div class="card-header text-white text-center bg-danger text-uppercase font-weight-bold ">
-                            <h4 class="mt-2"> xin chao <%=user.getName()%>
+                            <h4 class="mt-2"> xin chao <%=user._user().getName()%>
                             </h4>
                         </div>
 

@@ -13,6 +13,7 @@ import vn.edu.hcmuaf.fit.model.review.QuestionType;
 import vn.edu.hcmuaf.fit.model.user.User;
 
 import java.io.Serializable;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -24,6 +25,22 @@ public class Question extends Base<Question> implements Serializable {
     private String status;
     private Boolean isReply;
     private Integer typeId;
+    private User user;
+    private Reviewer reviewer;
+
+    private QuestionType questionType;
+
+    public User getUser() {
+        return _user();
+    }
+
+    public Reviewer getReviewer() {
+        return _reviewer();
+    }
+
+    public QuestionType getQuestionType() {
+        return _questionType();
+    }
 
     public User _user() {
         return new UserDAO().get("and id= " + this.userId, User.class, null).get();

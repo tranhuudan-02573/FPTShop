@@ -143,7 +143,7 @@
 
                         <div class="card-body">
                             <%
-                                List<CartItem> cartItems = new ArrayList<>(carts.getCartItemIntegerMap().keySet());
+                                List<CartItem> cartItems = new ArrayList<>(carts.getCartItemIntegerMap().values());
                                 if (carts.cartItems() != 0) {
                             %>
 

@@ -1,10 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.admin.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import vn.edu.hcmuaf.fit.dao.impl.PayDAO;
-import vn.edu.hcmuaf.fit.dao.impl.SocialAcountDAO;
-import vn.edu.hcmuaf.fit.model.Pay;
-import vn.edu.hcmuaf.fit.model.SocialAcount;
+import vn.edu.hcmuaf.fit.dao.impl.SocialAccountDAO;
+import vn.edu.hcmuaf.fit.model.SocialAccount;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.*;
@@ -12,8 +10,8 @@ import javax.servlet.http.*;
 import javax.servlet.annotation.*;
 import java.io.IOException;
 
-@WebServlet(name = "SocialAcountAPI", value = "/api/social-acount")
-public class SocialAcountAPI extends HttpServlet {
+@WebServlet(name = "SocialAccountAPI", value = "/api/social-acount")
+public class SocialAccountAPI extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
@@ -24,8 +22,8 @@ public class SocialAcountAPI extends HttpServlet {
         ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
-        SocialAcount action = HttpUtil.of(request.getReader()).toModel(SocialAcount.class);
-        new SocialAcountDAO().save(action);
+        SocialAccount action = HttpUtil.of(request.getReader()).toModel(SocialAccount.class);
+        new SocialAccountDAO().save(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -35,8 +33,8 @@ public class SocialAcountAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
 
-        SocialAcount action = HttpUtil.of(request.getReader()).toModel(SocialAcount.class);
-        new SocialAcountDAO().update(action);
+        SocialAccount action = HttpUtil.of(request.getReader()).toModel(SocialAccount.class);
+        new SocialAccountDAO().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -46,8 +44,8 @@ public class SocialAcountAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
 
-        SocialAcount action = HttpUtil.of(request.getReader()).toModel(SocialAcount.class);
-        new SocialAcountDAO().delete(action);
+        SocialAccount action = HttpUtil.of(request.getReader()).toModel(SocialAccount.class);
+        new SocialAccountDAO().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 }

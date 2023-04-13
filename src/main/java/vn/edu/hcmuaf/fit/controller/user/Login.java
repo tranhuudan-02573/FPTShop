@@ -2,7 +2,9 @@ package vn.edu.hcmuaf.fit.controller.user;
 
 import org.mindrot.jbcrypt.BCrypt;
 import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.dao.impl.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
+import vn.edu.hcmuaf.fit.model.user.ConfirmationToken;
 import vn.edu.hcmuaf.fit.model.user.User;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -36,13 +38,17 @@ public class Login extends HttpServlet {
 
         User user = new UserDAO().get(" and email='" + userName + "'", User.class, null, null).orElse(null);
         if (user != null) {
-            if (user.getMethod().equals(Variable.Global.PASS.toString())) {
+            if (user.getMethod_pass()) {
+                // check pass
                 if (BCrypt.checkpw(userPass, user.getPassword())) {
+                    // check active
                     if (!user.isActive()) {
                         String code = UUID.randomUUID().toString();
                         SessionUntil.set(request, "type", "success");
                         SessionUntil.set(request, "message", "Vui lòng xác thực tài khoản trong email của bạn trong thoi gian 10p");
-                        response.sendRedirect("/active?email=" + userName + "&key=" + code + "&name=" + user.getName());
+// check có gửi token mới không
+                        if (!new ConfirmationTokenDAO().get(" and userId=" + user.getId() + " and method='REGISTER' and expired_at > NOW() and confirmed_at is null", ConfirmationToken.class, null).isPresent())
+                            response.sendRedirect("/active?email=" + userName + "&key=" + code + "&name=" + user.getName());
                     } else {
                         if (remember != null) {
                             CookieUntil.add("username", userName, 3, response);
@@ -52,7 +58,7 @@ public class Login extends HttpServlet {
                             CookieUntil.add("username", userName, 0, response);
                             CookieUntil.add("password", userPass, 0, response);
                         }
-                        SessionUntil.set(request, Variable.Global.USER.toString(), user);
+
                     }
 
                 } else {
@@ -83,6 +89,7 @@ public class Login extends HttpServlet {
         } else {
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "massage", "dang nhap thanh cong");
+            SessionUntil.set(request, Variable.Global.USER.toString(), user);
             if (user.getPermission().equals(Variable.Global.ADMIN.toString()))
                 page = "/admin/home";
             if (user.getPermission().equals(Variable.Global.USER.toString()))

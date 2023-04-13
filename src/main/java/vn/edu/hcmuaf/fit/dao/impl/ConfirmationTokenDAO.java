@@ -17,4 +17,6 @@ public class ConfirmationTokenDAO extends AbstractDAO<ConfirmationToken> {
     public void active(String key) {
         update(" update confirmationtoken set confirmed_at = CURRENT_TIMESTAMP where token ='" + key + "'", null);
     }
+
+
 }

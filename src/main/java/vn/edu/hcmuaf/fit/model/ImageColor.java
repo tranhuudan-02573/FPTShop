@@ -3,11 +3,9 @@ package vn.edu.hcmuaf.fit.model;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import vn.edu.hcmuaf.fit.dao.impl.ColorDAO;
-import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
+import vn.edu.hcmuaf.fit.dao.impl.PhoneColorDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
-import vn.edu.hcmuaf.fit.model.phone.Color;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
+import vn.edu.hcmuaf.fit.model.phone.PhoneColor;
 
 import java.io.Serializable;
 
@@ -15,15 +13,16 @@ import java.io.Serializable;
 @NoArgsConstructor
 @AllArgsConstructor
 public class ImageColor extends Base<ImageColor> implements Serializable {
-    private Integer phoneId;
-    private Integer colorId;
+    private Integer phone_colorId;
     private String link;
+    private PhoneColor phoneColor;
 
-    public Phone _phone() {
-        return new PhoneDAO().get("and id =" + this.phoneId, Phone.class, null).get();
+    public PhoneColor getPhoneColor() {
+        return _phoneColor();
     }
 
-    public Color _color() {
-        return new ColorDAO().get("and id =" + this.colorId, Color.class, null).get();
+    public PhoneColor _phoneColor() {
+        return new PhoneColorDAO().get("and id =" + this.phone_colorId, PhoneColor.class, null).get();
     }
+
 }
