@@ -1,5 +1,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.phone.Model" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header>
     <%
@@ -411,7 +413,7 @@
                     <div class="col-xl-5 col-lg-5 col-md-5 col-12 d-none d-sm-block p-0">
                         <ul class="nav justify-content-end">
                             <li class="nav-item ">
-                                <a class="nav-link text-center text-white " href="/user-profile#panel22">
+                                <a class="nav-link text-center text-white " data-toggle="tooltip"  title="lịch sử mua hàng" href="/user-profile#panel22">
                                     <div>
                                         <i class="fa-solid fa-clock-rotate-left fa-lg " style="line-height: 1;"></i>
                                     </div>
@@ -421,14 +423,14 @@
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link text-center text-white " href="/carts">
+                                <a class="nav-link text-center text-white " data-toggle="tooltip"  title="giỏ hàng" href="/carts">
                                     <div><i class="fa fa-shopping-cart fa-lg" style="line-height: 1;"
                                             aria-hidden="true"></i></div>
                                     Giỏ hàng</a>
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link text-center text-white " href="/user-profile#panel23">
+                                <a class="nav-link text-center text-white " data-toggle="tooltip"  title="sản phẩm đã thích" href="/user-profile#panel23">
                                     <div><i class="fa fa-heart fa-lg" style="line-height: 1;" aria-hidden="true"></i>
                                     </div>
                                     Sản phẩm đã thích</a>
@@ -444,14 +446,14 @@
                                 >
                                     <div><i class="fa fa-user fa-lg" aria-hidden="true" style="line-height: 1;"></i>
                                     </div>
-                                    dang nhap
+                                    đăng nhập
                                 </a>
                                 <%} else {%>
                                 <a class="nav-link text-center text-white" id="btn-login"
                                    href=" /user-profile#panel21 ">
                                     <div><i class="fa fa-user fa-lg" aria-hidden="true" style="line-height: 1;"></i>
                                     </div>
-                                    tai khoan
+                                    tài khoản
                                 </a>
                                 <%}%>
 
@@ -465,15 +467,39 @@
         <div class="head-menu bg-dark nav-scroller">
             <div class="container">
                 <ul class="nav row row-sm">
-                    <c:forEach var="brand" items="${requestScope.brandList}">
-                        <li class="nav-item ol-md-4 hvr-grow_color">
+
+                    <%
+List<Brand> brandList = (List<Brand>) request.getAttribute("brandList");
+                        for (   Brand brand:brandList
+                             ) {
+
+
+                    %>
+
+                        <li class="nav-item ol-md-4 hvr-grow_color dropdown dropdown-toggle "  aria-haspopup="true" aria-expanded="false">
                             <a class="nav-link text-white text-uppercase"
-                               href="${pageContext.request.contextPath}/phone-filter?brandCheck=${brand.id}&sort=sap+xep+theo+A+-+Z&page=1">
+                              >
                                 <i class="fa-solid fa-mobile-screen mr-2"></i>
-                                    ${brand.name}
+                                   <%=brand.getName()%>
                             </a>
+                         <%
+                             List<Model> modelList = brand._models();
+                             if(!modelList.isEmpty()){%>
+                            <div class="dropdown-menu" aria-labelledby="dropdownMenu4">
+
+                                <%
+                                    for ( Model model:modelList
+                                         ) {
+
+                                    %>
+                                <a class="dropdown-item p-1" href="${pageContext.request.contextPath}/phone-filter?modelCheck=<%=model.getId()%>&sort=sap+xep+theo+A+-+Z&page=1"><%=model.getName()%></a>
+                                <div class="dropdown-divider"></div>
+                                <%}%>
+                                <a class="dropdown-item p-1 "  href="${pageContext.request.contextPath}/phone-filter?brandCheck=<%=brand.getId()%>&sort=sap+xep+theo+A+-+Z&page=1">Xem tất cả</a>
+                            </div>
+                            <%}%>
                         </li>
-                    </c:forEach>
+                   <%}%>
                 </ul>
             </div>
         </div>
