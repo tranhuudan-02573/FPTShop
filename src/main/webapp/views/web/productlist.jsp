@@ -259,22 +259,22 @@
 
 
                         <div class="cdt-filter__block mb-3">
-                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Sản phẩm</div>
+                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Hãng sản xuất</div>
                             <div class="filter row ml-0">
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="Tất cả">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="brandId-all"
                                            value=""
                                         <%=(brandCheckList == null ) ? "checked" : ""%>>
                                     <label class="form-check-label w-100"
-                                           for="brandId-all">all
+                                           for="brandId-all">Tất cả
                                     </label>
                                 </div>
                                 <%
                                     if (brandList != null) {
                                         for (int i = 0; i < brandList.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="<%=brandList.get(i).getName()%>">
                                     <input type="checkbox" class="form-check-input" name="brandCheck"
                                            id="brandId-<%=brandList.get(i).getId()%>"
                                            value="<%=brandList.get(i).getId()%>"
@@ -294,24 +294,24 @@
                             if (!modelList.isEmpty()) {%>
 
                         <div class="cdt-filter__block mb-3">
-                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">model</div>
+                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Mẫu điện thoại</div>
                             <div class="filter row ml-0">
 
 
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="Tất cả">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="modelId-all"
                                            value=""
                                         <%=(modelCheckList == null ) ? "checked" : ""%>>
                                     <label class="form-check-label w-100"
-                                           for="modelId-all">all
+                                           for="modelId-all">Tất cả
                                     </label>
                                 </div>
                                 <%
 
                                     for (int i = 0; i < modelList.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="<%=modelList.get(i).getName()%>">
                                     <input type="checkbox" class="form-check-input" name="modelCheck"
                                            id="modelId-<%=modelList.get(i).getId()%>"
                                            value="<%=modelList.get(i).getId()%>"
@@ -332,13 +332,13 @@
                         <div class="cdt-filter__block mb-3">
                             <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Mức Giá</div>
                             <div class="filter">
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="tất cả">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="priceId-all"
                                            value=""
                                         <%=(priceCheck0) ? "checked" : ""%>>
                                     <label class="form-check-label w-100"
-                                           for="priceId-all">all
+                                           for="priceId-all">Tất cả
                                     </label>
                                 </div>
                                 <%
@@ -346,7 +346,7 @@
                                         List<String> keys = new ArrayList<>(priceList.keySet());
                                         for (int i = 0; i < keys.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 pr-0 ">
+                                <div class="form-check form-check-block mb-2 pr-0 " data-toggle="tooltip"  title="<%=priceList.get(keys.get(i))%>">
                                     <a class="text-dark" href="#">
                                         <input type="checkbox" name="priceCheck" class="form-check-input"
                                                value="<%=priceList.get(keys.get(i))%>" onclick="this.form.submit()"
@@ -363,22 +363,22 @@
                             </div>
                         </div>
                         <div class="cdt-filter__block mb-3">
-                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">bo nho</div>
+                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Bộ nhớ</div>
                             <div class="filter row ml-0">
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="tất cả">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="capId-all"
                                            value=""
                                         <%=(capCheckList == null ) ? "checked" : ""%>>
                                     <label class="form-check-label w-100"
-                                           for="capId-all">all
+                                           for="capId-all">Tất cả
                                     </label>
                                 </div>
                                 <%
                                     if (capList != null) {
                                         for (int i = 0; i < capList.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="<%=capList.get(i).getCap() + capList.get(i).getUnit()%>">
                                     <input type="checkbox" class="form-check-input" name="capCheck"
                                            id="capId-<%=capList.get(i).getId()%>" onclick="this.form.submit()"
                                            value="<%=capList.get(i).getId()%>"
@@ -394,22 +394,22 @@
                             </div>
                         </div>
                         <div class="cdt-filter__block mb-3">
-                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">chuong trinh</div>
+                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Chương trình</div>
                             <div class="filter row ml-0">
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                <div class="form-check form-check-block mb-2 col-12 pr-0 "  data-toggle="tooltip"  title="Tất cả">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="promotId-all"
                                            value=""
                                         <%=(promotCheckList == null ) ? "checked" : ""%>>
                                     <label class="form-check-label w-100"
-                                           for="promotId-all">all
+                                           for="promotId-all">Tất cả
                                     </label>
                                 </div>
                                 <%
                                     if (promotList != null) {
                                         for (int i = 0; i < promotList.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                <div class="form-check form-check-block mb-2 col-12 pr-0 " data-toggle="tooltip"  title="<%=promotList.get(i).getName() %>">
                                     <input type="checkbox" class="form-check-input" name="promotCheck"
                                            id="promotId-<%=promotList.get(i).getId()%>" onclick="this.form.submit()"
                                            value="<%=promotList.get(i).getId()%>"
@@ -438,7 +438,7 @@
                                                 <%=search%>
 
                                                 <%} else {%>
-                                                dien thoai
+                                                điện thoại
                                                 <%
 
                                                     if (brandCheckList != null) {

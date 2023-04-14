@@ -73,7 +73,7 @@
                             <i class="fa-solid fa-circle-chevron-left fa-lg" style="font-size: 50px !important;"></i>
                             <span class="sr-only">Previous</span>
                         </a>
-                        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button"
+                        <a class="carousel-control-next" data-toggle="tooltip"  title="nut nexxt" href="#carouselExampleIndicators" role="button"
                            data-slide="next">
                             <i class="fa-solid fa-circle-chevron-right fa-lg" style="font-size: 50px !important;"></i>
                             <span class="sr-only">Next</span>
@@ -157,7 +157,7 @@
 						border-radius: 50%;
 					 width: 120px; height: 120px;">
                                         <img class="mx-auto" src="${brand.logo}" alt=""
-                                             style="position: absolute; right: 0; left: 0; top: 25%; object-fit: contain; max-width: 60px; max-height: 60px;">
+                                             style="position: absolute; right: 0; left: 0; top: 41%; object-fit: contain; max-width: 60px; max-height: 60px;">
                                     </div>
                                     <div class="text-center ">
                                         <h6 class="text-danger text-uppercase ">${brand.name}</h6>

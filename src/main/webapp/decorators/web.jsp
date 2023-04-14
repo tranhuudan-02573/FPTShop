@@ -12,6 +12,17 @@
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <%@include file="/common/web/css.jsp" %>
+    <style>
+        .dropdown:hover .dropdown-menu {
+            display: block !important;
+        }
+        .dropdown-item:hover {
+            background-color:  #dc3545 !important;
+        }
+        .dropdown-toggle::after {
+            content: unset !important;
+        }
+    </style>
     <dec:getProperty property="page.local_style"/>
 </head>
 <body>
@@ -52,6 +63,10 @@
 <dec:getProperty property="page.local_script"/>
 
 <script type="text/javascript">
+
+    $(function (){
+        $('[data-toggle="tooltip"]').tooltip()
+    })
     const Toast = Swal.mixin({
         toast: true,
         position: 'top-end',
