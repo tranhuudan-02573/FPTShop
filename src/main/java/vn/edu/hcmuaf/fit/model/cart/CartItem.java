@@ -1,17 +1,18 @@
 package vn.edu.hcmuaf.fit.model.cart;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.CapDAO;
-import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
+import vn.edu.hcmuaf.fit.dao.impl.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.dao.impl.PhoneColorDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
-import vn.edu.hcmuaf.fit.model.phone.Cap;
-import vn.edu.hcmuaf.fit.model.phone.Color;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
+import vn.edu.hcmuaf.fit.model.phone.*;
 
 @Data
 @NoArgsConstructor
+@AllArgsConstructor
 public class CartItem extends Base<CartItem> {
     private Integer phoneId;
     private Integer colorId;
@@ -21,10 +22,6 @@ public class CartItem extends Base<CartItem> {
     private Integer capId;
 
 
-    public Cap getCap() {
-        return _cap();
-    }
-
     public CartItem(int phoneId, int colorId, boolean isSave, int capId) {
         this.phoneId = phoneId;
         this.colorId = colorId;
@@ -33,52 +30,17 @@ public class CartItem extends Base<CartItem> {
     }
 
 
-    public int price() {
-        return new PhoneDAO().get(" and id=" + this.phoneId, Phone.class, null).get().getPriceSale();
+    public int totalSale() {
+        return _phoneCap().getPriceSale() * this.quantity;
     }
 
-    public String buidName() {
-
-        StringBuilder sb = new StringBuilder();
-
-        sb.append(this.phoneId);
-        sb.append("-");
-        sb.append(this.colorId);
-        sb.append("-");
-        sb.append(this.capId);
-        sb.append("-");
-        sb.append(this.isSave);
-        sb.append("-");
-
-
-        return sb.toString();
-
-
+    public int totalOr() {
+        return _phoneCap().getPriceOr() * this.quantity;
     }
 
-    public String buildName2(){
-        return this._phone().getName()+"-"+_cap().getName()+"-"+_cap().getUnit();
-    }
-
-    public boolean getSave() {
-        return isSave;
-    }
-
-    public String getName() {
-        return this._phone().getName().trim() + "-" + this._cap().getName().trim() + "-" + this.colorId;
-    }
 
     public Cap _cap() {
         return new CapDAO().get(" and id=" + this.capId, Cap.class, null).get();
-    }
-
-
-    public CartItem(int phoneId, int colorId, int num, Integer price, boolean isSave, int capId) {
-        this.phoneId = phoneId;
-        this.colorId = colorId;
-        this.quantity = num;
-        this.isSave = isSave;
-        this.capId = capId;
     }
 
 
@@ -90,5 +52,13 @@ public class CartItem extends Base<CartItem> {
         return new AbstractDAO<Phone>("phones").get(" and id =" + this.phoneId, Phone.class, null).get();
     }
 
+
+    public PhoneCap _phoneCap() {
+        return new PhoneCapDAO().get(" and phoneId = " + this.phoneId + " and capId = " + this.capId, PhoneCap.class, null).get();
+    }
+
+    public PhoneColor _phoneColor() {
+        return new PhoneColorDAO().get(" and phoneId = " + this.phoneId + " and colorId = " + this.colorId, PhoneColor.class, null).get();
+    }
 
 }

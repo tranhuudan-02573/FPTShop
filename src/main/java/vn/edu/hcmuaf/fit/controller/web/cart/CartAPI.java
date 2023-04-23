@@ -24,24 +24,34 @@ public class CartAPI extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
-        response.setContentType("text/html");
         CartItem cartItem = HttpUtil.of(request.getReader()).toModel(CartItem.class);
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
         carts.add(cartItem);
         SessionUntil.set(request, Variable.Global.CART.toString(), carts);
-        mapper.writeValue(response.getOutputStream(), "<p> bạn đã thêm sản phẩm <a href='phone-detail?id="+cartItem.getPhoneId()+"'>"+cartItem.buidName()+" </a>  </p>");
+
+        response.setContentType("application/json");
+        System.out.println(cartItem);
+        if (cartItem.getIsSave()) {
+            mapper.writeValue(response.getOutputStream(), carts.getAll(true).size());
+        } else {
+            mapper.writeValue(response.getOutputStream(), carts.toCartView());
+        }
+
     }
 
     @Override
     protected void doPut(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
-        response.setContentType("application/json");
         CartItem[] cartItem = HttpUtil.of(request.getReader()).listModel(CartItem[].class);
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
+        System.out.println(cartItem[0]);
+        System.out.println(cartItem[1]);
+        System.out.println(carts);
         carts.update(cartItem[0], cartItem[1]);
         SessionUntil.set(request, Variable.Global.CART.toString(), carts);
-        mapper.writeValue(response.getOutputStream(), cartItem);
+        response.setContentType("text/html");
+        mapper.writeValue(response.getOutputStream(), carts.toCartView());
     }
 
     @Override
@@ -49,12 +59,24 @@ public class CartAPI extends HttpServlet {
 
         ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
-        response.setContentType("application/json");
         CartItem cartItem = HttpUtil.of(request.getReader()).toModel(CartItem.class);
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
-        carts.remove(cartItem.buidName());
+        carts.remove(cartItem);
         SessionUntil.set(request, Variable.Global.CART.toString(), carts);
-        mapper.writeValue(response.getOutputStream(), cartItem);
+        response.setContentType("application/json");
+        if (cartItem.getIsSave()) {
+            if (carts.getAll(true).size() == 0) {
+                mapper.writeValue(response.getOutputStream(), "{}");
+            } else {
+                mapper.writeValue(response.getOutputStream(), carts.getAll(true).size());
+            }
+
+        } else {
+            if (carts.getAll(false).size() == 0)
+                mapper.writeValue(response.getOutputStream(), "{}");
+            else
+                mapper.writeValue(response.getOutputStream(), carts.toCartView());
+        }
 
     }
 }

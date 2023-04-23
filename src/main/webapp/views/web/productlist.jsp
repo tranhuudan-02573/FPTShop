@@ -9,6 +9,7 @@
 <%@ page import="java.util.function.Predicate" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -21,6 +22,12 @@
 
     <content tag="local_style">
         <style>
+            .form-check-input[type="checkbox"]+label, label.btn input[type="checkbox"]+label {
+                height:unset;
+            }
+            .chip{
+                height:unset;
+            }
             @media (min-width: 576px) {
                 .col-sm-2 {
                     -ms-flex: 0 0 16.666667%;
@@ -72,64 +79,7 @@
 
 <div class="content my-5">
     <div class="container">
-        <div id="breadcrumb"></div>
-        <!--end homeSlider-->
-        <section class="homeMenuMobile1 d-block d-sm-none nav-scroller">
-            <ul class="nav">
-                <li class="nav-item bg-white rounded-pill mr-1">
-                    <a class="nav-link text-dark " href="#">Dưới 1tr</a>
-                </li>
-                <li class="nav-item bg-white rounded-pill mr-1">
-                    <a class="nav-link text-dark" href="#">Từ 1tr-3tr</a>
-                </li>
-                <li class="nav-item bg-white rounded-pill mr-1">
-                    <a class="nav-link text-dark" href="#">Từ 3tr-6tr</a>
-                </li>
-                <li class="nav-item bg-white rounded-pill mr-1">
-                    <a class="nav-link text-dark" href="#">Từ 6tr-10tr</a>
-                </li>
-                <li class="nav-item bg-white rounded-pill mr-1">
-                    <a class="nav-link text-dark" href="#">Từ 10tr-15tr</a>
-                </li>
-                <li class="nav-item bg-white rounded-pill mr-1">
-                    <a class="nav-link text-dark" href="#">Trên 15tr</a>
-                </li>
-            </ul>
-        </section>
-        <!--end homeMenuMobile1-->
-        <section class="homeMenuMobile2 d-block d-sm-none nav-scroller mt-2">
-            <ul class="nav">
-                <li class="nav-item rounded-pill bg-white mr-1">
-                    <a class="nav-link" href="#" style="width: 100px;"><img src="/images/apple.jpg"
-                                                                            class="img-fluid"></a>
-                </li>
-                <li class="nav-item rounded-pill bg-white mr-1">
-                    <a class="nav-link" href="#" style="width: 100px;"><img src="/images/vivo.png"
-                                                                            class="img-fluid"></a>
-                </li>
-                <li class="nav-item rounded-pill bg-white mr-1">
-                    <a class="nav-link" href="#" style="width: 100px;"><img src="/images/vivo.png"
-                                                                            class="img-fluid"></a>
-                </li>
-                <li class="nav-item rounded-pill bg-white mr-1">
-                    <a class="nav-link" href="#" style="width: 100px;"><img src="/images/apple.jpg"
-                                                                            class="img-fluid"></a>
-                </li>
-                <li class="nav-item rounded-pill bg-white mr-1 ">
-                    <a class="nav-link" href="#" style="width: 100px;"><img src="/images/samsung.png"
-                                                                            class="img-fluid"></a>
-                </li>
-                <li class="nav-item rounded-pill bg-white mr-1 ">
-                    <a class="nav-link" href="#" style="width: 100px;"> <img src="/images/vivo.png"
-                                                                             class="img-fluid"></a>
-                </li>
-                <li class="nav-item rounded-pill bg-white mr-1">
-                    <a class="nav-link" href="#" style="width: 100px;"><img src="/images/vivo.png"
-                                                                            class="img-fluid"></a>
-                </li>
-            </ul>
-        </section>
-        <!--end homeMenuMobile2-->
+
         <%
 
             List<Phone> productPopular = (List<Phone>) request.getAttribute("productPopular");
@@ -146,23 +96,28 @@
 
             List<Promot> promotList = (List<Promot>) request.getAttribute("promotList");
             List<Promot> promotCheckList = (List<Promot>) request.getAttribute("promotCheckList");
+            List<PhoneSpec> ramList = (List<PhoneSpec>) request.getAttribute("ramList");
+            String[] ramCheckList = (String[]) request.getAttribute("ramCheckList");
+            String[] starCheckList = (String[]) request.getAttribute("starCheckList");
 
             boolean[] brandCheck = (boolean[]) request.getAttribute("brandCheck");
             boolean[] modelCheck = (boolean[]) request.getAttribute("modelCheck");
             boolean[] capCheck = (boolean[]) request.getAttribute("capCheck");
             boolean[] typeCheck = (boolean[]) request.getAttribute("typeCheck");
             boolean[] promotCheck = (boolean[]) request.getAttribute("promotCheck");
+            boolean[] ramCheck = (boolean[]) request.getAttribute("ramCheck");
+            boolean[] starCheck = (boolean[]) request.getAttribute("starCheck");
 
-            Map<String, String> priceList = (Map<String, String>) request.getAttribute("priceList");
-            Map<String, String> sortList = (Map<String, String>) request.getAttribute("sortList");
-            Map<String, String> differentList = (Map<String, String>) request.getAttribute("differentList");
+            Map<String, String[]> priceList = (Map<String, String[]>) request.getAttribute("priceList");
+            Map<String, String[]> sortList = (Map<String, String[]>) request.getAttribute("sortList");
+            Map<String, String[]> differentList = (Map<String, String[]>) request.getAttribute("differentList");
             List<String> keySort = new ArrayList<>(sortList.keySet());
             List<String> key3 = new ArrayList<>(differentList.keySet());
             String sort = (String) request.getAttribute("sort");
             boolean[] priceCheck = (boolean[]) request.getAttribute("priceCheck");
             boolean[] differentCheck = (boolean[]) request.getAttribute("differentCheck");
             boolean priceCheck0 = (boolean) request.getAttribute("priceCheck0");
-            List<Phone> phones = (List<Phone>) request.getAttribute("phones");
+//            List<Phone> phones = (List<Phone>) request.getAttribute("phones");
             String search = (String) request.getAttribute("search");
             List<Phone> all = (List<Phone>) request.getAttribute("phoneAll");
             double total = (double) request.getAttribute("total");
@@ -222,6 +177,30 @@
                                 <% }
                                 }%>
                                 <%
+                                    if (ramCheckList != null) {
+                                        for (String c : ramCheckList
+                                        ) {
+                                %>
+                                <div class="chip pink lighten-4">
+                                    <%=c%>
+                                    <i class="close fas fa-times"
+                                       onclick="document.getElementById('ramId-<%=c.replaceAll(" ","-")%>').click()"></i>
+                                </div>
+                                <% }
+                                }%>
+                                <%
+                                    if (starCheckList != null) {
+                                        for (String c : starCheckList
+                                        ) {
+                                %>
+                                <div class="chip pink lighten-4">
+                                    <%=c%>
+                                    <i class="close fas fa-times"
+                                       onclick="document.getElementById('starId-<%=c%>').click()"></i>
+                                </div>
+                                <% }
+                                }%>
+                                <%
                                     if (modelCheckList != null) {
                                         for (Model m : modelCheckList
                                         ) {
@@ -245,7 +224,7 @@
                                 %>
 
                                 <div class="chip pink lighten-4">
-                                    <%=priceList.get(s.get(i))%>
+                                    <%=priceList.get(s.get(i))[1]%>
                                     <i class="close fas fa-times"
                                        onclick="document.getElementById('priceName-<%=s.get(i)%>').click()"></i>
                                 </div>
@@ -259,9 +238,9 @@
 
 
                         <div class="cdt-filter__block mb-3">
-                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Hãng sản xuất</div>
+                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Hãng</div>
                             <div class="filter row ml-0">
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="Tất cả">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="brandId-all"
                                            value=""
@@ -274,7 +253,7 @@
                                     if (brandList != null) {
                                         for (int i = 0; i < brandList.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="<%=brandList.get(i).getName()%>">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name="brandCheck"
                                            id="brandId-<%=brandList.get(i).getId()%>"
                                            value="<%=brandList.get(i).getId()%>"
@@ -294,11 +273,11 @@
                             if (!modelList.isEmpty()) {%>
 
                         <div class="cdt-filter__block mb-3">
-                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Mẫu điện thoại</div>
+                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Dòng sản phẩm</div>
                             <div class="filter row ml-0">
 
 
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="Tất cả">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="modelId-all"
                                            value=""
@@ -311,7 +290,7 @@
 
                                     for (int i = 0; i < modelList.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="<%=modelList.get(i).getName()%>">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name="modelCheck"
                                            id="modelId-<%=modelList.get(i).getId()%>"
                                            value="<%=modelList.get(i).getId()%>"
@@ -332,7 +311,7 @@
                         <div class="cdt-filter__block mb-3">
                             <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Mức Giá</div>
                             <div class="filter">
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="tất cả">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="priceId-all"
                                            value=""
@@ -346,13 +325,13 @@
                                         List<String> keys = new ArrayList<>(priceList.keySet());
                                         for (int i = 0; i < keys.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 pr-0 " data-toggle="tooltip"  title="<%=priceList.get(keys.get(i))%>">
+                                <div class="form-check form-check-block mb-2 pr-0 ">
                                     <a class="text-dark" href="#">
                                         <input type="checkbox" name="priceCheck" class="form-check-input"
-                                               value="<%=priceList.get(keys.get(i))%>" onclick="this.form.submit()"
+                                               value="<%=priceList.get(keys.get(i))[0]%>" onclick="this.form.submit()"
                                                id="priceName-<%=keys.get(i)%>" <%=(priceCheck[i])?"checked":""%>>
                                         <label class="form-check-label w-100"
-                                               for="priceName-<%=keys.get(i)%>"><%=priceList.get(keys.get(i))%>
+                                               for="priceName-<%=keys.get(i)%>"><%=priceList.get(keys.get(i))[1]%>
                                         </label>
                                     </a>
                                 </div>
@@ -365,7 +344,7 @@
                         <div class="cdt-filter__block mb-3">
                             <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Bộ nhớ</div>
                             <div class="filter row ml-0">
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="tất cả">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="capId-all"
                                            value=""
@@ -378,7 +357,7 @@
                                     if (capList != null) {
                                         for (int i = 0; i < capList.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 col-6 pr-0 " data-toggle="tooltip"  title="<%=capList.get(i).getCap() + capList.get(i).getUnit()%>">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name="capCheck"
                                            id="capId-<%=capList.get(i).getId()%>" onclick="this.form.submit()"
                                            value="<%=capList.get(i).getId()%>"
@@ -396,7 +375,7 @@
                         <div class="cdt-filter__block mb-3">
                             <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Chương trình</div>
                             <div class="filter row ml-0">
-                                <div class="form-check form-check-block mb-2 col-12 pr-0 "  data-toggle="tooltip"  title="Tất cả">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name=""
                                            id="promotId-all"
                                            value=""
@@ -409,7 +388,7 @@
                                     if (promotList != null) {
                                         for (int i = 0; i < promotList.size(); i++) {
                                 %>
-                                <div class="form-check form-check-block mb-2 col-12 pr-0 " data-toggle="tooltip"  title="<%=promotList.get(i).getName() %>">
+                                <div class="form-check form-check-block mb-2 col-12 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name="promotCheck"
                                            id="promotId-<%=promotList.get(i).getId()%>" onclick="this.form.submit()"
                                            value="<%=promotList.get(i).getId()%>"
@@ -422,9 +401,71 @@
                                         }
                                     }
                                 %>
+
                             </div>
                         </div>
+                        <div class="cdt-filter__block mb-3">
+                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">RAM</div>
+                            <div class="filter row ml-0">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                    <input type="checkbox" class="form-check-input" name=""
+                                           id="ramId-all"
+                                           value=""
+                                        <%=(ramCheckList == null ) ? "checked" : ""%>>
+                                    <label class="form-check-label w-100"
+                                           for="ramId-all">Tất cả
+                                    </label>
+                                </div>
+                                <%
+                                    if (ramList != null) {
+                                        for (int i = 0; i < ramList.size(); i++) {
+                                %>
+                                <div class="form-check form-check-block mb-2 col-12 pr-0 ">
+                                    <input type="checkbox" class="form-check-input" name="ramCheck"
+                                           id="ramId-<%=ramList.get(i).getValue().replaceAll(" ","-")%>" onclick="this.form.submit()"
+                                           value="<%=ramList.get(i).getValue()%>"
+                                        <%=(ramCheck[i])?"checked":""%> >
+                                    <label class="form-check-label w-100"
+                                           for="ramId-<%=ramList.get(i).getValue().replaceAll(" ","-")%>"><%=ramList.get(i).getValue() %>
+                                    </label>
+                                </div>
+                                <%
+                                        }
+                                    }
+                                %>
 
+                            </div>
+                        </div>
+                        <div class="cdt-filter__block mb-3">
+                            <div class="cdt-filter__title fw-bold fs-4 mb-2 h6">Số sao</div>
+                            <div class="filter row ml-0">
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                    <input type="checkbox" class="form-check-input" name=""
+                                           id="starId-all"
+                                           value=""
+                                        <%=(starCheckList == null ) ? "checked" : ""%>>
+                                    <label class="form-check-label w-100"
+                                           for="starId-all">Tất cả
+                                    </label>
+                                </div>
+                                <%
+                                        for (int i = 0; i < 6; i++) {
+                                %>
+                                <div class="form-check form-check-block mb-2 col-6 pr-0 ">
+                                    <input type="checkbox" class="form-check-input" name="starCheck"
+                                           id="starId-<%=i%>" onclick="this.form.submit()"
+                                           value="<%=i%>"
+                                        <%=(starCheck[i])?"checked":""%> >
+                                    <label class="form-check-label w-100"
+                                           for="starId-<%=i%>"><%=i %> sao
+                                    </label>
+                                </div>
+                                <%
+                                        }
+                                %>
+
+                            </div>
+                        </div>
                     </div>
                     <div class="col-xl-9 bg-white p-0 ">
                         <div class="card border  mb-4" style="box-shadow: unset;">
@@ -442,21 +483,40 @@
                                                 <%
 
                                                     if (brandCheckList != null) {
-                                                        for (Brand b : brandCheckList
-                                                        ) {
+
                                                 %>
-                                                <%=b.getName()%>
+                                                hãng
+
+                                                <%
+                                                    for (int i = 0; i < brandCheckList.size(); i++
+                                                    ) {
+                                                %>
+                                                <a class="text-danger">
+                                                <%=brandCheckList.get(i).getName()%>
+                                                </a>
+                                                <%if(i!=brandCheckList.size()-1){%>
+                                                ,
+                                                <%}%>
                                                 <%
                                                         }
                                                     }
                                                 %>
                                                 <%
                                                     if (modelCheckList != null) {
-                                                        for (Model m : modelCheckList
-                                                        ) {
+
 
                                                 %>
-                                                <%=m.getName()%>
+                                                dòng
+
+                                                <% for ( int i = 0; i < modelCheckList.size(); i++
+
+                                                ) {%>
+                                                <a class="text-danger">
+                                                <%=modelCheckList.get(i).getName()%>
+                                                    </a>
+                                                <%if(i!=modelCheckList.size()-1){%>
+                                                ,
+                                                <%}%>
                                                 <%
                                                             }
                                                         }
@@ -536,8 +596,8 @@
                                                         <div class="cdt-product__name  mb-1"><%=modelList.get(i).getName()%>
                                                         </div>
                                                         <div class="cdt-product__show-promo">
-                                                            <div class="strike-price"><%=modelList.get(i)._minPrice()%>
-                                                                đ
+                                                            <div class="strike-price"><%=FormatMoney.format(Integer.parseInt( modelList.get(i)._minPrice()!=null?modelList.get(i)._minPrice():"0"))%>
+
                                                             </div>
                                                         </div>
                                                     </div>
@@ -579,12 +639,12 @@
                                 %>
                                 <div class="form-check form-check-inline">
                                     <input type="checkbox" class="form-check-input"
-                                           value="<%=differentList.get(key3.get(i))%>"
+                                           value="<%=differentList.get(key3.get(i))[0]%>"
                                            name="differentCheck"
-                                           id="<%=differentList.get(key3.get(i))%>"
+                                           id="<%=differentList.get(key3.get(i))[0]%>"
                                            onclick="this.form.submit()" <%=(differentCheck[i])?"checked":""%> >
                                     <label class="form-check-label"
-                                           for="<%=differentList.get(key3.get(i))%>"><%=differentList
+                                           for="<%=differentList.get(key3.get(i))[0]%>"><%=differentList
                                             .
                                             get
                                                     (
@@ -594,7 +654,7 @@
                                                                             (
                                                                                     i
                                                                             )
-                                                    )%>
+                                                    )[1]%>
                                     </label>
                                 </div>
                                 <%}%>
@@ -625,7 +685,7 @@
                                                         ++
                                         ) {
                                     %>
-                                    <option value="<%=sortList.get(keySort.get(i)) %>"
+                                    <option value="<%=sortList.get(keySort.get(i))[0] %>"
                                             class="text-danger"  <%=(
                                             sort
                                                     .
@@ -641,7 +701,7 @@
                                                                                                             (
                                                                                                                     i
                                                                                                             )
-                                                                                    )
+                                                                                    )[0]
                                                             )
                                     )
                                             ?
@@ -657,7 +717,7 @@
                                                                             (
                                                                                     i
                                                                             )
-                                                    ) %>
+                                                    )[1] %>
                                     </option>
 
                                     <% }%>
@@ -707,16 +767,20 @@
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                                <jsp:param name="phoneName" value="<%=phone.buildName() %>"/>
+                                                <jsp:param name="phoneName" value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                 <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                 <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                                <jsp:param name="priceOrigin" value="<%=phone.getPriceOr() %>"/>
+                                                <jsp:param name="priceOrigin"
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                 <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                                <jsp:param name="priceSale" value="<%=phone.getPriceSale() %>"/>
-                                                <jsp:param name="avg" value="<%=phone.avg() %>"/>
+                                                <jsp:param name="priceSale"
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
-                                                <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
-                                                <jsp:param name="phoneCap" value="<%=phone._caps().get(0).getCapId() %>"/>
+                                                <jsp:param name="phoneColor"
+                                                           value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                                <jsp:param name="phoneCap"
+                                                           value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                                 <jsp:param name="specList" value=""/>
                                                 <jsp:param name="screen" value='<%=phone.getSpecValue("màn hình")  %>'/>
                                                 <jsp:param name="pin" value='<%=phone.getSpecValue("pin") %>'/>
@@ -776,7 +840,7 @@
                 </div>
             </section>
         </form>
-        <%if(productPopular!=null && !productPopular.isEmpty()){%>
+        <%if (productPopular != null && !productPopular.isEmpty()) {%>
         <section class="py-5">
             <div class="card">
                 <div
@@ -788,30 +852,34 @@
                 <div class="card-body bg-light">
                     <div class="introduce-products">
                         <div class="owl-carousel owl-theme ">
-                                <%
-                                    for (Phone phone :productPopular
-                                         ) {
+                            <%
+                                for (Phone phone : productPopular
+                                ) {
 
-                                    %>
+                            %>
                             <div class="item">
 
                                 <div class="card   ">
                                     <div class="card-body rounded-0" style="padding: 0.75rem; ">
                                         <jsp:include page="../../common/web/card.jsp">
-
+                                            <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                            <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
-                                            <jsp:param name="phoneName" value="<%=phone.buildName() %>"/>
+                                            <jsp:param name="phoneName"
+                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                            <jsp:param name="priceOrigin" value="<%=phone.getPriceOr() %>"/>
+                                            <jsp:param name="priceOrigin"
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                            <jsp:param name="priceSale" value="<%=phone.getPriceSale() %>"/>
-                                            <jsp:param name="avg" value="<%=phone.avg() %>"/>
+                                            <jsp:param name="priceSale"
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                            <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
-                                            <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
-                                            <jsp:param name="phoneCap" value="<%=phone._caps().get(0).getCapId() %>"/>
+                                            <jsp:param name="phoneColor"
+                                                       value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                            <jsp:param name="phoneCap"
+                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                         </jsp:include>
                                     </div>
                                 </div>
@@ -996,7 +1064,7 @@
                                                     <p class=" text-warning "
                                                        style="font-size: 12px;">
                                                         <%
-                                                            double avg = pp.avg();
+                                                            double avg = pp.getAvgstar();
                                                             for (int i = 1; i <= 5; i++) {
                                                                 if (i <= avg) {
                                                         %>
@@ -1066,7 +1134,8 @@
         const inputs3 = document.querySelectorAll('input[name="modelCheck"]');
         const inputs4 = document.querySelectorAll('input[name="priceCheck"]');
         const inputs7 = document.querySelectorAll('input[name="promotCheck"]');
-        const inputs6 = document.querySelectorAll('input[name="typeCheck"]');
+        const inputs9= document.querySelectorAll('input[name="starCheck"]');
+        const inputs6 = document.querySelectorAll('input[name="ramCheck"]');
         const inputs5 = document.querySelectorAll('input[name="capCheck"]');
         const inputs2 = document.querySelectorAll('input[name="modelCheck"]');
         $("#brandId-all").click(function (e) {
@@ -1101,20 +1170,28 @@
             $('#capId-all').checked = true;
             document.getElementById("form1").submit();
         });
-        $("#typeId-all").click(function (e) {
-            e.preventDefault();
-            for (let i = 0; i < inputs6.length; i++) {
-                inputs6[i].checked = false;
-            }
-            $('#typeId-all').checked = true;
-            document.getElementById("form1").submit();
-        });
         $("#promotId-all").click(function (e) {
             e.preventDefault();
             for (let i = 0; i < inputs7.length; i++) {
                 inputs7[i].checked = false;
             }
             $('#promotId-all').checked = true;
+            document.getElementById("form1").submit();
+        });
+        $("#starId-all").click(function (e) {
+            e.preventDefault();
+            for (let i = 0; i < inputs9.length; i++) {
+                inputs9[i].checked = false;
+            }
+            $('#starId-all').checked = true;
+            document.getElementById("form1").submit();
+        });
+        $("#ramId-all").click(function (e) {
+            e.preventDefault();
+            for (let i = 0; i < inputs6.length; i++) {
+                inputs6[i].checked = false;
+            }
+            $('#ramId-all').checked = true;
             document.getElementById("form1").submit();
         });
         for (let i = 0; i < inputs.length; i++) {

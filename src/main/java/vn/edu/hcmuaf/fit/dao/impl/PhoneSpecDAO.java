@@ -2,6 +2,7 @@ package vn.edu.hcmuaf.fit.dao.impl;
 
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.phone.PhoneSpec;
+import vn.edu.hcmuaf.fit.model.phone.Spec;
 
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -11,6 +12,17 @@ import java.util.Set;
 public class PhoneSpecDAO extends AbstractDAO<PhoneSpec> {
     public PhoneSpecDAO() {
         super("phone_spec");
+    }
+
+    public List<PhoneSpec> list(String[] s) {
+        List<PhoneSpec> rs = new ArrayList<>();
+
+        for (String i : s
+        ) {
+            rs.add(get(" and value = '" + i + "' and specId =" + new SpecDAO().get(" and name = 'RAM'", Spec.class, null).get().getId(), PhoneSpec.class, null).get());
+        }
+        return rs;
+
     }
 
     public void insertPhoneSpec(PhoneSpec ps, int id) {

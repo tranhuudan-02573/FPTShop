@@ -39,9 +39,9 @@ public class LoginGoogle extends HttpServlet {
         } else {
             String accessToken = GoogleUtils.getToken(code);
             GooglePojo googlePojo = GoogleUtils.getUserInfo(accessToken);
-            Optional<SocialAccount> sa = new SocialAccountDAO().get(" access_token='" + accessToken + "' and provider='GOOGLE' and userId is not null ", SocialAccount.class, null);
 
             User user = new UserDAO().get(" and email='" + googlePojo.getEmail() + "'", User.class, null).orElse(null);
+            Optional<SocialAccount> sa = new SocialAccountDAO().get(" and userId=" + user.getId() + " and provider='GOOGLE'  ", SocialAccount.class, null);
 
 
             if (sa.isPresent()) {
@@ -76,6 +76,8 @@ public class LoginGoogle extends HttpServlet {
                     user.setEnable(true);
                     user.setMethod_pass(false);
                     user.setActive(false);
+                    user.setIsDelete(false);
+                    user.setEnable(true);
                     int id = new UserDAO().save2(user);
                     socialAccount.setUserId(id);
                 }

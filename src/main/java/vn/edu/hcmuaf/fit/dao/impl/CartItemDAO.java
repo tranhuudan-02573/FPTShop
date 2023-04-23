@@ -2,6 +2,7 @@ package vn.edu.hcmuaf.fit.dao.impl;
 
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.cart.CartItem;
+import vn.edu.hcmuaf.fit.model.user.User;
 
 import java.sql.Timestamp;
 
@@ -18,6 +19,10 @@ public class CartItemDAO extends AbstractDAO<CartItem> {
 
     public void delete(CartItem c) {
         delete(" delete from cart_items where phoneId=:t.phoneId and colorId = :t.colorId and userId =:t.userId ", c);
+    }
+
+    public void deleteAll(User c) {
+        delete(" delete from cart_items where userId =" + c.getId(), null);
     }
 
 }

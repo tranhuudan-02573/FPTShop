@@ -69,7 +69,7 @@ public class SignUp extends HttpServlet {
             page = "/home?page=1&different=moi";
         } else {
             SessionUntil.set(request, "type", "success");
-            SessionUntil.set(request, "massage", "dang nhap thanh cong");
+            SessionUntil.set(request, "message", "dang nhap thanh cong");
             page = "/user-profile";
         }
         response.sendRedirect(page);

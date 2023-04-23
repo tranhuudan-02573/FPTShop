@@ -1,7 +1,13 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.cart.Carts" %>
+<%@ page import="vn.edu.hcmuaf.fit.dao.impl.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.cart.CartItem" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneColor" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header>
     <%
@@ -10,6 +16,9 @@
         User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
         String n = CookieUntil.get("failedAttempts", request);
         if (n == null) n = "0";
+
+        Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
+
     %>
     <div class="modal fade" id="modalLoginForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
@@ -396,8 +405,6 @@
                     <div class="col-xl-4 col-lg-4 col-md-4   col-12 p-0 ">
                         <div class="input-group ">
                             <form action="/phone-filter" id="search" style="width: 80%">
-                                <input hidden name="sort" value="sap xep theo A - Z">
-                                <input hidden name="page" value="1">
                                 <input type="text" class="form-control " value="<%=(search!=null)?search:"" %>"
                                        placeholder="Tìm kiếm sản phẩm"
                                        aria-label="Recipient's username" aria-describedby="basic-addon2" name="search">
@@ -413,7 +420,7 @@
                     <div class="col-xl-5 col-lg-5 col-md-5 col-12 d-none d-sm-block p-0">
                         <ul class="nav justify-content-end">
                             <li class="nav-item ">
-                                <a class="nav-link text-center text-white " data-toggle="tooltip"  title="lịch sử mua hàng" href="/user-profile#panel22">
+                                <a id="lsdh" class="nav-link text-center text-white ">
                                     <div>
                                         <i class="fa-solid fa-clock-rotate-left fa-lg " style="line-height: 1;"></i>
                                     </div>
@@ -422,16 +429,92 @@
                                 </a>
                             </li>
 
-                            <li class="nav-item">
-                                <a class="nav-link text-center text-white " data-toggle="tooltip"  title="giỏ hàng" href="/carts">
-                                    <div><i class="fa fa-shopping-cart fa-lg" style="line-height: 1;"
+
+                            <li class=" nav-item dropdown  ">
+                                <a class="nav-link text-center text-white " href="/carts">
+                                    <div><i class="  fa fa-shopping-cart fa-lg" style="line-height: 1;"
                                             aria-hidden="true"></i></div>
                                     Giỏ hàng</a>
+                                <div id="cart">
+                                    <%
+                                        if (!carts.getAll(false).isEmpty()) {
+                                    %>
+                                    <div class="dropdown-menu p-0" aria-labelledby="dropdownMenu4"
+                                         style="background-color: #f7f4f4; transform: translateX(-200px) translateY(-4px);width: 550px !important; ">
+                                        <table class="table ">
+                                            <tbody>
+
+                                            <%
+                                                List<CartItem> cartItems = carts.getAll(false);
+                                                for (CartItem cartItem : cartItems) {
+                                                    Phone phone = cartItem._phone();
+                                                    PhoneCap pc = cartItem._phoneCap();
+                                                    PhoneColor pColor = cartItem._phoneColor();
+                                            %>
+                                            <tr>
+                                                <td style="vertical-align: middle"><a
+                                                        href="/phone-detail?id=<%=cartItem.getPhoneId()%> "><img
+                                                        style="width: 80px;height: 80px"
+                                                        src="<%=phone.getThumbnail()%>"
+                                                        class="img-thumbnail"></a></td>
+                                                <td style="vertical-align: middle;max-width: 150px;overflow-wrap: break-word">
+                                                    <a href="/phone-detail?id=<%=cartItem.getPhoneId()%> "><%=pc.buildName()%>
+                                                        </br>
+                                                        Màu: <%=pColor._color().getName()%>
+                                                    </a></td>
+                                                <td style="vertical-align: middle" class="">x <%=cartItem.getQuantity()%></td>
+                                                <td style="vertical-align: middle"><p
+                                                        style="text-decoration: line-through"><%=cartItem.totalOr()%>
+                                                </p> <%=cartItem.totalSale()%>
+                                                </td>
+                                                <td style="vertical-align: middle" class="text-end">
+                                                    <a val="<%=cartItem.getPhoneId()%>"
+                                                       val2="<%=cartItem.getColorId()%>" val1="<%=cartItem.getCapId()%>"
+                                                       class="delete-cart btn btn-danger "
+                                                       style="padding: 12px 12px !important;"><i
+                                                            class="fa-solid fa-circle-xmark"></i></a>
+                                                </td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <div>
+                                            <table class="table  table-bordered m-0 ">
+                                                <tbody>
+                                                <tr>
+                                                    <td class="text-end"><strong>Sub-Total</strong></td>
+                                                    <td class="text-end"
+                                                        style="text-decoration: line-through"><%=carts.totalOr()%>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class=""><strong>Total</strong></td>
+                                                    <td class=""><%=carts.totalSale()%>
+                                                    </td>
+                                                </tr>
+                                                <%}%>
+                                                </tbody>
+                                            </table>
+                                            <p class="d-flex justify-content-end text-cart p-3"><a href="/carts"><strong
+                                                    class="text-danger"><i class="fa-solid fa-cart-shopping"></i> View
+                                                Cart</strong></a>&nbsp;&nbsp;&nbsp;<a href="/cart"><strong
+                                                    class="text-danger"><i class="fa-solid fa-share"></i>
+                                                Checkout</strong></a></p></div>
+                                    </div>
+                                    <%}%>
+                                </div>
+                                <%--                                        <%}%>--%>
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link text-center text-white " data-toggle="tooltip"  title="sản phẩm đã thích" href="/user-profile#panel23">
-                                    <div><i class="fa fa-heart fa-lg" style="line-height: 1;" aria-hidden="true"></i>
+                                <a class="nav-link text-center text-white " href="/user-profile#panel23">
+                                    <div>
+                                        <i class="fa fa-heart fa-lg" style="line-height: 1;" aria-hidden="true"></i>
+                                        <div id="wish" class="d-inline-block">
+
+                                            <%if (carts.getAll(true).size() != 0) {%>
+                                            <span class="badge  badge-info ml-2"><%=carts.getAll(true).size()%></span>
+                                            <%}%>
+                                        </div>
                                     </div>
                                     Sản phẩm đã thích</a>
                             </li>
@@ -446,14 +529,14 @@
                                 >
                                     <div><i class="fa fa-user fa-lg" aria-hidden="true" style="line-height: 1;"></i>
                                     </div>
-                                    đăng nhập
+                                    dang nhap
                                 </a>
                                 <%} else {%>
                                 <a class="nav-link text-center text-white" id="btn-login"
                                    href=" /user-profile#panel21 ">
                                     <div><i class="fa fa-user fa-lg" aria-hidden="true" style="line-height: 1;"></i>
                                     </div>
-                                    tài khoản
+                                    tai khoan
                                 </a>
                                 <%}%>
 
@@ -467,39 +550,15 @@
         <div class="head-menu bg-dark nav-scroller">
             <div class="container">
                 <ul class="nav row row-sm">
-
-                    <%
-List<Brand> brandList = (List<Brand>) request.getAttribute("brandList");
-                        for (   Brand brand:brandList
-                             ) {
-
-
-                    %>
-
-                        <li class="nav-item ol-md-4 hvr-grow_color dropdown dropdown-toggle "  aria-haspopup="true" aria-expanded="false">
+                    <c:forEach var="brand" items="${requestScope.brandList}">
+                        <li class="nav-item ol-md-4 hvr-grow_color">
                             <a class="nav-link text-white text-uppercase"
-                              >
+                               href="${pageContext.request.contextPath}/phone-filter?brandCheck=${brand.id}">
                                 <i class="fa-solid fa-mobile-screen mr-2"></i>
-                                   <%=brand.getName()%>
+                                    ${brand.name}
                             </a>
-                         <%
-                             List<Model> modelList = brand._models();
-                             if(!modelList.isEmpty()){%>
-                            <div class="dropdown-menu" aria-labelledby="dropdownMenu4">
-
-                                <%
-                                    for ( Model model:modelList
-                                         ) {
-
-                                    %>
-                                <a class="dropdown-item p-1" href="${pageContext.request.contextPath}/phone-filter?modelCheck=<%=model.getId()%>&sort=sap+xep+theo+A+-+Z&page=1"><%=model.getName()%></a>
-                                <div class="dropdown-divider"></div>
-                                <%}%>
-                                <a class="dropdown-item p-1 "  href="${pageContext.request.contextPath}/phone-filter?brandCheck=<%=brand.getId()%>&sort=sap+xep+theo+A+-+Z&page=1">Xem tất cả</a>
-                            </div>
-                            <%}%>
                         </li>
-                   <%}%>
+                    </c:forEach>
                 </ul>
             </div>
         </div>
@@ -509,3 +568,5 @@ List<Brand> brandList = (List<Brand>) request.getAttribute("brandList");
 
     <div class="m-head d-block d-sm-none"></div>
 </header>
+
+

@@ -11,6 +11,9 @@
         <module name="project_web" />
       </profile>
     </annotationProcessing>
-    <bytecodeTargetLevel target="1.8" />
+    <bytecodeTargetLevel target="9" />
+  </component>
+  <component name="RmicSettings">
+    <option name="IS_EANABLED" value="true" />
   </component>
 </project>

@@ -7,7 +7,8 @@
 <script type="text/javascript" src="<c:url value='/js/product.js'/>"></script>
 <script src="<c:url value='/lib/sweetAlert2/sweetalert2.js'/>"></script>
 <script src="<c:url value='/lib/jquery.serializejson.js'/>"></script>
-<script type="text/javascript">
+<script charset="UTF-8" type="text/javascript">
+
 
     function dele(data, url) {
         Swal.fire({
@@ -26,10 +27,10 @@
                     contentType: 'application/json',
                     data: JSON.stringify(data)
                 }).done(function (responseText) {
-                    alert('Xóa Thành Công','success');
+                    alert('Xóa Thành Công', 'success');
                     row.remove().draw();
                 }).fail(function (jqXHR, status, error) {
-                    alert('thất bại','warning')
+                    alert('thất bại', 'warning')
                     if (jqXHR.status !== 500) {
                         warningAlert(jqXHR.responseText);
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
@@ -53,12 +54,27 @@
             contentType: 'application/json',
             data: JSON.stringify(data)
         }).done(function (responseText) {
-            alert('thanh cong','success')
+            data = responseText;
+            if (data.type === 'success') {
+                alert2('<span> thành công </span>', data.message, 'success');
+            } else if (data.type === 'error') {
+                alert2('<span> thất bại </span>', data.message, 'error');
+            }
+            if (data.url != null)
+                window.location.href = data.url;
         }).fail(function (jqXHR, status, error) {
-            alert('that bai','warning')
+            alert('that bai', 'warning')
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+    }
+
+    function alert2(title, mes, type) {
+        Toast.fire({
+            icon: type,
+            title: title,
+            html: mes,
         })
     }
 
@@ -67,15 +83,73 @@
             type: 'POST', url: url,
             dataType: 'json',
             miniType: "multipart/form-data",
-            contentType: 'application/json',
+            contentType: 'application/json;charset=utf-8',
             data: JSON.stringify(data),
             cache: false,
-            contentType: false,
+            // contentType: false,
             processData: false,
         }).done(function (responseText) {
-            alert('<span>thành công</span>','success',responseText.html)
+            data = JSON.parse(responseText);
+            console.log(data)
+            if (data.type === 'success') {
+                alert2("thành công", `<p>  ${data.message}  </p>`, 'success');
+
+            } else if (data.type === 'error') {
+                alert2('<span> thất bại </span>', `<p>  ${data.message}  </p>`, 'error');
+            }
+            if (data.url != null)
+                window.location.href = data.url;
         }).fail(function (jqXHR, status, error) {
-            alert('thất bại','warning')
+            alert('thất bại', 'warning')
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+    }
+
+    function updateViewCart(responseText) {
+        let total = responseText.total;
+        let html = '';
+        if (total > 0) {
+
+            html += '<div class="dropdown-menu p-0" aria-labelledby="dropdownMenu4" style="background-color: #f7f4f4; transform: translateX(-200px) translateY(-4px); width: 550px !important;"><table class="table"><tbody>';
+            responseText.cartItems.forEach(cartItem => {
+                html += '<tr>';
+                html += '<td style="vertical-align: middle"><a href="/phone-detail?id=' + cartItem.phoneId + '"><img style="width: 80px;height: 80px" src="' + cartItem.img + '" class="img-thumbnail"></a></td>';
+                html += '<td style="vertical-align: middle;max-width: 150px;overflow-wrap: break-word"><a href="/phone-detail?id=' + cartItem.phoneId + '">' + cartItem.name + '</br> Màu: ' + cartItem.colorName + ' </a></td>';
+                html += '<td style="vertical-align: middle" id="totalItem" class=""> x ' + cartItem.quantity + '</td>';
+                html += '<td style="vertical-align: middle"><p style="text-decoration: line-through">' + cartItem.priceOr + '</p> ' + cartItem.priceSale + '</td>';
+                html += '</tr>';
+            });
+            html += "</tbody></table><div><table class='table table-bordered m-0 '><tbody>";
+            html += "<tr><td class='text-end'><strong>Sub-Total</strong></td><td id='or' class='text-end' style='text-decoration: line-through'>" + responseText.totalPriceOr + "</td></tr>";
+            html += "<tr><td class=''><strong>Total</strong></td><td id='sale' class=''>" + responseText.totalPriceSale + "</td></tr>";
+            html += "</tbody></table><p class='d-flex justify-content-end text-cart p-3'><a href='/carts'><strong class='text-danger'><i class='fa-solid fa-cart-shopping'></i> View Cart</strong></a> <a href='/cart'><strong class='text-danger'><i class='fa-solid fa-share'></i> Checkout</strong></a></p></div>";
+
+        }
+        return html;
+
+    }
+
+    function addCart(data, url, type) {
+        $.ajax({
+            type: 'POST', url: url,
+            dataType: 'json',
+            contentType: 'application/json;charset=utf-8',
+            data: JSON.stringify(data),
+        }).done(function (responseText) {
+            console.log(responseText)
+            if (!isNaN(responseText)) {
+                var badgeString = '<span class="badge badge-info ml-2">' + responseText + '</span>';
+                $('#wish')[0].innerHTML = badgeString;
+            } else {
+                $('#cart').html(updateViewCart(responseText));
+            }
+
+
+            alert("thành công", 'success');
+        }).fail(function (jqXHR, status, error) {
+            alert('thất bại', 'warning')
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
@@ -83,25 +157,98 @@
     }
 
 
-    function alert(mes, type,html) {
-        Toast.fire({
-            icon: type,
-            title: mes,
-            html:html
+    function deleteCart(data, url, type) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.value === true) {
+                $.ajax({
+                    type: 'DELETE', url: url,
+                    dataType: 'json',
+                    contentType: 'application/json;charset=utf-8',
+                    data: JSON.stringify(data)
+                }).done(function (responseText) {
+                    if (!isNaN(responseText)) {
+                        var badgeString = '<span class="badge badge-info ml-2">' + responseText + '</span>';
+                        $('#wish')[0].innerHTML = badgeString;
+                    } else {
+                        $('#cart').html(updateViewCart(responseText));
+                    }
+                    alert('Xóa Thành Công', 'success');
+                }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert(jqXHR.responseText);
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                })
+            }
         })
     }
 
-    const Toast = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        showConfirmButton: false,
-        timer: 7000,
-        showCloseButton: true,
-        timerProgressBar: true,
-        didOpen: (toast) => {
-            toast.addEventListener('mouseenter', Swal.stopTimer)
-            toast.addEventListener('mouseleave', Swal.resumeTimer)
-        }
-    })
+    function deleteCartFromTable(table, current, data, url, type) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.value === true) {
+                var row = table.row(current.parents('tr'));
+                $.ajax({
+                    type: 'DELETE', url: url,
+                    dataType: 'json',
+                    contentType: 'application/json;charset=utf-8',
+                    data: JSON.stringify(data)
+                }).done(function (responseText) {
+
+                    if (type === 'cart') {
+                        if (Object.keys(JSON.parse(responseText)).length == 0) {
+                            $('#pay').html("");
+                            $('#cart').html("");
+                        } else {
+                            $('#cart').html("")
+                            $('#cart').html(updateViewCart(responseText));
+                            $('#tt1').text(responseText.totalPriceOr);
+                            $('#tt2').text(responseText.totalPriceSale);
+                            $('#totalItem2').text(responseText['total']);
+                        }
+
+                    } else if (type === 'wish') {
+                        if (Object.keys(JSON.parse(responseText)).length === 0) {
+                            $('#wish').html("")
+                        } else {
+                            var badgeString = '<span class="badge badge-info ml-2">' + responseText + '</span>';
+                            $('#wish')[0].innerHTML = badgeString;
+                        }
+                    }
+                    row.remove().draw();
+                    alert('Xóa Thành Công', 'success');
+                }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert(jqXHR.responseText);
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                })
+            }
+        })
+    }
+
+
+    function alert(title, type) {
+        Toast.fire({
+            icon: type,
+            title: title
+        })
+    }
+
 
 </script>

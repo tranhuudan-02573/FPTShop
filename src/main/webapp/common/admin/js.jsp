@@ -100,6 +100,9 @@
         alert(mes, 'error');
     }
 
+
+
+
     function update(data, url) {
         $.ajax({
             type: 'PUT', url: url,
@@ -107,8 +110,12 @@
             contentType: 'application/json',
             data: JSON.stringify(data)
         }).done(function (responseText) {
-            alert('thanh cong')
-
+            data = JSON.parse(responseText);
+            if(data.type === 'success'){
+                if(data.url !=null)
+                    window.location.href = '/admin/manager';
+                alert2
+            }
         }).fail(function (jqXHR, status, error) {
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');

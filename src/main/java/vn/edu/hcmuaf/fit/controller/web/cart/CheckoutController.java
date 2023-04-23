@@ -7,7 +7,6 @@ import vn.edu.hcmuaf.fit.model.cart.CartItem;
 import vn.edu.hcmuaf.fit.model.cart.Carts;
 import vn.edu.hcmuaf.fit.model.order.Order;
 import vn.edu.hcmuaf.fit.model.order.OrderDetail;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.user.Customer;
 import vn.edu.hcmuaf.fit.model.user.User;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -18,7 +17,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.List;
 
 @WebServlet(name = "checkout", urlPatterns = {"/checkout"})
@@ -26,7 +24,7 @@ public class CheckoutController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
-        if (carts.count(false) == 0) {
+        if (carts.getAll(false).size() == 0) {
             SessionUntil.set(request, Variable.Global.TYPE.toString(), "error");
             SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "chua co sp nao");
             response.sendRedirect("/carts");
@@ -41,7 +39,7 @@ public class CheckoutController extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
             ServletException, IOException {
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
-        List<CartItem> cartItems = new ArrayList<>(carts.getCartItemIntegerMap().values());
+        List<CartItem> cartItems = carts.getCartItems();
         // is customer
         User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
         String cusEmail = request.getParameter("cus-email");
@@ -66,17 +64,17 @@ public class CheckoutController extends HttpServlet {
             int idcus = new CustomerDAO().save(customer);
             order.setCustomerId(idcus);
         }
-        order.setTotal(carts.total());
+        order.setTotal(carts.getAll(false).size());
 //        order.setState("DANG XU LY");
         int id = new OrderDAO().save(order);
-        List<CartItem> cartItemList = carts.carts();
+        List<CartItem> cartItemList = carts.getAll(false);
 
         for (CartItem item : cartItemList) {
             // save cart Items
             OrderDetail oderDetail = new OrderDetail();
 
             oderDetail.setQuantity(item.getQuantity());
-            oderDetail.setPrice(new PhoneDAO().get(" and id=" + item.getPhoneId(), Phone.class, null).get().getPriceSale());
+            oderDetail.setPrice(item.totalSale());
 //                oderDetail.setDiscount(null);
             oderDetail.setPhoneId(item.getPhoneId());
             oderDetail.setColorId(item.getColorId());
@@ -88,8 +86,8 @@ public class CheckoutController extends HttpServlet {
 
         }
 
-        MailReceipt.send(cusEmail, carts.count(false), carts.total(), cartItems);
-        carts.getCartItemIntegerMap().clear();
+        MailReceipt.send(cusEmail, carts.getAll(false).size(), carts.totalSale(), cartItems);
+        carts.getCartItems().clear();
 
         SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
         SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "kiem tra mail cua ban");

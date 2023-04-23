@@ -1,9 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.sale;
 
 import vn.edu.hcmuaf.fit.dao.impl.SaleDAO;
-import vn.edu.hcmuaf.fit.dao.impl.SpecDAO;
 import vn.edu.hcmuaf.fit.model.phone.Sale;
-import vn.edu.hcmuaf.fit.model.phone.Spec;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

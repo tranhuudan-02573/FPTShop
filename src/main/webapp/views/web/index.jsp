@@ -1,6 +1,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.sql.Timestamp" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -73,7 +74,7 @@
                             <i class="fa-solid fa-circle-chevron-left fa-lg" style="font-size: 50px !important;"></i>
                             <span class="sr-only">Previous</span>
                         </a>
-                        <a class="carousel-control-next" data-toggle="tooltip"  title="nut nexxt" href="#carouselExampleIndicators" role="button"
+                        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button"
                            data-slide="next">
                             <i class="fa-solid fa-circle-chevron-right fa-lg" style="font-size: 50px !important;"></i>
                             <span class="sr-only">Next</span>
@@ -93,7 +94,7 @@
                         </ol>
                     </div>
                 </div>
-                <div class="col-xl-4 col-lg-4 col-md-5 d-none d-sm-block">
+                <div class="col-xl-4 col-lg-4 col-md-5 d-none d-sm-block" style="z-index:-1">
                     <div class="homeslider-right">
                         <a href="#" title=""><img src="/assets/images/anh7.jpg" alt="" class="img-fluid w-100"></a>
                         <a href="#" title=""><img src="/assets/images/anh8.png" alt=""
@@ -144,26 +145,20 @@
                     <c:forEach items="${requestScope.brandList}" var="brand">
 
 
-                        <a class="border border-white  hvr-glow brand"
-                           onclick="document.getElementById('form-${brand.id}').submit()"
+                        <a class="border border-white  hvr-glow brand" href="/phone-filter?brandCheck=${brand.id}"
 
                            style="width:calc(100%/7) ; height: 100%;">
-                            <form action="/phone-filter" id="form-${brand.id}">
-                                <input hidden value="${brand.id}" name="brandCheck">
-                                <input hidden name="sort" value="sap xep theo A - Z">
-                                <input hidden name="page" value="1">
-                                <div class="p-2 ">
-                                    <div class="picture bg-white mb-4 mx-auto " style="position:relative;  justify-content: center; align-items: center;
+                            <div class="p-2 ">
+                                <div class="picture bg-white mb-4 mx-auto " style="position:relative;  justify-content: center; align-items: center;
 						border-radius: 50%;
 					 width: 120px; height: 120px;">
-                                        <img class="mx-auto" src="${brand.logo}" alt=""
-                                             style="position: absolute; right: 0; left: 0; top: 41%; object-fit: contain; max-width: 60px; max-height: 60px;">
-                                    </div>
-                                    <div class="text-center ">
-                                        <h6 class="text-danger text-uppercase ">${brand.name}</h6>
-                                    </div>
+                                    <img class="mx-auto" src="${brand.logo}" alt=""
+                                         style="position: absolute; right: 0; left: 0; top: 25%; object-fit: contain; max-width: 60px; max-height: 60px;">
                                 </div>
-                            </form>
+                                <div class="text-center ">
+                                    <h6 class="text-danger text-uppercase ">${brand.name}</h6>
+                                </div>
+                            </div>
                         </a>
 
                     </c:forEach>
@@ -281,20 +276,24 @@
                                 <div class="card  ">
                                     <div class="card-body rounded-0" style="padding: 0.75rem;">
                                         <jsp:include page="../../common/web/card.jsp">
-
+                                            <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                            <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
-                                            <jsp:param name="phoneName" value="<%=phone.buildName() %>"/>
+                                            <jsp:param name="phoneName"
+                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                            <jsp:param name="priceOrigin" value="<%=phone.getPriceOr() %>"/>
+                                            <jsp:param name="priceOrigin"
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                            <jsp:param name="priceSale" value="<%=phone.getPriceSale() %>"/>
-                                            <jsp:param name="avg" value="<%=phone.avg() %>"/>
+                                            <jsp:param name="priceSale"
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                            <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
-                                            <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
-                                            <jsp:param name="phoneCap" value="<%=phone._caps().get(0).getCapId() %>"/>
+                                            <jsp:param name="phoneColor"
+                                                       value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                            <jsp:param name="phoneCap"
+                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                         </jsp:include>
                                     </div>
                                 </div>
@@ -305,7 +304,7 @@
                         </div>
                     </div>
                     <div class="text-center mt-2">
-                        <a href="/phone-filter?page=1&sort=sap+xep+theo+A+-+Z&differentCheck=giam+gia"
+                        <a href="/phone-filter?page=1&sort=A-Z&differentCheck=sale"
                            class="btn btn-warning text-uppercase px-5">xem thêm</a>
                     </div>
                 </div>
@@ -866,16 +865,21 @@
                                                 <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                                <jsp:param name="phoneName" value="<%=phone.buildName() %>"/>
+                                                <jsp:param name="phoneName"
+                                                           value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                 <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                 <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                                <jsp:param name="priceOrigin" value="<%=phone.getPriceOr() %>"/>
+                                                <jsp:param name="priceOrigin"
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                 <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                                <jsp:param name="priceSale" value="<%=phone.getPriceSale() %>"/>
-                                                <jsp:param name="avg" value="<%=phone.avg() %>"/>
+                                                <jsp:param name="priceSale"
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
-                                                <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
-                                                <jsp:param name="phoneCap" value="<%=phone._caps().get(0).getCapId() %>"/>
+                                                <jsp:param name="phoneColor"
+                                                           value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                                <jsp:param name="phoneCap"
+                                                           value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -908,16 +912,21 @@
                                                 <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                                <jsp:param name="phoneName" value="<%=phone.buildName() %>"/>
+                                                <jsp:param name="phoneName"
+                                                           value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                 <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                 <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                                <jsp:param name="priceOrigin" value="<%=phone.getPriceOr() %>"/>
+                                                <jsp:param name="priceOrigin"
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                 <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                                <jsp:param name="priceSale" value="<%=phone.getPriceSale() %>"/>
-                                                <jsp:param name="avg" value="<%=phone.avg() %>"/>
+                                                <jsp:param name="priceSale"
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
-                                                <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
-                                                <jsp:param name="phoneCap" value="<%=phone._caps().get(0).getCapId() %>"/>
+                                                <jsp:param name="phoneColor"
+                                                           value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                                <jsp:param name="phoneCap"
+                                                           value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -953,16 +962,21 @@
                                                 <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                                <jsp:param name="phoneName" value="<%=phone.buildName() %>"/>
+                                                <jsp:param name="phoneName"
+                                                           value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                 <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                 <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                                <jsp:param name="priceOrigin" value="<%=phone.getPriceOr() %>"/>
+                                                <jsp:param name="priceOrigin"
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                 <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                                <jsp:param name="priceSale" value="<%=phone.getPriceSale() %>"/>
-                                                <jsp:param name="avg" value="<%=phone.avg() %>"/>
+                                                <jsp:param name="priceSale"
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
-                                                <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
-                                                <jsp:param name="phoneCap" value="<%=phone._caps().get(0).getCapId() %>"/>
+                                                <jsp:param name="phoneColor"
+                                                           value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                                <jsp:param name="phoneCap"
+                                                           value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -1044,24 +1058,29 @@
                             <div class="item">
                                 <div class="card  ">
 
-                                <div class="card-body rounded-0" style="padding: 0.75rem;">
-                                <jsp:include page="../../common/web/card.jsp">
-                                    <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
-                                    <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
-                                    <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                    <jsp:param name="phoneName" value="<%=phone.buildName() %>"/>
-                                    <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
-                                    <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                    <jsp:param name="priceOrigin" value="<%=phone.getPriceOr() %>"/>
-                                    <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                    <jsp:param name="priceSale" value="<%=phone.getPriceSale() %>"/>
-                                    <jsp:param name="avg" value="<%=phone.avg() %>"/>
-                                    <jsp:param name="count" value="<%=phone.count() %>"/>
-                                    <jsp:param name="phoneColor" value="<%=phone._colors().get(0).getColorId() %>"/>
-                                    <jsp:param name="phoneCap" value="<%=phone._caps().get(0).getCapId() %>"/>
-                                </jsp:include>
-                            </div>
-                            </div>
+                                    <div class="card-body rounded-0" style="padding: 0.75rem;">
+                                        <jsp:include page="../../common/web/card.jsp">
+                                            <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
+                                            <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
+                                            <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
+                                            <jsp:param name="phoneName"
+                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                            <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
+                                            <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
+                                            <jsp:param name="priceOrigin"
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                            <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
+                                            <jsp:param name="priceSale"
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                            <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
+                                            <jsp:param name="count" value="<%=phone.count() %>"/>
+                                            <jsp:param name="phoneColor"
+                                                       value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                            <jsp:param name="phoneCap"
+                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                        </jsp:include>
+                                    </div>
+                                </div>
                             </div>
                             <%}%>
                         </div>
@@ -1119,21 +1138,6 @@
         //     $(this.form).submit();
         // });
 
-
-        $('a.add-cart').click(function (e) {
-            e.preventDefault();
-            // Your code here
-            data = {
-                phoneId: parseInt($(this).attr('val')),
-                colorId: parseInt($(this).attr('val2')),
-                quantity: 1,
-                price: parseInt($('#price').attr('val3')),
-                isSave: false,
-
-            }
-            console.log(data)
-            add(data, "/api/cart");
-        })
 
         $('.mdb-select').materialSelect();
         $('.my-owl-carousel').owlCarousel({
