@@ -1,5 +1,13 @@
 <%@ page import="vn.edu.hcmuaf.fit.model.phone.PhonePromot" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneSpec" %><%--
+<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneSpec" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.cart.CartItem" %>
+<%@ page import="vn.edu.hcmuaf.fit.dao.impl.PhoneDAO" %>
+<%@ page import="java.util.List" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.cart.Carts" %>
+<%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %><%--
   Created by IntelliJ IDEA.
   User: dell
   Date: 4/7/2023
@@ -8,7 +16,6 @@
 --%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ include file="/common/taglib.jsp" %>
-
 <div class=" d-block overflow-hidden   ">
     <style>
         p {
@@ -49,27 +56,28 @@
                 <h3 class=" product-title overflow-hidden   mb-1 " style="display: -webkit-box;
 -webkit-box-orient: vertical;
 -webkit-line-clamp: 2;font-size: 14px;">
-                    <%=request.getParameter("phoneName")%>>
+                    <%=request.getParameter("phoneName")%>
                 </h3>
 
                 <div class="mb-1">
 
-                            <span class="mr-2 badge badge-light mb-1">
+                            <span class="mr-2 badge blue-grey mb-1">
                                                                                    <%=request.getParameter("CPU")%>
                                                                             </span>
-                    <span class="mr-2 badge badge-light mb-1">
+                    <span class="mr-2 badge blue-grey mb-1">
                                                                                    <%=request.getParameter("RAM")%>
                                                                             </span>
                 </div>
                 <div class="mb-1">
                     <i class=" d-inline-block text-decoration-line-through price-old"
                        style="text-decoration: line-through">
-                        <%=request.getParameter("priceOrigin")%>đ</i>
+                        <%=request.getParameter("priceOrigin")%>
+                    </i>
                     <span class="badge badge-default peach-gradient">-<%=request.getParameter("sale")%>%</span>
                     <b class="d-inline-block price-new "></b>
                 </div>
                 <strong class="fw-bold d-block mb-1 text-danger"><%=request.getParameter("priceSale")%>
-                    đ</strong>
+                </strong>
 
                 <div class=" mb-1 d-flex flex-end">
                     <p class=" text-warning "
@@ -139,7 +147,8 @@
         </a>
         <div class="mt-2  d-flex justify-content-between ">
             <a val="<%=request.getParameter("phoneId")%>" val2="<%=request.getParameter("phoneColor")%>"
-               class=" add-cart d-block  align-middle" style="font-size:14px ;">
+               val1="<%=request.getParameter("phoneCap")%>"
+               class="add-cart d-block  align-middle" style="font-size:14px ;">
                 <i class="fa-regular fa-square-plus fa-sm"></i> cart
             </a>
 
@@ -154,23 +163,7 @@
 
 <content tag="local_cart">
 
-    <script>
-
-        $('a.add-wish').click(function (e) {
-            e.preventDefault();
-            // Your code here
-            data = {
-                phoneId: parseInt($(this).attr('val')),
-                colorId: parseInt($(this).attr('val2')),
-                capId: parseInt($(this).attr('val1')),
-                quantity: 1,
-                isSave: true
-
-            }
-            console.log(data)
-            add(data, "/api/cart");
-        })
-    </script>
+    <%@include file="/common/web/apicart.jsp" %>
 
 
 </content>

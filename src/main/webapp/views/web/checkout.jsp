@@ -145,7 +145,7 @@
 
                             <%
                                 Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
-                                List<CartItem> cartItems = new ArrayList<>(carts.getCartItemIntegerMap().keySet());
+                                List<CartItem> cartItems = new ArrayList<>(carts.getCartItems().keySet());
 
                                 for (CartItem c : cartItems
                                 ) {
@@ -160,7 +160,7 @@
                                     <%=c._phone().getPrice()%>
                                 </dd>
                                 <dd class="col-sm-3">
-                                    <%=carts.getCartItemIntegerMap().get(c)%> cai
+                                    <%=carts.getCartItems().get(c)%> cai
                                 </dd>
                             </dl>
 

@@ -3,12 +3,9 @@ package vn.edu.hcmuaf.fit.controller.web.phone.detail;
 import vn.edu.hcmuaf.fit.common.VerifyRecaptcha;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.dao.impl.CustomerDAO;
-import vn.edu.hcmuaf.fit.dao.impl.LogDAO;
-import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
-import vn.edu.hcmuaf.fit.dao.impl.ReviewDAO;
+import vn.edu.hcmuaf.fit.dao.impl.*;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
-import vn.edu.hcmuaf.fit.model.review.QuestionType;
+import vn.edu.hcmuaf.fit.model.phone.PhoneCap;
 import vn.edu.hcmuaf.fit.model.review.Review;
 import vn.edu.hcmuaf.fit.model.user.Customer;
 import vn.edu.hcmuaf.fit.model.user.User;
@@ -30,37 +27,22 @@ public class PhoneDetailController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        int id = Integer.parseInt(request.getParameter("id").trim());
-
-
-        String cap = request.getParameter("capId");
-        String sql = " and id = " + id;
-        Phone phoneP = new AbstractDAO<Phone>("phones").get(sql, Phone.class, null).get();
-        request.setAttribute("phoneP", phoneP);
-        int capId = phoneP.getId();
-        if (cap != null) {
-            capId = Integer.parseInt(cap);
-            sql = " and id = " + capId;
-        }
+        String id = request.getParameter("id");
+        String capId = request.getParameter("capId");
 
         String pagination = request.getParameter("page");
         int paginationnum = 1;
         if (pagination != null) {
             paginationnum = Integer.parseInt(pagination) - 1;
         }
-
-        String pagination2 = request.getParameter("page2");
-        int paginationnum2 = 1;
-        if (pagination2 != null) {
-            paginationnum2 = Integer.parseInt(pagination2) - 1;
-
-
+        String star = request.getParameter("star");
+        Phone phone = new PhoneDAO().get("and id  = " + id, Phone.class, null).get();
+        PhoneCap phoneCap = new PhoneCapDAO().list("and phoneId = " + id, PhoneCap.class, null, null, null, null).get(0);
+        if (capId != null) {
+            phoneCap = new PhoneCapDAO().get("and capId = " + capId + " and phoneId = " + id, PhoneCap.class, null).get();
         }
 
-        List<QuestionType> qs = new AbstractDAO<QuestionType>("question_types").list("", QuestionType.class, null, null, null, null);
-
-        String star = request.getParameter("star");
-        Phone phone = new AbstractDAO<Phone>("phones").get(sql, Phone.class, null).get();
+        request.setAttribute("phoneCap", phoneCap);
         String bought = request.getParameter("bought");
         String ss = " and phoneId =" +
                 phone.getId();
@@ -81,10 +63,8 @@ public class PhoneDetailController extends HttpServlet {
         }
 
         List<Review> reviews = new AbstractDAO<Review>("reviews").list0(ss, Review.class, null, null, null, null, 3, paginationnum * 3);
-        List<Review> questions = new AbstractDAO<Review>("reviews").list0(ss2, Review.class, null, null, null, null, 3, 3 * paginationnum2);
 
         List<Review> reviews2 = new AbstractDAO<Review>("reviews").list0(ss, Review.class, null, null, null, null, null, null);
-        List<Review> questions2 = new AbstractDAO<Review>("reviews").list0(ss2, Review.class, null, null, null, null, null, null);
 
 
         double s = reviews2.size();
@@ -93,36 +73,21 @@ public class PhoneDetailController extends HttpServlet {
         if (Math.floor(total) != Math.ceil(total)) total = Math.ceil(total);
 
 
-        double s2 = questions2.size();
-        double total2 = s2 / 3;
-
-        if (Math.floor(total2) != Math.ceil(total2)) total2 = Math.ceil(total2);
         String colorId = request.getParameter("colorId");
         if (colorId != null)
             request.setAttribute("colorId", colorId);
         String num = request.getParameter("num");
         if (num != null)
             request.setAttribute("num", num);
-        request.setAttribute("capId", capId);
         request.setAttribute("paginationnum", paginationnum + 1);
-        request.setAttribute("paginationnum2", paginationnum2 + 1);
         request.setAttribute("total", total);
-        request.setAttribute("total2", total2);
         request.setAttribute("review", reviews);
-        request.setAttribute("question", questions);
         request.setAttribute("phone", phone);
-        request.setAttribute("qs", qs);
 
         request.getRequestDispatcher("/views/web/product.jsp").forward(request, response);
 
     }
 
-    protected void doGet2(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        int id = Integer.parseInt(request.getParameter("id").trim());
-
-
-
-    }
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 // get reCAPTCHA request param
@@ -151,33 +116,6 @@ public class PhoneDetailController extends HttpServlet {
                 new ReviewDAO().save(r);
                 SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
                 SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong review");
-            }
-            if (action.equals("question")) {
-                if (verify) {
-                    String content = request.getParameter("content");
-                    Review r = new Review();
-                    r.setUserId(user.getId());
-                    r.setPhoneId(Integer.parseInt(phoneId));
-                    r.setContent(content);
-                    String questionId = request.getParameter("questionType");
-//                    r.setQuestion(true);
-//                    r.setReply(false);
-//
-//                    r.setTypeId(Integer.parseInt(questionId));
-
-                    new LogDAO().saveLogALERT((User) SessionUntil.get(request, "USER"), PhoneDetailController.class, r, request, new ReviewDAO());
-
-                    new ReviewDAO().save(r);
-                    SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-                    SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong question");
-                } else {
-                    RequestDispatcher rd = getServletContext().getRequestDispatcher(
-                            "/views/web/product.html");
-                    PrintWriter out = response.getWriter();
-                    out.println("<font color=red>You missed the Captcha.</font>");
-                    rd.include(request, response);
-                }
-
             }
         } else {
             if (action.equals("delete")) {
@@ -217,28 +155,6 @@ public class PhoneDetailController extends HttpServlet {
                     out.println("<font color=red>You missed the Captcha.</font>");
                     rd.include(request, response);
                 }
-            }
-            if (action.equals("question")) {
-                String content = request.getParameter("content");
-                Review r = new Review();
-                String name = request.getParameter("name");
-                String phone = request.getParameter("phone");
-                String email = request.getParameter("email");
-                Customer customer = new Customer();
-                customer.setPhone(phone);
-                customer.setEmail(email);
-                customer.setName(name);
-                int id = new CustomerDAO().save(customer);
-//                r.setCustomerId(id);
-                r.setPhoneId(Integer.parseInt(phoneId));
-                r.setContent(content);
-                String questionId = request.getParameter("questionType");
-//                r.setQuestion(true);
-//                r.setReply(false);
-//                r.setTypeId(Integer.parseInt(questionId));
-                new ReviewDAO().save(r);
-                SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
-                SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong question");
             }
         }
         response.sendRedirect("/phone-detail?page=1&page2=1&id=" + phoneId);

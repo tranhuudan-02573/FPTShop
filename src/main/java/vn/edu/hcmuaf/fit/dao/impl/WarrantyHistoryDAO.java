@@ -1,7 +1,6 @@
 package vn.edu.hcmuaf.fit.dao.impl;
 
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.model.VoucherType;
 import vn.edu.hcmuaf.fit.model.WarrantyHistory;
 
 import java.sql.Timestamp;

@@ -6,14 +6,12 @@ import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.CartItemDAO;
-import vn.edu.hcmuaf.fit.dao.impl.VoteDAO;
 import vn.edu.hcmuaf.fit.model.cart.CartItem;
 import vn.edu.hcmuaf.fit.model.cart.Carts;
 import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.model.order.Order;
 import vn.edu.hcmuaf.fit.model.phone.Phone;
 import vn.edu.hcmuaf.fit.model.review.Review;
-import vn.edu.hcmuaf.fit.model.review.Vote;
 
 import javax.servlet.http.HttpSessionBindingEvent;
 import javax.servlet.http.HttpSessionBindingListener;
@@ -41,35 +39,15 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     private String permission;
 
-    public boolean like(Review r) {
-        return new VoteDAO().get(" and userId=" + this.id + " and commentId=" + r.getId(), Vote.class, null).orElse(null) != null;
-
-
-    }
-
-    public boolean dislike(Review r) {
-
-        return new VoteDAO().get(" and userId=" + this.id + " and commentId=" + r.getId(), Vote.class, null).orElse(null) != null;
-
-    }
-
 
 //    public User _deleteBy() {
 //        return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
 //    }
 
-    public List<Vote> votes() {
-        return new VoteDAO().list(" and userId=" + this.id, Vote.class, null, null, null, null);
-    }
-
 
 //    public void setUserState(String state) {
 //        this.user_stateId = new StateDAO().get(" and name='" + state + "'", State.class, null).get().getId();
 //    }
-
-    public Carts listToCarts() {
-        return new Carts(cartItemIntegerMap());
-    }
 
 
     public Action get(String v) {
@@ -127,9 +105,6 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
         return new AbstractDAO<Phone>("phones").list(" and userId =" + this.id, Phone.class, null, null, null, null);
     }
 
-    public List<Vote> _votes() {
-        return new AbstractDAO<Vote>("votes").list(" and userId =" + this.id, Vote.class, null, null, null, null);
-    }
 
     public List<Order> _orders() {
         return new AbstractDAO<Order>("orders").list(" and userId = " + this.id, Order.class, null, null, null, null);
@@ -137,15 +112,6 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     public List<CartItem> _carts() {
         return new CartItemDAO().list("and userId =" + this.id, CartItem.class, null, null, null, null);
-    }
-
-
-    Map<String, CartItem> cartItemIntegerMap() {
-        Map<String, CartItem> rs = new HashMap<>();
-        for (CartItem c : _carts()) {
-            rs.put(c.buidName(), c);
-        }
-        return rs;
     }
 
 
@@ -157,7 +123,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
             User user = (User) event.getValue();
-            cart.merge(user.listToCarts());
+            cart.merge(_carts());
         }
     }
 
@@ -169,11 +135,13 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
             User user = (User) event.getValue();
-            List<CartItem> cartItems = new ArrayList<>(cart.getCartItemIntegerMap().values());
+            List<CartItem> cartItems = cart.getCartItems();
+
+            new CartItemDAO().deleteAll(user);
+
             for (CartItem c : cartItems
             ) {
                 c.setUserId(user.getId());
-                new CartItemDAO().delete(c);
                 new CartItemDAO().save(c);
             }
         }

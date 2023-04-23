@@ -10,6 +10,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.dao.impl.UserDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -140,34 +141,58 @@
                             <h5 class="my-2 h5  text-danger d-inline-block"><%=user.getName() + " - " + user.getPhone()%>
                             </h5>
                         </div>
-                        <form action="/user-profile" method="post">
-                            <div class="card-body">
-                                <div class="my-4 row w-100 mx-auto">
-                                    <div class="col-12">
-                                        <div class="form-check form-check-inline">
-                                            <input type="radio" class="form-check-input" id="nam"
-                                                   name="gender" value="1"
-                                                   data-value-type="number" <%=(user.isGender())?"checked":""%>>
-                                            <label class="form-check-label" for="nam">Nam </label>
-                                        </div>
+                        <div class="card-body">
 
-                                        <!-- Material inline 2 -->
-                                        <div class="form-check form-check-inline">
-                                            <input type="radio" class="form-check-input" id="nu"
-                                                   data-value-type="number"
-                                                   name="gender" value="1" <%=(!user.isGender())?"checked":""%>>
-                                            <label class="form-check-label" for="nu">Nữ</label>
-                                        </div>
+                            <div class="row my-4 w-100 mx-auto">
+                                <div class="col-6">
+                                    <!-- Material input -->
+                                    <div class="md-form m-0">
+                                        <i class="fas fa-user prefix text-danger"></i>
+                                        <input type="text" name="name" id="name" class="form-control"
+                                               value="<%=(user.getName()!=null)?user.getName():""%>">
+                                        <label for="name">Tên đầy đủ</label>
                                     </div>
+
                                 </div>
+
+                                <div class="col-6">
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" id="nam"
+                                               name="gender" value="true"
+                                               data-value-type="number" <%=(user.isGender())?"checked":""%>>
+                                        <label class="form-check-label" for="nam">Nam </label>
+                                    </div>
+
+                                    <!-- Material inline 2 -->
+                                    <div class="form-check form-check-inline">
+                                        <input type="radio" class="form-check-input" id="nu"
+                                               data-value-type="number"
+                                               name="gender" value="false" <%=(!user.isGender())?"checked":""%>>
+                                        <label class="form-check-label" for="nu">Nữ</label>
+                                    </div>
+                                    <%--                                        <div class="md-form">--%>
+                                    <%--                                            <i class="fa-solid fa-address-card prefix text-danger"></i>--%>
+                                    <%--                                            <input type="text" id="address" class="form-control"--%>
+                                    <%--                                                   value="<%=(user.getAddress()!=null)?user.getAddress():""%>"--%>
+                                    <%--                                                   name="address">--%>
+                                    <%--                                            <label for="address">Địa chỉ</label>--%>
+                                    <%--                                        </div>--%>
+                                </div>
+
+                                <div class="text-center mt-4">
+                                    <button id="update-name" class="btn btn-danger ">cap nhat</button>
+                                </div>
+
+
+                            </div>
+                            <div class="row my-4 w-100 mx-auto">
                                 <div class="row my-4 w-100 mx-auto">
                                     <div class="col-6">
-                                        <!-- Material input -->
-                                        <div class="md-form m-0">
-                                            <i class="fas fa-user prefix text-danger"></i>
-                                            <input type="text" name="name" id="name" class="form-control"
-                                                   value="<%=(user.getName()!=null)?user.getName():""%>">
-                                            <label for="name">Tên đầy đủ</label>
+                                        <div class="md-form">
+                                            <i class="fa-solid fa-envelope prefix text-danger"></i>
+                                            <input type="email" name="email" id="email" class="form-control"
+                                                   value="<%=(user.getEmail()!=null)?user.getEmail():""%>">
+                                            <label for="email">Email</label>
                                         </div>
                                     </div>
                                     <div class="col-6">
@@ -179,33 +204,12 @@
                                             <label for="phone">Số điện thoại</label>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row my-4 w-100 mx-auto">
-                                    <div class="col-6">
-                                        <div class="md-form">
-                                            <i class="fa-solid fa-envelope prefix text-danger"></i>
-                                            <input type="email" name="email" id="email" class="form-control"
-                                                   value="<%=(user.getEmail()!=null)?user.getEmail():""%>">
-                                            <label for="email">Email</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <div class="md-form">
-                                            <i class="fa-solid fa-address-card prefix text-danger"></i>
-                                            <input type="text" id="address" class="form-control"
-                                                   value="<%=(user.getAddress()!=null)?user.getAddress():""%>"
-                                                   name="address">
-                                            <label for="address">Địa chỉ</label>
-                                        </div>
-                                    </div>
 
-                                </div>
-
-                                <div class="text-center mt-4">
-                                    <input type="submit" class="btn btn-danger ">
                                 </div>
                             </div>
-                        </form>
+
+
+                        </div>
                     </div>
 
                 </div>
@@ -305,7 +309,7 @@
                             //                            if (user != null) {
 //                                carts = new Carts(carts.merge(user.listToCarts()));
 //                            }
-                            List<CartItem> keys = new ArrayList<>(carts.getCartItemIntegerMap().values());
+                            List<CartItem> keys = carts.getAll(true);
 
                         %>
 
@@ -315,16 +319,18 @@
                                 cùng:<%=FormatTime.format(user.nearWish(), false)%>
                             </h5>
                             <%}%>
-                            <h5 class="my-2 h5 text-danger d-inline-block">so luong yeu thich: <%=carts.count(true)%>
+                            <h5 class="my-2 h5 text-danger d-inline-block">Số lượng yêu
+                                thích: <%=carts.getAll(true).size()%>
                             </h5>
                         </div>
                         <div class="card-body">
-                            <%if (carts.count(true) != 0) {%>
+                            <%
+                                if (carts.getAll(true).size() != 0) {
+                            %>
 
                             <table id="dtMaterialDesignExample2" class="table " cellspacing="0" width="100%">
                                 <thead>
                                 <tr>
-                                    <th scope="col">#</th>
                                     <th scope="col">Tên</th>
                                     <th scope="col">Hình ảnh</th>
                                     <th scope="col">Màu sắc</th>
@@ -337,33 +343,54 @@
                                 <tbody>
                                 <%
 
-                                    for (int i = 0; i < keys.size(); i++
+                                    for (CartItem item : keys
                                     ) {
-                                        if (keys.get(i).getSave()) {
+                                        Phone phone = item._phone();
 
                                 %>
 
                                 <tr>
-                                    <td scope="row"><%=i%>
-                                    </td>
-                                    <td class="align-middle justify-content-center"><%=keys.get(i)._phone().getName()%>
+                                    <td class="align-middle justify-content-center"><%=phone
+                                            .
+                                            buildName()
+                                    %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=keys.get(i)._phone().getThumbnail()%>"
+                                             src="<%=phone.getThumbnail()%>"
                                              alt=""></td>
-                                    <td class="align-middle justify-content-center"><%=keys.get(i)._color().getName()%>
+                                    <td class="align-middle justify-content-center"><%=item
+                                            .
+                                            _color
+                                                    (
+                                                    )
+                                                    .
+                                            getName
+                                                    (
+                                                    )%>
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=FormatMoney.format(keys.get(i)._phone().getPriceSale())%>
-                                        VND
+                                    <td class="justify-content-center align-middle"><%=FormatMoney
+                                            .
+                                            format
+                                                    (
+                                                            phone
+                                                                    .
+                                                                    getPriceSale
+                                                                            (
+                                                                            )
+                                                    )%>
                                     </td>
 
-                                    <td class="justify-content-center align-middle"><%=keys.get(i)._phone().getStatus()%>
+                                    <td class="justify-content-center align-middle"><%=phone
+                                            .
+                                            getStatus
+                                                    (
+                                                    )%>
                                     </td>
                                     <td class="justify-content-center align-middle group-selectBTN">
                                         <div class="ILB mr-3" style="display: inline-block; cursor: pointer;">
-                                            <a class="add-cart" val="<%=keys.get(i).getPhoneId()%>"
-                                               val2="<%=keys.get(i).getColorId()%>"
-                                               val3="<%=keys.get(i).getCapId()%>"
+                                            <a class="add-cart" val="<%=item.getPhoneId()%>"
+                                               val2="<%=item.getColorId()%>"
+                                               val1="<%=item.getCapId()%>"
 
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
@@ -373,9 +400,9 @@
                                             </a>
                                         </div>
                                         <div class="ILB" style="display: inline-block; cursor: pointer;">
-                                            <a class="delete-wish" val="<%=keys.get(i).getPhoneId()%>"
-                                               val2="<%=keys.get(i).getColorId()%>"
-                                               val3="<%=keys.get(i).getCapId()%>"
+                                            <a class="delete-wish" val="<%=item.getPhoneId()%>"
+                                               val2="<%=item.getColorId()%>"
+                                               val1="<%=item.getCapId()%>"
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
 
@@ -384,18 +411,17 @@
                                             </a>
                                         </div>
                                         <div class="ILB" style="display: inline-block; cursor: pointer;">
-                                            <a href="/phone-detail?id=<%=keys.get(i).getPhoneId()%>&page=1&page2=1&colorId=<%=keys.get(i).getColorId()%>&num=<%=carts.getCartItemIntegerMap().get(keys.get(i))%>"
+                                            <a href="/phone-detail?id=<%=item.getPhoneId()%>&colorId=<%=item.getColorId()%>%>"
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
                                                 <i class="fa-solid fa-up-right-from-square mr-1"></i>
-                                                toi
+                                                tới
                                             </a>
                                         </div>
                                     </td>
 
                                 </tr>
                                 <%
-                                        }
                                     }
                                 %>
 
@@ -406,7 +432,7 @@
                             <%
                             } else {%>
                             <div class=" text-center d-flex justify-content-center align-items-center ">
-                                <a href="/phone-filter?sort=sap+xep+theo+A+-+Z&page=1"
+                                <a href="/phone-filter"
                                    class="btn btn-danger btn-lg px-5 ">mua sam</a>
                             </div>
                             <%}%>
@@ -450,6 +476,17 @@
                 newUrl = url.split("#")[0] + hash;
                 history.replaceState(null, null, newUrl);
             });
+
+            $('#update-name').click(function (e) {
+                e.preventDefault();
+                // Your code here
+                data = {
+                    name: $('input[name="name"]').val(),
+                    gender: $('input[name="gender"]').is(':checked'),
+                }
+                console.log(data)
+                update(data, "/user/UpdateName");
+            })
 
             $('a.add-cart').click(function (e) {
                 e.preventDefault();

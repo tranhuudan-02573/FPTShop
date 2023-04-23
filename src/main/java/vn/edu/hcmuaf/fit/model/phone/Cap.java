@@ -17,7 +17,7 @@ public class Cap extends Base<Cap> {
 
 
     public String getName() {
-        return this.cap + this.unit;
+        return this.cap + " " + this.unit;
     }
 
     public List<PhoneCap> _phones() {

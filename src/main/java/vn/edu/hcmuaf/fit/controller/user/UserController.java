@@ -1,8 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.user;
 
-import org.apache.commons.validator.routines.EmailValidator;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
+import vn.edu.hcmuaf.fit.model.common.Response;
 import vn.edu.hcmuaf.fit.model.user.User;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -12,8 +13,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 @WebServlet(urlPatterns = {"/user-profile"})
 public class UserController extends HttpServlet {
@@ -33,27 +33,50 @@ public class UserController extends HttpServlet {
         String address = request.getParameter("address");
         Map<String, String> map = new HashMap<>();
 
-        if (!EmailValidator.getInstance().isValid(email))
-            map.put("email", "email ko dung dinh dang");
+        List<Object> er = new ArrayList<>();
+
+
+        boolean isOk = true;
+
         if (new UserDAO().hasEmail(email)) {
-            map.put("email", "mail da ton tai");
+            isOk = false;
+            er.add("email da ton tai");
         }
         if (new UserDAO().hasPhone(phone)) {
-            map.put("phone", "phone da ton tai");
+            isOk = false;
+            er.add("phone da ton tai");
+        }
+        Response res = new Response();
+        if (isOk) {
+
+            u.setName(name);
+            u.setGender((Integer.parseInt(gender) == 1));
+            u.setEmail(email);
+            u.setPhone(phone);
+            u.setAddress(address);
+            new UserDAO().update(u);
+            if (new UserDAO().update(u)) {
+                SessionUntil.set(request, "type", "success");
+                SessionUntil.set(request, "message", "da cap nhat thanh cong");
+
+                res.setType("success");
+                res.setMessage("da cap nhat thanh cong");
+                res.setStatus(200);
+                res.setData(null);
+            }
+        } else {
+            res.setType("error");
+            res.setMessage("da cap nhat that bai");
+            res.setStatus(200);
+            res.setData(er);
         }
 
+        ObjectMapper mapper = new ObjectMapper();
+        String json = mapper.writeValueAsString(res);
 
-        u.setName(name);
-        u.setGender((Integer.parseInt(gender) == 1));
-        u.setEmail(email);
-        u.setPhone(phone);
-        u.setAddress(address);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+        response.getWriter().write(json);
 
-
-        if (new UserDAO().update(u)) {
-            SessionUntil.set(request, "type", "success");
-            SessionUntil.set(request, "message", "da cap nhat thanh cong");
-        }
-        response.sendRedirect("/user-profile");
     }
 }

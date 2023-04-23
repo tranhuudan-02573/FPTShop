@@ -1,9 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import vn.edu.hcmuaf.fit.dao.impl.OrderDiscountDAO;
 import vn.edu.hcmuaf.fit.dao.impl.PayDAO;
-import vn.edu.hcmuaf.fit.model.OrderDiscount;
 import vn.edu.hcmuaf.fit.model.Pay;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 

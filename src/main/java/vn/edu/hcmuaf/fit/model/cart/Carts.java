@@ -2,71 +2,85 @@ package vn.edu.hcmuaf.fit.model.cart;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import vn.edu.hcmuaf.fit.model.common.Base;
+import vn.edu.hcmuaf.fit.helper.FormatMoney;
 import vn.edu.hcmuaf.fit.model.phone.Color;
+import vn.edu.hcmuaf.fit.model.phone.Phone;
+import vn.edu.hcmuaf.fit.model.phone.PhoneCap;
 import vn.edu.hcmuaf.fit.model.phone.PhoneColor;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Objects;
 
 @Data
 @AllArgsConstructor
-public class Carts extends Base<Carts> {
-    private Map<String, CartItem> cartItemIntegerMap;
+public class Carts {
+    private List<CartItem> cartItems;
+
 
     public Carts() {
-        cartItemIntegerMap = new HashMap<>();
-    }
-
-    public String[] name(String s) {
-        return s.split("-");
+        cartItems = new ArrayList<>();
     }
 
 
-    public int cartItems2() {
-        List<String> ci = new ArrayList<>(cartItemIntegerMap.keySet());
-        int rs = 0;
-        for (String c : ci
-        ) {
-            if (name(c)[3] == "false")
-                rs += cartItemIntegerMap.get(c).getQuantity();
+    public List<CartItem> merge(List<CartItem> carts) {
+
+        if (cartItems.isEmpty()) return carts;
+        else {
+            for (CartItem c : carts) {
+                if (getCartItem(c) == null) cartItems.add(c);
+            }
+
+            return this.cartItems;
         }
+    }
 
+    public CartView toCartView() {
+        CartView cartView = new CartView();
+        List<CartItem> cartItems = getAll(false);
+        for (CartItem ci : cartItems
+        ) {
+            Phone phone = ci._phone();
+            PhoneCap pc = ci._phoneCap();
+            PhoneColor pColor = ci._phoneColor();
+            Cart2 cart2 = new Cart2(pc.buildName(), ci.getQuantity(), phone.getThumbnail(), FormatMoney.format(ci.totalOr()), FormatMoney.format(ci.totalSale()), pColor._color().getName(), ci.getPhoneId(), ci.getColorId(), ci.getCapId());
+            cartView.add(cart2);
+        }
+        cartView.setTotal(total());
+        cartView.setTotalPriceOr(this.totalOr());
+        cartView.setTotalPriceSale(this.totalSale());
+        return cartView;
+    }
+
+    public int total() {
+        int rs = 0;
+        List<CartItem> cartItems = getAll(false);
+        for (CartItem ci : cartItems
+        ) {
+            rs += ci.getQuantity();
+        }
         return rs;
     }
 
-    public int count(boolean save) {
-        List<String> ci = new ArrayList<>(cartItemIntegerMap.keySet());
-        int rs = 0;
-        for (String c : ci
-        ) {
-            if (Boolean.parseBoolean(name(c)[3]) == save)
-                rs++;
-        }
+    public static void main(String[] args) {
+        List<CartItem> ci = new ArrayList<>();
+        ci.add(new CartItem(1, 2, 2, false, null, 1));
 
-        return rs;
-    }
-
-    public Map<String, CartItem> merge(Carts carts) {
-
-        this.cartItemIntegerMap.putAll(carts.getCartItemIntegerMap());
-        return this.cartItemIntegerMap;
+        Carts c = new Carts(ci);
+        c.remove(new CartItem(1, 2, 1, false, null, 1));
+        System.out.println(c);
     }
 
     public List<Color> colors(CartItem c) {
         List<Color> rs = new ArrayList<>();
-        List<CartItem> cartItem = new ArrayList<>(get0(c));
-
-        for (PhoneColor pc : c._phone()._colors()
-        ) {
+        List<CartItem> cartItem = get0(c);
+        List<PhoneColor> phoneColors = c._phone()._colors();
+        for (PhoneColor pc : phoneColors) {
             rs.add(pc._color());
         }
         if (!cartItem.isEmpty()) {
             for (int i = 0; i < rs.size(); i++) {
-                for (CartItem ci : cartItem
-                ) {
+                for (CartItem ci : cartItem) {
                     if (ci.getColorId() == rs.get(i).getId()) {
                         rs.remove(i);
                     }
@@ -78,89 +92,73 @@ public class Carts extends Base<Carts> {
     }
 
 
-    public int total() {
+    public int totalOr() {
         int rs = 0;
-        List<CartItem> cart = new ArrayList<>(cartItemIntegerMap.values());
-        for (CartItem c : cart
-        ) {
-            if (!c.getSave()) {
-                rs += c.price() * c.getQuantity();
+        List<CartItem> cartItems = getAll(false);
+        for (CartItem c : cartItems) {
+            rs += c.totalOr();
+        }
+        return rs;
+    }
+
+    public int totalSale() {
+        int rs = 0;
+        List<CartItem> cartItems = getAll(false);
+        for (CartItem c : cartItems) {
+            rs += c.totalSale();
+        }
+        return rs;
+    }
+
+
+    public List<CartItem> getAll(boolean save) {
+        List<CartItem> rs = new ArrayList<>();
+        for (CartItem c : cartItems) {
+            if (c.getIsSave() == save) {
+                rs.add(c);
             }
         }
         return rs;
     }
 
 
-    public String get(String cartItem) {
-
-        List<String> a = new ArrayList<>(cartItemIntegerMap.keySet());
-
-        for (String s : a
-        ) {
-            if (compare(s, cartItem) != null) return s;
-        }
-
-        return null;
-    }
-
-    public String compare(String a, String c) {
-
-        String[] ss = c.split("-");
-        String[] ss2 = a.split("-");
-
-        if (Boolean.parseBoolean(ss2[3]) == Boolean.parseBoolean(ss[3]) && Integer.parseInt(ss2[0]) == Integer.parseInt(ss[0]) && Integer.parseInt(ss2[2]) == Integer.parseInt(ss[2]) && Integer.parseInt(ss2[1]) == Integer.parseInt(ss[1]))
-            return c;
-        return null;
-    }
-
     public List<CartItem> get0(CartItem cartItem) {
         List<CartItem> rs = new ArrayList<>();
-
-        List<CartItem> keys = new ArrayList<>(cartItemIntegerMap.values());
-        for (CartItem ci : keys
-        ) {
-            if (ci.getSave() == cartItem.getSave() && ci.getPhoneId() == cartItem.getPhoneId())
+        List<CartItem> cartItems = getAll(false);
+        for (CartItem ci : cartItems) {
+            if (Objects.equals(ci.getPhoneId(), cartItem.getPhoneId()) && Objects.equals(ci.getCapId(), cartItem.getCapId()))
                 rs.add(ci);
         }
         return rs;
     }
 
-
-    public void add(CartItem cartItem) {
-
-        if (cartItemIntegerMap.containsKey(cartItem.buidName())) {
-            int total = cartItemIntegerMap.get(cartItem.buidName()).getQuantity() + cartItem.getQuantity();
-            cartItem.setQuantity(total);
-            cartItemIntegerMap.put(cartItem.buidName(), cartItem);
-        } else {
-            cartItemIntegerMap.put(cartItem.buidName(), cartItem);
+    CartItem getCartItem(CartItem cartItem) {
+        List<CartItem> cartItems = getAll(false);
+        for (CartItem ci : cartItems) {
+            if (ci.getIsSave() == cartItem.getIsSave() && Objects.equals(ci.getPhoneId(), cartItem.getPhoneId()) && Objects.equals(ci.getColorId(), cartItem.getColorId()) && Objects.equals(ci.getCapId(), cartItem.getCapId())) {
+                return ci;
+            }
         }
+        return null;
     }
 
-    public void remove(String cartItem) {
-        cartItemIntegerMap.remove(get(cartItem));
+
+    public void add(CartItem cartItem) {
+        CartItem ci = getCartItem(cartItem);
+        if (ci != null) ci.setQuantity(ci.getQuantity() + cartItem.getQuantity());
+        else cartItems.add(cartItem);
+    }
+
+    public void remove(CartItem cartItem) {
+        cartItems.remove(getCartItem(cartItem));
     }
 
     public void update(CartItem cartItem, CartItem colorIdU) {
-
-        if (get(cartItem.buidName()) != null) {
-            cartItemIntegerMap.remove(cartItem.buidName());
-            cartItemIntegerMap.put(cartItem.buidName(), cartItem);
+        CartItem ci = getCartItem(cartItem);
+        if (ci != null) {
+            ci.setQuantity(colorIdU.getQuantity());
+            ci.setColorId(colorIdU.getColorId());
         }
-    }
-
-    public List<CartItem> carts() {
-        List<CartItem> rs = new ArrayList<>();
-
-        List<CartItem> c = new ArrayList<>(cartItemIntegerMap.values());
-        for (CartItem ci : c
-        ) {
-            if (!ci.getSave()) rs.add(ci);
-
-        }
-
-        return rs;
-
     }
 
 

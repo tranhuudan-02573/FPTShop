@@ -46,13 +46,6 @@ public class Review extends Base<Review> implements Serializable {
         return new AbstractDAO<PhoneReview>("phone_review").list("  and commentId =" + this.id, PhoneReview.class, null, null, null, null);
     }
 
-    public List<Vote> _like() {
-        return new AbstractDAO<Vote>("votes").list(" and commentId=" + this.id, Vote.class, null, null, null, null);
-    }
-
-    public List<Vote> _dislike() {
-        return new AbstractDAO<Vote>("votes").list("  and commentId=" + this.id, Vote.class, null, null, null, null);
-    }
 
 
 }

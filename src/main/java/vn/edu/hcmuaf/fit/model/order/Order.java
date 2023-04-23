@@ -12,8 +12,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.dao.impl.CustomerDAO;
-import vn.edu.hcmuaf.fit.dao.impl.TransportDAO;
-import vn.edu.hcmuaf.fit.model.Transport;
 import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.model.user.Customer;
 import vn.edu.hcmuaf.fit.model.user.User;
@@ -47,7 +45,6 @@ public class Order extends Base<Order> implements Serializable {
     private User user;
     private User biller;
     private Customer customer;
-    private Transport transport;
 
     public User getUser() {
         return _user();
@@ -61,13 +58,6 @@ public class Order extends Base<Order> implements Serializable {
         return _customer();
     }
 
-    public Transport getTransport() {
-        return _transport();
-    }
-
-    public Transport _transport() {
-        return new TransportDAO().get(" and id =" + this.transportId, Transport.class, null).get();
-    }
 
 //    public void setState(String s) {
 //        this.order_stateId = new StateDAO().get(" and name='" + s + "'", State.class, null).get().getId();
