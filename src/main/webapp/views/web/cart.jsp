@@ -1,15 +1,15 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneColor" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.cart.Carts" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.cart.CartItem" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.Carts" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Color" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -333,7 +333,28 @@
                 "paging": true,
                 "pagingType": "full_numbers"
             });
+            function updatePay(colorIdU) {
 
+                $.ajax({
+                    type: 'GET', url: "/api/cart?name=cart" ,
+                    dataType: 'json',
+                }).done(function (responseText) {
+                    if (colorIdU != null) {
+                        $('#colorIdU').attr('val2', colorIdU)
+                        $('#mount').attr('val2', colorIdU)
+                    }
+                    $('#tt1').text(responseText.totalPriceOr);
+                    $('#tt2').text(responseText.totalPriceSale);
+                    $('#totalItem2').text(responseText['total']);
+                }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                })
+
+
+            }
             function updateCart(data, url, colorIdU) {
                 $.ajax({
                     type: 'PUT', url: url,
@@ -341,14 +362,10 @@
                     contentType: 'application/json;charset=utf-8',
                     data: JSON.stringify(data),
                 }).done(function (responseText) {
-                    if (colorIdU != null) {
-                        $('#colorIdU').attr('val2', colorIdU)
-                    }
-                    $('#cart').html("")
-                    $('#cart').html(updateViewCart(responseText));
-                    $('#tt1').text(responseText.totalPriceOr);
-                    $('#tt2').text(responseText.totalPriceSale);
-                    $('#totalItem2').text(responseText['total']);
+
+                    updatePay(colorIdU);
+
+                    updateView('cart');
                     alert("thành công", 'success');
                 }).fail(function (jqXHR, status, error) {
                     alert('thất bại', 'warning')
@@ -382,7 +399,7 @@
                 let inputVal = $(this).val();
                 if (inputVal && !isNaN(inputVal)) {
                     // Code xử lý khi input là số và khác null hoặc rỗng
-                    $("#mount").val(inputVal);
+                    $("#mount").attr('value',inputVal);
                     data = [{
                         phoneId: parseInt($(this).attr('val')),
                         colorId: parseInt($(this).attr('val2')),
@@ -394,7 +411,7 @@
                             phoneId: parseInt($(this).attr('val')),
                             colorId: parseInt($(this).attr('val2')),
                             capId: parseInt($(this).attr('val1')),
-                            quantity: parseInt($('input[name="numN"]').val()),
+                            quantity: parseInt(inputVal),
                             isSave: false
 
                         },]

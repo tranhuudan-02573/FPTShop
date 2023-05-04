@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.spectype;
 
-import vn.edu.hcmuaf.fit.dao.impl.SpecTypeDAO;
-import vn.edu.hcmuaf.fit.model.phone.SpecType;
+import vn.edu.hcmuaf.fit.controller.api.specType.SpecTypeDAO;
+import vn.edu.hcmuaf.fit.controller.api.specType.SpecType;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.filter;
 
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.model.phone.Brand;
+import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
 
 import javax.servlet.*;
 import javax.servlet.annotation.*;

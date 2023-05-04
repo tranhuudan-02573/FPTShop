@@ -1,10 +1,10 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.review;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.dao.impl.PhoneReviewDAO;
-import vn.edu.hcmuaf.fit.dao.impl.ReviewDAO;
-import vn.edu.hcmuaf.fit.model.review.PhoneReview;
-import vn.edu.hcmuaf.fit.model.review.Review;
+import vn.edu.hcmuaf.fit.controller.api.phoneReview.PhoneReviewDAO;
+import vn.edu.hcmuaf.fit.controller.api.reviews.ReviewDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneReview.PhoneReview;
+import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;

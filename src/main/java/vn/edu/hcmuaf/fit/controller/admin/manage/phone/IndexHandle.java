@@ -1,8 +1,17 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.phone;
 
+import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
+import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
+import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
+import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
 import vn.edu.hcmuaf.fit.dao.impl.*;
 import vn.edu.hcmuaf.fit.model.common.State;
-import vn.edu.hcmuaf.fit.model.phone.*;
+import vn.edu.hcmuaf.fit.controller.api.models.Model;
+import vn.edu.hcmuaf.fit.controller.api.models.ModelDAO;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.controller.api.sales.Sale;
+import vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

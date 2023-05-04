@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.action;
 
-import vn.edu.hcmuaf.fit.dao.impl.ActionDAO;
-import vn.edu.hcmuaf.fit.model.user.Action;
+import vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO;
+import vn.edu.hcmuaf.fit.controller.api.actions.Action;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

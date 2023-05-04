@@ -1,11 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.user;
 
-import vn.edu.hcmuaf.fit.dao.impl.PermissionActionDAO;
-import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
+import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO;
+import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
 import vn.edu.hcmuaf.fit.model.common.State;
-import vn.edu.hcmuaf.fit.model.user.PermissionAction;
-import vn.edu.hcmuaf.fit.model.user.User;
+import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

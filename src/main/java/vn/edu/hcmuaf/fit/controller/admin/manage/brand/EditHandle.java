@@ -1,9 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.brand;
 
-import vn.edu.hcmuaf.fit.dao.impl.BrandDAO;
-import vn.edu.hcmuaf.fit.dao.impl.SaleDAO;
-import vn.edu.hcmuaf.fit.model.phone.Brand;
-import vn.edu.hcmuaf.fit.model.phone.Sale;
+import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
+import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

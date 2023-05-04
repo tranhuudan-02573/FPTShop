@@ -1,7 +1,7 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.review.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>

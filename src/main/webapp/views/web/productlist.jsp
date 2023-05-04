@@ -1,20 +1,25 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="java.util.*" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
 <%@ page import="java.util.stream.Stream" %>
 <%@ page import="java.util.function.Predicate" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport"
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
@@ -22,12 +27,14 @@
 
     <content tag="local_style">
         <style>
-            .form-check-input[type="checkbox"]+label, label.btn input[type="checkbox"]+label {
-                height:unset;
+            .form-check-input[type="checkbox"] + label, label.btn input[type="checkbox"] + label {
+                height: unset;
             }
-            .chip{
-                height:unset;
+
+            .chip {
+                height: unset;
             }
+
             @media (min-width: 576px) {
                 .col-sm-2 {
                     -ms-flex: 0 0 16.666667%;
@@ -422,7 +429,8 @@
                                 %>
                                 <div class="form-check form-check-block mb-2 col-12 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name="ramCheck"
-                                           id="ramId-<%=ramList.get(i).getValue().replaceAll(" ","-")%>" onclick="this.form.submit()"
+                                           id="ramId-<%=ramList.get(i).getValue().replaceAll(" ","-")%>"
+                                           onclick="this.form.submit()"
                                            value="<%=ramList.get(i).getValue()%>"
                                         <%=(ramCheck[i])?"checked":""%> >
                                     <label class="form-check-label w-100"
@@ -449,7 +457,7 @@
                                     </label>
                                 </div>
                                 <%
-                                        for (int i = 0; i < 6; i++) {
+                                    for (int i = 0; i < 6; i++) {
                                 %>
                                 <div class="form-check form-check-block mb-2 col-6 pr-0 ">
                                     <input type="checkbox" class="form-check-input" name="starCheck"
@@ -461,7 +469,7 @@
                                     </label>
                                 </div>
                                 <%
-                                        }
+                                    }
                                 %>
 
                             </div>
@@ -492,9 +500,9 @@
                                                     ) {
                                                 %>
                                                 <a class="text-danger">
-                                                <%=brandCheckList.get(i).getName()%>
+                                                    <%=brandCheckList.get(i).getName()%>
                                                 </a>
-                                                <%if(i!=brandCheckList.size()-1){%>
+                                                <%if (i != brandCheckList.size() - 1) {%>
                                                 ,
                                                 <%}%>
                                                 <%
@@ -508,13 +516,13 @@
                                                 %>
                                                 dòng
 
-                                                <% for ( int i = 0; i < modelCheckList.size(); i++
+                                                <% for (int i = 0; i < modelCheckList.size(); i++
 
                                                 ) {%>
                                                 <a class="text-danger">
-                                                <%=modelCheckList.get(i).getName()%>
-                                                    </a>
-                                                <%if(i!=modelCheckList.size()-1){%>
+                                                    <%=modelCheckList.get(i).getName()%>
+                                                </a>
+                                                <%if (i != modelCheckList.size() - 1) {%>
                                                 ,
                                                 <%}%>
                                                 <%
@@ -596,7 +604,7 @@
                                                         <div class="cdt-product__name  mb-1"><%=modelList.get(i).getName()%>
                                                         </div>
                                                         <div class="cdt-product__show-promo">
-                                                            <div class="strike-price"><%=FormatMoney.format(Integer.parseInt( modelList.get(i)._minPrice()!=null?modelList.get(i)._minPrice():"0"))%>
+                                                            <div class="strike-price"><%=FormatMoney.format(Integer.parseInt(modelList.get(i)._minPrice() != null ? modelList.get(i)._minPrice() : "0"))%>
 
                                                             </div>
                                                         </div>
@@ -723,7 +731,13 @@
                                     <% }%>
                                 </select>
 
+                                <div>
+                                    <a class="btn blue darken-3 btn-sm"><i class="fas fa-th mr-2" aria-hidden="true"></i><strong> Grid</strong></a>
 
+                                    <a class="btn blue darken-3 btn-sm"><i class="fas fa-th-list mr-2" aria-hidden="true"></i><strong>
+
+                                        List</strong></a>
+                                </div>
                             </div>
                         </div>
 
@@ -767,20 +781,21 @@
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                                <jsp:param name="phoneName" value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                <jsp:param name="phoneName"
+                                                           value="<%=phone.getPhoneCap().buildName() %>"/>
                                                 <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                 <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                 <jsp:param name="priceOrigin"
-                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
                                                 <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                 <jsp:param name="priceSale"
-                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
                                                 <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
                                                 <jsp:param name="phoneColor"
                                                            value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                 <jsp:param name="phoneCap"
-                                                           value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                           value="<%=phone.getPhoneCap().getCapId() %>"/>
                                                 <jsp:param name="specList" value=""/>
                                                 <jsp:param name="screen" value='<%=phone.getSpecValue("màn hình")  %>'/>
                                                 <jsp:param name="pin" value='<%=phone.getSpecValue("pin") %>'/>
@@ -866,20 +881,20 @@
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                             <jsp:param name="phoneName"
-                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                       value="<%=phone.getPhoneCap().buildName() %>"/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
-                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                       value="<%=phone.getPhoneCap().getCapId() %>"/>
                                         </jsp:include>
                                     </div>
                                 </div>
@@ -1134,7 +1149,7 @@
         const inputs3 = document.querySelectorAll('input[name="modelCheck"]');
         const inputs4 = document.querySelectorAll('input[name="priceCheck"]');
         const inputs7 = document.querySelectorAll('input[name="promotCheck"]');
-        const inputs9= document.querySelectorAll('input[name="starCheck"]');
+        const inputs9 = document.querySelectorAll('input[name="starCheck"]');
         const inputs6 = document.querySelectorAll('input[name="ramCheck"]');
         const inputs5 = document.querySelectorAll('input[name="capCheck"]');
         const inputs2 = document.querySelectorAll('input[name="modelCheck"]');

@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.cap;
 
-import vn.edu.hcmuaf.fit.dao.impl.CapDAO;
-import vn.edu.hcmuaf.fit.model.phone.Cap;
+import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
+import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

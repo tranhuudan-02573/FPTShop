@@ -1,13 +1,13 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.cart.Carts" %>
-<%@ page import="vn.edu.hcmuaf.fit.dao.impl.PhoneDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.Carts" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.cart.CartItem" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneCap" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header>
     <%
@@ -390,7 +390,7 @@
                     <!--end col-9-->
                     <div class="col-2 position-absolute overplay"></div>
                     <div class="col-xl-2 col-lg-2 col-md-2 col-4 p-0 ">
-                        <a href="${pageContext.request.contextPath}/home?page=1&different=moi" title=""><img
+                        <a href="${pageContext.request.contextPath}/home" title=""><img
                                 src="/assets/images/fptshop-logo.png"
                                 class="img-fluid"></a>
                     </div>
@@ -436,71 +436,6 @@
                                             aria-hidden="true"></i></div>
                                     Giỏ hàng</a>
                                 <div id="cart">
-                                    <%
-                                        if (!carts.getAll(false).isEmpty()) {
-                                    %>
-                                    <div class="dropdown-menu p-0" aria-labelledby="dropdownMenu4"
-                                         style="background-color: #f7f4f4; transform: translateX(-200px) translateY(-4px);width: 550px !important; ">
-                                        <table class="table ">
-                                            <tbody>
-
-                                            <%
-                                                List<CartItem> cartItems = carts.getAll(false);
-                                                for (CartItem cartItem : cartItems) {
-                                                    Phone phone = cartItem._phone();
-                                                    PhoneCap pc = cartItem._phoneCap();
-                                                    PhoneColor pColor = cartItem._phoneColor();
-                                            %>
-                                            <tr>
-                                                <td style="vertical-align: middle"><a
-                                                        href="/phone-detail?id=<%=cartItem.getPhoneId()%> "><img
-                                                        style="width: 80px;height: 80px"
-                                                        src="<%=phone.getThumbnail()%>"
-                                                        class="img-thumbnail"></a></td>
-                                                <td style="vertical-align: middle;max-width: 150px;overflow-wrap: break-word">
-                                                    <a href="/phone-detail?id=<%=cartItem.getPhoneId()%> "><%=pc.buildName()%>
-                                                        </br>
-                                                        Màu: <%=pColor._color().getName()%>
-                                                    </a></td>
-                                                <td style="vertical-align: middle" class="">x <%=cartItem.getQuantity()%></td>
-                                                <td style="vertical-align: middle"><p
-                                                        style="text-decoration: line-through"><%=cartItem.totalOr()%>
-                                                </p> <%=cartItem.totalSale()%>
-                                                </td>
-                                                <td style="vertical-align: middle" class="text-end">
-                                                    <a val="<%=cartItem.getPhoneId()%>"
-                                                       val2="<%=cartItem.getColorId()%>" val1="<%=cartItem.getCapId()%>"
-                                                       class="delete-cart btn btn-danger "
-                                                       style="padding: 12px 12px !important;"><i
-                                                            class="fa-solid fa-circle-xmark"></i></a>
-                                                </td>
-                                            </tr>
-                                            </tbody>
-                                        </table>
-                                        <div>
-                                            <table class="table  table-bordered m-0 ">
-                                                <tbody>
-                                                <tr>
-                                                    <td class="text-end"><strong>Sub-Total</strong></td>
-                                                    <td class="text-end"
-                                                        style="text-decoration: line-through"><%=carts.totalOr()%>
-                                                    </td>
-                                                </tr>
-                                                <tr>
-                                                    <td class=""><strong>Total</strong></td>
-                                                    <td class=""><%=carts.totalSale()%>
-                                                    </td>
-                                                </tr>
-                                                <%}%>
-                                                </tbody>
-                                            </table>
-                                            <p class="d-flex justify-content-end text-cart p-3"><a href="/carts"><strong
-                                                    class="text-danger"><i class="fa-solid fa-cart-shopping"></i> View
-                                                Cart</strong></a>&nbsp;&nbsp;&nbsp;<a href="/cart"><strong
-                                                    class="text-danger"><i class="fa-solid fa-share"></i>
-                                                Checkout</strong></a></p></div>
-                                    </div>
-                                    <%}%>
                                 </div>
                                 <%--                                        <%}%>--%>
                             </li>
@@ -511,9 +446,6 @@
                                         <i class="fa fa-heart fa-lg" style="line-height: 1;" aria-hidden="true"></i>
                                         <div id="wish" class="d-inline-block">
 
-                                            <%if (carts.getAll(true).size() != 0) {%>
-                                            <span class="badge  badge-info ml-2"><%=carts.getAll(true).size()%></span>
-                                            <%}%>
                                         </div>
                                     </div>
                                     Sản phẩm đã thích</a>

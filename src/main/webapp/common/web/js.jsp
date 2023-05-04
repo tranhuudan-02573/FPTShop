@@ -131,20 +131,41 @@
 
     }
 
+    updateView('cart');
+    updateView('wish');
+
+    function updateView(type) {
+
+        $.ajax({
+            type: 'GET', url: "/api/cart?name=" + type,
+            dataType: 'json',
+        }).done(function (responseText) {
+            if (type === 'cart') {
+                $('#cart').html("")
+                $('#cart').html(updateViewCart(responseText));
+            } else if (type === 'wish') {
+                var badgeString = '<span class="badge badge-info ml-2">' + responseText + '</span>';
+                $('#wish')[0].innerHTML = badgeString;
+            }
+        }).fail(function (jqXHR, status, error) {
+            alert('thất bại', 'warning')
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+
+
+    }
+
     function addCart(data, url, type) {
+        console.log(JSON.stringify(data))
         $.ajax({
             type: 'POST', url: url,
             dataType: 'json',
             contentType: 'application/json;charset=utf-8',
             data: JSON.stringify(data),
         }).done(function (responseText) {
-            console.log(responseText)
-            if (!isNaN(responseText)) {
-                var badgeString = '<span class="badge badge-info ml-2">' + responseText + '</span>';
-                $('#wish')[0].innerHTML = badgeString;
-            } else {
-                $('#cart').html(updateViewCart(responseText));
-            }
+            updateView(type);
 
 
             alert("thành công", 'success');
@@ -174,12 +195,7 @@
                     contentType: 'application/json;charset=utf-8',
                     data: JSON.stringify(data)
                 }).done(function (responseText) {
-                    if (!isNaN(responseText)) {
-                        var badgeString = '<span class="badge badge-info ml-2">' + responseText + '</span>';
-                        $('#wish')[0].innerHTML = badgeString;
-                    } else {
-                        $('#cart').html(updateViewCart(responseText));
-                    }
+                    updateView(type);
                     alert('Xóa Thành Công', 'success');
                 }).fail(function (jqXHR, status, error) {
                     alert('thất bại', 'warning')
@@ -213,21 +229,18 @@
                     if (type === 'cart') {
                         if (Object.keys(JSON.parse(responseText)).length == 0) {
                             $('#pay').html("");
-                            $('#cart').html("");
                         } else {
-                            $('#cart').html("")
-                            $('#cart').html(updateViewCart(responseText));
                             $('#tt1').text(responseText.totalPriceOr);
                             $('#tt2').text(responseText.totalPriceSale);
                             $('#totalItem2').text(responseText['total']);
                         }
+                        updateView('cart');
 
                     } else if (type === 'wish') {
                         if (Object.keys(JSON.parse(responseText)).length === 0) {
                             $('#wish').html("")
                         } else {
-                            var badgeString = '<span class="badge badge-info ml-2">' + responseText + '</span>';
-                            $('#wish')[0].innerHTML = badgeString;
+                            updateView('wish');
                         }
                     }
                     row.remove().draw();

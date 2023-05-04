@@ -1,7 +1,10 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
 <%@ page import="java.util.*" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -11,11 +14,10 @@
 
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 
-
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 </head>
 <content tag="local_style">
     <style type="text/css">
@@ -280,20 +282,20 @@
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                             <jsp:param name="phoneName"
-                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                       value="<%=phone.getPhoneCap().buildName() %>"/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
-                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                       value="<%=phone.getPhoneCap().getCapId() %>"/>
                                         </jsp:include>
                                     </div>
                                 </div>
@@ -304,7 +306,7 @@
                         </div>
                     </div>
                     <div class="text-center mt-2">
-                        <a href="/phone-filter?page=1&sort=A-Z&differentCheck=sale"
+                        <a href="/phone-filter?differentCheck=sale"
                            class="btn btn-warning text-uppercase px-5">xem thêm</a>
                     </div>
                 </div>
@@ -866,20 +868,20 @@
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                 <jsp:param name="phoneName"
-                                                           value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                           value="<%=phone.getPhoneCap().buildName() %>"/>
                                                 <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                 <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                 <jsp:param name="priceOrigin"
-                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
                                                 <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                 <jsp:param name="priceSale"
-                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
                                                 <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
                                                 <jsp:param name="phoneColor"
                                                            value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                 <jsp:param name="phoneCap"
-                                                           value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                           value="<%=phone.getPhoneCap().getCapId() %>"/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -913,20 +915,20 @@
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                 <jsp:param name="phoneName"
-                                                           value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                           value="<%=phone.getPhoneCap().buildName() %>"/>
                                                 <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                 <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                 <jsp:param name="priceOrigin"
-                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
                                                 <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                 <jsp:param name="priceSale"
-                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
                                                 <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
                                                 <jsp:param name="phoneColor"
                                                            value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                 <jsp:param name="phoneCap"
-                                                           value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                           value="<%=phone.getPhoneCap().getCapId() %>"/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -963,20 +965,20 @@
                                                 <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                 <jsp:param name="phoneName"
-                                                           value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                           value="<%=phone.getPhoneCap().buildName() %>"/>
                                                 <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                 <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                 <jsp:param name="priceOrigin"
-                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
                                                 <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                 <jsp:param name="priceSale"
-                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
                                                 <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
                                                 <jsp:param name="phoneColor"
                                                            value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                 <jsp:param name="phoneCap"
-                                                           value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                           value="<%=phone.getPhoneCap().getCapId() %>"/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -1019,7 +1021,7 @@
                 <div class="card-header white-text danger-color d-flex justify-content-between align-items-center">
 
                     <h5 class="mt-2 text-uppercase font-weight-bold">
-                        <a href="/phone-filter?page=1&sort=sap+xep+theo+A+-+Z&brandCheck=<%=b.getId()%>">
+                        <a href="/phone-filter?brandCheck=<%=b.getId()%>">
                             <%=b
                                     .
                                     getName
@@ -1036,7 +1038,7 @@
 
                         %>
 
-                        <a href="/phone-filter?page=1&sort=sap+xep+theo+A+-+Z&modelCheck=<%=model.getId()%>&brandCheck=<%=b.getId()%>"
+                        <a href="/phone-filter?modelCheck=<%=model.getId()%>&brandCheck=<%=b.getId()%>"
                            class="btn btn-white text-danger btn-sm m-0 btn-rounded  waves-effect waves-light"><span
                                 class="h6"><%=model.getName()%></span></a>
                         <%
@@ -1064,20 +1066,20 @@
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                             <jsp:param name="phoneName"
-                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                       value="<%=phone.getPhoneCap().buildName() %>"/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
-                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                       value="<%=phone.getPhoneCap().getCapId() %>"/>
                                         </jsp:include>
                                     </div>
                                 </div>

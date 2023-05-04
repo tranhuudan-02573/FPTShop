@@ -1,16 +1,16 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.order.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.order.OrderDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.cart.Carts" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.Carts" %>
 <%@ page import="java.util.ArrayList" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.cart.CartItem" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.dao.impl.UserDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

@@ -27,16 +27,6 @@ public class SessionUntil {
         session.invalidate();
     }
 
-    public static boolean isLogin(HttpServletRequest request) {
-        return get(request, "username") != null;
-    }
-
-    public static String getLoginUserName(HttpServletRequest request) {
-        Object username = get(request, "username");
-        return username == null ? null : username.toString();
-
-    }
-
     public static void delItem(HttpServletRequest request, String name) {
         HttpSession session = request.getSession();
         session.removeAttribute(name);

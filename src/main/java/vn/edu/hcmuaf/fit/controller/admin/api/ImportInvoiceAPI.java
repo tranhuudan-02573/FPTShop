@@ -1,9 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.api;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import vn.edu.hcmuaf.fit.dao.impl.ImageColorDAO;
 import vn.edu.hcmuaf.fit.dao.impl.ImportInvoiceDAO;
-import vn.edu.hcmuaf.fit.model.ImageColor;
 import vn.edu.hcmuaf.fit.model.ImportInvoice;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 

@@ -1,15 +1,19 @@
 package vn.edu.hcmuaf.fit.controller.web.cart;
 
+import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItemDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.dao.impl.*;
-import vn.edu.hcmuaf.fit.mail.MailReceipt;
-import vn.edu.hcmuaf.fit.model.cart.CartItem;
-import vn.edu.hcmuaf.fit.model.cart.Carts;
-import vn.edu.hcmuaf.fit.model.order.Order;
-import vn.edu.hcmuaf.fit.model.order.OrderDetail;
-import vn.edu.hcmuaf.fit.model.user.Customer;
-import vn.edu.hcmuaf.fit.model.user.User;
+import vn.edu.hcmuaf.fit.controller.api.customer.CustomerDAO;
+import vn.edu.hcmuaf.fit.helper.MailReceipt;
+import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem;
+import vn.edu.hcmuaf.fit.controller.api.cartItems.Carts;
+import vn.edu.hcmuaf.fit.controller.api.orders.Order;
+import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
+import vn.edu.hcmuaf.fit.controller.api.customer.Customer;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO;
+import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
+import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

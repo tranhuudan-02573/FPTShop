@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.phoneimage;
 
-import vn.edu.hcmuaf.fit.dao.impl.ImageDAO;
-import vn.edu.hcmuaf.fit.model.phone.Image;
+import vn.edu.hcmuaf.fit.controller.api.images.ImageDAO;
+import vn.edu.hcmuaf.fit.controller.api.images.Image;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

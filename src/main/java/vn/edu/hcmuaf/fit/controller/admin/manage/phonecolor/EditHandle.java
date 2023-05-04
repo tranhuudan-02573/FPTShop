@@ -1,11 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.phonecolor;
 
-import vn.edu.hcmuaf.fit.dao.impl.ColorDAO;
-import vn.edu.hcmuaf.fit.dao.impl.PhoneColorDAO;
-import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
-import vn.edu.hcmuaf.fit.model.phone.Color;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
-import vn.edu.hcmuaf.fit.model.phone.PhoneColor;
+import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColorDAO;
+import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.controller.api.colors.Color;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
