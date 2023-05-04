@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.store;
 
-import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
-import vn.edu.hcmuaf.fit.model.user.User;
+import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

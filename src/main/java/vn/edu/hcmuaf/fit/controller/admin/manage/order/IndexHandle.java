@@ -1,9 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.order;
 
-import vn.edu.hcmuaf.fit.dao.impl.OrderDAO;
-import vn.edu.hcmuaf.fit.dao.impl.OrderDetailDAO;
-import vn.edu.hcmuaf.fit.model.order.Order;
-import vn.edu.hcmuaf.fit.model.order.OrderDetail;
+import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
+import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO;
+import vn.edu.hcmuaf.fit.controller.api.orders.Order;
+import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

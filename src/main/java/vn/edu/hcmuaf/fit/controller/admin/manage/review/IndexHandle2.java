@@ -1,8 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.review;
 
-import vn.edu.hcmuaf.fit.dao.impl.PhoneReviewDAO;
-import vn.edu.hcmuaf.fit.dao.impl.ReviewDAO;
-import vn.edu.hcmuaf.fit.model.review.Review;
+import vn.edu.hcmuaf.fit.controller.api.phoneReview.PhoneReviewDAO;
+import vn.edu.hcmuaf.fit.controller.api.reviews.ReviewDAO;
+import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

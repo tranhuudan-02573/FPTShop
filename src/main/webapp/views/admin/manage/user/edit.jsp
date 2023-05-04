@@ -1,4 +1,4 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>

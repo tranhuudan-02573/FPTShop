@@ -1,13 +1,4 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhonePromot" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneSpec" %>
-<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.cart.CartItem" %>
-<%@ page import="vn.edu.hcmuaf.fit.dao.impl.PhoneDAO" %>
-<%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.cart.Carts" %>
-<%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %><%--
+<%@ page import="java.util.Objects" %><%--
   Created by IntelliJ IDEA.
   User: dell
   Date: 4/7/2023
@@ -38,7 +29,7 @@
         <div class=" align-self-start" style="height:18px">
 
             <%
-                if (request.getParameter("TG0") != "false") {
+                if (!Objects.equals(request.getParameter("TG0"), "false")) {
             %>
 
             <span class="badge badge-danger mr-1">Trả góp 0%</span>
@@ -46,7 +37,7 @@
 
         </div>
 
-        <a href="${pageContext.request.contextPath}/phone-detail?id=<%=request.getParameter("phoneId")%>&page=1&page2=1 "
+        <a href="${pageContext.request.contextPath}/phone-detail?id=<%=request.getParameter("phoneId")%> "
            class="text-dark align-self-stretch" style="height: <%=request.getParameter("specList")!=null?525:375%>px;">
             <div class=" cart-content  h-100">
                 <div class="my-2 d-block overflow-hidden item hvr-float ">
@@ -62,9 +53,11 @@
                 <div class="mb-1">
 
                             <span class="mr-2 badge blue-grey mb-1">
+                                <i class="fa-solid fa-microchip mr-1"></i>
                                                                                    <%=request.getParameter("CPU")%>
                                                                             </span>
                     <span class="mr-2 badge blue-grey mb-1">
+                        <i class="fa-solid fa-memory mr-1 me-1"></i>
                                                                                    <%=request.getParameter("RAM")%>
                                                                             </span>
                 </div>

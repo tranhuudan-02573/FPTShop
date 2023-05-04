@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.store;
 
-import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
+import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

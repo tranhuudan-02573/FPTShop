@@ -15,7 +15,7 @@ import java.util.Optional;
 public class AbstractDAO<T> {
     protected String table;
 
-    public String getTable(){
+    public String getTable() {
         return this.table;
     }
 

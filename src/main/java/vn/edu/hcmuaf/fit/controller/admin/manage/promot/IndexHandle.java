@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.promot;
 
-import vn.edu.hcmuaf.fit.dao.impl.PromotDAO;
-import vn.edu.hcmuaf.fit.model.phone.Promot;
+import vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO;
+import vn.edu.hcmuaf.fit.controller.api.promots.Promot;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

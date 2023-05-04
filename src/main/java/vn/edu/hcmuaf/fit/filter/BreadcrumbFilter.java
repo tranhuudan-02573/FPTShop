@@ -1,14 +1,14 @@
 package vn.edu.hcmuaf.fit.filter;
 
-import vn.edu.hcmuaf.fit.dao.impl.BrandDAO;
-import vn.edu.hcmuaf.fit.dao.impl.ModelDAO;
-import vn.edu.hcmuaf.fit.dao.impl.PhoneCapDAO;
-import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
+import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
+import vn.edu.hcmuaf.fit.controller.api.models.ModelDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.model.common.Breadcrumb;
-import vn.edu.hcmuaf.fit.model.phone.Brand;
-import vn.edu.hcmuaf.fit.model.phone.Model;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
-import vn.edu.hcmuaf.fit.model.phone.PhoneCap;
+import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
+import vn.edu.hcmuaf.fit.controller.api.models.Model;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
 
 import javax.servlet.*;
 import javax.servlet.annotation.WebFilter;
@@ -61,16 +61,16 @@ public class BreadcrumbFilter implements Filter {
             case "/phone-detail":
                 String id = request.getParameter("id");
                 String capId = request.getParameter("capId");
-                PhoneCap pp = new PhoneCapDAO().list("and phoneId = " + id, PhoneCap.class, null, null, null, null).get(0);
                 Phone p = new PhoneDAO().get("and id = " + id, Phone.class, null).orElse(null);
                 bread.add(new Breadcrumb("Điên thoại", "/phone-filter"));
+                assert p != null;
                 bread.add(new Breadcrumb(p._brand().getName(), "/phone-filter?brandCheck=" + p.getBrandId()));
                 if (p.getModelId() != null)
                     bread.add(new Breadcrumb(p._model().getName(), "/phone-filter?modelCheck=" + p.getModelId()));
                 if (capId != null) {
-                    pp = new PhoneCapDAO().get("and capId = " + capId + " and phoneId = " + id, PhoneCap.class, null).orElse(null);
+                    p.setPhoneCap(new PhoneCapDAO().get("and capId = " + capId + " and phoneId = " + id, PhoneCap.class, null).get());
                 }
-                bread.add(new Breadcrumb(pp.buildName(), null));
+                bread.add(new Breadcrumb(p.getPhoneCap().buildName(), null));
                 request.setAttribute("breadcrumb", bread);
                 break;
         }

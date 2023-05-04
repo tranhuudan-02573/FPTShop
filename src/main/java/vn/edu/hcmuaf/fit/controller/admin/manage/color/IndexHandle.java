@@ -1,8 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.color;
 
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.dao.impl.ColorDAO;
-import vn.edu.hcmuaf.fit.model.phone.Color;
+import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
+import vn.edu.hcmuaf.fit.controller.api.colors.Color;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

@@ -1,10 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.web;
 
-import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.sales.Sale;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.model.phone.Brand;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
-import vn.edu.hcmuaf.fit.model.phone.Sale;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -25,15 +24,15 @@ public class Home extends HttpServlet {
         List<Sale> saleListCarousel = new AbstractDAO<Sale>("sales").list(" and now() between start_at and end_at ", Sale.class, null, 6, null, null);
         List<Brand> brandList = new AbstractDAO<Brand>("brands").list("", Brand.class, null, 14, null, null);
 
-        List<Phone> phones = new AbstractDAO<Phone>("phones").list0(" ", Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5, 0);
+        List<Phone> phones = new AbstractDAO<Phone>("phones").list0(" and isNew is true ", Phone.class, null, null, null, null, 5, 0);
 
         List<Phone> phones2 = new AbstractDAO<Phone>("phones").list0(
-                ""
-                , Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5, 0);
+                " and installment is true "
+                , Phone.class, null, null, null, null, 5, 0);
 
         List<Phone> phones3 = new AbstractDAO<Phone>("phones").list0(
-                ""
-                , Phone.class, null, null, Variable.Global.JOIN_PHONE, null, 5, 0);
+                " and saleId is not null"
+                , Phone.class, null, null, null, null, 5, 0);
 
         request.setAttribute("phones", phones);
         request.setAttribute("phones2", phones2);

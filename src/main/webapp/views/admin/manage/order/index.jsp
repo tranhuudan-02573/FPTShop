@@ -1,8 +1,8 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.review.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.order.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

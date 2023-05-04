@@ -36,33 +36,4 @@ public class JDBiConnector {
             throw new RuntimeException(e);
         }
     }
-
-    public static void main(String[] args) {
-//        List<String> COLORS_VIETNAM = Arrays.asList(
-//                "Đỏ",
-//                "Xanh lá cây",
-//                "Xanh dương",
-//                "Vàng",
-//                "Cam",
-//                "Tím",
-//                "Hồng",
-//                "Trắng",
-//                "Đen",
-//                "Nâu"
-//        );
-//
-
-
-//        System.out.println(faker.name().nameWithMiddle());
-
-////        Locale.setDefault(new Locale("vi_VN"));
-//        Jdbi jdbi = JDBiConnector.get();
-////        ColorDAO colorDAO = jdbi.onDemand(ColorDAO.class);
-//
-//        for (int i = 0; i < COLORS_VIETNAM.size(); i++) {
-//            Color c = new Color();
-//            c.setName(COLORS_VIETNAM.get(i));
-//            new ColorDAO().insertColor(c);
-//        }
-    }
 }

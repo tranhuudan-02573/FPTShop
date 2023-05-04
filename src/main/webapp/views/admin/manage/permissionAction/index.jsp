@@ -1,7 +1,7 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.PermissionAction" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.Action" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

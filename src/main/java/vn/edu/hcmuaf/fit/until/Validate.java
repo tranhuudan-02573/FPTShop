@@ -8,8 +8,8 @@ package vn.edu.hcmuaf.fit.until;
 import lombok.Data;
 import org.apache.commons.validator.routines.EmailValidator;
 import org.apache.commons.validator.routines.RegexValidator;
-import vn.edu.hcmuaf.fit.dao.impl.UserDAO;
-import vn.edu.hcmuaf.fit.model.user.User;
+import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.Part;

@@ -1,7 +1,7 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Spec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.Spec" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.SpecType" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
