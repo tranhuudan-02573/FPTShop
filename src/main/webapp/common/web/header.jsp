@@ -129,266 +129,7 @@
                 <div class="row align-items-center w-100 mx-auto ">
                     <div class="col-1 d-block d-sm-none d-flex align-items-center text-white"><i class="fa fa-bars"></i>
                     </div>
-                    <div class="col-9 position-absolute p-2 menu-multi-mobile">
-                        <div class="row row-md">
-                            <div class="col-8">
-                                <a href="${pageContext.request.contextPath}/home" title="" class=""><img
-                                        src="/assets/images/fptshop-logo.png" class="img-fluid"></a>
-                            </div>
-                            <div class="col-4 d-flex justify-content-end">
-                                <i class="fa fa-times text-white" aria-hidden="true"></i>
-                            </div>
-
-                            <div class="col-12">
-                                <hr class="bg-light">
-                            </div>
-                            <div class="col-12">
-                                <div class="accordion" id="accordionExample">
-                                    <div class="card border-0">
-                                        <div class=" p-2" id="headingOne">
-                                            <a href="#" title="" class="text-dark">
-                                                <i class="fa-solid fa-mobile"></i>
-                                                Điện thoại
-                                            </a>
-                                            <h2 class="mb-0 pull-right">
-                                                <button class="btn p-0" type="button" data-toggle="collapse"
-                                                        data-target="#collapseOne" aria-expanded="true"
-                                                        aria-controls="collapseOne">
-                                                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                                                </button>
-                                            </h2>
-                                        </div>
-                                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
-                                             data-parent="#accordionExample">
-                                            <div class="card-body">
-                                                <div class="row row-md">
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Iphone</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Samsung</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Huawei</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">OPPO</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Xixaomi</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">VSMart</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">NOKIA</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">HONOR</a>
-                                                    </div>
-                                                    <div class="col-12 text-center">
-                                                        <a href="#" title="" class="nav-link text-dark">Mobiistar</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card border-0">
-                                        <div class=" p-2" id="headingTwo">
-                                            <a href="#" title="" class="text-dark">
-                                                <i class="fa fa-mobile" aria-hidden="true"></i>
-                                                Laptop
-                                            </a>
-                                            <h2 class="mb-0 pull-right">
-                                                <button class="btn p-0  collapsed " type="button" data-toggle="collapse"
-                                                        data-target="#collapseTwo" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                                                </button>
-                                            </h2>
-                                        </div>
-                                        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo"
-                                             data-parent="#accordionExample">
-                                            <div class="card-body">
-                                                <div class="row row-md">
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Iphone</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Samsung</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Huawei</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">OPPO</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Xixaomi</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">VSMart</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">NOKIA</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">HONOR</a>
-                                                    </div>
-                                                    <div class="col-12 text-center">
-                                                        <a href="#" title="" class="nav-link text-dark">Mobiistar</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card border-0">
-                                        <div class=" p-2" id="headingThree">
-                                            <a href="#" title="" class="text-dark">
-                                                <i class="fa fa-mobile" aria-hidden="true"></i>
-                                                Tablet
-                                            </a>
-                                            <h2 class="mb-0 pull-right">
-                                                <button class="btn p-0 collapsed " type="button" data-toggle="collapse"
-                                                        data-target="#collapseThree" aria-expanded="false"
-                                                        aria-controls="collapseThree">
-                                                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                                                </button>
-                                            </h2>
-                                        </div>
-                                        <div id="collapseThree" class="collapse" aria-labelledby="headingThree"
-                                             data-parent="#accordionExample">
-                                            <div class="row row-md">
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">Iphone</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">Samsung</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">Huawei</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">OPPO</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">Xixaomi</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">VSMart</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">NOKIA</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">HONOR</a>
-                                                </div>
-                                                <div class="col-12 text-center">
-                                                    <a href="#" title="" class="nav-link text-dark">Mobiistar</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card border-0">
-                                        <div class=" p-2" id="headingFour">
-                                            <a href="#" title="" class="text-dark">
-                                                <i class="fa fa-mobile" aria-hidden="true"></i>
-                                                Apple
-                                            </a>
-                                            <h2 class="mb-0 pull-right">
-                                                <button class="btn p-0  collapsed " type="button" data-toggle="collapse"
-                                                        data-target="#collapseFour" aria-expanded="false"
-                                                        aria-controls="collapseFour">
-                                                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                                                </button>
-                                            </h2>
-                                        </div>
-                                        <div id="collapseFour" class="collapse" aria-labelledby="headingFour"
-                                             data-parent="#accordionExample">
-                                            <div class="card-body">
-                                                <div class="row row-md">
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Iphone</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Samsung</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Huawei</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">OPPO</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Xixaomi</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">VSMart</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">NOKIA</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">HONOR</a>
-                                                    </div>
-                                                    <div class="col-12 text-center">
-                                                        <a href="#" title="" class="nav-link text-dark">Mobiistar</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <ul class="nav flex-column">
-                                    <li class="p-2 nav-item">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Phụ kiện
-                                        </a>
-                                    </li>
-                                    <li class="p-2 nav-item">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Máy đổi trả</a>
-                                    </li>
-                                    <li class="p-2 nav-item">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Sim</a>
-                                    </li>
-                                    <li class="nav-item p-2">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Phần mềm</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <!--end col-12-->
-                            <div class="col-12">
-                                <hr class="bg-light">
-                            </div>
-                            <!--end col-12-->
-                            <div class="col-12">
-
-                                <ul class="nav flex-column">
-                                    <li class="nav-item p-2">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Khuyến mãi</a>
-                                    </li>
-                                    <li class="nav-item p-2">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Thông tin trao thưởng</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <!--end col-12-->
-                        </div>
-                        <!--end-row-->
-                    </div>
                     <!--end col-9-->
-                    <div class="col-2 position-absolute overplay"></div>
                     <div class="col-xl-2 col-lg-2 col-md-2 col-4 p-0 ">
                         <a href="${pageContext.request.contextPath}/home" title=""><img
                                 src="/assets/images/fptshop-logo.png"
@@ -482,15 +223,50 @@
         <div class="head-menu bg-dark nav-scroller">
             <div class="container">
                 <ul class="nav row row-sm">
-                    <c:forEach var="brand" items="${requestScope.brandList}">
-                        <li class="nav-item ol-md-4 hvr-grow_color">
-                            <a class="nav-link text-white text-uppercase"
-                               href="${pageContext.request.contextPath}/phone-filter?brandCheck=${brand.id}">
-                                <i class="fa-solid fa-mobile-screen mr-2"></i>
-                                    ${brand.name}
-                            </a>
-                        </li>
-                    </c:forEach>
+                    <style>
+                        .dropdown:hover .dropdown-menu {
+                            display: block;
+                            z-index: 999;
+                        }
+
+                        .dropdown-item:hover {
+                            background-color: #dc3545 !important;
+                        }
+                    </style>
+
+                    <%
+                        List<Brand> brandList = (List<Brand>) request.getAttribute("brandList");
+                        for (Brand brand: brandList
+                        ) {
+
+
+                    %>
+
+
+                    <li class="nav-item ol-md-4 dropdown hvr-grow_color dropdown-toggle" aria-haspopup="true"
+                        aria-expanded="false">
+                        <a href="/phone-filter?brandCheck=<%=brand.getId()%>" class="nav-link text-white text-uppercase">
+                            <i class="fa-solid fa-mobile-screen mr-2" class="dropdown-toggle"  role="button">
+
+                            </i><%=brand.getName()%>
+                        </a>
+                        <%if(!brand._models().isEmpty()){
+                            List<Model> models = brand._models();
+                        %>
+                        <div class="dropdown-menu" >
+                            <%
+                                for (Model model :models
+                                ) {
+
+                            %>
+                            <a class="dropdown-item p-1" href="phone-filter?modelCheck=<%=model.getId()%>&brandCheck=<%=brand.getId()%>"><%=model.getName()%></a>
+                            <div class="dropdown-divider"></div>
+                            <%}%>
+                            <a class="dropdown-item p-1 " href="/phone-filter?brandCheck=<%=brand.getId()%>">Xem tất cả</a>
+                        </div>
+                        <%}%>
+                    </li>
+                    <%}%>
                 </ul>
             </div>
         </div>
