@@ -4,13 +4,12 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.Carts" %>
-<%@ page import="java.util.ArrayList" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -103,6 +102,7 @@
                            role="tab" aria-controls="panel21-tab" aria-selected="false">Thông tin người
                             dùng</a>
                     </li>
+
                     <li class="nav-item mr-2">
 
                         <a class="nav-link text-dark bg-light "
@@ -138,80 +138,89 @@
                 <div class="tab-pane fade show active" id="panel21" aria-labelledby="panel21-tab">
                     <div class="card">
                         <div class="card-header   ">
-                            <h5 class="my-2 h5  text-danger d-inline-block"><%=user.getName() + " - " + user.getPhone()%>
+                            <h5 class="my-2 h5  text-danger d-inline-block">Ngày cập nhật cuối
+                                cùng: <%=user.getUpdated_at()%>
                             </h5>
                         </div>
-                        <div class="card-body">
+                        <div class="card-body mx-4">
+                            <form>
+                                <div class="row p-0">
+                                    <div class="col-6 " style="padding-left: 0px !important;">
+                                        <div class="md-form m-0 mb-4">
+                                            <i class="fas fa-user prefix text-danger"></i>
+                                            <input type="text" name="name" id="name" class="form-control"
+                                                   value="<%=(user.getName()!=null)?user.getName():""%>">
+                                            <label for="name">Tên đầy đủ</label>
+                                        </div>
+                                        <div class="row mb-4">
+                                            <div class="col-6">
+                                                <div class="md-outline  input-with-post-icon datepicker">
+                                                    <input placeholder="Select date"
+                                                           name="birthD"
+                                                           value="<%=  user.getBirthD()!=null?FormatTime.format(user.getBirthD(),false):""%>"
 
-                            <div class="row my-4 w-100 mx-auto">
-                                <div class="col-6">
-                                    <!-- Material input -->
-                                    <div class="md-form m-0">
-                                        <i class="fas fa-user prefix text-danger"></i>
-                                        <input type="text" name="name" id="name" class="form-control"
-                                               value="<%=(user.getName()!=null)?user.getName():""%>">
-                                        <label for="name">Tên đầy đủ</label>
+                                                           type="date" id="birthD"
+                                                           class="form-control">
+                                                </div>
+                                            </div>
+                                            <div class="col-6">
+                                                <div class="form-check form-check-inline">
+                                                    <input type="radio" class="form-check-input" id="nam"
+                                                           name="gender" value="true"
+                                                           data-value-type="number" <%=(user.isGender())?"checked":""%>>
+                                                    <label class="form-check-label" for="nam">Nam </label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input type="radio" class="form-check-input" id="nu"
+                                                           data-value-type="number"
+                                                           name="gender"
+                                                           value="false" <%=(!user.isGender())?"checked":""%>>
+                                                    <label class="form-check-label" for="nu">Nữ</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="md-form m-0 mb-4">
+                                            <i class="fa-solid  prefix fa-address-card text-danger "></i>
+                                            <input type="text" name="address" id="address" class="form-control"
+                                                   value="<%=user.getAddress()!=null?user.getAddress():""%>">
+                                            <label for="address">địa chỉ</label>
+                                        </div>
+                                        <select class="mdb-select md-form" id="tinh">
+
+                                        </select>
+
                                     </div>
+                                    <div class="col-6" style="padding: 0px !important;">
+                                        <div class="md-form m-0 mb-4">
 
-                                </div>
-
-                                <div class="col-6">
-                                    <div class="form-check form-check-inline">
-                                        <input type="radio" class="form-check-input" id="nam"
-                                               name="gender" value="true"
-                                               data-value-type="number" <%=(user.isGender())?"checked":""%>>
-                                        <label class="form-check-label" for="nam">Nam </label>
-                                    </div>
-
-                                    <!-- Material inline 2 -->
-                                    <div class="form-check form-check-inline">
-                                        <input type="radio" class="form-check-input" id="nu"
-                                               data-value-type="number"
-                                               name="gender" value="false" <%=(!user.isGender())?"checked":""%>>
-                                        <label class="form-check-label" for="nu">Nữ</label>
-                                    </div>
-                                    <%--                                        <div class="md-form">--%>
-                                    <%--                                            <i class="fa-solid fa-address-card prefix text-danger"></i>--%>
-                                    <%--                                            <input type="text" id="address" class="form-control"--%>
-                                    <%--                                                   value="<%=(user.getAddress()!=null)?user.getAddress():""%>"--%>
-                                    <%--                                                   name="address">--%>
-                                    <%--                                            <label for="address">Địa chỉ</label>--%>
-                                    <%--                                        </div>--%>
-                                </div>
-
-                                <div class="text-center mt-4">
-                                    <button id="update-name" class="btn btn-danger ">cap nhat</button>
-                                </div>
-
-
-                            </div>
-                            <div class="row my-4 w-100 mx-auto">
-                                <div class="row my-4 w-100 mx-auto">
-                                    <div class="col-6">
-                                        <div class="md-form">
-                                            <i class="fa-solid fa-envelope prefix text-danger"></i>
+                                            <i class="fa-solid prefix fa-envelope text-danger"></i>
                                             <input type="email" name="email" id="email" class="form-control"
                                                    value="<%=(user.getEmail()!=null)?user.getEmail():""%>">
                                             <label for="email">Email</label>
                                         </div>
-                                    </div>
-                                    <div class="col-6">
-                                        <!-- Material input -->
-                                        <div class="md-form m-0">
-                                            <i class="fa-solid fa-phone prefix text-danger"></i>
+                                        <div class="md-form m-0 mb-4">
+
+                                            <i class="fa-solid prefix fa-phone text-danger"></i>
                                             <input type="text" id="phone" class="form-control"
                                                    value="<%=(user.getPhone()!=null)?user.getPhone():""%>" name="phone">
                                             <label for="phone">Số điện thoại</label>
                                         </div>
+                                        <select class="mdb-select md-form" id="huyen">
+
+                                        </select>
+                                        <select class="mdb-select md-form" id="xa">
+
+                                        </select>
+
                                     </div>
-
                                 </div>
-                            </div>
-
-
+                                <div class="text-center">
+                                    <a type="submit" class="btn btn-danger waves-effect">Cập nhật</a>
+                                </div>
+                            </form>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
                 <div class="tab-pane fade  " id="panel22" role="panel22"
                      aria-labelledby="panel22-tab">
@@ -220,14 +229,13 @@
                         <div class="card-header">
 
                             <h5 class="my-2 text-danger  h5 d-inline-block">
-                                <%=(user.nearBuy() != null) ? "Ngày mua cuối cùng: " + FormatTime.format(user.nearBuy(), false) : "ban chua mua sp nao" %>
+                                <%=(user.nearBuy() != null) ? "Ngày mua cuối cùng: " + FormatTime.format(user.nearBuy(), false) : "Bạn chưa mua sản phẩm nào" %>
                             </h5>
                         </div>
 
                         <div class="card-body">
-                            <%
-                                if (user != null) {
-                            %>
+                            <% List<Order> orders = user._orders();
+                                if (orders != null && !orders.isEmpty()) {%>
                             <table id="dtMaterialDesignExample" class="table " cellspacing="0" width="100%">
                                 <thead>
                                 <tr>
@@ -242,11 +250,14 @@
 
                                 <%
 
-                                    List<Order> orders = user._orders();
+
                                     for (Order o : orders
                                     ) {
                                         for (OrderDetail od : o._orderDetails()
                                         ) {
+                                            PhoneColor pc = od.getPhoneColor();
+                                            Phone p = pc._phone();
+                                            PhoneCap phc = od.getPhoneCap();
 
 
                                 %>
@@ -256,7 +267,7 @@
                                     <td style="width: 45%;">
                                         <a href="" style="width: 50px;" class="float-left">
                                             <img class="object-fit d-block w-100"
-                                                 src="<%=od._phone().getThumbnail()%>"
+                                                 src="<%=pc.getImg()%>"
                                                  alt="">
                                         </a>
                                         <div style="margin-left: 60px;">
@@ -264,14 +275,18 @@
                                                class="text-truncate w-50 text-truncate text-wrap text-break text-ellipsis overflow-hidden"><%=od._phone().getName()%>
                                             </a>
                                             <div class="d-block mb-1 ">
-                                                <a href="${pageContext.request.contextPath}/phone-detail?id=<%=od._phone().getId()%>&page=1&page1=1"
+                                                <a href="/phone-detail?id=<%=p.getId()%>&colorId=<%=pc.getColorId()%>&capId=<%=phc.getCapId()%>"
                                                    class="mt-1 pr-2 d-inline-block text-primary">Xem chi
                                                     tiết</a>
                                             </div>
 
                                         </div>
                                     </td>
-                                    <td class="text-danger"><%=od.getPrice()%>₫</td>
+                                    <td class="text-danger">
+                                        <%=FormatMoney.format(od.getPriceOr())%>
+                                        </br>
+                                        <%=FormatMoney.format(od.getPriceSale())%>
+                                    </td>
                                     <td><%=FormatTime.format(od.getCreated_at(), false)%>
                                     </td>
                                     <td class="text-danger">
@@ -285,9 +300,9 @@
                                 </tbody>
                             </table>
                             <%} else {%>
-
                             <div class=" text-center d-flex justify-content-center align-items-center ">
-                                <a href="" class="btn btn-danger btn-lg px-5"> dang nhap</a>
+                                <a href="/phone-filter"
+                                   class="btn btn-danger btn-lg px-5 ">Mua sắm</a>
                             </div>
 
                             <%}%>
@@ -296,7 +311,10 @@
                     </div>
 
                 </div>
-                <%}%>
+                <%
+
+                    }
+                %>
 
                 <div class="tab-pane fade  <%=(user==null)?"show active":""%>" id="panel23" role="panel23"
                      aria-labelledby="panel23-tab">
@@ -306,9 +324,6 @@
                     <div class="card">
 
                         <%
-                            //                            if (user != null) {
-//                                carts = new Carts(carts.merge(user.listToCarts()));
-//                            }
                             List<CartItem> keys = carts.getAll(true);
 
                         %>
@@ -319,13 +334,13 @@
                                 cùng:<%=FormatTime.format(user.nearWish(), false)%>
                             </h5>
                             <%}%>
-                            <h5 class="my-2 h5 text-danger d-inline-block">Số lượng yêu
-                                thích: <%=carts.getAll(true).size()%>
+                            <h5 class="my-2 h5 text-danger d-inline-block" id="mount_wish">Số lượng yêu
+                                thích: <%=keys.size()%>
                             </h5>
                         </div>
                         <div class="card-body">
                             <%
-                                if (carts.getAll(true).size() != 0) {
+                                if (keys.size() != 0) {
                             %>
 
                             <table id="dtMaterialDesignExample2" class="table " cellspacing="0" width="100%">
@@ -346,38 +361,43 @@
                                     for (CartItem item : keys
                                     ) {
                                         Phone phone = item._phone();
+                                        PhoneCap phoneCap = item._phoneCap();
+                                        PhoneColor phoneColor = item._phoneColor();
 
                                 %>
 
                                 <tr>
-                                    <td class="align-middle justify-content-center"><%=phone
+                                    <td class="align-middle justify-content-center"><%=phoneCap
                                             .
                                             buildName()
                                     %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=phone.getThumbnail()%>"
+                                             src="<%=phoneColor.getImg()%>"
                                              alt=""></td>
-                                    <td class="align-middle justify-content-center"><%=item
-                                            .
-                                            _color
-                                                    (
-                                                    )
-                                                    .
-                                            getName
-                                                    (
-                                                    )%>
+                                    <td class="align-middle justify-content-center"><%=phoneColor._color().getName()%>
                                     </td>
                                     <td class="justify-content-center align-middle"><%=FormatMoney
                                             .
                                             format
                                                     (
-                                                            phone
+                                                            phoneCap
                                                                     .
-                                                                    getPriceSale
-                                                                            (
-                                                                            )
+                                                                    getPriceOr()
+
+
                                                     )%>
+                                        </br>
+                                        <%=FormatMoney
+                                                .
+                                                format
+                                                        (
+                                                                phoneCap
+                                                                        .
+                                                                        getPriceSale
+                                                                                (
+                                                                                )
+                                                        )%>
                                     </td>
 
                                     <td class="justify-content-center align-middle"><%=phone
@@ -411,7 +431,7 @@
                                             </a>
                                         </div>
                                         <div class="ILB" style="display: inline-block; cursor: pointer;">
-                                            <a href="/phone-detail?id=<%=item.getPhoneId()%>&colorId=<%=item.getColorId()%>%>"
+                                            <a href="/phone-detail?id=<%=item.getPhoneId()%>&colorId=<%=item.getColorId()%>&capId=<%=item.getCapId()%>%>"
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
                                                 <i class="fa-solid fa-up-right-from-square mr-1"></i>
@@ -433,18 +453,13 @@
                             } else {%>
                             <div class=" text-center d-flex justify-content-center align-items-center ">
                                 <a href="/phone-filter"
-                                   class="btn btn-danger btn-lg px-5 ">mua sam</a>
+                                   class="btn btn-danger btn-lg px-5 ">Mua sắm</a>
                             </div>
                             <%}%>
                         </div>
                     </div>
                 </div>
             </div>
-
-
-            <!-- Tab panels -->
-
-            <!-- Panel 3 -->
 
 
         </section>
@@ -456,9 +471,164 @@
 <content tag="local_script">
     <script src="/lib/mdb4/js/addons/datatables.min.js"></script>
     <script>
-        // Material Design example
-        $(document).ready(function () {
+        function getAccessToken() {
+            let data1 = {
+                email: "20130218@st.hcmuaf.edu.vn",
+                password: "@Bc12345"
+            };
 
+            return new Promise(function (resolve, reject) {
+                $.ajax({
+                    url: "http://140.238.54.136/api/auth/login",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: 'application/json',
+                    data: JSON.stringify(data1)
+                }).done(function (responseText) {
+                    resolve(responseText['token_type'] + " " + responseText['access_token']);
+                }).fail(function (jqXHR, status, error) {
+                    alert('that bai', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                    reject(error);
+                });
+            });
+        }
+
+        getTinh();
+
+
+        const provinceId = <%=user.getProvinceID()%>;
+        const districId = <%=user.getDistrictID()%>;
+        const wardCode = <%=user.getWardCode()%>;
+
+        function getTinh() {
+            getAccessToken().then(function (token) {
+                $.ajax({
+                    url: "http://140.238.54.136/api/province",
+                    headers: {
+                        "Authorization": token
+                    },
+                    type: "GET",
+                    dataType: "json",
+                    contentType: 'application/json'
+                }).done(function (responseText) {
+                    if (responseText.original.status === 200) {
+                        let data = responseText.original.data;
+                        let html = '';
+                        for (let i = 0; i < data.length; i++) {
+                            html += '<option value="' + data[i].ProvinceID + '" ' + (provinceId != null ? (provinceId == data[i].ProvinceID ? "selected" : "") : (i === 0 ? "selected" : "")) + ' >' + data[i].ProvinceName + '</option>';
+                        }
+                        $('#tinh').html("");
+                        $('#tinh').html(html);
+                        getHuyen($('#tinh option:selected').val());
+                        $('#tinh').materialSelect();
+                        // $('.mdb-select').materialSelect();
+                    }
+                    console.log(responseText);
+                }).fail(function (jqXHR, status, error) {
+                    alert('that bai', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                });
+            }).catch(function (error) {
+                console.error(error);
+            });
+        }
+
+        function getHuyen(huyen) {
+            getAccessToken().then(function (token) {
+                $.ajax({
+                    url: "http://140.238.54.136/api/district",
+                    headers: {
+                        "Authorization": token
+                    },
+                    data: {
+                        provinceID: huyen
+                    },
+                    type: "GET",
+                    dataType: "json",
+                    contentType: 'application/json'
+                }).done(function (responseText) {
+                    if (responseText.original.status === 200) {
+                        let data = responseText.original.data;
+                        let html = '';
+                        for (let i = 0; i < data.length; i++) {
+                            html += '<option value="' + data[i].DistrictID + '" ' + (districId != null ? (districId == data[i].DistrictID ? "selected" : "") : (i === 0 ? "selected" : "")) + ' >' + data[i].DistrictName + '</option>';
+                        }
+                        $('#huyen').html("");
+                        $('#huyen').html(html);
+                        getXa($('#huyen option:selected').val());
+                        // $('.mdb-select').materialSelect();
+                        $('#huyen').materialSelect();
+                    }
+                    console.log(responseText);
+                }).fail(function (jqXHR, status, error) {
+                    alert('that bai', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                });
+            }).catch(function (error) {
+                console.error(error);
+            });
+        }
+
+        $('#tinh').on('change', function (e) {
+            let id = $(this).val();
+            getHuyen(id);
+
+        })
+
+        function getXa(xa) {
+            getAccessToken().then(function (token) {
+                $.ajax({
+                    url: "http://140.238.54.136/api/ward",
+                    headers: {
+                        "Authorization": token
+                    },
+                    data: {
+                        districtID: xa
+                    },
+                    type: "GET",
+                    dataType: "json",
+                    contentType: 'application/json'
+                }).done(function (responseText) {
+                    if (responseText.original.status === 200) {
+                        let data = responseText.original.data;
+                        let html = '';
+                        for (let i = 0; i < data.length; i++) {
+                            html += '<option value="' + data[i].WardCode + '" ' + (wardCode != null ? (wardCode == data[i].WardCode ? "selected" : "") : (i === 0 ? "selected" : "")) + ' >' + data[i].WardName + '</option>';
+                        }
+                        $('#xa').html("");
+                        $('#xa').html(html);
+
+                        $('#xa').materialSelect();
+                    }
+                    console.log(responseText);
+                }).fail(function (jqXHR, status, error) {
+                    alert('that bai', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                });
+            }).catch(function (error) {
+                console.error(error);
+            });
+        }
+
+
+        $('#huyen').on('change', function (e) {
+            let id = $(this).val();
+            getXa(id);
+
+        })
+
+        let table;
+        $(document).ready(function () {
+            // $('.mdb-select').materialSelect();
             let url = location.href.replace(/\/$/, "");
             if (location.hash) {
                 const hash = url.split("#");
@@ -488,35 +658,9 @@
                 update(data, "/user/UpdateName");
             })
 
-            $('a.add-cart').click(function (e) {
-                e.preventDefault();
-                // Your code here
-                data = {
-                    phoneId: $(this).attr('val'),
-                    colorId: $(this).attr('val2'),
-                    capId: $(this).attr('val3'),
-                    quantity: 1,
-                    isSave: false,
-
-                }
-                add(data, "/api/cart");
-            })
-            $('a.delete-wish').click(function (e) {
-                e.preventDefault();
-                // Your code here
-                data = {
-                    phoneId: $(this).attr('val'),
-                    colorId: $(this).attr('val2'),
-                    capId: $(this).attr('val2'),
-                    quantity: 1,
-                    isSave: true,
-                }
-                console.log(data)
-                dele(data, "/api/cart");
-            })
 
             $('#dtMaterialDesignExample').DataTable();
-            $('#dtMaterialDesignExample2').DataTable();
+            table = $('#dtMaterialDesignExample2').DataTable();
             $('#dtMaterialDesignExample_wrapper').find('label').each(function () {
                 $(this).parent().append($(this).children());
             });
@@ -554,6 +698,7 @@
         });
 
     </script>
+    <%@include file="/common/web/apicart.jsp" %>
 </content>
 
 
