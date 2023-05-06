@@ -43,7 +43,7 @@ public class Carts {
             Phone phone = ci._phone();
             PhoneCap pc = ci._phoneCap();
             PhoneColor pColor = ci._phoneColor();
-            Cart2 cart2 = new Cart2(pc.buildName(), ci.getQuantity(), phone.getThumbnail(), FormatMoney.format(ci.totalOr()), FormatMoney.format(ci.totalSale()), pColor._color().getName(), ci.getPhoneId(), ci.getColorId(), ci.getCapId());
+            Cart2 cart2 = new Cart2(pc.buildName(), ci.getQuantity(), pColor.getImg(), FormatMoney.format(ci.totalOr()), FormatMoney.format(ci.totalSale()), pColor._color().getName(), ci.getPhoneId(), ci.getColorId(), ci.getCapId());
             cartView.add(cart2);
         }
         cartView.setTotal(total());
@@ -62,14 +62,6 @@ public class Carts {
         return rs;
     }
 
-    public static void main(String[] args) {
-        List<CartItem> ci = new ArrayList<>();
-        ci.add(new CartItem(1, 2, 2, false, null, 1));
-
-        Carts c = new Carts(ci);
-        c.remove(new CartItem(1, 2, 1, false, null, 1));
-        System.out.println(c);
-    }
 
     public List<Color> colors(CartItem c) {
         List<Color> rs = new ArrayList<>();
@@ -150,7 +142,8 @@ public class Carts {
     }
 
     public void remove(CartItem cartItem) {
-        cartItems.remove(getCartItem(cartItem));
+        cartItems.removeIf(ci -> ci.getIsSave() == cartItem.getIsSave() && Objects.equals(ci.getPhoneId(), cartItem.getPhoneId()) && Objects.equals(ci.getColorId(), cartItem.getColorId()) && Objects.equals(ci.getCapId(), cartItem.getCapId()));
+
     }
 
     public void update(CartItem cartItem, CartItem colorIdU) {

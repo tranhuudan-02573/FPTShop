@@ -132,7 +132,7 @@ public class PhoneFilterController extends HttpServlet {
             List<Cap> capCheckList = new CapDAO().list(capId);
 
             capCheck2 = checkCap(capList, capCheckList);
-            sql += " and phones.capId in (<capCheck>)";
+            sql += " and phone_cap.capId in (<capCheck>)";
             map.put("capCheck", Arrays.asList(capCheck));
             request.setAttribute("capCheckList", capCheckList);
         }

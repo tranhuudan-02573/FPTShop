@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
+import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.helper.MailVerify;
@@ -33,7 +34,11 @@ public class ResetPass extends HttpServlet {
             String code = UUID.randomUUID().toString();
             MailVerify.send2(email, user.getName(), user.getEmail(), code);
 //            BCrypt.hashpw(pass, BCrypt.gensalt(10))
-            new ConfirmationTokenDAO().save(code);
+            ConfirmationToken code1 = new ConfirmationToken();
+            code1.setToken(code);
+            code1.setUserId(user.getId());
+            code1.setMethod("reset-pass");
+            new ConfirmationTokenDAO().save(code1);
             SessionUntil.set(request, "MAIL", email);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "kiem tra mail cua ban");

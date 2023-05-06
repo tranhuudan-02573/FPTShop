@@ -139,7 +139,7 @@
                         <div class="card-header text-danger text-uppercase     ">
                             <div class="d-flex justify-content-between   align-items-center  ">
                                 <strong>giỏ hàng</strong>
-                                <span  > <%=(user == null) ? "Số lượng trong giỏ hàng: " + carts.getAll(false).size() : (user.nearBuy() != null) ? ("Ngày cuối thêm vào: " + FormatTime.format(user.nearBuy(), false)) : ""%></span>
+                                <span> <%=(user == null) ? "Số lượng trong giỏ hàng: " + carts.getAll(false).size() : (user.nearBuy() != null) ? ("Ngày cuối thêm vào: " + FormatTime.format(user.nearBuy(), false)) : ""%></span>
                             </div>
                         </div>
 
@@ -164,11 +164,11 @@
                                 </thead>
                                 <tbody>
                                 <%
-                                    for (CartItem cartItem : cartItems
+                                    for (int i = 0; i < cartItems.size(); i++
                                     ) {
-                                        Phone phone = cartItem._phone();
-                                        PhoneColor phoneColor = cartItem._phoneColor();
-                                        PhoneCap phoneCap = cartItem._phoneCap();
+                                        Phone phone = cartItems.get(i)._phone();
+                                        PhoneColor phoneColor = cartItems.get(i)._phoneColor();
+                                        PhoneCap phoneCap = cartItems.get(i)._phoneCap();
                                 %>
 
                                 <tr>
@@ -177,19 +177,19 @@
                                         <%=phoneCap.buildName()  %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=phone.getThumbnail()%>"
+                                             src="<%=phoneColor.getImg()%>"
                                              alt=""></td>
                                     <td class="align-middle justify-content-center">
-                                        <select val="<%=cartItem.getPhoneId()%>"
-                                                val2="<%=cartItem.getColorId()%>" id="colorIdU" name="colorIdU"
-                                                val1="<%=cartItem.getCapId()%>"
+                                        <select class="colorIdU" val="<%=cartItems.get(i).getPhoneId()%>"
+                                                val2="<%=cartItems.get(i).getColorId()%>" name="colorIdU"
+                                                val1="<%=cartItems.get(i).getCapId()%>"
                                         >
                                             <%
-                                                List<Color> colors = carts.colors(cartItem);
+                                                List<Color> colors = carts.colors(cartItems.get(i));
                                                 for (Color pc : colors
                                                 ) {
                                             %>
-                                            <option value="<%=pc.getId()%>" <%=(pc.getId() == cartItem.getColorId()) ? "selected" : ""%> ><%=pc.getName()%>
+                                            <option value="<%=pc.getId()%>" <%=(pc.getId() == cartItems.get(i).getColorId()) ? "selected" : ""%> ><%=pc.getName()%>
                                             </option>
                                             <%
                                                 }
@@ -197,37 +197,37 @@
                                         </select>
                                     </td>
                                     <td class="align-middle justify-content-center" id="price"
-                                        val="<%=cartItem.totalSale() %>"><%= FormatMoney.format(cartItem.totalSale()) %>
+                                        val="<%=cartItems.get(i).totalSale() %>"><%= FormatMoney.format(cartItems.get(i).totalSale()) %>
                                     </td>
                                     <td class="align-middle justify-content-center">
 
 
                                         <!-- Material input -->
                                         <div class="md-form">
-                                            <input id="mount" val="<%=cartItem.getPhoneId()%>"
-                                                   val2="<%=cartItem.getColorId()%>"
-                                                   val1="<%=cartItem.getCapId()%>"
+                                            <input id="mount_<%=i%>" val="<%=cartItems.get(i).getPhoneId()%>"
+                                                   val2="<%=cartItems.get(i).getColorId()%>"
+                                                   val1="<%=cartItems.get(i).getCapId()%>"
                                                    class="quantity form-control-sm" min="1" name="numN"
-                                                   value="<%=cartItem.getQuantity()%>"
+                                                   value="<%=cartItems.get(i).getQuantity()%>"
                                                    type="number">
-                                            <label for="mount">Số lượng</label>
+                                            <label for="mount_<%=i%>">Số lượng</label>
                                         </div>
                                     </td>
                                     <td class="align-middle justify-content-center"><%=phone.getStatus()%>
                                     </td>
                                     <td class="justify-content-center align-middle group-selectBTN">
-                                        <a val="<%=cartItem.getPhoneId()%>"
-                                           val2="<%=cartItem.getColorId()%>"
-                                           val1="<%=cartItem.getCapId()%>"
+                                        <a val="<%=cartItems.get(i).getPhoneId()%>"
+                                           val2="<%=cartItems.get(i).getColorId()%>"
+                                           val1="<%=cartItems.get(i).getCapId()%>"
                                            class="add-wish ILB mr-3"
                                            style="display: inline-block; cursor: pointer;">
                                             <i class="fa-regular fa-heart mr-1"></i>
                                             Yêu thích
                                         </a>
                                         <div class="ILB" style="display: inline-block; cursor: pointer;">
-                                            <a val="<%=cartItem.getPhoneId()%>"
-                                               val2="<%=cartItem.getColorId()%>"
-                                               val1="<%=cartItem.getCapId()%>"
+                                            <a val="<%=cartItems.get(i).getPhoneId()%>"
+                                               val2="<%=cartItems.get(i).getColorId()%>"
+                                               val1="<%=cartItems.get(i).getCapId()%>"
 
                                                class="delete-cart ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
@@ -236,11 +236,11 @@
                                             </a>
                                         </div>
                                         <div class="ILB" style="display: inline-block; cursor: pointer;">
-                                            <a href="/phone-detail?colorId=<%=cartItem.getColorId()%>&id=<%=cartItem.getPhoneId()%>"
+                                            <a href="/phone-detail?colorId=<%=cartItems.get(i).getColorId()%>&id=<%=cartItems.get(i).getPhoneId()%>&capId=<%=cartItems.get(i).getCapId()%>"
                                                class="ILB mr-3"
                                                style="display: inline-block; cursor: pointer;">
                                                 <i class="fa-solid fa-up-right-from-square mr-1"></i>
-                                                toi
+                                                Tới
                                             </a>
                                         </div>
                                     </td>
@@ -291,7 +291,7 @@
                                 <tbody>
                                 <tr>
                                     <th scope="row">Tổng số lượng</th>
-                                    <td id="totalItem2"><%=carts.getAll(false).size()%>
+                                    <td id="totalItem2"><%=carts.total()%>
                                     </td>
                                 </tr>
                                 <tr>
@@ -333,16 +333,17 @@
                 "paging": true,
                 "pagingType": "full_numbers"
             });
-            function updatePay(colorIdU) {
+
+            function updatePay() {
 
                 $.ajax({
-                    type: 'GET', url: "/api/cart?name=cart" ,
+                    type: 'GET', url: "/api/cart?name=cart",
                     dataType: 'json',
                 }).done(function (responseText) {
-                    if (colorIdU != null) {
-                        $('#colorIdU').attr('val2', colorIdU)
-                        $('#mount').attr('val2', colorIdU)
-                    }
+                    // if (colorIdU != null) {
+                    //     $('.colorIdU').attr('val2', colorIdU)
+                    //     $('#mount').attr('val2', colorIdU)
+                    // }
                     $('#tt1').text(responseText.totalPriceOr);
                     $('#tt2').text(responseText.totalPriceSale);
                     $('#totalItem2').text(responseText['total']);
@@ -355,6 +356,7 @@
 
 
             }
+
             function updateCart(data, url, colorIdU) {
                 $.ajax({
                     type: 'PUT', url: url,
@@ -362,11 +364,15 @@
                     contentType: 'application/json;charset=utf-8',
                     data: JSON.stringify(data),
                 }).done(function (responseText) {
-
-                    updatePay(colorIdU);
-
+                    //
+                    if (colorIdU != null)
+                        window.location.reload();
+                    updatePay();
+                    //
                     updateView('cart');
-                    alert("thành công", 'success');
+                    // alert("thành công", 'success');
+
+
                 }).fail(function (jqXHR, status, error) {
                     alert('thất bại', 'warning')
                     if (jqXHR.status !== 500) {
@@ -375,7 +381,7 @@
                 })
             }
 
-            $('#colorIdU').on('change', function () {
+            $('.colorIdU').on('change', function () {
                 // $("#colors").val($(this).find(":checked").val());
                 data = [{
                     phoneId: parseInt($(this).attr('val')),
@@ -399,7 +405,7 @@
                 let inputVal = $(this).val();
                 if (inputVal && !isNaN(inputVal)) {
                     // Code xử lý khi input là số và khác null hoặc rỗng
-                    $("#mount").attr('value',inputVal);
+                    $(this).attr('value', inputVal);
                     data = [{
                         phoneId: parseInt($(this).attr('val')),
                         colorId: parseInt($(this).attr('val2')),

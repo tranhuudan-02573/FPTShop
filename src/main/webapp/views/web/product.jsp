@@ -1,7 +1,4 @@
 <%@ page import="java.util.*" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneReview.PhoneReview" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
@@ -18,17 +15,16 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColor" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
+<%@ page buffer="8192kb" %>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <content tag="local_style">
         <style>
-
             .my-custom-scrollbar {
                 position: relative;
                 height: 200px;
@@ -46,15 +42,12 @@
 
             .style-product .form-check:has(.form-check-input[type="radio"]:not(:checked)) {
                 border: 1px solid #d7d7d7 !important;
-
             }
 
             .style-product .form-check-input[type="radio"]:not(:checked) + label::before {
-
                 border-radius: 0;
                 background-color: transparent !important;
                 border-color: transparent;
-
             }
 
             .style-product .form-check-input[type="radio"]:checked + label::after {
@@ -74,11 +67,9 @@
                 max-width: 150px;
             }
 
-
             .my-custom-scrollbar {
                 position: relative;
                 height: 500px;
-
                 overflow: auto;
             }
 
@@ -184,27 +175,17 @@
                     }
                 }
             }
-
         </style>
     </content>
 </head>
-
-
 <body class="">
-
-
 <%
-    //    String star = (String) request.getAttribute("star");
-    User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+    User user = (User) SessionUntil.get(request, "USER");
     Phone p = (Phone) request.getAttribute("phone");
-    double total = (double) request.getAttribute("total");
-    int paginationnum = (int) request.getAttribute("paginationnum");
-    List<Review> reviews = (List<Review>) request.getAttribute("review");
-//    String key = (String) request.getAttribute("key");
+
 %>
 <div class="homeContent  mb-5">
     <div class="container">
-        <!-- Modal: modalAbandonedCart-->
         <section class="">
             <div class="row w-100 mx-auto">
                 <div class="col-12">
@@ -213,28 +194,21 @@
                             <a href="#" title=""
                                class="text-dark name-products mb-0"><%=p.getPhoneCap().buildName()%>
                                 <span class="note border-left-0"><%=p.getId()%></span>
-
                             </a>
                         </h3>
 
                         <div class="media align-items-center col-12 col-sm-4 pl-0">
                             <ul class="nav mr-2">
                                 <%
-                                    double avg = p.getAvgstar();
-                                    for (int i = 1; i <= avg; i++) {
+                                    double avg = p.avg();
+                                    for (int i = 1; i <= 5; i++) {
                                 %>
                                 <li class="nav-item">
                                     <i class="fa-solid fa-star font-text" aria-hidden="true"></i>
                                 </li>
                                 <%
                                     }
-                                    if (avg % 2 != 0 || avg % 2 != 1) {
                                 %>
-                                <li class="nav-item">
-                                    <i class="fa-solid fa-star-half-stroke font-text"
-                                       style="color: #ff7500;"></i>
-                                </li>
-                                <%}%>
 
                             </ul>
                             <div class="media-body">
@@ -258,8 +232,13 @@
                                         <i class="fa-regular fa-square-plus fa-sm mr-2"></i> so
                                         sánh
                                     </a>
-                                    <a href=""
-                                       class="add-wish d-flex justify-content-center align-items-center  hvr-pulse-shrink">
+                                    <a href="" id="add-wish"
+                                       class="add-wish d-flex justify-content-center align-items-center  hvr-pulse-shrink"
+                                       val="<%=p.getId()%>"
+                                       val1="<%=p.getPhoneCap().getCapId()%>"
+                                       val2="<%=p.getPhoneColor().getColorId()%>"
+
+                                    >
                                         <i class="fa-regular fa-heart fa-sm mr-2"></i> yêu thích
                                     </a>
                                 </div>
@@ -451,23 +430,25 @@
                                     <%
                                         List<PhoneColor> colors = p._colors();
                                         if (colors.size() > 1) {
-                                            for (int i = 0; i < colors.size(); i++) {
+
+                                            for (PhoneColor phoneColor : colors) {
+
                                     %>
                                     <div class="p-1  col-4 ">
                                         <div class="form-check p-0 rounded">
                                             <input type="radio" class=" color_input form-check-input"
-                                                   id="color-<%=colors.get(i).getColorId()%>"
-                                                   value="<%=colors.get(i).getColorId()%>" val="<%=images.size()%>"
-                                                   name="colorId" <%=i==0?"checked":""%>  >
+                                                   id="color-<%=phoneColor.getColorId()%>"
+                                                   value="<%=phoneColor.getColorId()%>"
+                                                   name="colorId" <%=(Objects.equals(p.getPhoneColor().getColorId(), phoneColor.getColorId()))?"checked":""%>  >
                                             <label class="form-check-label  px-1 " style=" height: 100%; "
-                                                   for="color-<%=colors.get(i).getColorId()%>">
+                                                   for="color-<%=phoneColor.getColorId()%>">
                                                 <div class="d-flex justify-content-center align-items-center  ">
-                                                    <img src="<%=colors.get(i).getImg()%>"
+                                                    <img src="<%=phoneColor.getImg()%>"
                                                          alt="" class="img-fluid" width="40px">
                                                     <div class="">
                                                         <div class="d-block text-start">
                                                             <strong class="font-weight-bold  "
-                                                                    style="font-size: 12px;"><%=colors.get(i)._color().getName()%>
+                                                                    style="font-size: 12px;"><%=phoneColor._color().getName()%>
                                                             </strong>
                                                         </div>
                                                         <span class="font-weight-light"
@@ -512,7 +493,8 @@
                                         style="width: 49%">
                                         <a id="add-cart" class=" add-cart nav-link text-white p-2  "
                                            val="<%=p.getId()%>"
-                                           val1="<%=p.getPhoneCap().getCapId()%>" val2="<%=colors.get(0).getColorId()%>"
+                                           val1="<%=p.getPhoneCap().getCapId()%>"
+                                           val2="<%=p.getPhoneColor().getColorId()%>"
                                         >
                                             <h6>Thêm vào giỏ hàng</h6>
                                             <span class="font-text">Thanh toán sau</span>
@@ -604,16 +586,27 @@
             </div>
         </section>
         <!--end details-product-->
-        <% List<Phone> list = new ArrayList<>();
+        <%
+
             List<Phone> list2 = new ArrayList<>();
-            if (p.getBrandId() != 0 && p.getBrandId() != 0) {
-                list = p._brand()._phones();
-                list.remove(p);
+            List<Phone> list = new ArrayList<>(p._brand()._phones());
+            List<Phone> tempList = new ArrayList<>(list);
+            for (Phone phonep : list) {
+                if (phonep.getId() == p.getId()) tempList.remove(phonep);
             }
-            if (p.getModelId() != 0 && p.getModelId() != 0) {
-                list2 = p._model()._phones();
-                list2.remove(p);
+            list = tempList;
+
+            if (p.getModelId() != 0) {
+                list2.addAll(p._model()._phones());
+                List<Phone> temp2List = new ArrayList<>(list2);
+                for (Phone phonep : list2) {
+                    if (phonep.getId() == p.getId()) temp2List.remove(phonep);
+                }
+                list2 = temp2List;
             }
+
+
+
 
         %>
         <!--products-->
@@ -1133,13 +1126,12 @@
                                             <div class="col-xl-3">
                                                 <div class="card text-center border-0 rounded-0">
                                                     <div class="card-body mt-4">
-                                                        <p class="card-text mb-0 size-text" id="avg"><%=p.getAvgstar()%>
+                                                        <p class="card-text mb-0 size-text" id="avg"><%=avg%>
                                                         </p>
                                                         <ul class="nav justify-content-center" id="star_avg">
 
                                                             <%
-                                                                double avg2 = p.getAvgstar();
-                                                                for (int i = 1; i <= avg2; i++) {
+                                                                for (int i = 1; i <= avg; i++) {
 
                                                             %>
 
@@ -1148,7 +1140,7 @@
                                                             </li>
                                                             <%
                                                                 }
-                                                                if (avg2 % 2 != 0 || avg2 % 2 != 1) {
+                                                                if (avg % 2 != 0 || avg % 2 != 1) {
                                                             %>
                                                             <li class="nav-item">
                                                                 <i class="fa-solid fa-star-half-stroke"
@@ -1206,47 +1198,39 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <form action="/phone-detail">
-                                            <input hidden name="id" value="<%=p.getId()%>">
-                                            <%--                                            <input hidden name="capId" value="<%=capId%>">--%>
-                                            <input hidden name="page" value="<%=1%>">
-                                            <input hidden name="key" value="">
-                                            <div class=" my-3 border  p-2">
-                                                <span>lọc xem theo: </span>
-                                                <!-- Material inline 1 -->
-                                                <div class="form-check form-check-inline">
-                                                    <input type="checkbox" class="form-check-input" name="bought"
-                                                           id="buy" onclick="this.form.submit()" value="true">
-                                                    <label class="form-check-label" for="buy">
-                                                        da mua hang</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input name="star" type="radio" class="form-check-input" value="0"
-                                                           onclick="this.form.submit()"
-                                                           id="star-all"
-                                                           checked
-                                                    <%--                                                        <%=(star==null||Integer.parseInt(star)==0)?"checked":""%> --%>
-                                                    >
-                                                    <label class="form-check-label" for="star-all">all
-                                                        sao</label>
-                                                </div>
-                                                <%
-                                                    for (int i = 1; i <= 5; i++) {
-                                                %>
-                                                <div class="form-check form-check-inline">
-                                                    <input name="star" type="radio" class="form-check-input"
-                                                           value="<%=i%>" onclick="this.form.submit()"
-                                                           id="star-<%=i%>"
-                                                    <%--                                                        <%=(star!=null)?((Integer.parseInt(star)==i)?"checked":""):""%>--%>
-                                                    >
-                                                    <label class="form-check-label" for="star-<%=i%>"><%=i %>
-                                                        sao</label>
-                                                </div>
-                                                <%}%>
-
-
+                                        <div class=" my-3 border  p-2">
+                                            <span>lọc xem theo: </span>
+                                            <!-- Material inline 1 -->
+                                            <div class="form-check form-check-inline">
+                                                <input type="checkbox" class="form-check-input" name="bought"
+                                                       id="buy" value="true">
+                                                <label class="form-check-label" for="buy">
+                                                    da mua hang</label>
                                             </div>
-                                        </form>
+                                            <div class="form-check form-check-inline">
+                                                <input name="star" type="radio" class="form-check-input" value="0"
+
+                                                       id="star-all"
+                                                       checked
+                                                >
+                                                <label class="form-check-label" for="star-all">all
+                                                    sao</label>
+                                            </div>
+                                            <%
+                                                for (int i = 1; i <= 5; i++) {
+                                            %>
+                                            <div class="form-check form-check-inline">
+                                                <input name="star" type="radio" class="form-check-input"
+                                                       value="<%=i%>"
+                                                       id="star-<%=i%>"
+                                                >
+                                                <label class="form-check-label" for="star-<%=i%>"><%=i %>
+                                                    sao</label>
+                                            </div>
+                                            <%}%>
+
+
+                                        </div>
                                         <div class="modal fade show" id="modalStarRating" tabindex="-1" role="dialog"
 
                                              aria-labelledby="myModalLabel" aria-modal="true"
@@ -1266,8 +1250,6 @@
                                                                 <span aria-hidden="true">×</span>
                                                             </button>
                                                         </div>
-                                                        <%--                                                        <input hidden name="action" value="review">--%>
-                                                        <%--                                                        <input hidden name="phoneId" value="<%=p.getId()%>">--%>
                                                         <div class="modal-body mx-3 ">
                                                             <div class="text-center">
                                                                 <img class="form_img-prod"
@@ -1705,7 +1687,7 @@
                                             for (Model m : phoneModels
                                             ) {
                                         %>
-                                        <a href="/phone-filter?modelCheck=<%=m.getId()%>&brandCheck=<%=m._brand().getId()%>">
+                                        <a href="${pageContext.request.contextPath}/phone-filter?modelCheck=<%=m.getId()%>&brandCheck=<%=m._brand().getId()%>">
                                             <div class="chip bg-danger  text-white">
                                                 <%=m.getName()%>
                                             </div>
@@ -1970,24 +1952,23 @@
 </div>
 <!--homeContent-->
 <content tag="local_script">
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script>
-        // Material Select Initialization
+    <%--    <script src="https://www.google.com/recaptcha/api.js" async defer></script>--%>
+    <script crossorigin="anonymous" type="text/javascript">
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
             // color_input
 
-            $('input[name="colorId"]').on('change', function (e) {
-                $('#add-cart').attr('val2', $(this).val())
-                $('#add-wish').attr('val2', $(this).val())
-                size = $(this).attr('size')
-                ///image-color/list ? id = p.getPhoneCAp().getId()
+            buildColorChange($('input[name="colorId"]:checked').val());
+
+            function buildColorChange(color) {
+                $('#add-cart').attr('val2', color)
+                $('#add-wish').attr('val2', color)
+                var size = <%=images.size()%>;
                 $.ajax({
-                    type: 'GET', url: 'image-color/list?colorId=' + $(this).val() + '&phoneId=<%=p.getId()%>',
+                    type: 'GET', url: 'image-color/list?colorId=' + color + '&phoneId=<%=p.getId()%>',
                     dataType: 'json',
                 }).done(function (responseText) {
                     if (responseText.length > 0) {
-
                         data = ''
                         data2 = ''
                         data3 = ''
@@ -1996,10 +1977,8 @@
                             var activeClass = i === 0 ? 'active' : '';
                             var carouselItem = '<div class="carousel-item text-center ' + activeClass + '"><img src="' + ics.link + '" alt="" class="img-fluid" style="width: 300px;height:300px;"></div>';
                             data += carouselItem;
-
                             var li = '<li data-target="#carouselSlideImg2" data-slide-to="' + i + '" class="w-100 h-100 text-center ' + activeClass + '" style="background-color: transparent;"><div class="d-sm-block "><br><img class="object-fit border border-dark rounded" style="width: 55px;height: auto;" src="' + ics.link + '"></div></li>';
                             data2 += li;
-
                             data3 += '<div class="carousel-item text-center imagecolor ' + activeClass + '"><img src="' + ics.link + '" alt="" class="img-fluid" style="width: 300px;height:300px;"></div>';
                             data4 += '<li data-target="#carouselSlideImg" data-slide-to="' + (i + size) + '"class="w-100 h-100 text-center imagecolor-cator ' + activeClass + '" style="background-color: transparent;"> <div class="d-sm-block "> <br><img class="object-fit border border-dark rounded"  style="width: 55px;height: auto;" src="' + ics.link + '"> </div></li>'
                         });
@@ -2007,17 +1986,15 @@
                         $('#carouselSlideImg_inner').html(data)
                         $('#carouselSlideImg_indicator').html("")
                         $('#carouselSlideImg_indicator').html(data2)
-
                         $('.imagecolor').remove();
                         $('.imagecolor-cator').remove();
                         $('#carousel-inner1 .carousel-item').removeClass('active');
                         $('#carousel-cator1 li').removeClass('active');
                         $('#carousel-inner1').append(data3)
                         $('#carousel-cator1').append(data4)
-
                     } else {
-                        // $('#carouselSlideImg_inner').html("")
-                        // $('#carouselSlideImg_indicator').html("")
+                        $('#carouselSlideImg_inner').html("")
+                        $('#carouselSlideImg_indicator').html("")
                         $('.imagecolor').remove();
                         $('.imagecolor-cator').remove();
                         $('#carousel-inner1 .carousel-item').removeClass('active');
@@ -2025,15 +2002,20 @@
                         $('#carousel-inner1 .carousel-item').first().addClass('active');
                         $('#carousel-cator1 li').first().addClass('active');
                     }
-
                 }).fail(function (jqXHR, status, error) {
                     alert('thất bại', 'warning')
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
                 })
-            })
+            }
 
+            $('input[name="colorId"]').on('change', function (e) {
+                buildColorChange($(this).val());
+            })
+            $('input[name="capId"]').on('change', function (e) {
+                window.location.href = '/phone-detail?id=<%=p.getId()%>&capId=' + $(this).val() + '&colorId=' + $('input[name="colorId"]:checked').val();
+            })
 
             function renderComment(comment) {
                 const avatar = comment.avatar;
@@ -2042,7 +2024,6 @@
                 const content = comment.content;
                 const createdAt = comment.createdAt;
                 const isBuy = comment.isBuy;
-
                 let starsHtml = '';
                 for (let i = 1; i <= 5; i++) {
                     if (i <= star) {
@@ -2051,7 +2032,6 @@
                         starsHtml += '<i class="fa-regular fa-star"></i>';
                     }
                 }
-
                 let buyBadgeHtml = '';
                 if (isBuy) {
                     buyBadgeHtml = '<div class="alert alert-success alert-xs alert-single alert-no-fill">' +
@@ -2061,7 +2041,6 @@
                         '</div>' +
                         '</div>';
                 }
-
                 return '<div class="d-flex flex-row p-2">' +
                     '<div class="d-flex justify-content-center align-items-center rounded-circle mr-3" style="background-color: #cbd1d6; color: #fff; width: 6%; height: 7%; align-items: center; justify-content: center; display: inline-block;">' +
                     '<span style="font-weight: 500; font-size: 20px; line-height: 47px; margin: 0 auto;">' + avatar + '</span>' +
@@ -2075,7 +2054,6 @@
                     '</div>';
             }
 
-
             function repairStar(star) {
                 $.ajax({
                     type: 'GET', url: "/api/phone/review?star=" + star + "&phoneId=<%=p.getId()%>",
@@ -2086,24 +2064,19 @@
                     $('#avg').text(responseText.avg);
                     $('#count_review').text(responseText.total + ' đánh giá và nhận xét');
                     console.log(parseInt(parseFloat(responseText.avgStar) * 100))
-                    $('#progress_'+star).attr('aria-valuenow', parseInt(parseFloat(responseText.avgStar) * 100));
-                    $('#progress_'+star).attr('style',"width :" +parseInt(parseFloat(responseText.avgStar) * 100)+"%");
+                    $('#progress_' + star).attr('aria-valuenow', parseInt(parseFloat(responseText.avgStar) * 100));
+                    $('#progress_' + star).attr('style', "width :" + parseInt(parseFloat(responseText.avgStar) * 100) + "%");
                     // $('#progress_'+star).style.width= parseInt(parseFloat(responseText.avgStar) * 100)+"%"
-                    $('#totalStar_'+star).text(responseText.totalStar);
+                    $('#totalStar_' + star).text(responseText.totalStar);
                     $('#tit_review').text(responseText.total + 'Khách hàng đánh giá');
-
                     for (let i = 1; i < responseText.avg; i++) {
                         data += '<li class="nav-item"><i class="fa-solid fa-star" aria-hidden="true"></i></li>';
                     }
-
                     if (responseText.avg % 2 !== 0 || responseText.avg % 2 !== 1) {
                         data += '<li class="nav-item"><i class="fa-solid fa-star-half-stroke" style="color: #ff7500;"></i></li>';
                     }
-
-
                     $('#star_avg').html("");
                     $('#star_avg').html(data);
-
                 }).fail(function (jqXHR, status, error) {
                     alert('thất bại', 'warning')
                     if (jqXHR.status !== 500) {
@@ -2112,23 +2085,13 @@
                 })
             }
 
-
             $('form#form-rating').on('submit', function (e) {
                 e.preventDefault();
-                // Your code here
-                //
-                // var response = grecaptcha.getResponse();
-                // if (response.length == 0) {
-                //     alert("Bạn chưa xác thực reCAPTCHA.");
-                // } else {
                 var form = $(this);
                 var data = {};
                 data = form.serializeJSON();
                 data['phoneId'] =  <%=p.getId()%>;
                 data['userId'] = <%=user!=null?user.getId():null%>;
-                // data['star'] = 1;
-                // data['content'] ="đâsd";
-                // j['recapcha'] = response;
                 $.ajax({
                     type: 'POST', url: "/api/review",
                     dataType: 'json',
@@ -2145,8 +2108,6 @@
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
                 })
-                // }
-
             })
 
             function renderPagination(total, paginationnum) {
@@ -2167,7 +2128,6 @@
                         '</a>' +
                         '</li>';
                 }
-
                 if (total !== 0 && paginationnum !== total) {
                     paginationHtml += '<li class="page-item">' +
                         '<a class="page-link" aria-label="Next" val="' + (paginationnum + 1) + '" >' +
@@ -2176,8 +2136,6 @@
                         '</a>' +
                         '</li>';
                 }
-
-
                 return paginationHtml;
             }
 
@@ -2211,55 +2169,11 @@
                 // Your code here
                 repairReview(parseInt($(this).attr('val')))
             })
-            $('a#add-cart').click(function (e) {
-                e.preventDefault();
-                // Your code here
-                data = {
 
-                    phoneId:<%=p.getId()%>,
-                    colorId: parseInt($('input[name="colorId"]:checked').val()),
-                    quantity: parseInt($('input[name=num]').val()),
-                    price: parseInt($('#price').attr('val')),
-                    isSave: false,
-
-                }
-                console.log(data)
-                add(data, "/api/cart");
-            })
-            $('a#add-wish').click(function (e) {
-                e.preventDefault();
-                // Your code here
-                data = {
-                    phoneId:<%=p.getId()%>,
-                    colorId: parseInt($('input[name="colorId"]:checked').val()),
-                    quantity: parseInt($('input[name=num]').val()),
-                    price: parseInt($('#price').attr('val')),
-                    isSave: true,
-
-                }
-                console.log(data)
-                add(data, "/api/cart");
-            })
-            $("a.delete5").click(function (e) {
-                // Your code here
-
-                data = {
-                    id: $(this).attr('val')
-                }
-                dele(data, "/api/review");
-            })
 
         });
-
-
     </script>
-
 </content>
-
-<!--homeContent-->
-
 </body>
-
 </html>
 
-}

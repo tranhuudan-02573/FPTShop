@@ -38,11 +38,13 @@ public class HistoryFilter implements Filter {
             Set<Phone> phones = (Set<Phone>) SessionUntil.get(rq, Variable.Global.HISTORY_PHONE.toString());
             Set<Brand> phoneBrand = (Set<Brand>) SessionUntil.get(rq, Variable.Global.HISTORY_BRAND.toString());
             Set<Model> phoneModel = (Set<Model>) SessionUntil.get(rq, Variable.Global.HISTORY_MODEL.toString());
-            if (phones != null) {
+            if (phones != null && phoneBrand != null) {
                 phones.add(phone);
                 if (phone.getModelId() != null) {
+                    if (phoneModel == null)
+                        phoneModel = new LinkedHashSet<>();
                     phoneModel.add(phone._model());
-                    if (phoneBrand.size() < 6 && phone.getModelId() != null)
+                    if (phoneModel.size() >= 6)
                         phoneModel.remove(phoneModel.iterator().next());
                     SessionUntil.set(rq, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
                 }
@@ -60,10 +62,11 @@ public class HistoryFilter implements Filter {
             } else {
                 phones = new LinkedHashSet<>();
                 phoneBrand = new LinkedHashSet<>();
-                phoneModel = new LinkedHashSet<>();
+
                 phones.add(phone);
                 phoneBrand.add(phone._brand());
                 if (phone.getModelId() != null) {
+                    phoneModel = new LinkedHashSet<>();
                     phoneModel.add(phone._model());
                     SessionUntil.set(rq, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
                 }

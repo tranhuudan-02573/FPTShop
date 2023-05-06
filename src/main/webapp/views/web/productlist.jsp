@@ -668,6 +668,7 @@
                                 <%}%>
 
                             </div>
+
                             <div class="sort float-right ml-auto ">
                                 <select class="mdb-select md-form m-0 " style="color:red !important;" name="sort"
                                         id="sort"
@@ -731,13 +732,14 @@
                                     <% }%>
                                 </select>
 
-                                <div>
-                                    <a class="btn blue darken-3 btn-sm"><i class="fas fa-th mr-2" aria-hidden="true"></i><strong> Grid</strong></a>
 
-                                    <a class="btn blue darken-3 btn-sm"><i class="fas fa-th-list mr-2" aria-hidden="true"></i><strong>
+                            </div>
+                            <div>
+                                <a class="btn blue darken-3 btn-sm"><i class="fas fa-th mr-2" aria-hidden="true"></i><strong> Grid</strong></a>
 
-                                        List</strong></a>
-                                </div>
+                                <a class="btn blue darken-3 btn-sm"><i class="fas fa-th-list mr-2" aria-hidden="true"></i><strong>
+
+                                    List</strong></a>
                             </div>
                         </div>
 
