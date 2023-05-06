@@ -155,7 +155,7 @@
 						border-radius: 50%;
 					 width: 120px; height: 120px;">
                                     <img class="mx-auto" src="${brand.logo}" alt=""
-                                         style="position: absolute; right: 0; left: 0; top: 25%; object-fit: contain; max-width: 60px; max-height: 60px;">
+                                         style="position: absolute; right: 0; left: 0; top: 40%; object-fit: contain; max-width: 60px; max-height: 60px;">
                                 </div>
                                 <div class="text-center ">
                                     <h6 class="text-danger text-uppercase ">${brand.name}</h6>

@@ -44,6 +44,10 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     private Boolean method_pass;
 
     private String permission;
+    private Timestamp birthD;
+    private Integer ProvinceID;
+    private Integer DistrictID;
+    private Integer WardCode;
 
 
 //    public User _deleteBy() {
@@ -96,7 +100,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
 
     public Timestamp nearWish() {
-        Order order = new AbstractDAO<Order>("cart_items").get("and cart_items.isSave =true   and userId =" + this.id + " order by created_at desc limit 1", Order.class, null).orElse(null);
+        CartItem order = new CartItemDAO().get("and cart_items.isSave =true   and userId =" + this.id + " order by created_at desc limit 1", CartItem.class, null).orElse(null);
         return (order != null) ? order.getCreated_at() : null;
     }
 
@@ -110,7 +114,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
 
     public List<Order> _orders() {
-        return new AbstractDAO<Order>("orders").list(" and userId = " + this.id, Order.class, null, null, null, null);
+        return new OrderDAO().list(" and userId = " + this.id, Order.class, null, null, null, null);
     }
 
     public List<CartItem> _carts() {
@@ -122,11 +126,10 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     public void valueBound(HttpSessionBindingEvent event) {
         UserTracker.addUser(this);
         String attributeName = event.getName();
-        Object attributeValue = event.getValue();
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
             User user = (User) event.getValue();
-            cart.merge(_carts());
+            cart.merge(user._carts());
         }
     }
 
@@ -134,7 +137,6 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     public void valueUnbound(HttpSessionBindingEvent event) {
         UserTracker.removeUser(this);
         String attributeName = event.getName();
-        Object attributeValue = event.getValue();
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
             User user = (User) event.getValue();

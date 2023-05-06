@@ -8,15 +8,19 @@ package vn.edu.hcmuaf.fit.controller.api.orderDetail;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
 import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
+import vn.edu.hcmuaf.fit.controller.api.colors.Color;
 import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
 import vn.edu.hcmuaf.fit.controller.api.orders.Order;
-import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
-import vn.edu.hcmuaf.fit.model.common.Base;
-import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
-import vn.edu.hcmuaf.fit.controller.api.colors.Color;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor;
+import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColorDAO;
 import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -27,15 +31,27 @@ import java.math.BigDecimal;
 public class OrderDetail extends Base<OrderDetail> implements Serializable {
     private Integer orderId;
     private Integer quantity;
-    private Integer price;
+    private Integer priceOr;
+    private Integer priceSale;
     private Integer phoneId;
     private Integer colorId;
     private Integer capId;
-    private Cap cap;
-    private Color color;
-    private Phone phone;
-    private Order order;
 
+    public PhoneColor getPhoneColor() {
+        return _phoneColor();
+    }
+
+    public PhoneCap getPhoneCap() {
+        return _phoneCap();
+    }
+
+    private PhoneCap _phoneCap() {
+        return new PhoneCapDAO().get(" and phoneId=" + this.phoneId + " and capId=" + this.capId, PhoneCap.class, null).get();
+    }
+
+    private PhoneColor _phoneColor() {
+        return new PhoneColorDAO().get(" and phoneId=" + this.phoneId + " and colorId=" + this.colorId, PhoneColor.class, null).get();
+    }
 
     public Order getOrder() {
         return _order();
@@ -71,7 +87,7 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
 
 
     public BigDecimal getTotal() {
-        BigDecimal total = new BigDecimal(price * quantity);
+        BigDecimal total = new BigDecimal(priceSale * quantity);
         return total;
     }
 

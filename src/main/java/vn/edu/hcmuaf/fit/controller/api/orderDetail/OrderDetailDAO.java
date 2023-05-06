@@ -14,8 +14,8 @@ public class OrderDetailDAO extends AbstractDAO<OrderDetail> {
         od.setCreated_at(new Timestamp(System.currentTimeMillis()));
         od.setUpdated_at(new Timestamp(System.currentTimeMillis()));
 
-        return insert(" insert into order_detail (quantity,price,phoneId,orderId,colorId,created_at,updated_at)" +
-                " values (:t.quantity,:t.price,:t.phoneId,:t.orderId,:t.colorId,:t.created_at,:t.updated_at)", od);
+        return insert(" insert into order_detail (quantity,priceOr,priceSale,phoneId,orderId,colorId,created_at,updated_at)" +
+                " values (:t.quantity,:t.priceOr,:t.priceSale,:t.phoneId,:t.orderId,:t.colorId,:t.created_at,:t.updated_at)", od);
 
     }
 

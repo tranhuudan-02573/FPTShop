@@ -40,14 +40,14 @@ public class UserDAO extends AbstractDAO<User> {
         return update(" update users set enable=:t.enable ,phone=:t.phone,name=:t.name,address=:t.address,active=:t.active,gender=:t.gender,email=:t.email,updated_at=:t.updated_at where id=" + u.getId(), u);
     }
 
-    public boolean updateName(User u){
+    public boolean updateName(User u) {
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         return update(" update users set name=:t.name,gender = :t.gender,updated_at=:t.updated_at where id=" + u.getId(), u);
     }
 
 
-    public void active(String mail) {
-        update(" update users set active =true where email='" + mail + "'", null);
+    public void active(Integer id) {
+        update(" update users set active =true where id=" + id + "", null);
     }
 
     public int save(User u) {

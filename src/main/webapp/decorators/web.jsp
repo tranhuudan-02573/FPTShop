@@ -1,19 +1,17 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.List" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<%@ page buffer="8192kb" %>
+<!DOCTYPE html >
 <html>
 <head>
     <meta charset="UTF-8" content="">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><dec:title default="Trang chủ"/></title>
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <%@include file="/common/web/css.jsp" %>
     <dec:getProperty property="page.local_style"/>
     <style>
@@ -24,8 +22,20 @@
             font-weight: normal;
         }
 
-
         .dropdown:hover .dropdown-menu {
+            display: block;
+            z-index: 999;
+        }
+
+        .dropdown-item:hover {
+            background-color: #dc3545 !important;
+        }
+
+        .dropdown-toggle::after {
+            content: unset !important;
+        }
+
+        .head .dropdown:hover .dropdown-menu {
             display: block;
             z-index: 999;
             width: 400%;
@@ -69,37 +79,15 @@
 <div class="loader">
     <img src="../js/loading3.gif" alt="Loading...">
 </div>
+<%
+    List<String> errors = (List<String>) SessionUntil.get(request, "errors");
+    String currentUrl = request.getRequestURL().toString();
+%>
 <%@include file="/common/web/header.jsp" %>
 
 <div class="container">
     <%@include file="/common/web/breadcrumb.jsp" %>
 </div>
-
-
-<!-- header -->
-<%
-    if (SessionUntil.get(request, "error") != null) {
-        Map<String, String> map = (Map<String, String>) SessionUntil.get(request, "error");
-        List<String> errors = new ArrayList<>(map.keySet());
-
-%>
-<div class="alert alert-warning alert-dismissible fade show" role="alert">
-    <%
-        for (String s : errors
-        ) {
-
-    %>
-    <strong><%=s%>
-    </strong> <%=map.get(s)%>
-    </br>
-    <%}%>
-    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-        <span aria-hidden="true">&times;</span>
-    </button>
-</div>
-<%
-        SessionUntil.delItem(request, "error");
-    }%>
 <dec:body/>
 
 <!-- footer -->
@@ -110,6 +98,7 @@
 <dec:getProperty property="page.local_script"/>
 
 <script type="text/javascript">
+
 
 
     var isLoading = false;
@@ -183,11 +172,31 @@
 
     $(document).ready(function () {
 
+        $(window).on('load', function () {
+            var d = $(location).attr('href');
+            if (d.endsWith("#show") == true) $('#modal_show').modal();
+            <% if (errors != null && !errors.isEmpty()) { %>
+            window.history.replaceState("", "", "<%=currentUrl%>#show");
+            $('#modal_show').modal();
+            <% } %>
+        });
+
+        function login() {
+            $('#modal_show').on('hide.bs.modal', function () {
+                window.history.replaceState("", "", "/home");
+            });
+            $("#show button").click(function () {
+                window.history.replaceState("", "", "/home" + "#show");
+                $('#modal_show').modal();
+            });
+
+        }
+
         $('#lsdh').click(function () {
             // when the user is not logged in, pop up the login popup and then when logged in, pass the url to /user-profile#panel22 check with a session variable
 
             $.ajax({
-                url: "UserAPI",
+                url: "/UserAPI",
                 type: "GET",
                 dataType: "json",
                 contentType: 'application/json',
@@ -196,7 +205,7 @@
                 if (responseText.logined) {
                     window.location.href = "/user-profile#panel22";
                 } else {
-                    $('#modalLoginForm').modal('show');
+                    $('#modal_show').modal('show');
                 }
             }).fail(function (jqXHR, status, error) {
                 alert('that bai', 'warning')
@@ -206,26 +215,277 @@
             })
         })
 
-        $('#modalLoginForm .modal-footer button').click(function () {
-            const ckFEmail = $('#defaultForm-email').hasClass('invalid') ? true : false;
-            const ckFPass = $('#defaultForm-pass').hasClass('invalid') || $('#defaultForm-pass').val().length < 1 ? true : false;
-            if (ckFEmail || ckFPass)
-                $('#modalLoginForm form').attr('onsubmit', 'return false');
-            else
-                $('#modalLoginForm form').attr('onsubmit', 'return true');
-        });
-        popUp();
 
     })
 
-    function popUp() {
-        if ($('#mess-form').val() != undefined) {
-            $('#btn-login').trigger('click')
-        } else {
-            $('#btn-login').trigger('')
-        }
+
+    function dele(data, url) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.value === true) {
+                $.ajax({
+                    type: 'DELETE', url: url,
+                    dataType: 'json',
+                    contentType: 'application/json',
+                    data: JSON.stringify(data)
+                }).done(function (responseText) {
+                    alert('Xóa Thành Công', 'success');
+                    row.remove().draw();
+                }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert(jqXHR.responseText);
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                })
+            }
+        })
+    }
+
+    function warningAlert(mes) {
+        alert(mes, 'warning');
+    }
+
+    function errorAlert(mes) {
+        alert(mes, 'error');
+    }
+
+    function update(data, url) {
+        $.ajax({
+            type: 'PUT', url: url,
+            dataType: 'json',
+            contentType: 'application/json',
+            data: JSON.stringify(data)
+        }).done(function (responseText) {
+            data = responseText;
+            if (data.type === 'success') {
+                alert2('<span> thành công </span>', data.message, 'success');
+            } else if (data.type === 'error') {
+                alert2('<span> thất bại </span>', data.message, 'error');
+            }
+            if (data.url != null)
+                window.location.href = data.url;
+        }).fail(function (jqXHR, status, error) {
+            alert('that bai', 'warning')
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+    }
+
+    function alert2(title, mes, type) {
+        Toast.fire({
+            icon: type,
+            title: title,
+            html: mes,
+        })
+    }
+
+    function add(data, url) {
+        $.ajax({
+            type: 'POST', url: url,
+            dataType: 'json',
+            miniType: "multipart/form-data",
+            contentType: 'application/json;charset=utf-8',
+            data: JSON.stringify(data),
+            cache: false,
+            // contentType: false,
+            processData: false,
+        }).done(function (responseText) {
+            data = JSON.parse(responseText);
+            console.log(data)
+            if (data.type === 'success') {
+                alert2("thành công", `<p>  ${data.message}  </p>`, 'success');
+
+            } else if (data.type === 'error') {
+                alert2('<span> thất bại </span>', `<p>  ${data.message}  </p>`, 'error');
+            }
+            if (data.url != null)
+                window.location.href = data.url;
+        }).fail(function (jqXHR, status, error) {
+            alert('thất bại', 'warning')
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+    }
+
+    function updateViewCart(responseText) {
+        let total = responseText.total;
+        let html = '';
+        if (total > 0) {
+            $('header .fa-shopping-cart').addClass('fa-shake')
+            html += '<div class="dropdown-menu p-0"  style="background-color: #f7f4f4; transform: translateX(-200px) translateY(-4px); width: 550px !important;"><table class="table"><tbody>';
+            responseText.cartItems.forEach(cartItem => {
+                html += '<tr>';
+                html += '<td style="vertical-align: middle"><a href="/phone-detail?id=' + cartItem.phoneId + '"><img style="width: 80px;height: 80px" src="' + cartItem.img + '" class="img-thumbnail"></a></td>';
+                html += '<td style="vertical-align: middle;max-width: 150px;overflow-wrap: break-word"><a href="/phone-detail?id=' + cartItem.phoneId + '">' + cartItem.name + '</br> Màu: ' + cartItem.colorName + ' </a></td>';
+                html += '<td style="vertical-align: middle" id="totalItem" class=""> x ' + cartItem.quantity + '</td>';
+                html += '<td style="vertical-align: middle"><p style="text-decoration: line-through">' + cartItem.priceOr + '</p> ' + cartItem.priceSale + '</td>';
+                html += '</tr>';
+            });
+            html += "</tbody></table><div><table class='table table-bordered m-0 '><tbody>";
+            html += "<tr><td class='text-end'><strong>Sub-Total</strong></td><td id='or' class='text-end' style='text-decoration: line-through'>" + responseText.totalPriceOr + "</td></tr>";
+            html += "<tr><td class=''><strong>Total</strong></td><td id='sale' class=''>" + responseText.totalPriceSale + "</td></tr>";
+            html += "</tbody></table><p class='d-flex justify-content-end text-cart p-3'><a href='/carts'><strong class='text-danger'><i class='fa-solid fa-cart-shopping'></i> View Cart</strong></a> <a href='/cart'><strong class='text-danger'><i class='fa-solid fa-share'></i> Checkout</strong></a></p></div>";
+
+        } else $('header .fa-shopping-cart').removeClass('fa-shake')
+        return html;
+
+    }
+
+    updateView('cart');
+    updateView('wish');
+
+    function updateView(type) {
+
+        $.ajax({
+            type: 'GET', url: "/api/cart?name=" + type,
+            dataType: 'json',
+        }).done(function (responseText) {
+            if (type === 'cart') {
+                $('#cart').html("")
+                $('#cart').html(updateViewCart(responseText));
+            } else if (type === 'wish') {
+                if (responseText > 0) {
+
+                    $(' header .fa-heart').addClass('fa-beat')
+                    var badgeString = '<span class="badge badge-info ml-2">' + responseText + '</span>';
+                    $('#wish')[0].innerHTML = badgeString;
+                } else {
+                    $(' header .fa-heart').removeClass('fa-beat')
+                }
+            }
+        }).fail(function (jqXHR, status, error) {
+            alert('thất bại', 'warning')
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+
+
+    }
+
+    function updateView2() {
+
+        $.ajax({
+            type: 'GET', url: "/api/cart?name=wish",
+            dataType: 'json',
+        }).done(function (responseText) {
+            $('#mount_wish').text("Số lượng yêu thích: " + responseText);
+        }).fail(function (jqXHR, status, error) {
+            alert('thất bại', 'warning')
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+
+
+    }
+
+    function addCart(data, url, type) {
+        $.ajax({
+            type: 'POST', url: url,
+            dataType: 'json',
+            contentType: 'application/json;charset=utf-8',
+            data: JSON.stringify(data),
+        }).done(function (responseText) {
+            updateView(type);
+            alert("thành công", 'success');
+        }).fail(function (jqXHR, status, error) {
+            alert('thất bại', 'warning')
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+    }
+
+
+    function deleteCart(data, url, type) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.value === true) {
+                $.ajax({
+                    type: 'DELETE', url: url,
+                    dataType: 'json',
+                    contentType: 'application/json;charset=utf-8',
+                    data: JSON.stringify(data)
+                }).done(function (responseText) {
+                    updateView(type);
+                    alert('Xóa Thành Công', 'success');
+                }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert(jqXHR.responseText);
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                })
+            }
+        })
+    }
+
+    function deleteCartFromTable(table, current, data, url, type) {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.value === true) {
+                var row = table.row(current.parents('tr'));
+                $.ajax({
+                    type: 'DELETE', url: url,
+                    dataType: 'json',
+                    contentType: 'application/json;charset=utf-8',
+                    data: JSON.stringify(data)
+                }).done(function (responseText) {
+
+                    if (type === 'cart') {
+
+                        // updateView('cart');
+                        // updateView2('cart');
+                        window.location.reload();
+                    } else if (type === 'wish') {
+                        updateView('wish');
+                        updateView2();
+                        row.remove().draw();
+                    }
+
+                    alert('Xóa Thành Công', 'success');
+                }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert(jqXHR.responseText);
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                })
+            }
+        })
+    }
+
+
+    function alert(title, type) {
+        Toast.fire({
+            icon: type,
+            title: title
+        })
     }
 </script>
+
 <dec:getProperty property="page.local_cart"/>
 </body>
 </html>

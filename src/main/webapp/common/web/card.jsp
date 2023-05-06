@@ -1,10 +1,4 @@
-<%@ page import="java.util.Objects" %><%--
-  Created by IntelliJ IDEA.
-  User: dell
-  Date: 4/7/2023
-  Time: 10:38 PM
-  To change this template use File | Settings | File Templates.
---%>
+<%@ page import="java.util.Objects" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ include file="/common/taglib.jsp" %>
 <div class=" d-block overflow-hidden   ">
