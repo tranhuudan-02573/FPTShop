@@ -184,7 +184,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
                 c.setUserId(user.getId());
                 new CartItemDAO().save(c);
             }
-            event.getSession().setAttribute(Variable.Global.CART.toString(), new Carts());
+            event.getSession().setAttribute(Variable.Global.CART.toString(),  new Carts());
         }
     }
 }
