@@ -1136,10 +1136,6 @@
 <content tag="local_script">
     <script>// Material Select Initialization
     $(document).ready(function () {
-        // $('.brand').click(function () {
-        //     $(this.form).submit();
-        // });
-
 
         $('.mdb-select').materialSelect();
         $('.my-owl-carousel').owlCarousel({

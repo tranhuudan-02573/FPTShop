@@ -1,5 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.api.users;
 
+import eu.bitwalker.useragentutils.OperatingSystem;
+import eu.bitwalker.useragentutils.UserAgent;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -8,6 +10,8 @@ import vn.edu.hcmuaf.fit.controller.api.actions.Action;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItemDAO;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.Carts;
+import vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryDAO;
+import vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin;
 import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
 import vn.edu.hcmuaf.fit.controller.api.orders.Order;
 import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
@@ -16,8 +20,8 @@ import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
-import vn.edu.hcmuaf.fit.model.common.UserTracker;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSessionBindingEvent;
 import javax.servlet.http.HttpSessionBindingListener;
 import java.io.Serializable;
@@ -45,9 +49,9 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     private String permission;
     private Timestamp birthD;
-    private Integer ProvinceID;
-    private Integer DistrictID;
-    private Integer WardCode;
+    private Integer provinceID;
+    private Integer districtID;
+    private Integer wardCode;
 
 
 //    public User _deleteBy() {
@@ -100,8 +104,14 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
 
     public Timestamp nearWish() {
-        CartItem order = new CartItemDAO().get("and cart_items.isSave =true   and userId =" + this.id + " order by created_at desc limit 1", CartItem.class, null).orElse(null);
+        CartItem order = new CartItemDAO().get("and isSave =true   and userId =" + this.id + " order by created_at desc limit 1", CartItem.class, null).orElse(null);
         return (order != null) ? order.getCreated_at() : null;
+    }
+
+    public Timestamp nearLogin() {
+        HistoryLogin historyLogin = new HistoryDAO().get(" and userId = " + this.id + " and updated_at is null order by created_at desc limit 1", HistoryLogin.class, null).orElse(null);
+
+        return (historyLogin != null) ? historyLogin.getCreated_at() : null;
     }
 
     public List<Review> _reviews() {
@@ -121,26 +131,51 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
         return new CartItemDAO().list("and userId =" + this.id, CartItem.class, null, null, null, null);
     }
 
+    public List<HistoryLogin> _historyLogin() {
+        return new HistoryDAO().list(" and userId =" + this.id + " and updated_at is null", HistoryLogin.class, null, null, null, null);
+    }
 
     @Override
     public void valueBound(HttpSessionBindingEvent event) {
-        UserTracker.addUser(this);
         String attributeName = event.getName();
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
             User user = (User) event.getValue();
-            cart.merge(user._carts());
+
+            event.getSession().setAttribute(Variable.Global.CART.toString(), cart.merge(user._carts()));
+            System.out.println(cart);
+            HttpServletRequest request = (HttpServletRequest) event.getSession().getServletContext()
+                    .getAttribute("currentRequest");
+
+            if (request != null) {
+                String userAgentString = request.getHeader("User-Agent");
+                UserAgent userAgent = UserAgent.parseUserAgentString(userAgentString);
+                OperatingSystem os = userAgent.getOperatingSystem();//getName
+                String browser = userAgent.getBrowser().getName();//
+                String clientIpAddress = request.getRemoteAddr();//
+
+                HistoryLogin historyLogin = new HistoryLogin();
+
+                historyLogin.setBrowser(browser);
+                historyLogin.setUserId(user.getId());
+                historyLogin.setIp(clientIpAddress);
+                historyLogin.setDevice(os.getName());
+                historyLogin.setUserAgent(userAgentString);
+                new HistoryDAO().save(historyLogin);
+            }
         }
     }
 
     @Override
     public void valueUnbound(HttpSessionBindingEvent event) {
-        UserTracker.removeUser(this);
         String attributeName = event.getName();
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
             User user = (User) event.getValue();
             List<CartItem> cartItems = cart.getCartItems();
+            HistoryLogin historyLogin = new HistoryDAO().get(" and userId=" + user.getId() + " and updated_at is null", HistoryLogin.class, null).orElse(null);
+            if (historyLogin != null)
+                new HistoryDAO().updateOut(historyLogin);
 
             new CartItemDAO().deleteAll(user);
 
@@ -149,6 +184,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
                 c.setUserId(user.getId());
                 new CartItemDAO().save(c);
             }
+            event.getSession().setAttribute(Variable.Global.CART.toString(), new Carts());
         }
     }
 }

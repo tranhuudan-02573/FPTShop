@@ -5,10 +5,10 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<header>
+<header id="header">
     <%
-        String password = (String) request.getAttribute("password");
-        String username = (String) request.getAttribute("username");
+        String username = CookieUntil.get("username", request);
+        String password = CookieUntil.get("password", request);
         String username2 = (String) SessionUntil.get(request, "username");
         User user = (User) SessionUntil.get(request, "USER");
         String n = CookieUntil.get("failedAttempts", request);
@@ -49,24 +49,27 @@
                         </button>
                     </div>
                     <%
-                            SessionUntil.delItem(request, "errors");
-                        }
 
+                        }
+                        SessionUntil.delItem(request, "errors");
                     %>
                     <div class="modal-body mx-3">
                         <div class="md-form mb-3">
                             <i class="fas fa-envelope prefix grey-text text-danger"></i>
-                            <input type="email" name="fEmail" value="<%=(username2!=null)?username2:""%>"
+                            <input type="email" name="fEmail"
+                                   value="<%=(username!=null)?username:((username2!=null)?username2:"")%>"
                                    id="defaultForm-email" class="form-control validate" required>
                             <label data-error="wrong" data-success="right" for="defaultForm-email"> Email</label>
                         </div>
-                        <input type="hidden" name="path" value="<%=request.getServletPath()%>">
+                        <input type="hidden" name="path" value="<%=currentUrl%>">
                         <div class="md-form mb-4">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
                             <input type="password" name="fPass" id="defaultForm-pass"
                                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
                                    title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
-                                   class="form-control validate" required>
+                                   class="form-control validate"
+                                   value="<%=password!=null ?password:""%>"
+                                   required>
                             <label data-error="wrong" data-success="right" for="defaultForm-pass">Mật khẩu</label>
 
                         </div>
@@ -210,8 +213,7 @@
                                     if (user == null) {
                                 %>
                                 <a class="nav-link text-center text-white" id="btn-login"
-                                   data-toggle="modal"
-                                   data-target="#modal_show"
+
                                 >
                                     <div><i class="fa fa-user fa-lg fa-flip" aria-hidden="true"
                                             style="line-height: 1;"></i>
@@ -219,7 +221,7 @@
                                     Đăng nhập
                                 </a>
                                 <%} else {%>
-                                <a class="nav-link text-center text-white" id="btn-login"
+                                <a class="nav-link text-center text-white"
                                    href=" /user-profile#panel21 ">
                                     <div><i class="fa fa-user fa-lg fa-flip" aria-hidden="true"
                                             style="line-height: 1;"></i>

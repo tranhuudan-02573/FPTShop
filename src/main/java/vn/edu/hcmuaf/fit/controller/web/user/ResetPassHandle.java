@@ -1,0 +1,58 @@
+package vn.edu.hcmuaf.fit.controller.web.user;
+
+import org.mindrot.jbcrypt.BCrypt;
+import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.helper.MailVerify;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
+
+import javax.servlet.*;
+import javax.servlet.http.*;
+import javax.servlet.annotation.*;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@WebServlet(name = "ResetPassHandle", value = "/ResetPassHandle")
+public class ResetPassHandle extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String email = request.getParameter("email");
+        String pass = request.getParameter("pass");
+        System.out.println(pass);
+        System.out.println(BCrypt.hashpw(pass, BCrypt.gensalt(10)));
+        List<String> errors = new ArrayList<>();
+        if (new UserDAO().hasEmail(email)) {
+            User user = new UserDAO().get(" and email = '" + email + "'", User.class, null).get();
+            String code = UUID.randomUUID().toString();
+            MailVerify.send2(email, user.getName(), BCrypt.hashpw(pass, BCrypt.gensalt(10)), code);
+
+            ConfirmationToken code1 = new ConfirmationToken();
+            code1.setToken(code);
+            code1.setUserId(user.getId());
+            code1.setMethod("reset-pass");
+            new ConfirmationTokenDAO().save(code1);
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "message", "Kiểm tra email để xác nhận đổi mật khẩu");
+        } else {
+            errors.add("Email không tồn tại");
+
+        }
+
+        if (errors.isEmpty()) {
+            response.sendRedirect("/home");
+        } else {
+            request.setAttribute("errors", errors);
+            request.getRequestDispatcher("/views/web/resetpass.jsp").forward(request, response);
+        }
+
+    }
+}

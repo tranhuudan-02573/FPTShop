@@ -1,6 +1,5 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Type" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>

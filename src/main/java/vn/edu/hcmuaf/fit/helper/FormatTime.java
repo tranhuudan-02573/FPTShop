@@ -11,6 +11,9 @@ public class FormatTime {
 
 
     public static String format(Timestamp lt, boolean time) {
+        if (lt == null) {
+            return "N/A";
+        }
         if (time) {
             PrettyTime prettyTime = new PrettyTime();
             return prettyTime.format(new Date(lt.getTime()));
@@ -21,10 +24,6 @@ public class FormatTime {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
             return now.format(formatter);
         }
-    }
-
-    public static void main(String[] args) {
-        System.out.println(format(new Timestamp(System.currentTimeMillis()), false));
     }
 
 }

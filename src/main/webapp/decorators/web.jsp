@@ -22,14 +22,7 @@
             font-weight: normal;
         }
 
-        .dropdown:hover .dropdown-menu {
-            display: block;
-            z-index: 999;
-        }
 
-        .dropdown-item:hover {
-            background-color: #dc3545 !important;
-        }
 
         .dropdown-toggle::after {
             content: unset !important;
@@ -81,7 +74,16 @@
 </div>
 <%
     List<String> errors = (List<String>) SessionUntil.get(request, "errors");
-    String currentUrl = request.getRequestURL().toString();
+    StringBuffer currentUrl = request.getRequestURL();
+
+    String requestURI = request.getRequestURI();
+    String queryString = request.getQueryString();
+
+    if (queryString != null) {
+        requestURI += "?" + queryString;
+        currentUrl.append("?").append(queryString);
+    }
+
 %>
 <%@include file="/common/web/header.jsp" %>
 
@@ -99,7 +101,18 @@
 
 <script type="text/javascript">
 
+    function checkPasswordMatch() {
+        var password = document.getElementById("password");
+        var repassword = document.getElementById("repassword");
 
+        if (password.value !== repassword.value) {
+            repassword.setCustomValidity("Mật khẩu nhập lại không chính xác");
+            return false;
+        } else {
+            repassword.setCustomValidity("");
+            return true;
+        }
+    }
 
     var isLoading = false;
 
@@ -176,17 +189,18 @@
             var d = $(location).attr('href');
             if (d.endsWith("#show") == true) $('#modal_show').modal();
             <% if (errors != null && !errors.isEmpty()) { %>
-            window.history.replaceState("", "", "<%=currentUrl%>#show");
+            window.history.replaceState("", "", "#show");
             $('#modal_show').modal();
             <% } %>
+            login();
         });
 
         function login() {
             $('#modal_show').on('hide.bs.modal', function () {
-                window.history.replaceState("", "", "/home");
+                window.history.replaceState("", "", "<%=requestURI%>");
             });
-            $("#show button").click(function () {
-                window.history.replaceState("", "", "/home" + "#show");
+            $("#btn-login").click(function () {
+                window.history.replaceState("", "", "<%=requestURI%>#show");
                 $('#modal_show').modal();
             });
 

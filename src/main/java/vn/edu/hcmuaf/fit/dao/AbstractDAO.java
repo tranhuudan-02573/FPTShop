@@ -259,11 +259,8 @@ public class AbstractDAO<T> {
 
     public boolean delete(String sql, T t) {
         return update(sql, t);
-
     }
 
-    // trả ra list giá trị trong câu query ví dụ list String name của phone có cap =56
-    // máp dùng trong này giống in trong sql ví dụ phone.cap in (56,512,1000) sẽ trả ra 1 là list mình tự định nghĩa 2 là trả ra list object
     public List<?> listCustom(String sql, Class<T> t, Integer num, Map<String, List<Object>> map, Class<?> v) {
         String s = SELECT_ALL_PHONE + sql;
         if (num != null) s += " limit " + num;

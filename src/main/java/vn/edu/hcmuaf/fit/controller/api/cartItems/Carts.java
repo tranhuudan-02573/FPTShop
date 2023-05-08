@@ -23,23 +23,21 @@ public class Carts {
     }
 
 
-    public List<CartItem> merge(List<CartItem> carts) {
+    public Carts merge(List<CartItem> carts) {
 
-        if (cartItems.isEmpty()) return carts;
-        else {
+        if (!carts.isEmpty()) {
             for (CartItem c : carts) {
-                if (getCartItem(c) == null) cartItems.add(c);
+                this.add(c);
             }
-
-            return this.cartItems;
         }
+        return this;
+
     }
 
     public CartView toCartView() {
         CartView cartView = new CartView();
         List<CartItem> cartItems = getAll(false);
-        for (CartItem ci : cartItems
-        ) {
+        for (CartItem ci : cartItems) {
             Phone phone = ci._phone();
             PhoneCap pc = ci._phoneCap();
             PhoneColor pColor = ci._phoneColor();
@@ -55,8 +53,7 @@ public class Carts {
     public int total() {
         int rs = 0;
         List<CartItem> cartItems = getAll(false);
-        for (CartItem ci : cartItems
-        ) {
+        for (CartItem ci : cartItems) {
             rs += ci.getQuantity();
         }
         return rs;

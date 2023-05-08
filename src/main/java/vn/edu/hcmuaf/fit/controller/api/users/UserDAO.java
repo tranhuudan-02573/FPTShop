@@ -37,12 +37,7 @@ public class UserDAO extends AbstractDAO<User> {
 
     public boolean update(User u) {
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return update(" update users set enable=:t.enable ,phone=:t.phone,name=:t.name,address=:t.address,active=:t.active,gender=:t.gender,email=:t.email,updated_at=:t.updated_at where id=" + u.getId(), u);
-    }
-
-    public boolean updateName(User u) {
-        u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return update(" update users set name=:t.name,gender = :t.gender,updated_at=:t.updated_at where id=" + u.getId(), u);
+        return update(" update users set phone=:t.phone,name=:t.name,address=:t.address,gender=:t.gender,email=:t.email,updated_at=:t.updated_at,birthD = :t.birthD,DistrictID = :t.districtID,ProvinceID = :t.provinceID,WardCode = :t.wardCode where id=:t.id", u);
     }
 
 
@@ -61,9 +56,10 @@ public class UserDAO extends AbstractDAO<User> {
     public int save2(User u) {
         u.setCreated_at(new Timestamp(System.currentTimeMillis()));
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId(" insert into users(avatar,enable,phone,`name`,address,gender,email,created_at,updated_at,active,permission,method_pass,isDelete)" +
-                " values(:t.avatar,enable,:t.phone,:t.name,:t.address,:t.gender,:t.email,:t.created_at,:t.updated_at,:t.active,:t.permission,:t.method_pass,:t.isDelete)  ", u);
+        return insertWithId(" insert into users(avatar,enable,`name`,gender,email,created_at,updated_at,active,permission,method_pass,isDelete)" +
+                " values(:t.avatar,enable,:t.name,:t.gender,:t.email,:t.created_at,:t.updated_at,:t.active,:t.permission,:t.method_pass,:t.isDelete)  ", u);
     }
+
 
     public User findAccount(String email, String pass) {
         return get(" and email='" + email + "' and password='" + pass + "'", User.class, null).get();
@@ -74,7 +70,15 @@ public class UserDAO extends AbstractDAO<User> {
     }
 
     public boolean hasPhone(String phone) {
-        return get(" and phone=" + phone, User.class, null).orElse(null) != null;
+        return get(" and phone='" + phone + "'", User.class, null).orElse(null) != null;
+    }
+
+    public boolean hasEmail2(String email, Integer id) {
+        return get(" and email='" + email + "' and id <> " + id, User.class, null).orElse(null) != null;
+    }
+
+    public boolean hasPhone2(String phone, Integer id) {
+        return get(" and phone='" + phone + "' and id <> " + id, User.class, null).orElse(null) != null;
     }
 
     public void delete(User s) {
@@ -92,6 +96,11 @@ public class UserDAO extends AbstractDAO<User> {
     public void updateAvatar(User user) {
         user.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         update(" update users set avatar=:t.avatar,created_at=:t.created_at,updated_at=:t.updated_at where id=:t.id", user);
+    }
+
+    public void updateGG(User user) {
+        user.setUpdated_at(new Timestamp(System.currentTimeMillis()));
+        update(" update users set phone =:t.phone,address=:t.address ,updated_at=:t.updated_at where id=:t.id", user);
     }
 }
 

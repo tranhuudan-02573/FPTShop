@@ -10,6 +10,9 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin" %>
+<%@ page import="java.sql.Timestamp" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -32,15 +35,32 @@
 
 <main>
     <%
+
+        List<String> errors = (List<String>) request.getAttribute("errors");
+
+        List<String> errors2 = (List<String>) SessionUntil.get(request, "errors2");
+
         User user = (User) session.getAttribute(Variable.Global.USER.toString());
         Carts carts = (Carts) session.getAttribute(Variable.Global.CART.toString());
+        String name = (String) request.getAttribute("name");
+        String address = (String) request.getAttribute("address");
+        String email = (String) request.getAttribute("email");
+        String phone = (String) request.getAttribute("phone");
+        String birthD = (String) request.getAttribute("birthD");
+        String provinceId = (String) request.getAttribute("ProvinceID");
+        String wardCode = (String) request.getAttribute("WardCode");
+        String districId = (String) request.getAttribute("DistrictID");
+        Boolean gender = (Boolean) request.getAttribute("gender");
+
+        String pass = (String) SessionUntil.get(request, "password");
+        String log = (String) SessionUntil.get(request, "log");
+
     %>
-    <div class="modal fade" id="modalChangePass" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modal_change_pass" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <form action="/change-pass" method="post" id="form2">
-                    <input hidden name="action" value="update-pass">
+                <form action="/change-pass" method="post" onsubmit="return checkPasswordMatch2()">
                     <div class="modal-header text-center">
                         <h4 class="modal-title w-100 font-weight-bold text-uppercase ">đổi mật khẩu tài khoản</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -48,36 +68,66 @@
                         </button>
                     </div>
                     <div class="modal-body mx-3">
+                        <%
+
+                            if (errors2 != null && !errors2.isEmpty()) { %>
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <% for (String error : errors2) { %> <strong><%= error %>
+                        </strong> <br> <% } %>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <%
+                                SessionUntil.delItem(request, "errors2");
+                            }
+
+                        %>
+                        <input type="hidden" id="tab" name="tab" value="">
                         <div class="md-form mb-5">
                             <i class="fas fa-envelope prefix grey-text text-danger"></i>
-                            <input type="password" id="pass-old" name="pass-old" class="form-control validate">
-                            <label data-error="wrong" data-success="right" for="pass-old">mat khau cu</label>
+                            <input type="password" id="pass-old" required
+                                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                   value="<%=pass!=null?pass:""%>"
+
+                                   title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+                                   name="pass-old" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="pass-old">Mật khẩu cũ</label>
                         </div>
                         <div class="md-form mb-5">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
-                            <input type="password" id="pass-new" name="pass-new" class="form-control validate">
-                            <label data-error="wrong" data-success="right" for="pass-new">Mật khẩu moi</label>
+                            <input type="password" id="password" name="pass-new" required
+                                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                   title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+                                   class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="password">Mật khẩu mới</label>
                         </div>
 
                         <div class="md-form mb-4">
                             <i class="fas fa-repeat prefix grey-text text-danger"></i>
-                            <input type="password" id="repass-new" name="repass-new" class="form-control validate">
-                            <label data-error="wrong" data-success="right" for="repass-new">Nhập lại mật khẩu</label>
+                            <input type="password" id="repassword" name="repass-new" required
+                                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                   title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+                                   onblur="checkPasswordMatch2()" class="form-control validate">
+                            <label data-error="Mật khẩu nhập lại không chính xác" data-success="right" for="repassword">Nhập
+                                lại mật khẩu mới</label>
 
                         </div>
                         <div class="d-flex justify-content-between">
                             <!-- Material checked -->
                             <!-- Material checked -->
                             <div class="form-check p-0">
-                                <input type="checkbox" class="form-check-input" name="log" id="log" checked>
-                                <label class="form-check-label" for="log">duy tri dang nhap</label>
+                                <input type="checkbox" class="form-check-input" name="log"
+                                       id="log" <%=log!=null?(log.equals("on")?"checked":""):"checked"%>
+                                >
+                                <label class="form-check-label" for="log">Duy trì đăng nhập?</label>
                             </div>
                             <a href="/reset-pass" class="text-danger">Quên mật khẩu</a>
                         </div>
                     </div>
                     <div class="modal-footer d-flex justify-content-between">
                         <span> Đăng nhập tài khoản khác? <a href="/logout" class="text-danger">Thoát</a></span>
-                        <button type="submit" onclick="document.getElementById('form2').submit()"
+                        <button type="submit"
                                 class="btn btn-danger waves-effect ">Thay đổi
                         </button>
                     </div>
@@ -97,7 +147,8 @@
                         if (user != null) {
                     %>
                     <li class="nav-item mr-2">
-                        <a class="nav-link text-dark bg-light active" style="font-size: 15px;" id="" data-toggle="tab"
+                        <a class="nav-link text-dark bg-light active" style="font-size: 15px;" id="info"
+                           data-toggle="tab"
                            href="#panel21"
                            role="tab" aria-controls="panel21-tab" aria-selected="false">Thông tin người
                             dùng</a>
@@ -106,9 +157,16 @@
                     <li class="nav-item mr-2">
 
                         <a class="nav-link text-dark bg-light "
-                           style="font-size: 15px;" id="history" data-toggle="tab"
+                           style="font-size: 15px;" id="history-order" data-toggle="tab"
                            href="#panel22"
                            role="tab" aria-controls="panel22-tab" aria-selected="false">Lịch sử mua hàng</a>
+                    </li>
+
+                    <li class="nav-item mr-2">
+                        <a class="nav-link text-dark bg-light" id="history-login" style="font-size: 15px;"
+                           data-toggle="tab"
+                           href="#panel24"
+                           role="tab" aria-controls="panel24-tab" aria-selected="false">Lịch sử đăng nhập</a>
                     </li>
 
                     <%}%>
@@ -123,9 +181,10 @@
                 <%
                     if (user != null) {%>
                 <div class="">
-                    <a href="/logout" class="float-right"> | Thoát</a>
-                    <a href="#" data-toggle="modal" data-target="#modalChangePass" class="float-right">Đổi mật khẩu
-                        |</a>
+                    <a class="btn btn-danger btn-sm float-right" href="/logout">Thoát</a>
+                    <a id="btn_change_pass"
+                       class="btn btn-danger btn-sm float-right">Đổi mật khẩu
+                    </a>
                 </div>
                 <%}%>
             </div>
@@ -139,42 +198,59 @@
                     <div class="card">
                         <div class="card-header   ">
                             <h5 class="my-2 h5  text-danger d-inline-block">Ngày cập nhật cuối
-                                cùng: <%=user.getUpdated_at()%>
+                                cùng: <%=FormatTime.format(user.getUpdated_at(), false)%>
                             </h5>
                         </div>
                         <div class="card-body mx-4">
-                            <form>
+                            <%
+
+                                if (errors != null && !errors.isEmpty()) { %>
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                <% for (String error : errors) { %> <strong><%= error %>
+                            </strong> <br> <% } %>
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <%
+                                }
+
+                            %>
+                            <form action="/user-profile/change" method="post">
                                 <div class="row p-0">
                                     <div class="col-6 " style="padding-left: 0px !important;">
                                         <div class="md-form m-0 mb-4">
                                             <i class="fas fa-user prefix text-danger"></i>
-                                            <input type="text" name="name" id="name" class="form-control"
-                                                   value="<%=(user.getName()!=null)?user.getName():""%>">
+                                            <input type="text" name="name" id="name" class="form-control" required
+                                                   pattern="^[A-Z][a-z]*( [A-Z][a-z]*){1,2}$"
+                                                   title="tên phải 2 cụm trở lên"
+                                                   value="<%=(name!=null)?name:((user.getName()!=null)?user.getName():"")%>">
                                             <label for="name">Tên đầy đủ</label>
                                         </div>
                                         <div class="row mb-4">
                                             <div class="col-6">
                                                 <div class="md-outline  input-with-post-icon datepicker">
                                                     <input placeholder="Select date"
+                                                           value="<%=(birthD!=null?birthD:(user.getBirthD()!=null?FormatTime.format(user.getBirthD(),false):""))%>"
+                                                           required
                                                            name="birthD"
-                                                           value="<%=  user.getBirthD()!=null?FormatTime.format(user.getBirthD(),false):""%>"
-
-                                                           type="date" id="birthD"
-                                                           class="form-control">
+                                                           id="birthD"
+                                                           type="date"
+                                                           class="form-control" autocomplete="false">
                                                 </div>
                                             </div>
                                             <div class="col-6">
                                                 <div class="form-check form-check-inline">
                                                     <input type="radio" class="form-check-input" id="nam"
                                                            name="gender" value="true"
-                                                           data-value-type="number" <%=(user.isGender())?"checked":""%>>
+                                                           data-value-type="number" <%=(gender!=null?(gender?"checked":""):((user.isGender())?"checked":""))%>>
                                                     <label class="form-check-label" for="nam">Nam </label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input type="radio" class="form-check-input" id="nu"
                                                            data-value-type="number"
                                                            name="gender"
-                                                           value="false" <%=(!user.isGender())?"checked":""%>>
+                                                           value="false" <%=(gender!=null?(!gender?"checked":""):((!user.isGender())?"checked":""))%>>
                                                     <label class="form-check-label" for="nu">Nữ</label>
                                                 </div>
                                             </div>
@@ -182,10 +258,12 @@
                                         <div class="md-form m-0 mb-4">
                                             <i class="fa-solid  prefix fa-address-card text-danger "></i>
                                             <input type="text" name="address" id="address" class="form-control"
-                                                   value="<%=user.getAddress()!=null?user.getAddress():""%>">
+                                                   required
+                                                   value="<%=(address!=null?address:(user.getAddress()!=null?user.getAddress():""))%>">
                                             <label for="address">địa chỉ</label>
                                         </div>
-                                        <select class="mdb-select md-form" id="tinh">
+                                        <select class="mdb-select md-form" data-value-type="number" name="ProvinceID"
+                                                id="tinh">
 
                                         </select>
 
@@ -195,27 +273,34 @@
 
                                             <i class="fa-solid prefix fa-envelope text-danger"></i>
                                             <input type="email" name="email" id="email" class="form-control"
-                                                   value="<%=(user.getEmail()!=null)?user.getEmail():""%>">
+                                                   required
+                                                   value="<%=(email!=null?email:((user.getEmail()!=null)?user.getEmail():""))%>">
                                             <label for="email">Email</label>
                                         </div>
                                         <div class="md-form m-0 mb-4">
 
                                             <i class="fa-solid prefix fa-phone text-danger"></i>
                                             <input type="text" id="phone" class="form-control"
-                                                   value="<%=(user.getPhone()!=null)?user.getPhone():""%>" name="phone">
+                                                   pattern="^0\d{9}$"
+                                                   title="số điện thoại phải bắt đầu là 0 và có 10 chữ số"
+                                                   required
+                                                   value="<%=(phone!=null?phone:((user.getPhone()!=null)?user.getPhone():""))%>"
+                                                   name="phone">
                                             <label for="phone">Số điện thoại</label>
                                         </div>
-                                        <select class="mdb-select md-form" id="huyen">
+                                        <select class="mdb-select md-form" data-value-type="number" name="DistrictID"
+                                                id="huyen">
 
                                         </select>
-                                        <select class="mdb-select md-form" id="xa">
+                                        <select class="mdb-select md-form" data-value-type="number" name="WardCode"
+                                                id="xa">
 
                                         </select>
 
                                     </div>
                                 </div>
                                 <div class="text-center">
-                                    <a type="submit" class="btn btn-danger waves-effect">Cập nhật</a>
+                                    <button type="submit" class="btn btn-danger waves-effect">Cập nhật</button>
                                 </div>
                             </form>
                         </div>
@@ -311,6 +396,75 @@
                     </div>
 
                 </div>
+
+                <div class="tab-pane fade  " id="panel24" role="panel24" aria-labelledby="panel24-tab">
+                    <div>
+
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="my-2 h5 text-danger d-inline-block">Ngày đăng nhập cuối
+                                cùng: <%=FormatTime.format(user.nearLogin(), false)%>
+                            </h5>
+                            <a class="btn btn-danger btn-sm float-right" id="delete-log-all">Xóa tất cả</a>
+                        </div>
+                        <div class="card-body">
+                            <% List<HistoryLogin> hl = user._historyLogin();
+                                if (hl != null && !hl.isEmpty()) {
+                            %>
+                            <table id="dtMaterialDesignExample3" class="table " cellspacing="0" width="100%">
+                                <thead>
+                                <tr>
+                                    <th scope="col">User-Agent</th>
+                                    <th scope="col">Ip</th>
+                                    <th scope="col">Thiết bị</th>
+                                    <th scope="col">Trình duyệt</th>
+                                    <th scope="col">Vào lúc</th>
+
+                                    <th scope="col">Thao tác</th>
+
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <%
+                                    for (HistoryLogin h : hl
+                                    ) {
+
+                                %>
+                                <tr>
+
+                                    <td class="align-middle justify-content-center"><%=h.getUserAgent()%>
+                                    </td>
+                                    <td class="justify-content-center align-middle"><%=h.getIp()%>
+                                    </td>
+                                    <td class="justify-content-center align-middle"><%=h.getDevice()%>
+                                    </td>
+                                    <td class="justify-content-center align-middle"><%=h.getBrowser()%>
+                                    </td>
+                                    <td class="justify-content-center align-middle"><%=h.getCreated_at()%>
+                                    </td>
+                                    <td class="justify-content-center align-middle">
+
+                                        <a> <i class="fa-regular fa-trash-can mr-1" val="<%=h.getId()%>"></i>
+                                            Xóa</a>
+                                    </td>
+
+                                </tr>
+
+                                <%}%>
+                                </tbody>
+                            </table>
+                            <%} else {%>
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                <strong>Bạn chưa có lần đăng nhập nào</strong>
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <%}%>
+                        </div>
+                    </div>
+                </div>
                 <%
 
                     }
@@ -360,7 +514,7 @@
 
                                     for (CartItem item : keys
                                     ) {
-                                        Phone phone = item._phone();
+                                        Phone phone2 = item._phone();
                                         PhoneCap phoneCap = item._phoneCap();
                                         PhoneColor phoneColor = item._phoneColor();
 
@@ -400,7 +554,7 @@
                                                         )%>
                                     </td>
 
-                                    <td class="justify-content-center align-middle"><%=phone
+                                    <td class="justify-content-center align-middle"><%=phone2
                                             .
                                             getStatus
                                                     (
@@ -471,6 +625,21 @@
 <content tag="local_script">
     <script src="/lib/mdb4/js/addons/datatables.min.js"></script>
     <script>
+        function checkPasswordMatch2() {
+            const password = $("#password");
+            const repassword = $("#repassword");
+            const tab = $("#tab");
+
+            if (password.val() !== repassword.val()) {
+                repassword[0].setCustomValidity("Mật khẩu nhập lại không chính xác");
+                return false;
+            } else {
+                tab.val(tabId);
+                repassword[0].setCustomValidity("");
+                return true;
+            }
+        }
+
         function getAccessToken() {
             let data1 = {
                 email: "20130218@st.hcmuaf.edu.vn",
@@ -503,6 +672,11 @@
         const districId = <%=user.getDistrictID()%>;
         const wardCode = <%=user.getWardCode()%>;
 
+        const provinceId2 = <%=provinceId%>;
+        const districId2 = <%=districId%>;
+        const wardCode2 = <%=wardCode%>;
+
+
         function getTinh() {
             getAccessToken().then(function (token) {
                 $.ajax({
@@ -518,7 +692,7 @@
                         let data = responseText.original.data;
                         let html = '';
                         for (let i = 0; i < data.length; i++) {
-                            html += '<option value="' + data[i].ProvinceID + '" ' + (provinceId != null ? (provinceId == data[i].ProvinceID ? "selected" : "") : (i === 0 ? "selected" : "")) + ' >' + data[i].ProvinceName + '</option>';
+                            html += '<option value="' + data[i].ProvinceID + '" ' + (provinceId2 != null ? (provinceId2 === data[i].ProvinceID ? "selected" : (i === 0 ? "selected" : "")) : ((provinceId != null ? (provinceId == data[i].ProvinceID ? "selected" : "") : (i === 0 ? "selected" : "")))) + ' >' + data[i].ProvinceName + '</option>';
                         }
                         $('#tinh').html("");
                         $('#tinh').html(html);
@@ -526,7 +700,6 @@
                         $('#tinh').materialSelect();
                         // $('.mdb-select').materialSelect();
                     }
-                    console.log(responseText);
                 }).fail(function (jqXHR, status, error) {
                     alert('that bai', 'warning')
                     if (jqXHR.status !== 500) {
@@ -556,7 +729,7 @@
                         let data = responseText.original.data;
                         let html = '';
                         for (let i = 0; i < data.length; i++) {
-                            html += '<option value="' + data[i].DistrictID + '" ' + (districId != null ? (districId == data[i].DistrictID ? "selected" : "") : (i === 0 ? "selected" : "")) + ' >' + data[i].DistrictName + '</option>';
+                            html += '<option value="' + data[i].DistrictID + '" ' + (districId2 != null ? (districId2 === data[i].DistrictID ? "selected" : (i === 0 ? "selected" : "")) : ((districId != null ? (districId == data[i].DistrictID ? "selected" : "") : (i === 0 ? "selected" : "")))) + ' >' + data[i].DistrictName + '</option>';
                         }
                         $('#huyen').html("");
                         $('#huyen').html(html);
@@ -564,7 +737,6 @@
                         // $('.mdb-select').materialSelect();
                         $('#huyen').materialSelect();
                     }
-                    console.log(responseText);
                 }).fail(function (jqXHR, status, error) {
                     alert('that bai', 'warning')
                     if (jqXHR.status !== 500) {
@@ -600,14 +772,13 @@
                         let data = responseText.original.data;
                         let html = '';
                         for (let i = 0; i < data.length; i++) {
-                            html += '<option value="' + data[i].WardCode + '" ' + (wardCode != null ? (wardCode == data[i].WardCode ? "selected" : "") : (i === 0 ? "selected" : "")) + ' >' + data[i].WardName + '</option>';
+                            html += '<option value="' + data[i].WardCode + '" ' + (wardCode2 != null ? (wardCode2 === data[i].WardCode ? "selected" : (i === 0 ? "selected" : "")) : ((wardCode != null ? (wardCode == data[i].WardCode ? "selected" : "") : (i === 0 ? "selected" : "")))) + ' >' + data[i].WardName + '</option>';
                         }
                         $('#xa').html("");
                         $('#xa').html(html);
 
                         $('#xa').materialSelect();
                     }
-                    console.log(responseText);
                 }).fail(function (jqXHR, status, error) {
                     alert('that bai', 'warning')
                     if (jqXHR.status !== 500) {
@@ -625,41 +796,136 @@
             getXa(id);
 
         })
-
+        let tabId = '';
         let table;
+        let table2;
         $(document).ready(function () {
             // $('.mdb-select').materialSelect();
-            let url = location.href.replace(/\/$/, "");
-            if (location.hash) {
-                const hash = url.split("#");
-                $('#myTabProductList a[href="#' + hash[1] + '"]').tab("show");
-                url = location.href.replace(/\/#/, "#");
-                history.replaceState(null, null, url);
-                setTimeout(() => {
-                    $(window).scrollTop(0);
-                }, 400);
-            }
 
-            $('a[data-toggle="tab"]').on("click", function () {
-                let newUrl;
-                const hash = $(this).attr("href");
-                newUrl = url.split("#")[0] + hash;
-                history.replaceState(null, null, newUrl);
+            $(' tbody').on('click', 'i.fa-trash-can ', function () {
+                let data2 = {
+                    id: $(this).attr('val')
+                }
+                let current = $(this);
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.value === true) {
+                        var row = table2.row(current.parents('tr'));
+                        $.ajax({
+                            type: 'DELETE', url: "/api/history-login",
+                            dataType: 'json',
+                            contentType: 'application/json',
+                            data: JSON.stringify(data2),
+
+                        }).done(function (responseText) {
+                            alert('Xóa Thành Công', 'success');
+                            row.remove().draw();
+                        }).fail(function (jqXHR, status, error) {
+                            if (jqXHR.status !== 500) {
+                                warningAlert(jqXHR.responseText);
+                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                        })
+
+                    }
+                })
             });
 
-            $('#update-name').click(function (e) {
-                e.preventDefault();
-                // Your code here
-                data = {
-                    name: $('input[name="name"]').val(),
-                    gender: $('input[name="gender"]').is(':checked'),
+
+            $('#delete-log-all').on('click', function () {
+                let current = $(this);
+                Swal.fire({
+                    title: 'Are you sure delete all?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete all it!'
+                }).then((result) => {
+                    if (result.value === true) {
+                        $.ajax({
+                            type: 'DELETE', url: "/api/history-login",
+                            dataType: 'json',
+                            contentType: 'application/json',
+                            data: JSON.stringify({}),
+
+                        }).done(function (responseText) {
+                            alert('Xóa Tất Cả Thành Công', 'success');
+                            window.location.reload();
+                        }).fail(function (jqXHR, status, error) {
+                            if (jqXHR.status !== 500) {
+                                warningAlert(jqXHR.responseText);
+                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                        })
+
+                    }
+                })
+            });
+
+
+            $(window).on('load', function () {
+                const url = location.href.replace(/\/$/, "");
+
+
+// Show the modal if the URL ends with "#show2"
+                if (url.endsWith("#show2")) {
+                    $('#modal_change_pass').modal();
                 }
-                console.log(data)
-                update(data, "/user/UpdateName");
-            })
+
+// Load the tab associated with the hash value in the URL
+                if (location.hash) {
+                    const hash = url.split("#")[1];
+                    tabId = "#" + hash;
+
+                    $('#myTabProductList a[href="#' + hash + '"]').tab("show");
+                    const newUrl = location.href.replace(/\/#/, "#");
+                    history.replaceState(null, null, newUrl);
+                    setTimeout(() => {
+                        $(window).scrollTop(0);
+                    }, 400);
+                }
+
+                <% if (errors2 != null && !errors2.isEmpty()) { %>
+// Show the modal if there are errors
+                window.history.replaceState("", "", tabId + "#show2");
+                $('#modal_change_pass').modal();
+                <% } %>
+
+// Update the URL when a tab is clicked
+                $('a[data-toggle="tab"]').on("click", function () {
+                    tabId = $(this).attr("href");
+                    const newUrl = url.split("#")[0] + tabId;
+                    history.replaceState(null, null, newUrl);
+                });
+
+// Update the URL when the modal is shown or hidden
+                $('#modal_change_pass').on('show.bs.modal', function () {
+                    window.history.replaceState("", "", '/user-profile' + tabId + '#show2');
+                });
+
+                $('#modal_change_pass').on('hide.bs.modal', function () {
+                    window.history.replaceState("", "", "/user-profile" + tabId);
+                });
+
+// Update the URL when the "Change Password" button is clicked
+                $("#btn_change_pass").click(function () {
+                    const newUrl = "/user-profile" + tabId + "#show2";
+                    window.history.replaceState("", "", newUrl);
+                    $('#modal_change_pass').modal();
+                });
+
+            });
 
 
             $('#dtMaterialDesignExample').DataTable();
+            table2 = $('#dtMaterialDesignExample3').DataTable();
             table = $('#dtMaterialDesignExample2').DataTable();
             $('#dtMaterialDesignExample_wrapper').find('label').each(function () {
                 $(this).parent().append($(this).children());
@@ -695,6 +961,24 @@
             $('#dtMaterialDesignExample2_wrapper .mdb-select').materialSelect();
             $('#dtMaterialDesignExample2_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample2_paginate .pagination').addClass('pg-red');
+
+
+            $('#dtMaterialDesignExample3_wrapper').find('label').each(function () {
+                $(this).parent().append($(this).children());
+            });
+            $('#dtMaterialDesignExample3_wrapper .dataTables_filter').find('input').each(function () {
+                const $this = $(this);
+                $this.attr("placeholder", "Search");
+                $this.removeClass('form-control-sm');
+            });
+            $('#dtMaterialDesignExample3_wrapper .dataTables_length').addClass('d-flex flex-row');
+            $('#dtMaterialDesignExample3_wrapper .dataTables_filter').addClass('md-form');
+            $('#dtMaterialDesignExample3_wrapper select').removeClass(
+                'custom-select custom-select-sm form-control form-control-sm');
+            $('#dtMaterialDesignExample3_wrapper select').addClass('mdb-select');
+            $('#dtMaterialDesignExample3_wrapper .mdb-select').materialSelect();
+            $('#dtMaterialDesignExample3_wrapper .dataTables_filter').find('label').remove();
+            $('#dtMaterialDesignExample3_paginate .pagination').addClass('pg-red');
         });
 
     </script>
