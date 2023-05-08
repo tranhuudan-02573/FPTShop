@@ -8,6 +8,9 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header>
     <%
@@ -235,7 +238,7 @@
                     </style>
 
                     <%
-                        List<Brand> brandList = (List<Brand>) request.getAttribute("brandList");
+                        List<Brand> brandList = new BrandDAO().list("", Brand.class, null, 10, null, null);
                         for (Brand brand: brandList
                         ) {
 

@@ -1,4 +1,4 @@
-<script type="text/javascript">
+H<script type="text/javascript">
 
     $('a.add-wish').click(function (e) {
         e.preventDefault();
