@@ -2,10 +2,10 @@ package vn.edu.hcmuaf.fit.controller.web.user;
 
 import org.mindrot.jbcrypt.BCrypt;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -15,8 +15,8 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @WebServlet(name = "login", value = "/login")
@@ -29,12 +29,11 @@ public class Login extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-
+        String path = request.getParameter("path");
         String userName = request.getParameter("fEmail");
         String userPass = request.getParameter("fPass");
         String remember = request.getParameter("remember");
-        String page = "";
-        Map<String, String> errors = new HashMap<>();
+        List<String> errors = new ArrayList<>();
 
         User user = new UserDAO().get(" and email='" + userName + "'", User.class, null, null).orElse(null);
         if (user != null) {
@@ -46,7 +45,6 @@ public class Login extends HttpServlet {
                         String code = UUID.randomUUID().toString();
                         SessionUntil.set(request, "type", "success");
                         SessionUntil.set(request, "message", "Vui lòng xác thực tài khoản trong email của bạn trong thoi gian 10p");
-// check có gửi token mới không
                         if (!new ConfirmationTokenDAO().get(" and userId=" + user.getId() + " and method='REGISTER' and expired_at > NOW() and confirmed_at is null", ConfirmationToken.class, null).isPresent())
                             response.sendRedirect("/active?email=" + userName + "&key=" + code + "&name=" + user.getName());
                     } else {
@@ -72,30 +70,29 @@ public class Login extends HttpServlet {
                         CookieUntil.addM("failedAttempts", "1", 15, response);
 
                     }
-                    errors.put("password", " sai mat khau vui long nhap lai");
+                    errors.add("Sai mật khẩu vui lòng đăng nhập lại");
                 }
 
             } else {
-//                request.setAttribute("email", userName);
-//                request.setAttribute("type", "error");
-                errors.put("email", "email nay chua dang ky mat khau");
+                errors.add("Email này chưa được đăng ký mật khẩu");
             }
         } else {
-            errors.put("email", "email khong ton tai");
+            errors.add("Email này không tồn tại");
         }
         if (!errors.isEmpty()) {
-            SessionUntil.set(request, "error", errors);
-            page = "/home?page=1&different=moi";
+            SessionUntil.set(request, "errors", errors);
+            SessionUntil.set(request, "username", userName);
         } else {
             SessionUntil.set(request, "type", "success");
-            SessionUntil.set(request, "massage", "dang nhap thanh cong");
+            SessionUntil.set(request, "massage", "Đăng nhập thành công");
             SessionUntil.set(request, Variable.Global.USER.toString(), user);
+            CookieUntil.addM("failedAttempts", "0", 0, response);
             if (user.getPermission().equals(Variable.Global.ADMIN.toString()))
-                page = "/admin/home";
+                path = "/admin/home";
             if (user.getPermission().equals(Variable.Global.USER.toString()))
-                page = "/user-profile";
+                path = "/user-profile";
         }
-        response.sendRedirect(page);
+        response.sendRedirect(path);
 
 
     }

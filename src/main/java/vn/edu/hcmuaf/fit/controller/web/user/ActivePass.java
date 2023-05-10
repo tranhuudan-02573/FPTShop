@@ -1,17 +1,19 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.helper.MailVerify;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.helper.MailVerify;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
-import javax.servlet.*;
-import javax.servlet.http.*;
-import javax.servlet.annotation.*;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.Timestamp;
 
@@ -23,8 +25,13 @@ public class ActivePass extends HttpServlet {
         String key = request.getParameter("key");
         String pass = request.getParameter("pass");
         String userName = request.getParameter("name");
-        MailVerify.send(email, userName, email, key);
-        new ConfirmationTokenDAO().save(key);
+        MailVerify.send(email, userName, key);
+        ConfirmationToken confirmationToken = new ConfirmationToken();
+        confirmationToken.setToken(key);
+        confirmationToken.setMethod("active-pass");
+        confirmationToken.setUserId(new UserDAO().get(" and email='" + email + "'", User.class, null).get().getId());
+
+        new ConfirmationTokenDAO().save(confirmationToken);
         SessionUntil.set(request, "type", "success");
         SessionUntil.set(request, "message", "kiem tra mail cua ban");
         response.sendRedirect("/home?page=1&different=moi");

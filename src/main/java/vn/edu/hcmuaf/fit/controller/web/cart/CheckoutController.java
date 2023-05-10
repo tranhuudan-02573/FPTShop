@@ -78,7 +78,7 @@ public class CheckoutController extends HttpServlet {
             OrderDetail oderDetail = new OrderDetail();
 
             oderDetail.setQuantity(item.getQuantity());
-            oderDetail.setPrice(item.totalSale());
+            oderDetail.setPriceOr(item.totalSale());
 //                oderDetail.setDiscount(null);
             oderDetail.setPhoneId(item.getPhoneId());
             oderDetail.setColorId(item.getColorId());
