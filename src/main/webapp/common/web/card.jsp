@@ -1,10 +1,4 @@
-<%@ page import="java.util.Objects" %><%--
-  Created by IntelliJ IDEA.
-  User: dell
-  Date: 4/7/2023
-  Time: 10:38 PM
-  To change this template use File | Settings | File Templates.
---%>
+<%@ page import="java.util.Objects" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ include file="/common/taglib.jsp" %>
 <div class=" d-block overflow-hidden   ">
@@ -32,8 +26,7 @@
                 if (!Objects.equals(request.getParameter("TG0"), "false")) {
             %>
 
-            <span class="badge badge-danger mr-1 material-tooltip-email" data-toggle="tooltip" data-placement="top"
-                  title="Trả góp 0%">Trả góp 0%</span>
+            <span class="badge badge-danger mr-1">Trả góp 0%</span>
             <%}%>
 
         </div>
@@ -144,16 +137,16 @@
         <div class="mt-2  d-flex justify-content-between ">
             <a val="<%=request.getParameter("phoneId")%>" val2="<%=request.getParameter("phoneColor")%>"
                data-toggle="tooltip" data-placement="top"
-               title="Thêm vào giỏ hàng" val1="<%=request.getParameter("phoneCap")%>"
-               class="add-cart d-block  align-middle  material-tooltip-email" style="font-size:14px ;">
-                <i class="fa-regular fa-square-plus fa-sm"></i>
+               title="Thêm vào giỏ hàng"  val1="<%=request.getParameter("phoneCap")%>"
+               class="add-cart d-block material-tooltip-email align-middle" style="font-size:14px ;">
+                <i class="fa-regular fa-square-plus fa-sm"></i> cart
             </a>
 
             <a val="<%=request.getParameter("phoneId")%>" val2="<%=request.getParameter("phoneColor")%>"
                val1="<%=request.getParameter("phoneCap")%>"
-               class="add-wish d-block  align-middle material-tooltip-email" data-toggle="tooltip" data-placement="top"
-               title="Thêm vào yêu thích"  style="font-size:14px ;">
-                <i class="fa-regular fa-heart fa-sm"></i>
+               toggle="tooltip" data-placement="top"
+               title="Thêm vào yêu thích"  class="add-wish material-tooltip-email d-block  align-middle" style="font-size:14px ;">
+                <i class="fa-regular fa-heart fa-sm"></i> yêu thích
             </a>
         </div>
     </div>

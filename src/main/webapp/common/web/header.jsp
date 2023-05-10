@@ -1,43 +1,56 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.Carts" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
+<%@ page import="java.net.URISyntaxException" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<header>
+<header id="header">
     <%
-        String password = (String) request.getAttribute("password");
-        String username = (String) request.getAttribute("username");
-        User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+        String username = CookieUntil.get("username", request);
+        String password = CookieUntil.get("password", request);
+        String username2 = (String) SessionUntil.get(request, "username");
+        User user = (User) SessionUntil.get(request, "USER");
+
+//        Map<Integer, String> map = null;
+//        Map<String, String> map3 = null;
+        int idTinh = user != null ? user.getProvinceID() : Integer.parseInt(tinh);
+        int idHuyen = user != null ? user.getDistrictID() : Integer.parseInt(huyen);
+        String idXa = user != null ? user.getWardCode() : xa;
+//        Map<Integer, String> map2 = null;
+//        try {
+//            map = (Map<Integer, String>) TranportUntil.getProvinceAPI();
+//            map2 = (Map<Integer, String>) TranportUntil.getDistrictsByProvinceID(idTinh);
+//            map3 = (Map<String, String>) TranportUntil.getWardsByDistricID(idHuyen);
+//        } catch (URISyntaxException e) {
+//            throw new RuntimeException(e);
+//        }
+
+
         String n = CookieUntil.get("failedAttempts", request);
         if (n == null) n = "0";
 
-        Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
-
     %>
-    <div class="modal fade" id="modalLoginForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <%
                     int nn = Integer.parseInt(n);
                     if (nn == 5) {
-
                 %>
-                <span> bạn đã đăng nhập sai quá 5 lần. hãy trở lại sau 15 phút. </span>
-
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    Bạn đã đăng nhập sai quá 5 lần. hãy trở lại sau <strong>15 phút.</strong>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
                 <%
                 } else {
                 %>
-                <form action="/login" method="post" class="needs-validation2" novalidate>
+                <form action="/login" method="post">
 
                     <div class="modal-header text-center">
                         <h4 class="modal-title w-100 font-weight-bold text-uppercase">đăng nhập tài khoản</h4>
@@ -45,33 +58,46 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
-                    <c:if test="${requestScope.messErr != null}">
-                        <div id="mess-form">
-                            <p style="color: red;text-align: center;padding-top: 19px;margin: 0;font-size: 18px;">${requestScope.messErr}</p>
-                        </div>
-                    </c:if>
+                    <% if (errors != null && !errors.isEmpty()) { %>
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <% for (String error : errors) { %> <strong><%= error %>
+                    </strong> <br> <% } %>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <%
+
+                        }
+                        SessionUntil.delItem(request, "errors");
+                    %>
                     <div class="modal-body mx-3">
                         <div class="md-form mb-3">
                             <i class="fas fa-envelope prefix grey-text text-danger"></i>
-                            <input type="email" name="fEmail" value="<%=(username!=null)?username:""%>"
+                            <input type="email" name="fEmail"
+                                   value="<%=(username!=null)?username:((username2!=null)?username2:"")%>"
                                    id="defaultForm-email" class="form-control validate" required>
                             <label data-error="wrong" data-success="right" for="defaultForm-email"> Email</label>
                         </div>
-
+                        <input type="hidden" name="path" value="<%=currentUrl%>">
                         <div class="md-form mb-4">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
                             <input type="password" name="fPass" id="defaultForm-pass"
-                                   value="<%=(password!=null)?password:""%>" class="form-control validate" required>
+                                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                   title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+                                   class="form-control validate"
+                                   value="<%=password!=null ?password:""%>"
+                                   required>
                             <label data-error="wrong" data-success="right" for="defaultForm-pass">Mật khẩu</label>
 
                         </div>
 
                         <div class="d-flex justify-content-between">
                             <a href="https://accounts.google.com/o/oauth2/auth?scope=profile+email&redirect_uri=http://localhost:8088/login-google&response_type=code
-		&client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Login
-                                With Google</a>
-                            <a href="https://www.facebook.com/dialog/oauth?client_id=577448040948895&redirect_uri=http://localhost:8088/login-facebook">Login
-                                Facebook</a>
+		&client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Đăng
+                                nhập bằng Google</a>
+                            <a href="https://www.facebook.com/dialog/oauth?client_id=577448040948895&redirect_uri=http://localhost:8088/login-facebook">Đăng
+                                nhập bằng Facebook</a>
                         </div>
                         <div class="d-flex justify-content-between">
                             <!-- Material checked -->
@@ -94,32 +120,42 @@
             </div>
         </div>
     </div>
-    <div class="modal fade show" id="city" tabindex="-1" role="dialog"
+    <div class="modal fade show" id="modal_city" tabindex="-1" role="dialog"
          aria-labelledby="myModalLabel" aria-modal="true"
          style="padding-right: 17px; display: none;">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header text-center pt-1 pb-1">
-                    <h4 class="modal-title w-100 font-weight-bold text-uppercase">chon tinh thanh pho</h4>
+                    <h4 class="modal-title w-100 font-weight-bold text-uppercase">chọn tỉnh / thành phố</h4>
                     <button type="button" class="close" data-dismiss="modal"
                             aria-label="Close">
                         <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body mx-3 ">
-                    <select class="mdb-select md-form" searchable="Search here..">
-                        <option value="" disabled selected>Choose your country</option>
-                        <option value="1">USA</option>
-                        <option value="2">Germany</option>
-                        <option value="3">France</option>
-                        <option value="3">Poland</option>
-                        <option value="3">Japan</option>
-                    </select>
-                    <label class="mdb-main-label">Label example</label>
+                    <form id="form_city">
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="tinh2" data-value="number" name="location_tinh">
+                            </select>
+                        </div>
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="huyen2" data-value="number" name="location_huyen">
+                            </select>
+
+                        </div>
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="xa2" name="location_xa">
+                            </select>
+                        </div>
+
+                    </form>
                 </div>
 
                 <div class="modal-footer d-flex justify-content-center pt-1 pb-1">
-                    <button class="btn btn-danger ">Gửi</button>
+                    <button class="btn btn-danger" onclick="$('form#form_city').submit()">Gửi</button>
                 </div>
             </div>
         </div>
@@ -140,13 +176,20 @@
                     </div>
                     <div class="col-7 pull-right d-flex justify-content-end align-items-center d-sm-none text-white"><i
                             class="fa fa-shopping-cart"></i></div>
-                    <div class="col-1 ">
-                        <a class="nav-link p-0 text-center text-white " href="/views/user.html" data-toggle="modal"
-                           data-target="#city"> <i class="fa-solid fa-location-dot fa-lg mr-2 "></i>xem giá
-                            tại</a>
+                    <div class=" " style="max-width: 11.666667% !important;flex:0 0 11.666667% !important;">
+                        <a class="nav-link text-center text-white  " id="btn_city">
+                            <div>
+                                <i class="fa-solid fa-location-dot fa-lg mr-2 fa-bounce "></i>
+                            </div>
+                            xem giá
+                            tại
+                            <div id="name_tinh">
+                                <%=TranportUntil.getNameTinhCurrent(request)%>
+                            </div>
+                        </a>
                     </div>
                     <%String search = (String) request.getAttribute("search");%>
-                    <div class="col-xl-4 col-lg-4 col-md-4   col-12 p-0 ">
+                    <div class=" p-0 " style="max-width: 30% !important;flex: 0 0 30% !important;">
                         <div class="input-group ">
                             <form action="/phone-filter" id="search" style="width: 80%">
                                 <input type="text" class="form-control " value="<%=(search!=null)?search:"" %>"
@@ -161,12 +204,13 @@
                         </div>
                     </div>
                     <!--end col-6-->
-                    <div class="col-xl-5 col-lg-5 col-md-5 col-12 d-none d-sm-block p-0">
+                    <div class="col-xl-5 col-lg-5 col-md-5 col-12 d-none d-sm-block p-0 head ">
                         <ul class="nav justify-content-end">
                             <li class="nav-item ">
                                 <a id="lsdh" class="nav-link text-center text-white ">
                                     <div>
-                                        <i class="fa-solid fa-clock-rotate-left fa-lg " style="line-height: 1;"></i>
+                                        <i class="fa-solid fa-clock-rotate-left fa-lg fa-spin fa-spin-reverse "
+                                           style="line-height: 1;"></i>
                                     </div>
 
                                     lịch sử mua hàng
@@ -200,19 +244,20 @@
                                     if (user == null) {
                                 %>
                                 <a class="nav-link text-center text-white" id="btn-login"
-                                   data-toggle="modal"
-                                   data-target="#modalLoginForm"
+
                                 >
-                                    <div><i class="fa fa-user fa-lg" aria-hidden="true" style="line-height: 1;"></i>
+                                    <div><i class="fa fa-user fa-lg fa-flip" aria-hidden="true"
+                                            style="line-height: 1;"></i>
                                     </div>
-                                    dang nhap
+                                    Đăng nhập
                                 </a>
                                 <%} else {%>
-                                <a class="nav-link text-center text-white" id="btn-login"
+                                <a class="nav-link text-center text-white"
                                    href=" /user-profile#panel21 ">
-                                    <div><i class="fa fa-user fa-lg" aria-hidden="true" style="line-height: 1;"></i>
+                                    <div><i class="fa fa-user fa-lg fa-flip" aria-hidden="true"
+                                            style="line-height: 1;"></i>
                                     </div>
-                                    tai khoan
+                                    Tài Khản
                                 </a>
                                 <%}%>
 
@@ -222,50 +267,41 @@
                 </div>
             </div>
         </div>
+
         <!--end head-top-->
         <div class="head-menu bg-dark nav-scroller">
             <div class="container">
                 <ul class="nav row row-sm">
-                    <style>
-                        .dropdown:hover .dropdown-menu {
-                            display: block;
-                            z-index: 999;
-                        }
-
-                        .dropdown-item:hover {
-                            background-color: #dc3545 !important;
-                        }
-                    </style>
-
                     <%
                         List<Brand> brandList = new BrandDAO().list("", Brand.class, null, 10, null, null);
-                        for (Brand brand: brandList
+                        for (Brand brand : brandList
                         ) {
-
-
                     %>
-
-
                     <li class="nav-item ol-md-4 dropdown hvr-grow_color dropdown-toggle" aria-haspopup="true"
                         aria-expanded="false">
-                        <a href="/phone-filter?brandCheck=<%=brand.getId()%>" class="nav-link text-white text-uppercase">
-                            <i class="fa-solid fa-mobile-screen mr-2" class="dropdown-toggle"  role="button">
+                        <a href="/phone-filter?brandCheck=<%=brand.getId()%>"
+                           class="nav-link text-white text-uppercase">
+                            <i class="fa-solid fa-mobile-screen mr-2" class="dropdown-toggle" role="button">
 
                             </i><%=brand.getName()%>
                         </a>
-                        <%if(!brand._models().isEmpty()){
-                            List<Model> models = brand._models();
+                        <%
+                            if (!brand._models().isEmpty()) {
+                                List<Model> models = brand._models();
                         %>
-                        <div class="dropdown-menu" >
+                        <div class="dropdown-menu">
                             <%
-                                for (Model model :models
+                                for (Model model : models
                                 ) {
 
                             %>
-                            <a class="dropdown-item p-1" href="phone-filter?modelCheck=<%=model.getId()%>&brandCheck=<%=brand.getId()%>"><%=model.getName()%></a>
+                            <a class="dropdown-item p-1"
+                               href="phone-filter?modelCheck=<%=model.getId()%>&brandCheck=<%=brand.getId()%>"><%=model.getName()%>
+                            </a>
                             <div class="dropdown-divider"></div>
                             <%}%>
-                            <a class="dropdown-item p-1 " href="/phone-filter?brandCheck=<%=brand.getId()%>">Xem tất cả</a>
+                            <a class="dropdown-item p-1 " href="/phone-filter?brandCheck=<%=brand.getId()%>">Xem tất
+                                cả</a>
                         </div>
                         <%}%>
                     </li>
