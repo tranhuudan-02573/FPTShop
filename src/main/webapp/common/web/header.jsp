@@ -4,13 +4,31 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
+<%@ page import="java.net.URISyntaxException" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<header>
+<header id="header">
     <%
-        String password = (String) request.getAttribute("password");
-        String username = (String) request.getAttribute("username");
+        String username = CookieUntil.get("username", request);
+        String password = CookieUntil.get("password", request);
         String username2 = (String) SessionUntil.get(request, "username");
         User user = (User) SessionUntil.get(request, "USER");
+
+//        Map<Integer, String> map = null;
+//        Map<String, String> map3 = null;
+        int idTinh = user != null ? user.getProvinceID() : Integer.parseInt(tinh);
+        int idHuyen = user != null ? user.getDistrictID() : Integer.parseInt(huyen);
+        String idXa = user != null ? user.getWardCode() : xa;
+//        Map<Integer, String> map2 = null;
+//        try {
+//            map = (Map<Integer, String>) TranportUntil.getProvinceAPI();
+//            map2 = (Map<Integer, String>) TranportUntil.getDistrictsByProvinceID(idTinh);
+//            map3 = (Map<String, String>) TranportUntil.getWardsByDistricID(idHuyen);
+//        } catch (URISyntaxException e) {
+//            throw new RuntimeException(e);
+//        }
+
+
         String n = CookieUntil.get("failedAttempts", request);
         if (n == null) n = "0";
 
@@ -49,24 +67,27 @@
                         </button>
                     </div>
                     <%
-                            SessionUntil.delItem(request, "errors");
-                        }
 
+                        }
+                        SessionUntil.delItem(request, "errors");
                     %>
                     <div class="modal-body mx-3">
                         <div class="md-form mb-3">
                             <i class="fas fa-envelope prefix grey-text text-danger"></i>
-                            <input type="email" name="fEmail" value="<%=(username2!=null)?username2:""%>"
+                            <input type="email" name="fEmail"
+                                   value="<%=(username!=null)?username:((username2!=null)?username2:"")%>"
                                    id="defaultForm-email" class="form-control validate" required>
                             <label data-error="wrong" data-success="right" for="defaultForm-email"> Email</label>
                         </div>
-                        <input type="hidden" name="path" value="<%=request.getServletPath()%>">
+                        <input type="hidden" name="path" value="<%=currentUrl%>">
                         <div class="md-form mb-4">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
                             <input type="password" name="fPass" id="defaultForm-pass"
                                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
                                    title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
-                                   class="form-control validate" required>
+                                   class="form-control validate"
+                                   value="<%=password!=null ?password:""%>"
+                                   required>
                             <label data-error="wrong" data-success="right" for="defaultForm-pass">Mật khẩu</label>
 
                         </div>
@@ -99,32 +120,42 @@
             </div>
         </div>
     </div>
-    <div class="modal fade show" id="city" tabindex="-1" role="dialog"
+    <div class="modal fade show" id="modal_city" tabindex="-1" role="dialog"
          aria-labelledby="myModalLabel" aria-modal="true"
          style="padding-right: 17px; display: none;">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header text-center pt-1 pb-1">
-                    <h4 class="modal-title w-100 font-weight-bold text-uppercase">chon tinh thanh pho</h4>
+                    <h4 class="modal-title w-100 font-weight-bold text-uppercase">chọn tỉnh / thành phố</h4>
                     <button type="button" class="close" data-dismiss="modal"
                             aria-label="Close">
                         <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body mx-3 ">
-                    <select class="mdb-select md-form" searchable="Search here..">
-                        <option value="" disabled selected>Choose your country</option>
-                        <option value="1">USA</option>
-                        <option value="2">Germany</option>
-                        <option value="3">France</option>
-                        <option value="3">Poland</option>
-                        <option value="3">Japan</option>
-                    </select>
-                    <label class="mdb-main-label">Label example</label>
+                    <form id="form_city">
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="tinh2" data-value="number" name="location_tinh">
+                            </select>
+                        </div>
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="huyen2" data-value="number" name="location_huyen">
+                            </select>
+
+                        </div>
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="xa2" name="location_xa">
+                            </select>
+                        </div>
+
+                    </form>
                 </div>
 
                 <div class="modal-footer d-flex justify-content-center pt-1 pb-1">
-                    <button class="btn btn-danger ">Gửi</button>
+                    <button class="btn btn-danger" onclick="$('form#form_city').submit()">Gửi</button>
                 </div>
             </div>
         </div>
@@ -146,13 +177,16 @@
                     <div class="col-7 pull-right d-flex justify-content-end align-items-center d-sm-none text-white"><i
                             class="fa fa-shopping-cart"></i></div>
                     <div class=" " style="max-width: 11.666667% !important;flex:0 0 11.666667% !important;">
-                        <a class="nav-link text-center text-white  " href="/views/user.html" data-toggle="modal"
-                           data-target="#city">
+                        <a class="nav-link text-center text-white  " id="btn_city">
                             <div>
                                 <i class="fa-solid fa-location-dot fa-lg mr-2 fa-bounce "></i>
                             </div>
                             xem giá
-                            tại</a>
+                            tại
+                            <div id="name_tinh">
+                                <%=TranportUntil.getNameTinhCurrent(request)%>
+                            </div>
+                        </a>
                     </div>
                     <%String search = (String) request.getAttribute("search");%>
                     <div class=" p-0 " style="max-width: 30% !important;flex: 0 0 30% !important;">
@@ -210,8 +244,7 @@
                                     if (user == null) {
                                 %>
                                 <a class="nav-link text-center text-white" id="btn-login"
-                                   data-toggle="modal"
-                                   data-target="#modal_show"
+
                                 >
                                     <div><i class="fa fa-user fa-lg fa-flip" aria-hidden="true"
                                             style="line-height: 1;"></i>
@@ -219,7 +252,7 @@
                                     Đăng nhập
                                 </a>
                                 <%} else {%>
-                                <a class="nav-link text-center text-white" id="btn-login"
+                                <a class="nav-link text-center text-white"
                                    href=" /user-profile#panel21 ">
                                     <div><i class="fa fa-user fa-lg fa-flip" aria-hidden="true"
                                             style="line-height: 1;"></i>
@@ -239,8 +272,6 @@
         <div class="head-menu bg-dark nav-scroller">
             <div class="container">
                 <ul class="nav row row-sm">
-
-
                     <%
                         List<Brand> brandList = new BrandDAO().list("", Brand.class, null, 10, null, null);
                         for (Brand brand : brandList
