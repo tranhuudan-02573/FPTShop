@@ -18,7 +18,7 @@ public class Color extends Base<Color> implements Serializable {
     private String name;
 
     public List<PhoneColor> _phones() {
-        return new AbstractDAO<PhoneColor>("phone_color").list(" and colorId =" + this.id, PhoneColor.class, null, null,null, null);
+        return new AbstractDAO<PhoneColor>("phone_color").list(" and colorId =" + this.id, PhoneColor.class, null, null, null, null);
     }
 
 

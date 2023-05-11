@@ -190,7 +190,7 @@
                                 </td>
                                 <td><%=ods.get(i).getTotal()%>
                                 </td>
-                                <td><%=ods.get(i).getPrice()%>
+                                <td><%=ods.get(i).getPriceSale()%>
                                 </td>
                                 <td><%=ods.get(i).getUpdated_at()%>
                                 </td>

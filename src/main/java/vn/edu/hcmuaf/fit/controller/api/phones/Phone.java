@@ -212,10 +212,16 @@ public class Phone extends Base<Phone> implements Serializable {
     }
 
     private PhoneCap phoneCap;
+    private PhoneColor phoneColor;
 
     public PhoneCap getPhoneCap() {
         if (phoneCap == null) return phoneCapDefault();
         return phoneCap;
+    }
+
+    public PhoneColor getPhoneColor() {
+        if (phoneColor == null) return phoneColorDefault();
+        return phoneColor;
     }
 
 
