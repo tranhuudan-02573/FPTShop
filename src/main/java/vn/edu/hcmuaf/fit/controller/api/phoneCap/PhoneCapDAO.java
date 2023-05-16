@@ -1,5 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.api.phoneCap;
 
+import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
+import vn.edu.hcmuaf.fit.controller.api.orders.Order;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 
 import java.sql.Timestamp;
@@ -10,6 +12,26 @@ import java.util.Set;
 public class PhoneCapDAO extends AbstractDAO<PhoneCap> {
     public PhoneCapDAO() {
         super("phone_cap");
+    }
+
+    public void updateHuy(Order order) {
+
+        List<OrderDetail> orderDetails = order._orderDetails();
+
+
+        for (OrderDetail od : orderDetails
+        ) {
+            PhoneCap phoneCap = this.get(" and phoneId=" + od.getPhoneId() + " and capId=" + od.getCapId(), PhoneCap.class, null).get();
+            phoneCap.setUpdated_at(new Timestamp(System.currentTimeMillis()));
+            phoneCap.setQuantity(phoneCap.getQuantity() + od.getQuantity());
+            if (phoneCap.getQuantity() == 0 && phoneCap.getStatus().equalsIgnoreCase("đã hết hàng")) {
+                phoneCap.setStatus("còn hàng");
+            }
+            this.update("update phone_cap set quantity =:t.quantity , updated_at = :t.updated_at , status = :t.status where phoneId = :t.phoneId and capId = :t.capId ", phoneCap);
+
+        }
+
+
     }
 
     public void insertPhoneCap(PhoneCap pcap, int id) {

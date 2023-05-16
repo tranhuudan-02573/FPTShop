@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.api.orders;
 
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO;
 import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
@@ -11,6 +12,17 @@ public class OrderDAO extends AbstractDAO<Order> {
 
     public OrderDAO() {
         super("orders");
+    }
+
+    public void huy(Order order) {
+        new PhoneCapDAO().updateHuy(order);
+
+        if (order.getStatus().equalsIgnoreCase("đang vận chuyển"))
+            order.setStatus("đã hủy vận chuyển");
+
+        order.setUpdated_at(new Timestamp(System.currentTimeMillis()));
+
+        update("update orders set status=:t.status,updated_at=:t.updated_at where id=:t.id", order);
     }
 
     public int save(Order order) {
