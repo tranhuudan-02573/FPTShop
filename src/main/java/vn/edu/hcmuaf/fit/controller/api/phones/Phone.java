@@ -17,6 +17,8 @@ import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
 import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor;
 import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColorDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneEndow.PhoneEndow;
+import vn.edu.hcmuaf.fit.controller.api.phoneEndow.PhoneEndowDAO;
 import vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot;
 import vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromotDAO;
 import vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec;
@@ -30,6 +32,7 @@ import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
+import javax.servlet.http.HttpServletRequest;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -64,7 +67,11 @@ public class Phone extends Base<Phone> implements Serializable {
     private Timestamp restored_at;
     private Boolean enable;
     private Boolean installment;
-    private String status;
+
+
+    public Integer getQuantity(HttpServletRequest request) {
+        return new PhoneCapDAO().getQuantity(request, this.id, getPhoneCap().getCapId());
+    }
 
 //
 //    private Brand brand;
@@ -185,6 +192,10 @@ public class Phone extends Base<Phone> implements Serializable {
 
     public List<PhonePromot> _promots() {
         return new PhonePromotDAO().list(" and phoneId =" + this.id, PhonePromot.class, null, null, null, null);
+    }
+
+    public List<PhoneEndow> _endows() {
+        return new PhoneEndowDAO().list(" and phoneId =" + this.id, PhoneEndow.class, null, null, null, null);
     }
 
     public String getSpecValue(String sp) {

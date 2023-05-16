@@ -23,7 +23,6 @@ import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
-import java.math.BigDecimal;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -36,6 +35,9 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
     private Integer phoneId;
     private Integer colorId;
     private Integer capId;
+    private Integer totalPrice;
+    private Integer priceUnitOr;
+    private Integer priceUnitSale;
 
     public PhoneColor getPhoneColor() {
         return _phoneColor();
@@ -83,12 +85,6 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
 
     public Order _order() {
         return new AbstractDAO<Order>("orders").get(" and id =" + this.orderId, Order.class, null).get();
-    }
-
-
-    public BigDecimal getTotal() {
-        BigDecimal total = new BigDecimal(priceSale * quantity);
-        return total;
     }
 
 

@@ -2,6 +2,7 @@ package vn.edu.hcmuaf.fit.controller.web.user;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -18,12 +19,14 @@ public class Logout extends HttpServlet {
         User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
         if (user != null) {
             SessionUntil.delItem(request, Variable.Global.USER.toString());
-            SessionUntil.set(request, "type", "error");
-            SessionUntil.set(request, "message", "dang xuat thanh cong");
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "message", "Đăng xuất thành công");
             SessionUntil.delItem(request, "CART");
+            CookieUntil.add("username", "", 0, response);
+            CookieUntil.add("password", "", 0, response);
 
         }
-        response.sendRedirect("/home?page=1&different=moi");
+        response.sendRedirect("/home");
     }
 
     @Override

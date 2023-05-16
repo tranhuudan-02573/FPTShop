@@ -6,7 +6,6 @@ import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.helper.MailVerify;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -21,20 +20,43 @@ import java.sql.Timestamp;
 public class ActivePass extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String email = request.getParameter("email");
-        String key = request.getParameter("key");
+        String token = request.getParameter("token");
         String pass = request.getParameter("pass");
-        String userName = request.getParameter("name");
-        MailVerify.send(email, userName, key);
-        ConfirmationToken confirmationToken = new ConfirmationToken();
-        confirmationToken.setToken(key);
-        confirmationToken.setMethod("active-pass");
-        confirmationToken.setUserId(new UserDAO().get(" and email='" + email + "'", User.class, null).get().getId());
+        String page = "/home";
+        ConfirmationToken confirmationToken = new ConfirmationTokenDAO().get(" and token = '" + token + "' and method='reset-pass'", ConfirmationToken.class, null).orElse(null);
 
-        new ConfirmationTokenDAO().save(confirmationToken);
-        SessionUntil.set(request, "type", "success");
-        SessionUntil.set(request, "message", "kiem tra mail cua ban");
-        response.sendRedirect("/home?page=1&different=moi");
+        if (confirmationToken != null) {
+            if (confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
+                SessionUntil.set(request, "type", "error");
+                SessionUntil.set(request, "message", "token đã hết hạn vui lòng đăng nhập lại");
+            } else if (confirmationToken.getConfirmed_at() != null) {
+                SessionUntil.set(request, "type", "error");
+                SessionUntil.set(request, "message", "token đã được sử dụng vui lòng đăng nhập lại");
+            } else {
+                User user = confirmationToken._user();
+                new ConfirmationTokenDAO().active(token);
+                new UserDAO().updatePass(user, pass);
+                SessionUntil.set(request, "type", "success");
+                SessionUntil.set(request, "message", "chúc mừng bạn đã reset mật khẩu thành công");
+                page = "/home#show";
+            }
+        }
+        response.sendRedirect(page);
+
+        //        String email = request.getParameter("email");
+//        String key = request.getParameter("token");
+//        String pass = request.getParameter("pass");
+//        String userName = request.getParameter("name");
+//        MailVerify.send(email, userName, key);
+//        ConfirmationToken confirmationToken = new ConfirmationToken();
+//        confirmationToken.setToken(key);
+//        confirmationToken.setMethod("active-pass");
+//        confirmationToken.setUserId(new UserDAO().get(" and email='" + email + "'", User.class, null).get().getId());
+//
+//        new ConfirmationTokenDAO().save(confirmationToken);
+//        SessionUntil.set(request, "type", "success");
+//        SessionUntil.set(request, "message", "kiem tra mail cua ban");
+//        response.sendRedirect("/home?page=1&different=moi");
     }
 
     @Override

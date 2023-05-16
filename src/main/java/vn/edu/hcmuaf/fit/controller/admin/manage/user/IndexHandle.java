@@ -2,7 +2,7 @@ package vn.edu.hcmuaf.fit.controller.admin.manage.user;
 
 import vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO;
 import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO;
-import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
+import vn.edu.hcmuaf.fit.controller.etc.impl.StateDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.controller.api.actions.Action;

@@ -2,12 +2,18 @@ package vn.edu.hcmuaf.fit.controller.api.cartItems;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import vn.edu.hcmuaf.fit.helper.FormatMoney;
+import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
 import vn.edu.hcmuaf.fit.controller.api.colors.Color;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
 import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.helper.FormatMoney;
+import vn.edu.hcmuaf.fit.until.CookieUntil;
+import vn.edu.hcmuaf.fit.until.TranportUntil;
 
+import javax.servlet.http.HttpServletRequest;
+import java.io.IOException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -22,24 +28,91 @@ public class Carts {
         cartItems = new ArrayList<>();
     }
 
+    public Integer totalFee(HttpServletRequest request, Agency a, int huyen, String xa) throws IOException {
+        double we = totalTran("We");
+        double wi = totalTran("Wi");
+        double l = totalTran("L");
+        double h = totalTran("H");
 
-    public List<CartItem> merge(List<CartItem> carts) {
+        Integer fee = TranportUntil.getCalculateFee(a.getDistrictID(), a.getWardCode(), huyen, xa, h, l, wi, we);
+        return fee;
 
-        if (cartItems.isEmpty()) return carts;
-        else {
-            for (CartItem c : carts) {
-                if (getCartItem(c) == null) cartItems.add(c);
-            }
+    }
 
-            return this.cartItems;
+    public Integer totalFeeDefault(HttpServletRequest request) throws IOException {
+        double we = totalTran("We");
+        double wi = totalTran("Wi");
+        double l = totalTran("L");
+        double h = totalTran("H");
+
+        int fromhuyen = Integer.parseInt(Objects.requireNonNull(CookieUntil.get("huyen", request)));
+        String fromXa = CookieUntil.get("xa", request);
+
+
+        Integer fee = TranportUntil.getCalculateFee(fromhuyen, fromXa, fromhuyen, fromXa, h, l, wi, we);
+        return fee;
+
+    }
+
+
+    public Timestamp totalTime(HttpServletRequest request, Agency a, int huyen, String xa) throws IOException {
+        double we = totalTran("We");
+        double wi = totalTran("Wi");
+        double l = totalTran("L");
+        double h = totalTran("H");
+
+        Timestamp fee = TranportUntil.getLeadTime(a.getDistrictID(), a.getWardCode(), huyen, xa, h, l, wi, we);
+        return fee;
+
+    }
+
+    public Timestamp totalTimeDefault(HttpServletRequest request) throws IOException {
+        double we = totalTran("We");
+        double wi = totalTran("Wi");
+        double l = totalTran("L");
+        double h = totalTran("H");
+
+        int fromhuyen = Integer.parseInt(Objects.requireNonNull(CookieUntil.get("huyen", request)));
+        String fromXa = CookieUntil.get("xa", request);
+
+        Timestamp fee = TranportUntil.getLeadTime(fromhuyen, fromXa, fromhuyen, fromXa, h, l, wi, we);
+        return fee;
+
+    }
+
+    public double totalTran(String c) {
+        double rs = 0;
+
+        for (CartItem ci : getAll(false)) {
+            if (c.equalsIgnoreCase("L"))
+                rs += ci._phone().getLength();
+            else if (c.equalsIgnoreCase("We"))
+                rs += ci._phone().getWeight();
+            else if (c.equalsIgnoreCase("Wi"))
+                rs += ci._phone().getWidth();
+            else if (c.equalsIgnoreCase("H"))
+                rs += ci._phone().getHeight();
         }
+
+
+        return rs;
+    }
+
+    public Carts merge(List<CartItem> carts) {
+
+        if (!carts.isEmpty()) {
+            for (CartItem c : carts) {
+                this.add(c);
+            }
+        }
+        return this;
+
     }
 
     public CartView toCartView() {
         CartView cartView = new CartView();
         List<CartItem> cartItems = getAll(false);
-        for (CartItem ci : cartItems
-        ) {
+        for (CartItem ci : cartItems) {
             Phone phone = ci._phone();
             PhoneCap pc = ci._phoneCap();
             PhoneColor pColor = ci._phoneColor();
@@ -55,8 +128,7 @@ public class Carts {
     public int total() {
         int rs = 0;
         List<CartItem> cartItems = getAll(false);
-        for (CartItem ci : cartItems
-        ) {
+        for (CartItem ci : cartItems) {
             rs += ci.getQuantity();
         }
         return rs;
@@ -155,4 +227,13 @@ public class Carts {
     }
 
 
+    public void clear() {
+
+        for (int i = 0; i < cartItems.size(); i++) {
+            if (!cartItems.get(i).getIsSave()) {
+                cartItems.remove(i);
+            }
+        }
+
+    }
 }

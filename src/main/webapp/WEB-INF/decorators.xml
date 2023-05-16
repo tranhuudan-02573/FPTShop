@@ -2,6 +2,9 @@
 <decorators defaultdir="/decorators">
     <!-- Any urls that are excluded will never be decorated by Sitemesh -->
     <excludes>
+        <pattern>/login/*</pattern>
+        <pattern>/forgot-pass/*</pattern>
+
         <pattern>/api/*</pattern>
     </excludes>
     <!-- apply Sitemesh default template -->

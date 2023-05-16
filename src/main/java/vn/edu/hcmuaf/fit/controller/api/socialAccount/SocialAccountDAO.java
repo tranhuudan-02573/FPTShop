@@ -13,8 +13,8 @@ public class SocialAccountDAO extends AbstractDAO<SocialAccount> {
     public int save(SocialAccount s) {
         s.setCreated_at(new Timestamp(System.currentTimeMillis()));
         s.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into social_account(`userId`, `provider`,`providerId`, access_token, created_at, `updated_at`) " +
-                "values (:t.userId, :t.provider ,:t.providerId, :t.access_token, :t.created_at, :t.updated_at)", s);
+        return insertWithId("insert into social_account(`userId`, `provider`,`providerId`, access_token, created_at, `updated_at`,active) " +
+                "values (:t.userId, :t.provider ,:t.providerId, :t.access_token, :t.created_at, :t.updated_at,:t.active)", s);
     }
 
     public boolean update(SocialAccount s) {
@@ -25,5 +25,9 @@ public class SocialAccountDAO extends AbstractDAO<SocialAccount> {
 
     public void delete(SocialAccount s) {
         update("delete from social_account where id=t:id", s);
+    }
+
+    public void updateActive(int id) {
+        update("update social_account set active =true where id=" + id, null);
     }
 }

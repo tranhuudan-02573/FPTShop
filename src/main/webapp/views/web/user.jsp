@@ -61,6 +61,132 @@
 
     %>
     <%if (user != null) {%>
+    <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <!--Header-->
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">thông tin chi tiết</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <!--Body-->
+                <div class="modal-body">
+
+                    <table class="table table-hover border">
+                        <thead>
+
+                        </thead>
+                        <tbody>
+
+                        <tr>
+                            <th>order Id</th>
+                            <td class="font-weight-normal align-left-10 order-id"></td>
+                        </tr>
+                        <tr>
+                            <th>order detail Id</th>
+                            <td class="font-weight-normal align-left-10 order-detail-id"></td>
+                        </tr>
+                        <tr>
+                            <th>hình ảnh</th>
+                            <td class="font-weight-normal align-left-10 img">
+                                <img src="" alt="" class="img-fluid" width="50px" height="50px">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>name</th>
+                            <td class="font-weight-normal align-left-10 name"></td>
+                        </tr>
+                        <tr>
+                            <th>color</th>
+                            <td class="font-weight-normal align-left-10 color"></td>
+                        </tr>
+                        <tr>
+                            <th>quantity</th>
+                            <td class="font-weight-normal align-left-10 quantity"></td>
+                        </tr>
+                        <tr>
+                            <th>giá gốc</th>
+                            <td class="font-weight-normal align-left-10 priceOr"></td>
+                        </tr>
+                        <tr>
+                            <th>giá sale</th>
+                            <td class="font-weight-normal align-left-10 priceSale"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng</th>
+                            <td class="font-weight-normal align-left-10 total"></td>
+                        </tr>
+                        <tr>
+                            <th>thông số</th>
+                            <td class="font-weight-normal align-left-10 weight"></td>
+                        </tr>
+                        <tr>
+                            <th>phí ship</th>
+                            <td class="font-weight-normal align-left-10 fee"></td>
+                        </tr>
+                        <tr>
+                            <th>ngày tạo đơn</th>
+                            <td class="font-weight-normal align-left-10 time-create"></td>
+                        </tr>
+                        <tr>
+                            <th>ngày giao</th>
+                            <td class="font-weight-normal align-left-10 time-ship"></td>
+                        </tr>
+                        <tr>
+                            <th>số điện thoại</th>
+                            <td class="font-weight-normal align-left-10 phone"></td>
+                        </tr>
+                        <tr>
+                            <th>địa chỉ</th>
+                            <td class="font-weight-normal align-left-10 address"></td>
+                        </tr>
+                        <tr>
+                            <th>nơi giao</th>
+                            <td class="font-weight-normal align-left-10 address2"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng giảm giá</th>
+                            <td class="font-weight-normal align-left-10 discount"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng số lượng</th>
+                            <td class="font-weight-normal align-left-10 totalmount"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng chiều dài</th>
+                            <td class="font-weight-normal align-left-10 length"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng cân nặng</th>
+                            <td class="font-weight-normal align-left-10 weight2"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng chiều cao</th>
+                            <td class="font-weight-normal align-left-10 height"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng chiều rộng</th>
+                            <td class="font-weight-normal align-left-10 width"></td>
+                        </tr>
+                        <tr>
+                            <th>trạng thái</th>
+                            <td class="font-weight-normal align-left-10 status"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+                <!--Footer-->
+                <div class="modal-footer">
+                    <div id="huy2"></div>
+                    <a href="" class="btn btn-danger text-uppercase" data-dismiss="modal">đóng</a>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="modal fade" id="modal_change_pass" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -359,7 +485,7 @@
                                 <tr>
                                     <th scope="row" class="align-middle text-primary"><%=orders.get(i).getId()%>
                                     </th>
-                                    <td style="width: 45%;">
+                                    <td style="width: 30%;">
                                         <a href="" style="width: 50px;" class="float-left">
                                             <img class="object-fit d-block w-100"
                                                  src="<%=pc.getImg()%>"
@@ -389,23 +515,27 @@
                                     <td class="text-danger">
                                         <%=orders.get(i).getStatus()%>
                                     </td>
-                                    <%
-                                        if (!(orders.get(i).getStatus().equalsIgnoreCase("đã hủy xác nhận") || orders.get(i).getStatus().equalsIgnoreCase("đã hủy vận chuyển"))) {
-                                            if (j == 0) {%>
+
 
                                     <td class="text-danger">
+                                        <%
+                                            if (new Timestamp(System.currentTimeMillis()).before(orders.get(i).getTimeTran()) && orders.get(i).getTranportId() != null && orders.get(i).getStatus().equalsIgnoreCase("Đang vận chuyển")) {
+                                                if (j == 0) {%>
                                         <a
-                                                class="btn btn-danger btn-sm "
-                                                id="huy"
-                                                val="<%=orders.get(i).getId()%>">
-                                            <%=orders.get(i).getStatus().equalsIgnoreCase("chờ xác nhận") ? "hủy xác nhận" : orders.get(i).getStatus().equalsIgnoreCase("đang vận chuyển") ? "hủy vận chuyển" : ""%>
-
+                                                class="huy"
+                                                val="<%=orders.get(i).getId()%>"><i
+                                                class="fa-solid fa-circle-minus"></i>
+                                            Hủy vận chuyển
                                         </a>
-                                    </td>
-                                    <%
+                                        <%
+                                                }
                                             }
-                                        }
-                                    %>
+                                        %>
+                                        <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
+                                                class="fa-solid fa-arrows-to-eye"></i>
+                                            chi tiết </a>
+                                    </td>
+
                                 </tr>
                                 <%
                                         }
@@ -833,7 +963,7 @@
             });
         }
 
-        $('#huy').on('click', function () {
+        $('.huy').on('click', function () {
             const data1 = {
                 "orderId": $(this).attr('val')
             }
@@ -998,6 +1128,49 @@
                     }
                 })
             });
+            $('.xem-order').on('click', function (e) {
+                const id = $(this).attr('val');
+                console.log(id)
+                $.ajax({
+                    type: 'GET', url: "/OrderDetailController" + "?id=" + id
+                }).done(function (responseText) {
+                    $('#viewDetail').modal();
+                    $('#viewDetail .order-id').text(responseText['order-id']);
+                    $('#viewDetail .order-detail-id').text(responseText['order-detail-id']);
+                    $('#viewDetail .name').text(responseText.name);
+                    $('#viewDetail .color').text(responseText.color);
+                    $('#viewDetail .quantity').text(responseText.quantity);
+                    $('#viewDetail .priceOr').text(responseText.priceOr);
+                    $('#viewDetail .priceSale').text(responseText.priceSale);
+                    $('#viewDetail .total').text(responseText.total);
+                    $('#viewDetail .weight').text(responseText.weight);
+                    $('#viewDetail .fee').text(responseText.fee);
+                    $('#viewDetail .time-create').text(responseText['time-create']);
+                    $('#viewDetail .time-ship').text(responseText['time-ship']);
+                    $('#viewDetail .phone').text(responseText.phone);
+                    $('#viewDetail .address').text(responseText.address);
+                    $('#viewDetail .address2').text(responseText.address2);
+                    $('#viewDetail .discount').text(responseText.discount);
+                    $('#viewDetail .totalmount').text(responseText.totalmount);
+                    $('#viewDetail .length').text(responseText.length);
+                    $('#viewDetail .weight2').text(responseText.weight2);
+                    $('#viewDetail .height').text(responseText.height);
+                    $('#viewDetail .width').text(responseText.width);
+                    $('#viewDetail .status').text(responseText.status);
+                    $('#viewDetail .huy').attr('val', responseText['order-id'])
+                    $('#viewDetail .img img').attr('src', responseText['img'])
+                    if (Boolean(responseText['huy'])) {
+                        $('#huy2').html("")
+                        $('#huy2').html('<button type="button" class="btn btn-outline-danger text-uppercase" val="' + responseText['order-id'] + '">Hủy vận chuyển</button>');
+                    }
+                    $('#viewDetail .img img').attr('src', responseText['img'])
+
+                }).fail(function (jqXHR, status, error) {
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                })
+            })
 
 
             $('#delete-log-all').on('click', function () {

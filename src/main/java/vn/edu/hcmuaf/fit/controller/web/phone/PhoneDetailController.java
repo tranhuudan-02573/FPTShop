@@ -13,7 +13,7 @@ import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
 import vn.edu.hcmuaf.fit.controller.api.reviews.ReviewDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.dao.impl.LogDAO;
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.RequestDispatcher;

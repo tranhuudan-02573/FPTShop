@@ -16,6 +16,11 @@ public class CookieUntil {
         return null;
     }
 
+    public static void addIfAbsent(String name, String value, int hours, HttpServletResponse response, HttpServletRequest request) {
+        if (get0(name, request) == null)
+            add(name, value, hours, response);
+    }
+
     public static Cookie get0(String name, HttpServletRequest request) {
         Cookie[] cookies = request.getCookies();
 
@@ -32,7 +37,6 @@ public class CookieUntil {
         cookie.setMaxAge(60 * 60 * hours);
         cookie.setPath("/");
         response.addCookie(cookie);
-
         return cookie;
     }
 

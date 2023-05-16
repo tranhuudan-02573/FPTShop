@@ -22,13 +22,20 @@ public class PhoneAdminFilter implements Filter {
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
         HttpServletRequest request1 = (HttpServletRequest) request;
         HttpServletResponse response1 = (HttpServletResponse) response;
-        User user = (User) SessionUntil.get(request1, Variable.Global.USER.toString());
-        if (user != null && user.getPermission().equals(Variable.Global.ADMIN.toString()) && user.get("PHONE") != null) {
-            chain.doFilter(request, response);
+        User user = (User) SessionUntil.get(request1, Variable.Global.ADMIN.toString());
+        if (user != null) {
+            if (user.get("ORDER") != null) {
+                chain.doFilter(request, response);
+            } else {
+                SessionUntil.set(request1, Variable.Global.TYPE.toString(), "error");
+                SessionUntil.set(request1, Variable.Global.MESSAGE.toString(), "bạn không có quyền");
+                response1.sendRedirect("/admin/home");
+            }
+
         } else {
             SessionUntil.set(request1, Variable.Global.TYPE.toString(), "error");
-            SessionUntil.set(request1, Variable.Global.MESSAGE.toString(), " ban ko co quyen");
-            response1.sendRedirect("/admin/home");
+            SessionUntil.set(request1, Variable.Global.MESSAGE.toString(), "bạn không có quyền");
+            response1.sendRedirect("/home");
         }
 
 

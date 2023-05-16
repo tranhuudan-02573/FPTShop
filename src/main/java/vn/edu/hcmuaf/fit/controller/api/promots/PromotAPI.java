@@ -10,7 +10,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet( value = "/api/promot")
+@WebServlet(value = "/api/promot")
 public class PromotAPI extends HttpServlet {
 
     @Override
@@ -34,7 +34,7 @@ public class PromotAPI extends HttpServlet {
         response.setContentType("application/json");
         Promot promot = HttpUtil.of(request.getReader()).toModel(Promot.class);
         new PromotDAO().insertPromot(promot);
-        mapper.writeValue(response.getOutputStream(),promot);
+        mapper.writeValue(response.getOutputStream(), promot);
     }
 
     @Override
@@ -44,7 +44,7 @@ public class PromotAPI extends HttpServlet {
         response.setContentType("application/json");
         Promot promot = HttpUtil.of(request.getReader()).toModel(Promot.class);
         new PromotDAO().updatePromot(promot);
-        mapper.writeValue(response.getOutputStream(),promot);
+        mapper.writeValue(response.getOutputStream(), promot);
     }
 
     @Override
@@ -54,7 +54,7 @@ public class PromotAPI extends HttpServlet {
         response.setContentType("application/json");
         Promot promot = HttpUtil.of(request.getReader()).toModel(Promot.class);
         new PromotDAO().deletePromot(promot);
-        mapper.writeValue(response.getOutputStream(),promot);
+        mapper.writeValue(response.getOutputStream(), promot);
     }
 
 }

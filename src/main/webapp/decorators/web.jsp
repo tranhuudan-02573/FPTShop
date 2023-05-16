@@ -219,35 +219,14 @@
 
         }
 
-        function getAccessToken2() {
-            let data1 = {
-                email: "20130218@st.hcmuaf.edu.vn",
-                password: "@Bc12345"
-            };
 
-            return new Promise(function (resolve, reject) {
-                $.ajax({
-                    url: "http://140.238.54.136/api/auth/login",
-                    type: "POST",
-                    dataType: "json",
-                    contentType: 'application/json',
-                    data: JSON.stringify(data1)
-                }).done(function (responseText) {
-                    resolve(responseText['token_type'] + " " + responseText['access_token']);
-                }).fail(function (jqXHR, status, error) {
-                    alert('that bai', 'warning')
-                    if (jqXHR.status !== 500) {
-                        warningAlert('Lỗi liệu lỗi');
-                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                    reject(error);
-                });
-            });
-        }
+        $('.hethang').on('click', function (e) {
+            alert('đã hết hàng', 'error')
+        })
 
-
-        const provinceId4 = <%=idTinh%>;
-        const districId4 = <%=idHuyen%>;
-        const wardCode4 = <%=idXa%>;
+        const provinceId4 = <%=tinh%>;
+        const districId4 = <%=huyen%>;
+        const wardCode4 = <%=xa%>;
 
         getTinh2();
         $(function () {
@@ -260,77 +239,51 @@
                 template: '<div class="tooltip md-tooltip-email"><div class="tooltip-arrow md-arrow"></div><div class="tooltip-inner md-inner-email"></div></div>'
             });
         })
+
         function getTinh2() {
-            getAccessToken2().then(function (token) {
-                $.ajax({
-                    url: "http://140.238.54.136/api/province",
-                    headers: {
-                        "Authorization": token
-                    },
-                    type: "GET",
-                    dataType: "json",
-                    contentType: 'application/json'
-                }).done(function (responseText) {
-                    if (responseText.original.status === 200) {
-                        let data = responseText.original.data;
-                        let html = '';
-                        for (let i = 0; i < data.length; i++) {
-                            html += '<option value="' + data[i].ProvinceID + '" ' + (provinceId4 === data[i].ProvinceID ? "selected" : "") + ' >' + data[i].ProvinceName + '</option>';
-                        }
-                        $('#tinh2').html("");
-                        $('#tinh2').html(html);
-                        getHuyen2($('#tinh2 option:selected').val());
-                        $('#tinh2').materialSelect();
-                        // $('#name_tinh').text("")
-                        // $('#name_tinh').text($('#tinh2 option:selected').text())
-                        // $('.mdb-select').materialSelect();
-                    }
-                }).fail(function (jqXHR, status, error) {
-                    alert('that bai', 'warning')
-                    if (jqXHR.status !== 500) {
-                        warningAlert('Lỗi liệu lỗi');
-                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                });
-            }).catch(function (error) {
-                console.error(error);
+            $.ajax({
+                url: "/AgencyController/tinh",
+                type: "GET",
+            }).done(function (responseText) {
+                let data = responseText.data;
+                let html = '';
+                for (let i = 0; i < data.length; i++) {
+                    html += '<option value="' + data[i].ProvinceID + '" ' + (provinceId4 === data[i].ProvinceID ? "selected" : "") + ' >' + data[i].ProvinceName + '</option>';
+                }
+                $('#tinh2').html("");
+                $('#tinh2').html(html);
+                getHuyen2($('#tinh2 option:selected').val());
+                $('#tinh2').materialSelect();
+            }).fail(function (jqXHR, status, error) {
+                alert('that bai', 'warning')
+                if (jqXHR.status !== 500) {
+                    warningAlert('Lỗi liệu lỗi');
+                } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
             });
         }
 
         // $('.mdb-select').materialSelect();
+
+        // $('.mdb-select').materialSelect();
         function getHuyen2(huyen) {
-            getAccessToken2().then(function (token) {
-                $.ajax({
-                    url: "http://140.238.54.136/api/district",
-                    headers: {
-                        "Authorization": token
-                    },
-                    data: {
-                        provinceID: huyen
-                    },
-                    type: "GET",
-                    dataType: "json",
-                    contentType: 'application/json'
-                }).done(function (responseText) {
-                    if (responseText.original.status === 200) {
-                        let data = responseText.original.data;
-                        let html = '';
-                        for (let i = 0; i < data.length; i++) {
-                            html += '<option value="' + data[i].DistrictID + '" ' + (districId4 === data[i].DistrictID ? "selected" : "") + ' >' + data[i].DistrictName + '</option>';
-                        }
-                        $('#huyen2').html("");
-                        $('#huyen2').html(html);
-                        getXa2($('#huyen2 option:selected').val());
-                        // $('.mdb-select').materialSelect();
-                        $('#huyen2').materialSelect();
-                    }
-                }).fail(function (jqXHR, status, error) {
-                    alert('that bai', 'warning')
-                    if (jqXHR.status !== 500) {
-                        warningAlert('Lỗi liệu lỗi');
-                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                });
-            }).catch(function (error) {
-                console.error(error);
+            $.ajax({
+                url: "/AgencyController/huyen?tinh=" + huyen,
+            }).done(function (responseText) {
+                let data = responseText.data;
+                let html = '';
+                for (let i = 0; i < data.length; i++) {
+                    html += '<option value="' + data[i].DistrictID + '" ' + (districId4 === data[i].DistrictID ? "selected" : "") + ' >' + data[i].DistrictName + '</option>';
+                }
+                $('#huyen2').html("");
+                $('#huyen2').html(html);
+                getXa2($('#huyen2 option:selected').val());
+                // $('.mdb-select').materialSelect();
+                $('#huyen2').materialSelect();
+            }).fail(function (jqXHR, status, error) {
+                alert('that bai', 'warning')
+                if (jqXHR.status !== 500) {
+                    warningAlert('Lỗi liệu lỗi');
+                } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
             });
         }
 
@@ -363,39 +316,24 @@
 
 
         function getXa2(xa) {
-            getAccessToken2().then(function (token) {
-                $.ajax({
-                    url: "http://140.238.54.136/api/ward",
-                    headers: {
-                        "Authorization": token
-                    },
-                    data: {
-                        districtID: xa
-                    },
-                    type: "GET",
-                    dataType: "json",
-                    contentType: 'application/json'
-                }).done(function (responseText) {
-                    if (responseText.original.status === 200) {
-                        let data = responseText.original.data;
-                        let html = '';
-                        for (let i = 0; i < data.length; i++) {
-                            html += '<option value="' + data[i].WardCode + '" ' + (wardCode4 === data[i].WardCode ? "selected" : "") + ' >' + data[i].WardName + '</option>';
-                        }
-                        $('#xa2').html("");
-                        $('#xa2').html(html);
+            $.ajax({
+                url: "/AgencyController/xa?huyen=" + xa,
+            }).done(function (responseText) {
+                let data = responseText.data;
+                let html = '';
+                for (let i = 0; i < data.length; i++) {
+                    html += '<option value="' + data[i].WardCode + '" ' + (wardCode4 === data[i].WardCode ? "selected" : "") + ' >' + data[i].WardName + '</option>';
+                }
+                $('#xa2').html("");
+                $('#xa2').html(html);
 
-                        $('#xa2').materialSelect();
-                        // $('.mdb-select').materialSelect();
-                    }
-                }).fail(function (jqXHR, status, error) {
-                    alert('that bai', 'warning')
-                    if (jqXHR.status !== 500) {
-                        warningAlert('Lỗi liệu lỗi');
-                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                });
-            }).catch(function (error) {
-                console.error(error);
+                $('#xa2').materialSelect();
+                // $('.mdb-select').materialSelect();
+            }).fail(function (jqXHR, status, error) {
+                alert('that bai', 'warning')
+                if (jqXHR.status !== 500) {
+                    warningAlert('Lỗi liệu lỗi');
+                } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
             });
         }
 

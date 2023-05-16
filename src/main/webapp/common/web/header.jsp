@@ -6,6 +6,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
 <%@ page import="java.net.URISyntaxException" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header id="header">
     <%
@@ -14,20 +16,7 @@
         String username2 = (String) SessionUntil.get(request, "username");
         User user = (User) SessionUntil.get(request, "USER");
 
-//        Map<Integer, String> map = null;
-//        Map<String, String> map3 = null;
-        int idTinh = user != null ? user.getProvinceID() : Integer.parseInt(tinh);
-        int idHuyen = user != null ? user.getDistrictID() : Integer.parseInt(huyen);
-        String idXa = user != null ? user.getWardCode() : xa;
-//        Map<Integer, String> map2 = null;
-//        try {
-//            map = (Map<Integer, String>) TranportUntil.getProvinceAPI();
-//            map2 = (Map<Integer, String>) TranportUntil.getDistrictsByProvinceID(idTinh);
-//            map3 = (Map<String, String>) TranportUntil.getWardsByDistricID(idHuyen);
-//        } catch (URISyntaxException e) {
-//            throw new RuntimeException(e);
-//        }
-
+        List<Agency> agencies = new AgencyDAO().list("", Agency.class, null, null, null, null);
 
         String n = CookieUntil.get("failedAttempts", request);
         if (n == null) n = "0";
@@ -94,7 +83,7 @@
 
                         <div class="d-flex justify-content-between">
                             <a href="https://accounts.google.com/o/oauth2/auth?scope=profile+email&redirect_uri=http://localhost:8088/login-google&response_type=code
-		&client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Đăng
+		                            &client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Đăng
                                 nhập bằng Google</a>
                             <a href="https://www.facebook.com/dialog/oauth?client_id=577448040948895&redirect_uri=http://localhost:8088/login-facebook">Đăng
                                 nhập bằng Facebook</a>

@@ -1,0 +1,299 @@
+package vn.edu.hcmuaf.fit.until;
+
+import org.apache.http.HttpEntity;
+import org.apache.http.HttpHeaders;
+import org.apache.http.HttpResponse;
+import org.apache.http.NameValuePair;
+import org.apache.http.client.HttpClient;
+import org.apache.http.client.entity.UrlEncodedFormEntity;
+import org.apache.http.client.methods.CloseableHttpResponse;
+import org.apache.http.client.methods.HttpGet;
+import org.apache.http.client.methods.HttpPost;
+import org.apache.http.entity.ContentType;
+import org.apache.http.entity.StringEntity;
+import org.apache.http.impl.client.CloseableHttpClient;
+import org.apache.http.impl.client.HttpClients;
+import org.apache.http.message.BasicNameValuePair;
+import org.apache.http.util.EntityUtils;
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import javax.servlet.http.HttpServletRequest;
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.charset.StandardCharsets;
+import java.sql.Timestamp;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Objects;
+
+public class TranportUntil {
+
+
+    public static String getAccessToken(String email, String password) throws IOException {
+        // Tạo HTTP client
+        CloseableHttpClient httpclient = HttpClients.createDefault();
+
+        // Tạo request đăng nhập
+        HttpPost loginRequest = new HttpPost("http://140.238.54.136/api/auth/login");
+        loginRequest.addHeader(HttpHeaders.CONTENT_TYPE, "application/x-www-form-urlencoded");
+
+        // Thêm thông tin đăng nhập vào request body
+        NameValuePair[] loginParams = new NameValuePair[]{new BasicNameValuePair("email", email), new BasicNameValuePair("password", password)};
+        loginRequest.setEntity(new UrlEncodedFormEntity(Arrays.asList(loginParams), StandardCharsets.UTF_8));
+
+        // Gửi request đăng nhập và lấy access token từ response
+        HttpResponse loginResponse = httpclient.execute(loginRequest);
+        HttpEntity loginEntity = loginResponse.getEntity();
+        String loginResult = EntityUtils.toString(loginEntity);
+        JSONObject loginJson = new JSONObject(loginResult);
+        String accessToken = loginJson.getString("access_token");
+        String type = loginJson.getString("token_type");
+        // Đóng HTTP client
+        httpclient.close();
+
+        return type + " " + accessToken;
+    }
+
+    public static boolean check(int tinh, int huyen, String xa) throws IOException, URISyntaxException {
+        for (Map.Entry<Integer, String> entry : getDistrictsByProvinceID(tinh).entrySet()) {
+            Integer key = entry.getKey();
+            if (key == huyen) {
+                for (Map.Entry<String, String> entry2 : getWardsByDistricID(huyen).entrySet()) {
+                    String key2 = entry2.getKey();
+                    if (key2.equals(xa)) {
+                        return true;
+                    }
+
+                }
+            }
+        }
+        return false;
+    }
+
+    public static Integer registerTran(int from_district_id, String from_ward_id, int to_district_id, String
+            to_ward_id, double height, double length, double width, double weight) throws IOException {
+        HttpClient httpClient = HttpClients.createDefault();
+
+        HttpPost httpPost = new HttpPost("http://140.238.54.136/api/registerTransport");
+        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+
+        StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
+
+        httpPost.setEntity(requestEntity);
+
+        HttpResponse httpResponse = httpClient.execute(httpPost);
+
+        HttpEntity responseEntity = httpResponse.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+        JSONObject loginJson = new JSONObject(responseString);
+        String status = loginJson.getString("status");
+        if (!status.equals("Registered Transport successfully")) {
+            return null;
+        }
+        JSONObject ja = loginJson.getJSONObject("Transport");
+
+
+        return ja.getInt("id");
+    }
+
+
+    public static Timestamp getLeadTime(int from_district_id, String from_ward_id, int to_district_id, String
+            to_ward_id, double height, double length, double width, double weight) throws IOException {
+        HttpClient httpClient = HttpClients.createDefault();
+
+        HttpPost httpPost = new HttpPost("http://140.238.54.136/api/leadTime");
+        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+
+        StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
+
+        httpPost.setEntity(requestEntity);
+
+        HttpResponse httpResponse = httpClient.execute(httpPost);
+
+        HttpEntity responseEntity = httpResponse.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+        JSONObject loginJson = new JSONObject(responseString);
+        int status = loginJson.getInt("status");
+        if (status != 200) {
+            return null;
+        }
+        JSONArray ja = loginJson.getJSONArray("data");
+        Integer timestamp = ja.getJSONObject(0).getInt("timestamp");
+        return new Timestamp(timestamp * 1000L);
+    }
+
+    public static Integer getCalculateFee(int from_district_id, String from_ward_id, int to_district_id, String
+            to_ward_id, double height, double length, double width, double weight) throws IOException {
+        HttpClient httpClient = HttpClients.createDefault();
+
+        HttpPost httpPost = new HttpPost("http://140.238.54.136/api/calculateFee");
+        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+
+        StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
+
+        httpPost.setEntity(requestEntity);
+
+        HttpResponse httpResponse = httpClient.execute(httpPost);
+
+        HttpEntity responseEntity = httpResponse.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+        JSONObject loginJson = new JSONObject(responseString);
+        int status = loginJson.getInt("status");
+        if (status == 200) {
+            JSONArray ja = loginJson.getJSONArray("data");
+            Integer timestamp = ja.getJSONObject(0).getInt("service_fee");
+            return timestamp;
+        }
+        return null;
+    }
+
+    public static Map<Integer, String> getProvinceAPI() throws IOException, URISyntaxException {
+
+        CloseableHttpClient client = HttpClients.createDefault();
+        HttpGet httpGet = new HttpGet("http://140.238.54.136/api/province");
+
+        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+        httpGet.addHeader("Content-Type", "application/json");
+
+        CloseableHttpResponse response = client.execute(httpGet);
+        HttpEntity entity = response.getEntity();
+
+        String result = EntityUtils.toString(entity, StandardCharsets.UTF_8);
+        JSONObject all = new JSONObject(result);
+        JSONObject original = all.getJSONObject("original");
+
+        JSONArray jsonArray = original.getJSONArray("data");
+
+        Map<Integer, String> provinceMap = new HashMap<Integer, String>();
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject jsonObject = jsonArray.getJSONObject(i);
+            provinceMap.put(jsonObject.getInt("ProvinceID"), jsonObject.getString("ProvinceName"));
+        }
+
+        client.close();
+        response.close();
+
+        return provinceMap;
+    }
+
+    public static Map<Integer, String> getDistrictsByProvinceID(int provinceID) throws
+            IOException, URISyntaxException {
+
+        CloseableHttpClient client = HttpClients.createDefault();
+        HttpGet httpGet = new HttpGet("http://140.238.54.136/api/district?provinceID=" + provinceID);
+
+        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+        httpGet.addHeader("Content-Type", "application/json");
+
+        CloseableHttpResponse response = client.execute(httpGet);
+        HttpEntity entity = response.getEntity();
+
+        String result = EntityUtils.toString(entity, StandardCharsets.UTF_8);
+        JSONObject all = new JSONObject(result);
+        JSONObject original = all.getJSONObject("original");
+
+        JSONArray jsonArray = original.getJSONArray("data");
+        Map<Integer, String> provinceMap = new HashMap<Integer, String>();
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject jsonObject = jsonArray.getJSONObject(i);
+            provinceMap.put(jsonObject.getInt("DistrictID"), jsonObject.getString("DistrictName"));
+        }
+
+        client.close();
+        response.close();
+
+        return provinceMap;
+    }
+
+    public static String getNameTinhCurrent(HttpServletRequest request) throws IOException, URISyntaxException {
+        Integer tinhID = Integer.parseInt(Objects.requireNonNull(CookieUntil.get("tinh", request)));
+        String rs = "";
+        for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
+            Integer key = entry.getKey();
+            String value = entry.getValue();
+            if (Objects.equals(key, tinhID)) {
+                rs = value;
+                break;
+            }
+        }
+        return rs;
+    }
+
+    public static String getNameTinh(HttpServletRequest request, int tinh) throws IOException, URISyntaxException {
+        String rs = "";
+        for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
+            Integer key = entry.getKey();
+            String value = entry.getValue();
+            if (key == tinh) {
+                rs = value;
+                break;
+            }
+        }
+        return rs;
+    }
+
+    public static String getNameHuyen(HttpServletRequest request, int tinh, int huyen) throws IOException, URISyntaxException {
+        String rs = "";
+        for (Map.Entry<Integer, String> entry : getDistrictsByProvinceID(tinh).entrySet()) {
+            Integer key = entry.getKey();
+            String value = entry.getValue();
+            if (key == huyen) {
+                rs = value;
+                break;
+            }
+        }
+        return rs;
+    }
+
+    public static String getNameXa(HttpServletRequest request, int tinh, int huyen, String xa) throws IOException, URISyntaxException {
+        String rs = "";
+        for (Map.Entry<Integer, String> entry : getDistrictsByProvinceID(tinh).entrySet()) {
+            Integer key = entry.getKey();
+            String value = entry.getValue();
+            if (key == huyen) {
+                for (Map.Entry<String, String> entry2 : getWardsByDistricID(huyen).entrySet()) {
+                    String key2 = entry2.getKey();
+                    String value2 = entry2.getValue();
+                    if (key2.equals(xa)) {
+                        rs = value2;
+                        break;
+                    }
+                }
+            }
+        }
+        return rs;
+    }
+
+
+    public static Map<String, String> getWardsByDistricID(int districID) throws IOException, URISyntaxException {
+
+        CloseableHttpClient client = HttpClients.createDefault();
+        HttpGet httpGet = new HttpGet("http://140.238.54.136/api/ward?districtID=" + districID);
+
+        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+        httpGet.addHeader("Content-Type", "application/json");
+
+        CloseableHttpResponse response = client.execute(httpGet);
+        HttpEntity entity = response.getEntity();
+
+        String result = EntityUtils.toString(entity, StandardCharsets.UTF_8);
+        JSONObject all = new JSONObject(result);
+        JSONObject original = all.getJSONObject("original");
+        JSONArray jsonArray = original.getJSONArray("data");
+
+        Map<String, String> provinceMap = new HashMap<String, String>();
+        for (int i = 0; i < jsonArray.length(); i++) {
+            JSONObject jsonObject = jsonArray.getJSONObject(i);
+            provinceMap.put(jsonObject.getString("WardCode"), jsonObject.getString("WardName"));
+        }
+
+        client.close();
+        response.close();
+
+        return provinceMap;
+    }
+
+
+}

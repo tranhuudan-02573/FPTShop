@@ -46,12 +46,14 @@
 
                 <div class="mb-1">
 
-                            <span class="mr-2 badge blue-grey mb-1 material-tooltip-email" data-toggle="tooltip" data-placement="top"
-                                  title="CPU" >
+                            <span class="mr-2 badge blue-grey mb-1 material-tooltip-email" data-toggle="tooltip"
+                                  data-placement="top"
+                                  title="CPU">
                                 <i class="fa-solid fa-microchip mr-1"></i>
                                                                                    <%=request.getParameter("CPU")%>
                                                                             </span>
-                    <span class="mr-2 badge blue-grey mb-1 material-tooltip-email" data-toggle="tooltip" data-placement="top"
+                    <span class="mr-2 badge blue-grey mb-1 material-tooltip-email" data-toggle="tooltip"
+                          data-placement="top"
                           title="RAM">
                         <i class="fa-solid fa-memory mr-1 me-1"></i>
                                                                                    <%=request.getParameter("RAM")%>
@@ -134,21 +136,25 @@
                 <%}%>
             </div>
         </a>
+        <%if (!Boolean.parseBoolean(request.getParameter("addwish"))) {%>
         <div class="mt-2  d-flex justify-content-between ">
             <a val="<%=request.getParameter("phoneId")%>" val2="<%=request.getParameter("phoneColor")%>"
                data-toggle="tooltip" data-placement="top"
-               title="Thêm vào giỏ hàng"  val1="<%=request.getParameter("phoneCap")%>"
-               class="add-cart d-block material-tooltip-email align-middle" style="font-size:14px ;">
-                <i class="fa-regular fa-square-plus fa-sm"></i> cart
+               title="Thêm vào giỏ hàng" val1="<%=request.getParameter("phoneCap")%>"
+               class="<%=request.getParameter("addcart")%> d-block material-tooltip-email align-middle"
+               style="font-size:14px ;">
+                <i class="fa-regular fa-square-plus fa-sm"></i> giỏ hàng
             </a>
 
             <a val="<%=request.getParameter("phoneId")%>" val2="<%=request.getParameter("phoneColor")%>"
                val1="<%=request.getParameter("phoneCap")%>"
                toggle="tooltip" data-placement="top"
-               title="Thêm vào yêu thích"  class="add-wish material-tooltip-email d-block  align-middle" style="font-size:14px ;">
+               title="Thêm vào yêu thích" class="add-wish material-tooltip-email d-block  align-middle"
+               style="font-size:14px ;">
                 <i class="fa-regular fa-heart fa-sm"></i> yêu thích
             </a>
         </div>
+        <%}%>
     </div>
 </div>
 

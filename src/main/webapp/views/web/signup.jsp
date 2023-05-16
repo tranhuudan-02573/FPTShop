@@ -21,7 +21,6 @@
 
         List<String> errors = (List<String>) request.getAttribute("errors");
 
-
         String name = (String) request.getAttribute("name");
         String address = (String) request.getAttribute("address");
         String email = (String) request.getAttribute("email");
@@ -34,11 +33,13 @@
             <div class="col-xl-6 p-4 ">
 
                 <div class="card" id="form-register">
-                    <form action="/register-handle" method="post" id="form" >
+                    <form action="/register-handle" method="post" onsubmit="return checkPasswordMatch()">
                         <div class="card-header text-white text-center bg-danger text-uppercase font-weight-bold ">
                             <h4 class="mt-2"> đăng ký tài khoản</h4>
                         </div>
-                        <% if (errors != null && !errors.isEmpty()) { %>
+                        <%
+
+                            if (errors != null && !errors.isEmpty()) { %>
                         <div class="alert alert-warning alert-dismissible fade show" role="alert">
                             <% for (String error : errors) { %> <strong><%= error %>
                         </strong> <br> <% } %>
@@ -54,9 +55,11 @@
                             <div class="md-form mb-5">
                                 <i class="fas fa-user prefix text-danger"></i>
                                 <input type="text" id="name" name="name" class="form-control validate "
+                                       style="text-transform: capitalize"
                                        value="<%=(name!=null)?name:""%>" required
-                                       pattern="^[A-Z][a-z]*( [A-Z][a-z]*){1,2}$" title="tên phải 2 cụm trở lên">
-                                <label data-success="right" for="name">Họ và tên</label>
+                                       pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                       title="tên phải 2 cụm trở lên">
+                                <label data-error="wrong" data-success="right" for="name">Họ và tên</label>
                             </div>
 
                             <div class="md-form mb-5">
@@ -64,13 +67,13 @@
                                 <input type="text" id="phone" name="phone" value="<%=(phone!=null)?phone:""%>"
                                        class="form-control validate" required pattern="^0\d{9}$"
                                        title="số điện thoại phải bắt đầu là 0 và có 10 chữ số">
-                                <label data-success="right" for="phone">Số điện thoại</label>
+                                <label data-error="error" data-success="right" for="phone">Số điện thoại</label>
                             </div>
                             <div class="md-form mb-5">
                                 <i class="fa-solid fa-address-card prefix text-danger"></i>
                                 <input type="text" id="address" name="address" value="<%=(address!=null)?address:""%>"
                                        class="form-control validate" required>
-                                <label data-success="right" for="address">Địa chỉ</label>
+                                <label data-error="error" data-success="right" for="address">Địa chỉ</label>
 
                             </div>
 
@@ -86,7 +89,7 @@
 
                             <div class="md-form mb-4">
                                 <i class="fas fa-lock prefix text-danger"></i>
-                                <input id="password" type="password"  name="pass" class="form-control validate"
+                                <input id="password" type="password" name="pass" class="form-control validate"
                                        required
                                        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
                                        title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
@@ -96,16 +99,16 @@
                             </div>
                             <div class="md-form mb-4">
                                 <i class="fa-solid fa-repeat prefix text-danger"></i>
-                                <input id="repassword" type="password"  name="repass"
+                                <input id="repassword" type="password" name="repass"
                                        class="form-control validate "
                                        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
                                        title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
                                        onblur="checkPasswordMatch()"
                                        required>
-                                <label data-error="Mật khẩu nhập lại không chính xác" data-success="right" for="repassword">Nhập
+                                <label data-error="Mật khẩu nhập lại không chính xác" data-success="right"
+                                       for="repassword">Nhập
                                     lại mật
                                     khẩu</label>
-
                             </div>
 
 
@@ -114,17 +117,12 @@
                             <div class="d-flex justify-content-between">
                             </div>
                             <div class=" d-flex justify-content-between align-items-center">
-											<span>Bạn đã có tài khoản? <a href="/login"
+											<span>Bạn đã có tài khoản? <a href="/home#show"
                                                                           target="_parent"
                                                                           class="text-danger">Đăng nhập</a></span>
                                 <button type="submit" class="btn btn-danger waves-effect" id="btn-register">
                                     Đăng ký
                                 </button>
-                                <c:if test="${requestScope.messActive!=null}">
-                                    <script>
-                                        alert("${requestScope.messActive}")
-                                    </script>
-                                </c:if>
                             </div>
                         </div>
                     </form>
@@ -139,22 +137,6 @@
 
 </main>
 
-<content tag="local_script">
-    <script>
-        function checkPasswordMatch() {
-            var password = document.getElementById("password").value;
-            var repassword = document.getElementById("repassword").value;
-            var errorDiv = document.getElementById("password-error");
-            if (password != repassword) {
-                errorDiv.innerHTML = "Passwords do not match";
-            } else {
-                errorDiv.innerHTML = "";
-            }
-        }
-
-    </script>
-
-</content>
 </body>
 
 </html>

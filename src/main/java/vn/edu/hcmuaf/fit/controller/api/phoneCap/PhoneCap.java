@@ -4,10 +4,10 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 
 import java.io.Serializable;
 
@@ -23,6 +23,8 @@ public class PhoneCap extends Base<PhoneCap> implements Serializable {
     private Integer priceOr;
     private Integer priceSale;
     private Integer quantity;
+    private Integer agencyId;
+    private String status;
 
 
 //    public Cap getCap() {

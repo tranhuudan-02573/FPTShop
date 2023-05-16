@@ -19,8 +19,15 @@ public class CartFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
-        Carts carts = (Carts) SessionUntil.get((HttpServletRequest) request, Variable.Global.CART.toString());
-        if (carts == null) SessionUntil.set((HttpServletRequest) request, Variable.Global.CART.toString(), new Carts());
+        HttpServletRequest httpRequest = (HttpServletRequest) request;
+
+        String requestURI = httpRequest.getRequestURI();
+
+        if (!requestURI.startsWith("/admin/")) {
+            Carts carts = (Carts) SessionUntil.get(httpRequest, Variable.Global.CART.toString());
+            if (carts == null) SessionUntil.set(httpRequest, Variable.Global.CART.toString(), new Carts());
+        }
+
         chain.doFilter(request, response);
     }
 }

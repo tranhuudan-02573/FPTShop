@@ -30,8 +30,8 @@ public class ActiveEmail extends HttpServlet {
 //        request.getRequestDispatcher("/home?page=1&different=moi").forward(request, response);
 
         String key = request.getParameter("token");
-        String page = "/home?page=1&different=moi";
-        ConfirmationToken confirmationToken = new AbstractDAO<ConfirmationToken>("confirmationtoken").get(" and token='" + key + "'", ConfirmationToken.class, null).orElse(null);
+        String page = "/home";
+        ConfirmationToken confirmationToken = new AbstractDAO<ConfirmationToken>("confirmationtoken").get(" and token='" + key + "' and method = 'register'", ConfirmationToken.class, null).orElse(null);
         if (confirmationToken != null) {
             if (confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
                 SessionUntil.set(request, "type", "error");
