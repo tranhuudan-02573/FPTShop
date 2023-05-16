@@ -235,9 +235,7 @@ public class MailReceipt {
                 .append("</h3>\n")
                 .append("<h3>trạng thái:\n")
                 .append(order.getStatus())
-                .append("</h3>\n")
-                .append("<a href =\"http://localhost:8088/accept-order?token=" + token + "&action=cancel\" class=\" btn btn-danger px-5 \" > xác nhận đơn hàng</a>\n")
-                .append("<a href =\"http://localhost:8088/accept-order?token=" + token + "&action=accept\" class=\" btn btn-danger px-5 \" > xác nhận đơn hàng</a>\n")
+                .append("</h3>\n").append("<a href =\"http://localhost:8088/accept-order?token=").append(token).append("&action=cancel\" class=\" btn btn-danger px-5 \" > xác nhận đơn hàng</a>\n").append("<a href =\"http://localhost:8088/accept-order?token=").append(token).append("&action=accept\" class=\" btn btn-danger px-5 \" > xác nhận đơn hàng</a>\n")
                 .append("</body>\n")
                 .append("</html>\n");
         return sb.toString();
