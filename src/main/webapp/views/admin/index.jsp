@@ -276,7 +276,15 @@
                     </div>
 
                     <section class="section my-3">
-                        <canvas id="labelChart"></canvas>
+                        <div class="row">
+                            <div class="col-6">
+                                <canvas id="pieChart"></canvas>
+                            </div>
+                            <div class="col-6">
+                                <canvas id="doughnutChart"></canvas>
+                            </div>
+                        </div>
+
                     </section>
                     <!--Section: Block Content-->
                     <section class="my-3">
@@ -622,7 +630,7 @@
                     </section>
                     <section class="section my-3">
                         <div class="row">
-                            <div class="col-md-6 mb-2">
+                            <div class="col-md-6 mb-2  ">
 
                                 <!-- Card -->
                                 <div class="card">
@@ -677,36 +685,13 @@
                                 <!-- Card -->
 
                                 <!-- Card -->
-                                <div class="card mt-4 mb-4">
-
-                                    <!-- Card Data -->
-                                    <div class="row mt-4 mb-3">
-
-                                        <div class="col-md-3 col-3 text-left pl-4">
-
-                                            <!-- Facebook -->
-                                            <a class="p-2 m-2 fa-lg fb-ic"><i
-                                                    class="fab fa-twitter fa-2x cyan-text"> </i></a>
-
-                                        </div>
-
-                                        <div class="col-md-9 col-9 text-right pr-5">
-
-                                            <p class="font-small grey-text mb-1">Twitter Users</p>
-                                            <h5 class="ml-4 mb-2 font-weight-bold">3,562 </h5>
-
-                                        </div>
-                                    </div>
-                                    <!-- Card Data -->
-
-                                </div>
                                 <!-- Card -->
 
                             </div>
                             <!-- Grid column -->
 
                             <!-- Grid column -->
-                            <div class="col-md-6 mb-2">
+                            <div class="col-md-6 mb-2 ml-0 ">
 
                                 <!-- Card -->
                                 <div class="card mb-4">
@@ -837,52 +822,41 @@
                 }
             }
         });
-        //
-        new Chart(document.getElementById("labelChart").getContext('2d'), {
-            plugins: [ChartDataLabels],
+        //pie
+        var ctxP = document.getElementById("pieChart").getContext('2d');
+        var myPieChart = new Chart(ctxP, {
             type: 'pie',
             data: {
                 labels: ["Red", "Green", "Yellow", "Grey", "Dark Grey"],
                 datasets: [{
-                    data: [210, 130, 120, 160, 120],
+                    data: [300, 50, 100, 40, 120],
                     backgroundColor: ["#F7464A", "#46BFBD", "#FDB45C", "#949FB1", "#4D5360"],
                     hoverBackgroundColor: ["#FF5A5E", "#5AD3D1", "#FFC870", "#A8B3C5", "#616774"]
                 }]
             },
             options: {
-                responsive: true,
-                legend: {
-                    position: 'right',
-                    labels: {
-                        padding: 20,
-                        boxWidth: 10
-                    }
-                },
-                plugins: {
-                    datalabels: {
-                        formatter: (value, ctx) => {
-                            let sum = 0;
-                            let dataArr = ctx.chart.data.datasets[0].data;
-                            dataArr.map(data => {
-                                sum += data;
-                            });
-                            let percentage = (value * 100 / sum).toFixed(2) + "%";
-                            return percentage;
-                        },
-                        color: 'white',
-                        labels: {
-                            title: {
-                                font: {
-                                    size: '16'
-                                }
-                            }
-                        }
-                    }
-                }
+                responsive: true
+            }
+        });
+        //
+        //doughnut
+        var ctxD = document.getElementById("doughnutChart").getContext('2d');
+        var myLineChart = new Chart(ctxD, {
+            type: 'doughnut',
+            data: {
+                labels: ["Red", "Green", "Yellow", "Grey", "Dark Grey"],
+                datasets: [{
+                    data: [300, 50, 100, 40, 120],
+                    backgroundColor: ["#F7464A", "#46BFBD", "#FDB45C", "#949FB1", "#4D5360"],
+                    hoverBackgroundColor: ["#FF5A5E", "#5AD3D1", "#FFC870", "#A8B3C5", "#616774"]
+                }]
+            },
+            options: {
+                responsive: true
             }
         });
     </script>
-<script src="../../lib/mdb4/js/addons-pro/simple-charts.min.js"></script>
+    <script src="../../lib/mdb4/js/addons-pro/simple-charts.min.js"></script>
     <script src="/src/js/admin/form.js"></script>
 </content>
 </body>
