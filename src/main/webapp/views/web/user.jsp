@@ -10,7 +10,6 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
-<<<<<<< Updated upstream
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
@@ -18,8 +17,6 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
 <%@ page import="java.net.URISyntaxException" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
-=======
->>>>>>> Stashed changes
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -336,7 +333,6 @@
                     <div class="card">
                         <div class="card-header   ">
                             <h5 class="my-2 h5  text-danger d-inline-block">Ngày cập nhật cuối
-<<<<<<< Updated upstream
                                 cùng: <%=FormatTime.format(user.getUpdated_at(), false)%>
                             </h5>
                         </div>
@@ -475,24 +471,14 @@
                                 <%
 
 
-<<<<<<< Updated upstream
                                     for (int i = 0; i < orders.size(); i++
-=======
-                                    for (Order o : orders
->>>>>>> Stashed changes
                                     ) {
                                         List<OrderDetail> orderDetails = orders.get(i)._orderDetails();
                                         for (int j = 0; j < orderDetails.size(); j++
                                         ) {
-<<<<<<< Updated upstream
                                             PhoneColor pc = orderDetails.get(j).getPhoneColor();
                                             Phone p = pc._phone();
                                             PhoneCap phc = orderDetails.get(j).getPhoneCap();
-=======
-                                            PhoneColor pc = od.getPhoneColor();
-                                            Phone p = pc._phone();
-                                            PhoneCap phc = od.getPhoneCap();
->>>>>>> Stashed changes
 
 
                                 %>
@@ -518,7 +504,6 @@
                                         </div>
                                     </td>
                                     <td class="text-danger">
-<<<<<<< Updated upstream
                                         <p style="text-decoration: line-through"><%=FormatMoney.format(orderDetails.get(j).getPriceOr())%>
                                         </p>
                                         <p><%=FormatMoney.format(orderDetails.get(j).getPriceSale())%>
@@ -526,13 +511,6 @@
 
                                     </td>
                                     <td><%=FormatTime.format(orderDetails.get(j).getCreated_at(), false)%>
-=======
-                                        <%=FormatMoney.format(od.getPriceOr())%>
-                                        </br>
-                                        <%=FormatMoney.format(od.getPriceSale())%>
-                                    </td>
-                                    <td><%=FormatTime.format(od.getCreated_at(), false)%>
->>>>>>> Stashed changes
                                     </td>
                                     <td class="text-danger">
                                         <%=orders.get(i).getStatus()%>
@@ -577,13 +555,6 @@
                     </div>
 
                 </div>
-<<<<<<< Updated upstream
-=======
-                <%
-
-                    }
-                %>
->>>>>>> Stashed changes
 
                 <div class="tab-pane fade  " id="panel24" role="panel24" aria-labelledby="panel24-tab">
                     <div>
@@ -653,17 +624,12 @@
                         </div>
                     </div>
                 </div>
-                <%
-
-                    }
-                %>
 
                 <div class="tab-pane fade  <%=(user==null)?"show active":""%>" id="panel23" role="panel23"
                      aria-labelledby="panel23-tab">
                     <div class="card">
 
                         <%
-<<<<<<< Updated upstream
                             List
                                     <
                                             CartItem
@@ -676,9 +642,6 @@
                                                     (
                                                             true
                                                     );
-=======
-                            List<CartItem> keys = carts.getAll(true);
->>>>>>> Stashed changes
 
                         %>
 
@@ -715,7 +678,6 @@
                                                         false
                                                 )%>
                             </h5>
-<<<<<<< Updated upstream
                             <%
                                     }
                                 }%>
@@ -725,16 +687,10 @@
                                         size
                                                 (
                                                 )%>
-=======
-                            <%}%>
-                            <h5 class="my-2 h5 text-danger d-inline-block" id="mount_wish">Số lượng yêu
-                                thích: <%=keys.size()%>
->>>>>>> Stashed changes
                             </h5>
                         </div>
                         <div class="card-body">
                             <%
-<<<<<<< Updated upstream
                                 if
                                 (
                                         keys
@@ -745,9 +701,6 @@
                                                 !=
                                                 0
                                 ) {
-=======
-                                if (keys.size() != 0) {
->>>>>>> Stashed changes
                             %>
 
                             <table id="dtMaterialDesignExample2" class="table " cellspacing="0" width="100%">
@@ -772,7 +725,6 @@
                                             :
                                             keys
                                     ) {
-<<<<<<< Updated upstream
                                         Phone
                                                 phone2
                                                 =
@@ -797,11 +749,6 @@
                                                         _phoneColor
                                                                 (
                                                                 );
-=======
-                                        Phone phone = item._phone();
-                                        PhoneCap phoneCap = item._phoneCap();
-                                        PhoneColor phoneColor = item._phoneColor();
->>>>>>> Stashed changes
 
                                 %>
 
@@ -816,7 +763,6 @@
                                     <td><img style="width: 70px; height: 70px;"
                                              src="<%=phoneColor.getImg()%>"
                                              alt=""></td>
-<<<<<<< Updated upstream
                                     <td class="align-middle justify-content-center"><%=phoneColor
                                             .
                                             _color
@@ -826,9 +772,6 @@
                                             getName
                                                     (
                                                     )%>
-=======
-                                    <td class="align-middle justify-content-center"><%=phoneColor._color().getName()%>
->>>>>>> Stashed changes
                                     </td>
                                     <td class="justify-content-center align-middle"><%=FormatMoney
                                             .
@@ -836,13 +779,9 @@
                                                     (
                                                             phoneCap
                                                                     .
-<<<<<<< Updated upstream
                                                                     getPriceOr
                                                                             (
                                                                             )
-=======
-                                                                    getPriceOr()
->>>>>>> Stashed changes
 
 
                                                     )%>

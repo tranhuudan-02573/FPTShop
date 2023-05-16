@@ -1,4 +1,4 @@
-package vn.edu.hcmuaf.fit.controller.admin;
+package vn.edu.hcmuaf.fit.controller.admin.user;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
