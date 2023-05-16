@@ -6,10 +6,7 @@ import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
-<<<<<<< Updated upstream
 import vn.edu.hcmuaf.fit.helper.MailVerify;
-=======
->>>>>>> Stashed changes
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -38,12 +35,7 @@ public class Login extends HttpServlet {
         String userPass = request.getParameter("fPass");
         String remember = request.getParameter("remember");
         List<String> errors = new ArrayList<>();
-<<<<<<< Updated upstream
         User user = new UserDAO().get(" and email='" + userName + "' and permission ='USER' ", User.class, null, null).orElse(null);
-=======
-
-        User user = new UserDAO().get(" and email='" + userName + "'", User.class, null, null).orElse(null);
->>>>>>> Stashed changes
         if (user != null) {
             if (user.getMethod_pass()) {
                 // check pass
@@ -52,7 +44,6 @@ public class Login extends HttpServlet {
                     if (!user.isActive()) {
                         String code = UUID.randomUUID().toString();
                         SessionUntil.set(request, "type", "success");
-<<<<<<< Updated upstream
                         SessionUntil.set(request, "message", "Vui lòng kiểm tra và xác thực tài khoản trong email của bạn");
 //                        if (!new ConfirmationTokenDAO().get(" and userId=" + user.getId() + " and method='REGISTER' and expired_at > NOW() and confirmed_at is null", ConfirmationToken.class, null).isPresent())
 //                            response.sendRedirect("/active?email=" + userName + "&key=" + code + "&name=" + user.getName());
@@ -62,11 +53,6 @@ public class Login extends HttpServlet {
                         code1.setMethod("register");
                         new ConfirmationTokenDAO().save(code1);
                         MailVerify.send(userName, user.getName(), code);
-=======
-                        SessionUntil.set(request, "message", "Vui lòng xác thực tài khoản trong email của bạn trong thoi gian 10p");
-                        if (!new ConfirmationTokenDAO().get(" and userId=" + user.getId() + " and method='REGISTER' and expired_at > NOW() and confirmed_at is null", ConfirmationToken.class, null).isPresent())
-                            response.sendRedirect("/active?email=" + userName + "&key=" + code + "&name=" + user.getName());
->>>>>>> Stashed changes
                     } else {
                         if (remember != null) {
                             CookieUntil.add("username", userName, 3, response);
@@ -104,7 +90,6 @@ public class Login extends HttpServlet {
             SessionUntil.set(request, "username", userName);
         } else {
             SessionUntil.set(request, "type", "success");
-<<<<<<< Updated upstream
             SessionUntil.set(request, "message", "Đăng nhập thành công");
             SessionUntil.set(request, Variable.Global.USER.toString(), user);
             CookieUntil.add("tinh", user.getProvinceID() + "", 3, response);
@@ -112,15 +97,6 @@ public class Login extends HttpServlet {
             CookieUntil.add("xa", user.getWardCode(), 3, response);
             CookieUntil.addM("failedAttempts", "0", 0, response);
             path = "/user-profile#panel21";
-=======
-            SessionUntil.set(request, "massage", "Đăng nhập thành công");
-            SessionUntil.set(request, Variable.Global.USER.toString(), user);
-            CookieUntil.addM("failedAttempts", "0", 0, response);
-            if (user.getPermission().equals(Variable.Global.ADMIN.toString()))
-                path = "/admin/home";
-            if (user.getPermission().equals(Variable.Global.USER.toString()))
-                path = "/user-profile";
->>>>>>> Stashed changes
         }
         response.sendRedirect(path);
 
