@@ -3,6 +3,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -68,43 +69,54 @@
                                         </button>
                                     </div>
 
-                                    <form id="form">
+                                    <form action="/admin/info/update" method="post">
                                         <!-- Grid row -->
                                         <div class="form-row">
                                             <!-- Grid column -->
                                             <div class="col-md-6">
                                                 <!-- Material input -->
                                                 <div class="md-form form-group">
-                                                    <input type="text" name="phone" value="<%=user.getPhone()%>"
-                                                           class="form-control" id="phone">
-                                                    <label for="phone">Số điện thoại</label>
+                                                    <input type="text" name="phone "
+                                                           value="<%=user.getPhone()%>"
+                                                           required pattern="^0\d{9}$"
+                                                           title="số điện thoại phải bắt đầu là 0 và có 10 chữ số"
+                                                           class="form-control validate" id="phone">
+                                                    <label data-error="wrong" data-success="right" for="phone">Số điện
+                                                        thoại</label>
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <!-- Material input -->
                                                 <div class="md-form form-group">
-                                                    <input type="text" class="form-control"
+                                                    <input type="text" class="form-control validate"
+                                                           required
+                                                           pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                           title="tên phải 2 cụm trở lên"
                                                            value="<%=(user.getName()!=null)?user.getName():""%>"
                                                            name="name" id="name">
-                                                    <label for="name">Tên</label>
+                                                    <label data-error="wrong" data-success="right"
+                                                           for="name">Tên</label>
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <!-- Material input -->
                                                 <div class="md-form form-group">
-                                                    <input type="text" class="form-control" name="address"
+                                                    <input type="text" class="form-control validate" name="address"
                                                            value="<%=(user.getAddress()!=null)?user.getAddress():""%>"
-                                                           id="address">
-                                                    <label for="address">Địa chỉ</label>
+                                                           required id="address">
+                                                    <label data-error="wrong" data-success="right" for="address">Địa
+                                                        chỉ</label>
                                                 </div>
                                             </div>
                                             <div class="col-md-6">
                                                 <!-- Material input -->
                                                 <div class="md-form form-group">
-                                                    <input type="text" class="form-control" name="email"
+                                                    <input type="text" class="form-control validate" name="email"
+                                                           required
                                                            value="<%=(user.getEmail()!=null)?user.getEmail():""%>"
                                                            id="email">
-                                                    <label for="email">Email</label>
+                                                    <label data-error="wrong" data-success="right"
+                                                           for="email">Email</label>
                                                 </div>
                                             </div>
 
@@ -112,37 +124,44 @@
                                                 <h6>Gới tính</h6>
                                                 <div class="form-check form-check-inline">
                                                     <input type="radio" data-value-type="number"
-                                                           class="form-check-input" <%=(user.isGender())?"checked":""%>
+                                                           class="form-check-input validate" <%=(user.isGender())?"checked":""%>
                                                            id="gender" value="1"
                                                            name="gender">
-                                                    <label class="form-check-label" for="gender">Nam </label>
+                                                    <label data-error="wrong" data-success="right"
+                                                           class="form-check-label" for="gender">Nam </label>
                                                 </div>
 
                                                 <!-- Material inline 2 -->
                                                 <div class="form-check form-check-inline">
                                                     <input type="radio" data-value-type="number"
-                                                           class="form-check-input" <%=(!user.isGender())?"checked":""%>
+                                                           class="form-check-input validate" <%=(!user.isGender())?"checked":""%>
                                                            id="gender2" value="1"
                                                            name="gender">
-                                                    <label class="form-check-label" for="gender2">Nữ</label>
+                                                    <label data-error="wrong" data-success="right"
+                                                           class="form-check-label" for="gender2">Nữ</label>
                                                 </div>
                                             </div>
 
-                                            <div class="col-md-4 my-2">
-                                                <h6>Phân quyền</h6>
-                                                <div class="form-check form-check-inline">
-                                                    <input type="radio" class="form-check-input" id="role"
-                                                        <%=(user.getPermission().equals(Variable.Global.ADMIN.toString()))?"checked":""%>
-                                                           name="permission" value="ADMIN">
-                                                    <label class="form-check-label" for="role">Admin </label>
+                                            <div class="col-md-2 my-2">
+                                                <h6>Hoạt động</h6>
+                                                <!-- Material checked -->
+                                                <div class="switch">
+                                                    <label>
+                                                        Off
+                                                        <input required type="checkbox" name="enable" checked>
+                                                        <span class="lever"></span> On
+                                                    </label>
                                                 </div>
-
-                                                <!-- Material inline 2 -->
-                                                <div class="form-check form-check-inline">
-                                                    <input type="radio" class="form-check-input" id="role2" value="USER"
-                                                           name="role"  <%=(user.getPermission().equals(Variable.Global.USER.toString()))?"checked":""%>>
-                                                    <label class="form-check-label" for="role2">User</label>
-                                                </div>
+                                            </div>
+                                            <div class="col-md-2 my-2">
+                                                <h6>Ngày sinh</h6>
+                                                <!-- Material checked -->
+                                                <input placeholder="Select date"
+                                                       required
+                                                       name="birthD"
+                                                       id="birthD"
+                                                       type="date"
+                                                       class="form-control" autocomplete="false">
                                             </div>
 
                                         </div>
@@ -170,15 +189,6 @@
         $(document).ready(function () {
 
             $('.mdb-select').materialSelect();
-
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['id'] = <%=user.getId()%>;
-                update(j, "/api/user");
-            });
 
             var currenAvatar = $("#avatar").attr("src")
             var file;
