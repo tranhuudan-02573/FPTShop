@@ -22,6 +22,23 @@
             font-weight: normal;
         }
 
+<<<<<<< Updated upstream
+
+        .dropdown-toggle::after {
+            content: unset !important;
+        }
+
+        .head .dropdown:hover .dropdown-menu {
+=======
+        .dropdown:hover .dropdown-menu {
+>>>>>>> Stashed changes
+            display: block;
+            z-index: 999;
+        }
+
+        .dropdown-item:hover {
+            background-color: #dc3545 !important;
+        }
 
         .dropdown-toggle::after {
             content: unset !important;
@@ -72,6 +89,7 @@
     <img src="../js/loading3.gif" alt="Loading...">
 </div>
 <%
+<<<<<<< Updated upstream
     String tinh = CookieUntil.get("tinh", request);
     String huyen = CookieUntil.get("huyen", request);
     String xa = CookieUntil.get("xa", request);
@@ -88,6 +106,10 @@
         currentUrl.append("?").append(queryString);
     }
 
+=======
+    List<String> errors = (List<String>) SessionUntil.get(request, "errors");
+    String currentUrl = request.getRequestURL().toString();
+>>>>>>> Stashed changes
 %>
 <%@include file="/common/web/header.jsp" %>
 
@@ -117,6 +139,7 @@
             return true;
         }
     }
+
 
     var isLoading = false;
 
@@ -344,6 +367,26 @@
 
         })
 
+        $(window).on('load', function () {
+            var d = $(location).attr('href');
+            if (d.endsWith("#show") == true) $('#modal_show').modal();
+            <% if (errors != null && !errors.isEmpty()) { %>
+            window.history.replaceState("", "", "<%=currentUrl%>#show");
+            $('#modal_show').modal();
+            <% } %>
+        });
+
+        function login() {
+            $('#modal_show').on('hide.bs.modal', function () {
+                window.history.replaceState("", "", "/home");
+            });
+            $("#show button").click(function () {
+                window.history.replaceState("", "", "/home" + "#show");
+                $('#modal_show').modal();
+            });
+
+        }
+
         $('#lsdh').click(function () {
             // when the user is not logged in, pop up the login popup and then when logged in, pass the url to /user-profile#panel22 check with a session variable
             $.ajax({
@@ -381,7 +424,10 @@
             confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
             if (result.value === true) {
+<<<<<<< Updated upstream
                 $("div.loading").show();
+=======
+>>>>>>> Stashed changes
                 $.ajax({
                     type: 'DELETE', url: url,
                     dataType: 'json',
@@ -395,9 +441,13 @@
                     if (jqXHR.status !== 500) {
                         warningAlert(jqXHR.responseText);
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+<<<<<<< Updated upstream
                 }).always(function () {
                     $("div.loading").hide();
                 });
+=======
+                })
+>>>>>>> Stashed changes
             }
         })
     }
@@ -411,7 +461,10 @@
     }
 
     function update(data, url) {
+<<<<<<< Updated upstream
         $("div.loading").show();
+=======
+>>>>>>> Stashed changes
         $.ajax({
             type: 'PUT', url: url,
             dataType: 'json',
@@ -431,9 +484,13 @@
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+<<<<<<< Updated upstream
         }).always(function () {
             $("div.loading").hide();
         });
+=======
+        })
+>>>>>>> Stashed changes
     }
 
     function alert2(title, mes, type) {
@@ -445,7 +502,10 @@
     }
 
     function add(data, url) {
+<<<<<<< Updated upstream
         $("div.loading").show();
+=======
+>>>>>>> Stashed changes
         $.ajax({
             type: 'POST', url: url,
             dataType: 'json',
@@ -471,9 +531,13 @@
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+<<<<<<< Updated upstream
         }).always(function () {
             $("div.loading").hide();
         });
+=======
+        })
+>>>>>>> Stashed changes
     }
 
     function updateViewCart(responseText) {
@@ -493,7 +557,11 @@
             html += "</tbody></table><div><table class='table table-bordered m-0 '><tbody>";
             html += "<tr><td class='text-end'><strong>Sub-Total</strong></td><td id='or' class='text-end' style='text-decoration: line-through'>" + responseText.totalPriceOr + "</td></tr>";
             html += "<tr><td class=''><strong>Total</strong></td><td id='sale' class=''>" + responseText.totalPriceSale + "</td></tr>";
+<<<<<<< Updated upstream
             html += "</tbody></table><p class='d-flex justify-content-end text-cart p-3'><a class=\"px-2 \" href='/carts'><strong class='text-danger'><i class='fa-solid fa-cart-shopping'></i> View Cart</strong></a> <a class=\"px-2 \" href='/checkout'><strong class='text-danger'><i class='fa-solid fa-share'></i> Checkout</strong></a></p></div>";
+=======
+            html += "</tbody></table><p class='d-flex justify-content-end text-cart p-3'><a href='/carts'><strong class='text-danger'><i class='fa-solid fa-cart-shopping'></i> View Cart</strong></a> <a href='/cart'><strong class='text-danger'><i class='fa-solid fa-share'></i> Checkout</strong></a></p></div>";
+>>>>>>> Stashed changes
 
         } else $('header .fa-shopping-cart').removeClass('fa-shake')
         return html;
@@ -504,7 +572,11 @@
     updateView('wish');
 
     function updateView(type) {
+<<<<<<< Updated upstream
         $("div.loading").show();
+=======
+
+>>>>>>> Stashed changes
         $.ajax({
             type: 'GET', url: "/api/cart?name=" + type,
             dataType: 'json',
@@ -527,15 +599,23 @@
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+<<<<<<< Updated upstream
         }).always(function () {
             $("div.loading").hide();
         });
+=======
+        })
+>>>>>>> Stashed changes
 
 
     }
 
     function updateView2() {
+<<<<<<< Updated upstream
         $("div.loading").show();
+=======
+
+>>>>>>> Stashed changes
         $.ajax({
             type: 'GET', url: "/api/cart?name=wish",
             dataType: 'json',
@@ -546,15 +626,22 @@
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+<<<<<<< Updated upstream
         }).always(function () {
             $("div.loading").hide();
         });
+=======
+        })
+>>>>>>> Stashed changes
 
 
     }
 
     function addCart(data, url, type) {
+<<<<<<< Updated upstream
         $("div.loading").show();
+=======
+>>>>>>> Stashed changes
         $.ajax({
             type: 'POST', url: url,
             dataType: 'json',
@@ -568,9 +655,13 @@
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+<<<<<<< Updated upstream
         }).always(function () {
             $("div.loading").hide();
         });
+=======
+        })
+>>>>>>> Stashed changes
     }
 
 
@@ -585,7 +676,10 @@
             confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
             if (result.value === true) {
+<<<<<<< Updated upstream
                 $("div.loading").show();
+=======
+>>>>>>> Stashed changes
                 $.ajax({
                     type: 'DELETE', url: url,
                     dataType: 'json',
@@ -599,9 +693,13 @@
                     if (jqXHR.status !== 500) {
                         warningAlert(jqXHR.responseText);
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+<<<<<<< Updated upstream
                 }).always(function () {
                     $("div.loading").hide();
                 });
+=======
+                })
+>>>>>>> Stashed changes
             }
         })
     }
@@ -617,7 +715,10 @@
             confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
             if (result.value === true) {
+<<<<<<< Updated upstream
                 $("div.loading").show();
+=======
+>>>>>>> Stashed changes
                 var row = table.row(current.parents('tr'));
                 $.ajax({
                     type: 'DELETE', url: url,
@@ -643,9 +744,13 @@
                     if (jqXHR.status !== 500) {
                         warningAlert(jqXHR.responseText);
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+<<<<<<< Updated upstream
                 }).always(function () {
                     $("div.loading").hide();
                 });
+=======
+                })
+>>>>>>> Stashed changes
             }
         })
     }

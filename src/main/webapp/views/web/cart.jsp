@@ -333,6 +333,11 @@
                 "paging": true,
                 "pagingType": "full_numbers"
             });
+<<<<<<< Updated upstream
+=======
+
+            function updatePay() {
+>>>>>>> Stashed changes
 
             function updatePay() {
                 $("div.loading").show();

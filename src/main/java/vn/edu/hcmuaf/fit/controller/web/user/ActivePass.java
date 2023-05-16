@@ -6,6 +6,10 @@ import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+<<<<<<< Updated upstream
+=======
+import vn.edu.hcmuaf.fit.helper.MailVerify;
+>>>>>>> Stashed changes
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -22,6 +26,7 @@ public class ActivePass extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String token = request.getParameter("token");
         String pass = request.getParameter("pass");
+<<<<<<< Updated upstream
         String page = "/home";
         ConfirmationToken confirmationToken = new ConfirmationTokenDAO().get(" and token = '" + token + "' and method='reset-pass'", ConfirmationToken.class, null).orElse(null);
 
@@ -57,6 +62,19 @@ public class ActivePass extends HttpServlet {
 //        SessionUntil.set(request, "type", "success");
 //        SessionUntil.set(request, "message", "kiem tra mail cua ban");
 //        response.sendRedirect("/home?page=1&different=moi");
+=======
+        String userName = request.getParameter("name");
+        MailVerify.send(email, userName, key);
+        ConfirmationToken confirmationToken = new ConfirmationToken();
+        confirmationToken.setToken(key);
+        confirmationToken.setMethod("active-pass");
+        confirmationToken.setUserId(new UserDAO().get(" and email='" + email + "'", User.class, null).get().getId());
+
+        new ConfirmationTokenDAO().save(confirmationToken);
+        SessionUntil.set(request, "type", "success");
+        SessionUntil.set(request, "message", "kiem tra mail cua ban");
+        response.sendRedirect("/home?page=1&different=moi");
+>>>>>>> Stashed changes
     }
 
     @Override

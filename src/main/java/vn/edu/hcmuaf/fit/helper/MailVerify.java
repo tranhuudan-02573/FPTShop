@@ -12,6 +12,12 @@ public class MailVerify {
     public static void send(String to, String recipient, String key) {
         String fromEmail = "20130218@st.hcmuaf.edu.vn";
         String password = "mymeslmspxoogvoo";
+<<<<<<< Updated upstream
+=======
+
+//        String fromEmail = "sgfdainesend@gmail.com";
+//        String password = "dtgpcnjxhmifbxxs";
+>>>>>>> Stashed changes
 
         try {
             Properties pr = System.getProperties();
