@@ -51,6 +51,8 @@
 
 <script type="text/javascript">
     $(document).ready(function () {
+
+
         // SideNav Initialization
         $(".button-collapse").sideNav();
 

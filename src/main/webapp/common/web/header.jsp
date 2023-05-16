@@ -27,7 +27,7 @@
             <div class="modal-content">
                 <%
                     int nn = Integer.parseInt(n);
-                    if (nn == 5) {
+                    if (nn >= 5) {
                 %>
                 <div class="alert alert-danger alert-dismissible fade show" role="alert">
                     Bạn đã đăng nhập sai quá 5 lần. hãy trở lại sau <strong>15 phút.</strong>
