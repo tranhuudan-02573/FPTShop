@@ -11,9 +11,12 @@ public class FormatTime {
 
 
     public static String format(Timestamp lt, boolean time) {
+<<<<<<< Updated upstream
         if (lt == null) {
             return "N/A";
         }
+=======
+>>>>>>> Stashed changes
         if (time) {
             PrettyTime prettyTime = new PrettyTime();
             return prettyTime.format(new Date(lt.getTime()));
@@ -26,4 +29,11 @@ public class FormatTime {
         }
     }
 
+<<<<<<< Updated upstream
+=======
+    public static void main(String[] args) {
+        System.out.println(format(new Timestamp(System.currentTimeMillis()), false));
+    }
+
+>>>>>>> Stashed changes
 }

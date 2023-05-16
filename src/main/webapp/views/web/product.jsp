@@ -242,7 +242,10 @@
                                         <i class="fa-regular fa-square-plus fa-sm mr-2"></i> so
                                         sánh
                                     </a>
+<<<<<<< Updated upstream
                                     <%if (!p.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
+=======
+>>>>>>> Stashed changes
                                     <a href="" id="add-wish"
                                        class="add-wish d-flex justify-content-center align-items-center  hvr-pulse-shrink"
                                        val="<%=p.getId()%>"
@@ -448,8 +451,12 @@
                                     %>
                                     <div class="p-1  col-4 ">
                                         <div class="form-check p-0 rounded">
+<<<<<<< Updated upstream
                                             <input type="radio"
                                                    class=" color_input form-check-input" <%=p.getPhoneCap().getStatus().equalsIgnoreCase("đã ngừng bán")?"disable":""%>
+=======
+                                            <input type="radio" class=" color_input form-check-input"
+>>>>>>> Stashed changes
                                                    id="color-<%=phoneColor.getColorId()%>"
                                                    value="<%=phoneColor.getColorId()%>"
                                                    name="colorId" <%=(Objects.equals(p.getPhoneColor().getColorId(), phoneColor.getColorId()))?"checked":""%>  >
@@ -505,11 +512,18 @@
                                     <%if (!p.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
                                     <li class="nav-item bg-primary ml-auto  d-inline-block card-shop hvr-round-corners"
                                         style="width: 49%">
+<<<<<<< Updated upstream
                                         <a
                                                 class=" <%=p.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%> nav-link text-white p-2  "
                                                 val="<%=p.getId()%>"
                                                 val1="<%=p.getPhoneCap().getCapId()%>"
                                                 val2="<%=p.getPhoneColor().getColorId()%>"
+=======
+                                        <a id="add-cart" class=" add-cart nav-link text-white p-2  "
+                                           val="<%=p.getId()%>"
+                                           val1="<%=p.getPhoneCap().getCapId()%>"
+                                           val2="<%=p.getPhoneColor().getColorId()%>"
+>>>>>>> Stashed changes
                                         >
                                             <h6>Thêm vào giỏ hàng</h6>
                                             <span class="font-text">Thanh toán sau</span>
@@ -630,6 +644,11 @@
             }
 
 
+<<<<<<< Updated upstream
+=======
+
+
+>>>>>>> Stashed changes
         %>
         <!--products-->
 
@@ -2007,7 +2026,10 @@
                 $('#add-cart').attr('val2', color)
                 $('#add-wish').attr('val2', color)
                 var size = <%=images.size()%>;
+<<<<<<< Updated upstream
                 $("div.loading").show();
+=======
+>>>>>>> Stashed changes
                 $.ajax({
                     type: 'GET', url: 'image-color/list?colorId=' + color + '&phoneId=<%=p.getId()%>',
                     dataType: 'json',
@@ -2051,9 +2073,13 @@
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+<<<<<<< Updated upstream
                 }).always(function () {
                     $("div.loading").hide();
                 });
+=======
+                })
+>>>>>>> Stashed changes
             }
 
             $('input[name="colorId"]').on('change', function (e) {
@@ -2141,7 +2167,10 @@
                 data = form.serializeJSON();
                 data['phoneId'] =  <%=p.getId()%>;
                 data['userId'] = <%=user!=null?user.getId():null%>;
+<<<<<<< Updated upstream
                 $("div.loading").show();
+=======
+>>>>>>> Stashed changes
                 $.ajax({
                     type: 'POST', url: "/api/review",
                     dataType: 'json',
@@ -2157,9 +2186,13 @@
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+<<<<<<< Updated upstream
                 }).always(function () {
                     $("div.loading").hide();
                 });
+=======
+                })
+>>>>>>> Stashed changes
             })
 
             function renderPagination(total, paginationnum) {

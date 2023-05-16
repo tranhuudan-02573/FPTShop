@@ -49,9 +49,15 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     private String permission;
     private Timestamp birthD;
+<<<<<<< Updated upstream
     private Integer provinceID;
     private Integer districtID;
     private String wardCode;
+=======
+    private Integer ProvinceID;
+    private Integer DistrictID;
+    private Integer WardCode;
+>>>>>>> Stashed changes
 
 
 //    public User _deleteBy() {
@@ -104,7 +110,11 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
 
     public Timestamp nearWish() {
+<<<<<<< Updated upstream
         CartItem order = new CartItemDAO().get("and isSave =true   and userId =" + this.id + " order by created_at desc limit 1", CartItem.class, null).orElse(null);
+=======
+        CartItem order = new CartItemDAO().get("and cart_items.isSave =true   and userId =" + this.id + " order by created_at desc limit 1", CartItem.class, null).orElse(null);
+>>>>>>> Stashed changes
         return (order != null) ? order.getCreated_at() : null;
     }
 
@@ -141,6 +151,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
             User user = (User) event.getValue();
+<<<<<<< Updated upstream
 
             event.getSession().setAttribute(Variable.Global.CART.toString(), cart.merge(user._carts()));
             System.out.println(cart);
@@ -163,6 +174,9 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
                 historyLogin.setUserAgent(userAgentString);
                 new HistoryDAO().save(historyLogin);
             }
+=======
+            cart.merge(user._carts());
+>>>>>>> Stashed changes
         }
     }
 
