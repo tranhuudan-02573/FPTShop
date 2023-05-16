@@ -213,7 +213,7 @@
                                             <label for="mount_<%=i%>">Số lượng</label>
                                         </div>
                                     </td>
-                                    <td class="align-middle justify-content-center"><%=phone.getStatus()%>
+                                    <td class="align-middle justify-content-center"><%=phone.getPhoneCap().getStatus()%>
                                     </td>
                                     <td class="justify-content-center align-middle group-selectBTN">
                                         <a val="<%=cartItems.get(i).getPhoneId()%>"
@@ -313,7 +313,7 @@
                             </table>
                             <hr>
                             <a class="btn btn-danger waves-effect btn-lg btn-block" type="submit"
-                               href="/views/web/checkout.jsp">đặt hàng</a>
+                               href="/checkout">đặt hàng</a>
                         </div>
                     </div>
                 </div>
@@ -335,7 +335,7 @@
             });
 
             function updatePay() {
-
+                $("div.loading").show();
                 $.ajax({
                     type: 'GET', url: "/api/cart?name=cart",
                     dataType: 'json',
@@ -358,6 +358,7 @@
             }
 
             function updateCart(data, url, colorIdU) {
+                $("div.loading").show();
                 $.ajax({
                     type: 'PUT', url: url,
                     dataType: 'json',

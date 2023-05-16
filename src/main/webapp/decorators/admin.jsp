@@ -13,11 +13,33 @@
     <%@include file="/common/admin/css.jsp" %>
 
     <dec:getProperty property="page.local_style"/>
+    <style> .loading, .loader {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 9999;
+        display: none;
+    }
 
+    .loading img, .loader img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+    }</style>
 
 </head>
 <body class="fixed-sn mdb-skin">
+<div class="loading">
+    <img src="../js/loading2.gif" alt="Loading...">
+</div>
 
+<div class="loader">
+    <img src="../js/loading4.gif" alt="Loading...">
+</div>
 <%@include file="/common/admin/header.jsp" %>
 
 <div>
@@ -28,6 +50,94 @@
 <%@include file="/common/admin/js.jsp" %>
 
 <script type="text/javascript">
+    $(document).ready(function () {
+        // SideNav Initialization
+        $(".button-collapse").sideNav();
+
+        $('#tableData').DataTable();
+
+
+    })
+
+    function active() {
+        var currentURL = window.location.pathname;
+
+        // var collapsibleHeads = document.querySelectorAll(".collapsible-accordion > li");
+        var aa = document.querySelectorAll(".waves-effect");
+
+        aa.forEach(function (link) {
+            if (link.getAttribute("href") === currentURL) {
+                link.classList.toggle("active", true);
+                var parentElement = link.closest('.collapsible-body');
+
+                if (parentElement) {
+                    var parentElement2 = parentElement.closest('li');
+                    var parentElement3 = parentElement2.querySelector(".collapsible-header");
+                    parentElement.style.display = "block";
+                    parentElement2.classList.toggle("active", true);
+                    parentElement3.classList.toggle("active", true);
+                }
+            }
+
+        })
+    }
+
+    active();
+
+
+    var isLoading = false;
+
+    $(window).on('beforeunload', function () {
+        isLoading = true;
+        // Hiển thị biểu tượng tải
+        $('.loader').show();
+    });
+
+
+    $(document).ready(function () {
+        // Ẩn biểu tượng tải sau khi trang web đã tải hoàn tất
+
+        isLoading = false;
+        $('.loader').fadeOut('slow')
+    });
+
+    $(window).on('unload', function () {
+        if (isLoading) {
+            $('.loader').fadeOut('slow')
+        }
+    });
+
+    $(window).on('load', function () {
+        // clearTimeout(loaderTimeout);
+
+        isLoading = false;
+        $('.loader').fadeOut('slow')
+
+    });
+
+    $(document).ready(function () {
+
+
+        $(document).ajaxStart(function () {
+            $("div.loading").show();
+        }).ajaxStop(function () {
+            $("div.loading").hide();
+        });
+    });
+
+    function checkPasswordMatch() {
+        var password = document.getElementById("password");
+        var repassword = document.getElementById("repassword");
+
+        if (password.value !== repassword.value) {
+            repassword.setCustomValidity("Mật khẩu nhập lại không chính xác");
+            return false;
+        } else {
+            repassword.setCustomValidity("");
+            return true;
+        }
+    }
+
     const Toast = Swal.mixin({
         toast: true,
         position: 'top-end',

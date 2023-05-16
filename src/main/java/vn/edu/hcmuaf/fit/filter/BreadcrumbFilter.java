@@ -73,6 +73,20 @@ public class BreadcrumbFilter implements Filter {
                 bread.add(new Breadcrumb(p.getPhoneCap().buildName(), null));
                 request.setAttribute("breadcrumb", bread);
                 break;
+            case "/user-profile":
+                bread.add(new Breadcrumb("thông tin", null));
+                request.setAttribute("breadcrumb", bread);
+                break;
+            case "/carts":
+                bread.add(new Breadcrumb("giỏ hàng", null));
+                request.setAttribute("breadcrumb", bread);
+                break;
+            case "/checkout":
+                bread.add(new Breadcrumb("giỏ hàng", "/carts"));
+                bread.add(new Breadcrumb("thanh toán", null));
+                request.setAttribute("breadcrumb", bread);
+                break;
+
         }
 
 

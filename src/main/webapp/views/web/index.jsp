@@ -5,6 +5,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
+<%@ page import="org.joda.time.Period" %>
+<%@ page import="org.joda.time.DateTime" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -230,6 +232,7 @@
 
             for (Sale s : saleList
             ) {
+                if (!s._phones().isEmpty()) {
         %>
 
         <section class="my-5 select-event">
@@ -243,22 +246,23 @@
                         ><img src="https://cdn2.cellphones.com.vn/x/media/wysiwyg/json-hotsale/HOTSALE.png" alt="title"
                               loading="lazy">
                             <div class="box-countdown ">
-                                <p class="title">Kết thúc sau: </p>
+                                <p class="title"><%=(new Timestamp(System.currentTimeMillis()).after(s.getStart_at()) && new Timestamp(System.currentTimeMillis()).before(s.getEnd_at())) ? "Kết thúc sau:  " : new Timestamp(System.currentTimeMillis()).before(s.getStart_at()) ? "Sắp sale:  " : new Timestamp(System.currentTimeMillis()).after(s.getEnd_at()) ? "Đã kết thúc được:  " : ""%>
+                                </p>
                                 <ul class="box-time  m-0 p-0">
                                     <li>
-                                        <p class="time"><%= s.period().getDays()  %>
+                                        <p class="time <%=new Timestamp(System.currentTimeMillis()).after(s.getEnd_at())?"":"days"%> "><%=s.getPeriod().getDays()%>
                                         </p>
                                         <p class="separate">:</p></li>
                                     <li>
-                                        <p class="time hourse"><%=  Math.abs(s.getEnd_at().getHours() - new Timestamp(System.currentTimeMillis()).getHours())  %>
+                                        <p class="time <%=new Timestamp(System.currentTimeMillis()).after(s.getEnd_at())?"":"hours"%> "><%=s.getPeriod().getHours()%>
                                         </p>
                                         <p class="separate">:</p></li>
                                     <li>
-                                        <p class="time minutes"><%=  Math.abs(s.getEnd_at().getMinutes() - new Timestamp(System.currentTimeMillis()).getMinutes()) %>
+                                        <p class="time <%=new Timestamp(System.currentTimeMillis()).after(s.getEnd_at())?"":"minutes"%>  "><%=s.getPeriod().getMinutes()%>
                                         </p>
                                         <p class="separate">:</p></li>
                                     <li>
-                                        <p class="time second"><%=  Math.abs(s.getEnd_at().getSeconds() - new Timestamp(System.currentTimeMillis()).getSeconds())  %>
+                                        <p class="time <%=new Timestamp(System.currentTimeMillis()).after(s.getEnd_at())?"":"seconds"%> "><%=s.getPeriod().getSeconds()%>
                                         </p>
                                         <p class="separate" style="margin: unset;"></p></li>
                                 </ul>
@@ -296,12 +300,20 @@
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
                                                        value="<%=phone.getPhoneCap().getCapId() %>"/>
+
+                                            <jsp:param name="addcart"
+                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                            <jsp:param name="addwish"
+                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+
                                         </jsp:include>
                                     </div>
                                 </div>
                             </div>
 
-                            <%}%>
+                            <%
+                                }
+                            %>
 
                         </div>
                     </div>
@@ -315,7 +327,10 @@
 
         </section>
 
-        <%}%>
+        <%
+                }
+            }
+        %>
 
 
         <!--end section sale-->
@@ -776,34 +791,6 @@
             </div>
         </section>
         <!--end card-phone-->
-        <section class="news d-block d-sm-none">
-            <div class="catetitle">
-                <h2><a href="">Tin công nghệ</a></h2>
-            </div>
-            <ul class="list-unstyled">
-                <li class="media">
-                    <img src="/assets/images/anh11.PNG" class="mr-3" alt="...">
-                    <div class="media-body">
-                        <h5 class="mt-0 mb-1" style="font-size: 14px">Đây là 5 lý do bạn nên mua ngay siêu phẩm
-                            Samsung Galaxy Note 10</h5>
-                    </div>
-                </li>
-                <li class="media">
-                    <img src="/assets/images/anh11.PNG" class="mr-3" alt="...">
-                    <div class="media-body">
-                        <h5 class="mt-0 mb-1" style="font-size: 14px">Đây là 5 lý do bạn nên mua ngay siêu phẩm
-                            Samsung Galaxy Note 10</h5>
-                    </div>
-                </li>
-                <li class="media">
-                    <img src="/assets/images/anh11.PNG" class="mr-3" alt="...">
-                    <div class="media-body">
-                        <h5 class="mt-0 mb-1" style="font-size: 14px">Đây là 5 lý do bạn nên mua ngay siêu phẩm
-                            Samsung Galaxy Note 10</h5>
-                    </div>
-                </li>
-            </ul>
-        </section>
         <!--end news-->
 
         <!--end section homecate-->
@@ -882,6 +869,10 @@
                                                            value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                 <jsp:param name="phoneCap"
                                                            value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                <jsp:param name="addcart"
+                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                <jsp:param name="addwish"
+                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -929,6 +920,10 @@
                                                            value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                 <jsp:param name="phoneCap"
                                                            value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                <jsp:param name="addcart"
+                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                <jsp:param name="addwish"
+                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -979,6 +974,10 @@
                                                            value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                 <jsp:param name="phoneCap"
                                                            value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                <jsp:param name="addcart"
+                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                <jsp:param name="addwish"
+                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -1080,6 +1079,10 @@
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
                                                        value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                            <jsp:param name="addcart"
+                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                            <jsp:param name="addwish"
+                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                         </jsp:include>
                                     </div>
                                 </div>
@@ -1137,7 +1140,7 @@
     <script>// Material Select Initialization
     $(document).ready(function () {
 
-        $('.mdb-select').materialSelect();
+
         $('.my-owl-carousel').owlCarousel({
             items: 3,
             lazyLoad: true,
@@ -1153,8 +1156,48 @@
 
     })
 
+    function updateTimeSale() {
+        const cD = $('.box-time li .days');
+        const cH = $('.box-time li .hours');
+        const cM = $('.box-time li .minutes');
+        const cS = $('.box-time li .seconds');
 
-    ;</script>
+        let d = parseInt(cD.text());
+        let h = parseInt(cH.text());
+        let m = parseInt(cM.text());
+        let s = parseInt(cS.text());
+
+        s -= 1;
+
+        if (s < 0) {
+            s = 59;
+            m -= 1;
+        }
+
+        if (m < 0) {
+            m = 59;
+            h -= 1;
+        }
+
+        if (h < 0) {
+            h = 23;
+            d -= 1;
+        }
+
+        cS.text(s);
+        cM.text(m);
+        cH.text(h);
+
+        if (d >= 0) {
+            cD.text(d);
+        }
+        // Gọi lại hàm này sau 1 giây
+        setTimeout(updateTimeSale, 1000);
+    }
+
+    // Bắt đầu đếm ngược
+    updateTimeSale();
+    </script>
 
 </content>
 

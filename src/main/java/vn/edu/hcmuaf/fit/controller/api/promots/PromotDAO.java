@@ -27,6 +27,7 @@ public class PromotDAO extends AbstractDAO<Promot> {
         return rs;
 
     }
+
     public int insertPromot(Promot pp) {
 
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
@@ -36,6 +37,7 @@ public class PromotDAO extends AbstractDAO<Promot> {
                         " values(:t.name,:t.created_at,:t.updated_at)",
                 pp);
     }
+
     public void deletePromot(Promot c) {
         delete("delete from promots  where id = :t.id", c);
 

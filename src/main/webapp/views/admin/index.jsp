@@ -12,6 +12,13 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
+    <content tag="local_style">
+        body {
+        background-color: #eee;
+        }
+    </content>
+
 </head>
 
 <body class="fixed-sn mdb-skin">
@@ -19,16 +26,134 @@
 <!--Double navigation-->
 <!--/.Double navigation-->
 <main class="mt-1">
-    <%User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());%>
+    <%User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());%>
     <div class="container-fluid panel-scroll">
 
         <div id="container">
             <div class="row col col-12 col-sm-12 col-md-12 col-lg-12 ml-auto mr-auto float-none pl-1 pr-0">
                 <div class="col col-12 p-0">
+                    <div class="container-fluid ">
 
+                        <!-- Section: Block Content -->
+                        <section>
+
+                            <style>
+                                .footer-hover {
+                                    background-color: rgba(0, 0, 0, 0.1);
+                                    -webkit-transition: all .3s ease-in-out;
+                                    transition: all .3s ease-in-out
+                                }
+
+                                .footer-hover:hover {
+                                    background-color: rgba(0, 0, 0, 0.2)
+                                }
+
+                                .text-black-40 {
+                                    color: rgba(0, 0, 0, 0.4)
+                                }
+                            </style>
+
+                            <!-- Grid row -->
+                            <div class="row">
+
+                                <!-- Grid column -->
+                                <div class="col-md-6 col-lg-3 mb-4 pl-0">
+
+                                    <!-- Card -->
+                                    <div class="card primary-color white-text">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0">150</p>
+                                                <p class="mb-0">New Orders</p>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-shopping-bag fa-4x text-black-40"></i>
+                                            </div>
+                                        </div>
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2">More
+                                            info<i class="fas fa-arrow-circle-right pl-2"></i></a>
+                                    </div>
+                                    <!-- Card -->
+
+                                </div>
+                                <!-- Grid column -->
+
+                                <!-- Grid column -->
+                                <div class="col-md-6 col-lg-3 mb-4 pl-0">
+
+                                    <!-- Card -->
+                                    <div class="card warning-color white-text">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0">53 %</p>
+                                                <p class="mb-0">Bounce Rate</p>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-chart-bar fa-4x text-black-40"></i>
+                                            </div>
+                                        </div>
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2">More
+                                            info<i class="fas fa-arrow-circle-right pl-2"></i></a>
+                                    </div>
+                                    <!-- Card -->
+
+                                </div>
+                                <!-- Grid column -->
+
+                                <!-- Grid column -->
+                                <div class="col-md-6 col-lg-3 mb-4 pl-0">
+
+                                    <!-- Card -->
+                                    <div class="card light-blue lighten-1 white-text">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0">44</p>
+                                                <p class="mb-0">User </p>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-user-plus fa-4x text-black-40"></i>
+                                            </div>
+                                        </div>
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2">More
+                                            info<i class="fas fa-arrow-circle-right pl-2"></i></a>
+                                    </div>
+                                    <!-- Card -->
+
+                                </div>
+                                <!-- Grid column -->
+
+                                <!-- Grid column -->
+                                <div class="col-md-6 col-lg-3 mb-4 pl-0">
+
+                                    <!-- Card -->
+                                    <div class="card red accent-2 white-text">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0">65</p>
+                                                <p class="mb-0">Unique Visitors</p>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-chart-pie fa-4x text-black-40"></i>
+                                            </div>
+                                        </div>
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2">More
+                                            info<i class="fas fa-arrow-circle-right pl-2"></i></a>
+                                    </div>
+                                    <!-- Card -->
+
+                                </div>
+                                <!-- Grid column -->
+
+                            </div>
+                            <!-- Grid row -->
+
+                        </section>
+                        <!-- Section: Block Content -->
+
+                    </div>
                     <div class="row w-100 mx-auto">
                         <%if (user.get(Variable.Global.ORDER.toString()) != null) {%>
-                        <div class="col-3 my-3">
+                        <div class="pl-0 col-3 my-3 ">
                             <a href="">
                                 <!-- Card -->
                                 <div class="card">
@@ -57,7 +182,7 @@
 
                         </div>
                         <%}%>
-                        <div class="col-3 my-3">
+                        <div class="pl-0 col-3 my-3">
                             <a href="">
                                 <!-- Card -->
                                 <div class="card">
@@ -87,7 +212,7 @@
 
                         </div>
                         <%if (user.get(Variable.Global.PHONE.toString()) != null) {%>
-                        <div class="col-3 my-3">
+                        <div class="pl-0 col-3 my-3">
                             <a href="">
                                 <!-- Card -->
                                 <div class="card">
@@ -118,7 +243,7 @@
                         </div>
                         <%}%>
                         <%if (user.get(Variable.Global.USER.toString()) != null) {%>
-                        <div class="col-3 my-3">
+                        <div class="pl-0 col-3 my-3">
                             <a href="">
                                 <!-- Card -->
                                 <div class="card">
@@ -149,88 +274,504 @@
                         </div>
                         <%}%>
                     </div>
+
+                    <section class="section my-3">
+                        <canvas id="labelChart"></canvas>
+                    </section>
+                    <!--Section: Block Content-->
+                    <section class="my-3">
+
+                        <div class="card">
+                            <div class="card-body mr-md-1">
+
+                                <!--Grid row-->
+                                <div class="row mb-3">
+
+                                    <!--Grid column-->
+                                    <div class="col-md-8 mb-4">
+
+                                        <canvas id="barChart" height="100"></canvas>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                    <!--Grid column-->
+                                    <div class="col-md-4 mb-1 mb-md-0">
+
+                                        <h5 class="text-center font-weight-bold mb-4">E-commerce data</h5>
+
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Add products to cart</small>
+                                            <small><span><strong>160</strong></span>/<span></span>200</small>
+                                        </div>
+                                        <div class="progress md-progress">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 55%"
+                                                 aria-valuenow="55"
+                                                 aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Complete Purchase</small>
+                                            <small><span><strong>310</strong></span>/<span></span>400</small>
+                                        </div>
+                                        <div class="progress md-progress">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: 80%"
+                                                 aria-valuenow="80"
+                                                 aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Visit Premium Page</small>
+                                            <small><span><strong>480</strong></span>/<span></span>800</small>
+                                        </div>
+                                        <div class="progress md-progress">
+                                            <div class="progress-bar bg-warning" role="progressbar" style="width: 45%"
+                                                 aria-valuenow="45"
+                                                 aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Send Inquiries</small>
+                                            <small><span><strong>250</strong></span>/<span></span>500</small>
+                                        </div>
+                                        <div class="progress md-progress">
+                                            <div class="progress-bar bg-danger" role="progressbar" style="width: 100%"
+                                                 aria-valuenow="100"
+                                                 aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                </div>
+                                <!--Grid row-->
+
+                                <!--Grid row-->
+                                <div class="row text-center">
+
+                                    <!--Grid column-->
+                                    <div class="col-md-4 mb-4 mb-md-0">
+
+                                        <p class="text-success mb-1"><i class="fas fa-caret-up mr-2"></i>17%</p>
+                                        <p class="font-weight-bold mb-1">$35 210</p>
+                                        <p class="text-uppercase mb-md-0">Sales</p>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                    <!--Grid column-->
+                                    <div class="col-md-4 mb-4 mb-md-0">
+
+                                        <p class="text-danger mb-1"><i class="fas fa-caret-down mr-2"></i>17%</p>
+                                        <p class="font-weight-bold mb-1">4 578</p>
+                                        <p class="text-uppercase mb-md-0">Subscriptions</p>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                    <!--Grid column-->
+                                    <div class="col-md-4 mb-0">
+
+                                        <p class="text-dark mb-1"><i class="fas fa-caret-left mr-2"></i>0%</p>
+                                        <p class="font-weight-bold mb-1">678 934</p>
+                                        <p class="text-uppercase mb-0">Traffic</p>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                </div>
+                                <!--Grid row-->
+
+                            </div>
+                        </div>
+
+
+                    </section>
+                    <section class="my-3">
+
+                        <div class="card">
+                            <div class="card-body mr-md-1">
+
+                                <!--Grid row-->
+                                <div class="row mb-3">
+
+                                    <!--Grid column-->
+                                    <div class="col-md-8 mb-4">
+
+                                        <canvas id="horizontalBar" height="100"></canvas>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                    <!--Grid column-->
+                                    <div class="col-md-4 mb-1 mb-md-0">
+
+                                        <h5 class="text-center font-weight-bold mb-4">E-commerce data</h5>
+
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Add products to cart</small>
+                                            <small><span><strong>160</strong></span>/<span></span>200</small>
+                                        </div>
+                                        <div class="progress md-progress">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 55%"
+                                                 aria-valuenow="55"
+                                                 aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Complete Purchase</small>
+                                            <small><span><strong>310</strong></span>/<span></span>400</small>
+                                        </div>
+                                        <div class="progress md-progress">
+                                            <div class="progress-bar bg-info" role="progressbar" style="width: 80%"
+                                                 aria-valuenow="80"
+                                                 aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Visit Premium Page</small>
+                                            <small><span><strong>480</strong></span>/<span></span>800</small>
+                                        </div>
+                                        <div class="progress md-progress">
+                                            <div class="progress-bar bg-warning" role="progressbar" style="width: 45%"
+                                                 aria-valuenow="45"
+                                                 aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between">
+                                            <small class="text-muted">Send Inquiries</small>
+                                            <small><span><strong>250</strong></span>/<span></span>500</small>
+                                        </div>
+                                        <div class="progress md-progress">
+                                            <div class="progress-bar bg-danger" role="progressbar" style="width: 100%"
+                                                 aria-valuenow="100"
+                                                 aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                </div>
+                                <!--Grid row-->
+
+                                <!--Grid row-->
+                                <div class="row text-center">
+
+                                    <!--Grid column-->
+                                    <div class="col-md-4 mb-4 mb-md-0">
+
+                                        <p class="text-success mb-1"><i class="fas fa-caret-up mr-2"></i>17%</p>
+                                        <p class="font-weight-bold mb-1">$35 210</p>
+                                        <p class="text-uppercase mb-md-0">Sales</p>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                    <!--Grid column-->
+                                    <div class="col-md-4 mb-4 mb-md-0">
+
+                                        <p class="text-danger mb-1"><i class="fas fa-caret-down mr-2"></i>17%</p>
+                                        <p class="font-weight-bold mb-1">4 578</p>
+                                        <p class="text-uppercase mb-md-0">Subscriptions</p>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                    <!--Grid column-->
+                                    <div class="col-md-4 mb-0">
+
+                                        <p class="text-dark mb-1"><i class="fas fa-caret-left mr-2"></i>0%</p>
+                                        <p class="font-weight-bold mb-1">678 934</p>
+                                        <p class="text-uppercase mb-0">Traffic</p>
+
+                                    </div>
+                                    <!--Grid column-->
+
+                                </div>
+                                <!--Grid row-->
+
+                            </div>
+                        </div>
+
+
+                    </section>
+                    <!--Section: Block Content-->
+
+
+                    <section class="section">
+
+                        <!-- Grid row -->
+                        <div class="row">
+
+                            <!-- Grid column -->
+                            <div class="col-md-12 col-lg-4">
+
+                                <div class="card mb-4">
+
+                                    <div class="card-body">
+
+                                        <div class="table-responsive">
+
+                                            <table class="table large-header">
+
+                                                <thead>
+
+                                                <tr>
+                                                    <th class="font-weight-bold"><strong>Keywords</strong></th>
+                                                    <th class="font-weight-bold"><strong>Visits</strong></th>
+                                                    <th class="font-weight-bold"><strong>Pages</strong></th>
+                                                </tr>
+
+                                                </thead>
+
+                                                <tbody>
+
+                                                <tr>
+                                                    <td>Design</td>
+                                                    <td>15</td>
+                                                    <td>307</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Bootstrap</td>
+                                                    <td>32</td>
+                                                    <td>504</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>MDBootstrap</td>
+                                                    <td>41</td>
+                                                    <td>613</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Frontend</td>
+                                                    <td>14</td>
+                                                    <td>208</td>
+                                                </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <button
+                                                class="btn btn-flat grey lighten-3 btn-rounded waves-effect float-right font-weight-bold btn-dash">
+                                            View
+                                            full report
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="col-lg-8 col-md-12 pl-0">
+
+                                <div class="card mb-4">
+
+                                    <div class="card-body">
+
+                                        <table class="table large-header">
+
+                                            <thead>
+                                            <tr>
+                                                <th class="font-weight-bold"><strong>Browser</strong></th>
+                                                <th class="font-weight-bold"><strong>Visits</strong></th>
+                                                <th class="font-weight-bold"><strong>Pages</strong></th>
+                                            </tr>
+                                            </thead>
+
+                                            <tbody>
+                                            <tr>
+                                                <td>Google Chrome</td>
+                                                <td>15</td>
+                                                <td>307</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mozilla Firefox</td>
+                                                <td>32</td>
+                                                <td>504</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Safari</td>
+                                                <td>41</td>
+                                                <td>613</td>
+                                            </tr>
+                                            <tr>
+                                                <td>Opera</td>
+                                                <td>14</td>
+                                                <td>208</td>
+                                            </tr>
+
+                                            </tbody>
+                                        </table>
+
+                                        <button
+                                                class="btn btn-flat grey lighten-3 btn-rounded waves-effect font-weight-bold float-right btn-dash">
+                                            View
+                                            full report
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                            <!-- Grid column -->
+
+                        </div>
+                        <!-- Grid row -->
+
+                    </section>
+                    <section class="section my-3">
+                        <div class="row">
+                            <div class="col-md-6 mb-2">
+
+                                <!-- Card -->
+                                <div class="card">
+
+                                    <!-- Card Data -->
+                                    <div class="row mt-4 mb-3">
+
+                                        <div class="col-md-3 col-3 text-left pl-4">
+
+                                            <!-- Facebook -->
+                                            <a class="p-2 m-2 fa-lg fb-ic"><i
+                                                    class="fab fa-facebook-f fa-2x blue-text"> </i></a>
+
+                                        </div>
+
+                                        <div class="col-md-9 col-9 text-right pr-5">
+
+                                            <p class="font-small grey-text mb-1">Facebook Users</p>
+                                            <h5 class="ml-4 mb-2 font-weight-bold">4,567 </h5>
+
+                                        </div>
+                                    </div>
+                                    <!-- Card Data -->
+
+                                </div>
+                                <!-- Card -->
+
+                                <!-- Card -->
+                                <div class="card mt-4">
+
+                                    <!-- Card Data -->
+                                    <div class="row mt-4 mb-3">
+
+                                        <div class="col-md-3 col-3 text-left pl-4">
+
+                                            <!-- Facebook -->
+                                            <a class="p-2 m-2 fa-lg fb-ic"><i
+                                                    class="fab fa-google-plus-g fa-2x red-text"> </i></a>
+
+                                        </div>
+
+                                        <div class="col-md-9 col-9 text-right pr-5">
+
+                                            <p class="font-small grey-text mb-1">Google+ Users</p>
+                                            <h5 class="ml-4 mb-2 font-weight-bold">2,669 </h5>
+
+                                        </div>
+                                    </div>
+                                    <!-- Card Data -->
+
+                                </div>
+                                <!-- Card -->
+
+                                <!-- Card -->
+                                <div class="card mt-4 mb-4">
+
+                                    <!-- Card Data -->
+                                    <div class="row mt-4 mb-3">
+
+                                        <div class="col-md-3 col-3 text-left pl-4">
+
+                                            <!-- Facebook -->
+                                            <a class="p-2 m-2 fa-lg fb-ic"><i
+                                                    class="fab fa-twitter fa-2x cyan-text"> </i></a>
+
+                                        </div>
+
+                                        <div class="col-md-9 col-9 text-right pr-5">
+
+                                            <p class="font-small grey-text mb-1">Twitter Users</p>
+                                            <h5 class="ml-4 mb-2 font-weight-bold">3,562 </h5>
+
+                                        </div>
+                                    </div>
+                                    <!-- Card Data -->
+
+                                </div>
+                                <!-- Card -->
+
+                            </div>
+                            <!-- Grid column -->
+
+                            <!-- Grid column -->
+                            <div class="col-md-6 mb-2">
+
+                                <!-- Card -->
+                                <div class="card mb-4">
+
+                                    <div class="card-body">
+
+                                        <div class="table-responsive">
+
+                                            <table class="table large-header mb-1">
+
+                                                <thead>
+                                                <tr>
+                                                    <th class="font-weight-bold"><strong>Month</strong></th>
+                                                    <th class="font-weight-bold"><strong>Visits</strong></th>
+                                                    <th class="font-weight-bold"><strong>Sales</strong></th>
+                                                </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                <tr>
+                                                    <td>January</td>
+                                                    <td>15</td>
+                                                    <td>307</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Febuary</td>
+                                                    <td>32</td>
+                                                    <td>504</td>
+                                                </tr>
+                                                <tr>
+                                                    <td>March</td>
+                                                    <td>41</td>
+                                                    <td>613</td>
+                                                </tr>
+
+                                                </tbody>
+
+                                            </table>
+
+                                        </div>
+
+                                        <button
+                                                class="btn btn-flat grey lighten-3 btn-rounded waves-effect float-right font-weight-bold btn-dash">
+                                            View
+                                            full report
+                                        </button>
+
+                                    </div>
+
+                                </div>
+                                <!-- Card -->
+
+                            </div>
+                        </div>
+                    </section>
+
                 </div>
             </div>
         </div>
     </div>
-    </div>
 
-    </div>
 </main>
 <content tag="local_script">
-
-
-    <script src="/src/js/admin/form.js"></script>
     <script>
-        // Data
-        const usersChrome = 243;
-        const usersFirefox = 70;
-        const usersOpera = 100;
-        const usersSafari = 60;
-        const usersEdge = 120;
 
-        //pie
-        var ctxP = document.getElementById("pieChart").getContext('2d');
-        var myPieChart = new Chart(ctxP, {
-            type: 'pie',
-            data: {
-                labels: ["Chrome", "FireFox", "Opera", "Safari", "Edge"],
-                datasets: [{
-                    data: [usersChrome, usersFirefox, usersOpera, usersSafari, usersEdge],
-                    backgroundColor: ["#9c27b0", "#ad1457", "#0277bd", "#303f9f ", "#009688"],
-                    hoverBackgroundColor: ["#a34cb3", "#a85076", "#679bb9", "#6d74a1", "#28a89b"],
-                    borderWidth: 4,
-                    borderColor: '#eee'
-                }]
-            },
-            options: {
-                responsive: true,
-                legend: {
-                    position: 'bottom',
-                    labels: {
-                        padding: 20,
-                        boxWidth: 10
-                    }
-                },
-                plugins: {
-                    datalabels: {
-                        formatter: (value, ctx) => {
-                            let sum = 0;
-                            let dataArr = ctx.chart.data.datasets[0].data;
-                            dataArr.map(data => {
-                                sum += data;
-                            });
-                            let percentage = (value * 100 / sum).toFixed(2) + "%";
-                            return percentage;
-                        },
-                        color: 'white',
-                        labels: {
-                            title: {
-                                font: {
-                                    size: '10'
-                                }
-                            }
-                        }
-                    }
-                },
-                tooltips: {
-                    callbacks: {
-                        label: function (tooltipItem, data) {
-                            return data.labels[tooltipItem.index] + ' users ' + ': ' + data.datasets[tooltipItem.datasetIndex].data[tooltipItem.index];
-                        }
-                    }
-                }
-            }
-        });
-
-        // Table
-        document.getElementById("cell-chrome").innerHTML = usersChrome;
-        document.getElementById("cell-firefox").innerHTML = usersFirefox;
-        document.getElementById("cell-opera").innerHTML = usersOpera;
-        document.getElementById("cell-safari").innerHTML = usersSafari;
-        document.getElementById("cell-edge").innerHTML = usersEdge;
-
-        //bar
         var ctxB = document.getElementById("barChart").getContext('2d');
         var myBarChart = new Chart(ctxB, {
             type: 'bar',
@@ -268,20 +809,81 @@
                 }
             }
         });
+        new Chart(document.getElementById("horizontalBar"), {
+            "type": "horizontalBar",
+            "data": {
+                "labels": ["Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Grey"],
+                "datasets": [{
+                    "label": "My First Dataset",
+                    "data": [22, 33, 55, 12, 86, 23, 14],
+                    "fill": false,
+                    "backgroundColor": ["rgba(255, 99, 132, 0.2)", "rgba(255, 159, 64, 0.2)",
+                        "rgba(255, 205, 86, 0.2)", "rgba(75, 192, 192, 0.2)", "rgba(54, 162, 235, 0.2)",
+                        "rgba(153, 102, 255, 0.2)", "rgba(201, 203, 207, 0.2)"
+                    ],
+                    "borderColor": ["rgb(255, 99, 132)", "rgb(255, 159, 64)", "rgb(255, 205, 86)",
+                        "rgb(75, 192, 192)", "rgb(54, 162, 235)", "rgb(153, 102, 255)", "rgb(201, 203, 207)"
+                    ],
+                    "borderWidth": 1
+                }]
+            },
+            "options": {
+                "scales": {
+                    "xAxes": [{
+                        "ticks": {
+                            "beginAtZero": true
+                        }
+                    }]
+                }
+            }
+        });
+        //
+        new Chart(document.getElementById("labelChart").getContext('2d'), {
+            plugins: [ChartDataLabels],
+            type: 'pie',
+            data: {
+                labels: ["Red", "Green", "Yellow", "Grey", "Dark Grey"],
+                datasets: [{
+                    data: [210, 130, 120, 160, 120],
+                    backgroundColor: ["#F7464A", "#46BFBD", "#FDB45C", "#949FB1", "#4D5360"],
+                    hoverBackgroundColor: ["#FF5A5E", "#5AD3D1", "#FFC870", "#A8B3C5", "#616774"]
+                }]
+            },
+            options: {
+                responsive: true,
+                legend: {
+                    position: 'right',
+                    labels: {
+                        padding: 20,
+                        boxWidth: 10
+                    }
+                },
+                plugins: {
+                    datalabels: {
+                        formatter: (value, ctx) => {
+                            let sum = 0;
+                            let dataArr = ctx.chart.data.datasets[0].data;
+                            dataArr.map(data => {
+                                sum += data;
+                            });
+                            let percentage = (value * 100 / sum).toFixed(2) + "%";
+                            return percentage;
+                        },
+                        color: 'white',
+                        labels: {
+                            title: {
+                                font: {
+                                    size: '16'
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
     </script>
-    <script>
-        $(document).ready(function () {
-            // SideNav Initialization
-            $(".button-collapse").sideNav({
-                slim: true
-            });
-            new WOW().init();
-
-            $('#tableData').DataTable();
-
-
-        })
-    </script>
+<script src="../../lib/mdb4/js/addons-pro/simple-charts.min.js"></script>
+    <script src="/src/js/admin/form.js"></script>
 </content>
 </body>
 

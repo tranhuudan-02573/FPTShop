@@ -21,13 +21,13 @@ public class AdminFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
         HttpServletResponse response1 = (HttpServletResponse) response;
-        User user = (User) SessionUntil.get((HttpServletRequest) request, Variable.Global.USER.toString());
-        if (user.getPermission() != null && user.getPermission().equals(Variable.Global.ADMIN.toString()))
+        User user = (User) SessionUntil.get((HttpServletRequest) request, Variable.Global.ADMIN.toString());
+        if (user != null)
             chain.doFilter(request, response);
         else {
             SessionUntil.set((HttpServletRequest) request, Variable.Global.TYPE.toString(), "error");
-            SessionUntil.set((HttpServletRequest) request, Variable.Global.MESSAGE.toString(), " ban ko co quyen");
-            response1.sendRedirect("/home?page=1&different=moi");
+            SessionUntil.set((HttpServletRequest) request, Variable.Global.MESSAGE.toString(), "Bạn không có quyền truy cập vào trang này");
+            response1.sendRedirect("/home");
         }
     }
 }

@@ -35,7 +35,7 @@ public class Login extends HttpServlet {
         String userPass = request.getParameter("fPass");
         String remember = request.getParameter("remember");
         List<String> errors = new ArrayList<>();
-        User user = new UserDAO().get(" and email='" + userName + "'", User.class, null, null).orElse(null);
+        User user = new UserDAO().get(" and email='" + userName + "' and permission ='USER' ", User.class, null, null).orElse(null);
         if (user != null) {
             if (user.getMethod_pass()) {
                 // check pass
@@ -92,11 +92,11 @@ public class Login extends HttpServlet {
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Đăng nhập thành công");
             SessionUntil.set(request, Variable.Global.USER.toString(), user);
+            CookieUntil.add("tinh", user.getProvinceID() + "", 3, response);
+            CookieUntil.add("huyen", user.getDistrictID() + "", 3, response);
+            CookieUntil.add("xa", user.getWardCode(), 3, response);
             CookieUntil.addM("failedAttempts", "0", 0, response);
-            if (user.getPermission().equals(Variable.Global.ADMIN.toString()))
-                path = "/admin/home";
-            if (user.getPermission().equals(Variable.Global.USER.toString()))
-                path = "/user-profile#panel21";
+            path = "/user-profile#panel21";
         }
         response.sendRedirect(path);
 

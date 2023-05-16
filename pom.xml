@@ -5,12 +5,12 @@
     <artifactId>project_web</artifactId>
     <packaging>war</packaging>
     <version>1.0-SNAPSHOT</version>
+    <properties>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+    </properties>
     <name>project_web Maven Webapp</name>
     <url>http://maven.apache.org</url>
-    <properties>
-        <maven.compiler.source>9.0.4</maven.compiler.source>
-        <maven.compiler.target>9.0.4</maven.compiler.target>
-    </properties>
     <dependencies>
 
         <!-- https://mvnrepository.com/artifact/com.google.code.gson/gson -->
@@ -165,7 +165,8 @@
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
-            <version>1.16.8</version>
+            <version>1.18.2</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.sun.mail</groupId>
@@ -196,39 +197,20 @@
 <!--            <artifactId>log4j</artifactId>-->
 <!--            <version>1.2.17</version>-->
 <!--        </dependency>-->
+
         <dependency>
             <groupId>commons-validator</groupId>
             <artifactId>commons-validator</artifactId>
             <version>1.7</version>
         </dependency>
-        <dependency>
-            <groupId>com.github.ben-manes.caffeine</groupId>
-            <artifactId>caffeine</artifactId>
-            <version>2.9.0</version>
-        </dependency>
     </dependencies>
     <build>
         <finalName>project_web</finalName>
-<!--        <plugins>-->
-<!--            <plugin>-->
-<!--                <groupId>org.apache.maven.plugins</groupId>-->
-<!--                <artifactId>maven-war-plugin</artifactId>-->
-<!--                <version>3.3.2</version>-->
-<!--            </plugin>-->
-<!--&lt;!&ndash;        </plugins>&ndash;&gt;-->
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
                 <version>3.3.2</version>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
-                <configuration>
-                    <release>9</release>
-                </configuration>
             </plugin>
         </plugins>
     </build>

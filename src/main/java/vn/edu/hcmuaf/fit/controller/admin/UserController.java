@@ -1,6 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.admin;
 
-import vn.edu.hcmuaf.fit.dao.impl.StateDAO;
+import vn.edu.hcmuaf.fit.controller.etc.impl.StateDAO;
 import vn.edu.hcmuaf.fit.model.common.State;
 
 import javax.servlet.ServletException;

@@ -5,7 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
-import vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot;
 
 import java.io.Serializable;
 import java.sql.Timestamp;
@@ -20,8 +19,8 @@ public class Promot extends Base<Promot> implements Serializable {
     private Timestamp end_at;
     private Timestamp start_at;
 
-    public List<PhonePromot> _phones() {
-        return new AbstractDAO<PhonePromot>("phone_promot").list(" and promotId =" + this.id, PhonePromot.class, null, null, null, null);
+    public List<Promot> _phones() {
+        return new AbstractDAO<Promot>("phone_promot").list(" and promotId =" + this.id, Promot.class, null, null, null, null);
     }
 
 

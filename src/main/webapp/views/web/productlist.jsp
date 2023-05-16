@@ -12,9 +12,9 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -801,7 +801,10 @@
                                                 <jsp:param name="specList" value=""/>
                                                 <jsp:param name="screen" value='<%=phone.getSpecValue("màn hình")  %>'/>
                                                 <jsp:param name="pin" value='<%=phone.getSpecValue("pin") %>'/>
-                                                <jsp:param name="cap" value='<%=phone.getSpecValue("bộ nhớ") %>'/>
+                                                <jsp:param name="cap" value='<%=phone.getSpecValue("bộ nhớ") %>'/> <jsp:param name="addcart"
+                                                                                                                              value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                <jsp:param name="addwish"
+                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                             </jsp:include>
                                         </div>
                                     </div>
@@ -896,7 +899,10 @@
                                             <jsp:param name="phoneColor"
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
-                                                       value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                       value="<%=phone.getPhoneCap().getCapId() %>"/> <jsp:param name="addcart"
+                                                                                                                 value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                            <jsp:param name="addwish"
+                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                         </jsp:include>
                                     </div>
                                 </div>

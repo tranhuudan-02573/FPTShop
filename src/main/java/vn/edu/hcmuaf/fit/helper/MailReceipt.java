@@ -1,17 +1,22 @@
 package vn.edu.hcmuaf.fit.helper;
 
-import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem;
+import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
+import vn.edu.hcmuaf.fit.controller.api.orders.Order;
+import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
+import vn.edu.hcmuaf.fit.until.TranportUntil;
 
 import javax.mail.*;
 import javax.mail.internet.*;
-import java.util.List;
+import javax.servlet.http.HttpServletRequest;
+import java.io.IOException;
+import java.net.URISyntaxException;
 import java.util.Properties;
 
 public class MailReceipt {
 
-    public static void send(String to, int totalNum, int totalPrice, List<CartItem> carts) {
-        String fromEmail = "sgfdainesend@gmail.com";
-        String password = "dtgpcnjxhmifbxxs";
+    public static void send(HttpServletRequest request, String to, int order, String token) {
+        String fromEmail = "20130218@st.hcmuaf.edu.vn";
+        String password = "mymeslmspxoogvoo";
 
         try {
             Properties pr = System.getProperties();
@@ -42,7 +47,52 @@ public class MailReceipt {
 
             mess.setSubject("Hóa đơn mua hàng");
             multipart.addBodyPart((BodyPart) textPart);
-            textPart.setContent(receiptEmail(totalNum, totalPrice, carts), "text/html; charset=utf-8");
+            textPart.setContent(receiptEmail(request, order, token), "text/html; charset=utf-8");
+            mess.setContent(multipart);
+            Transport.send(mess);
+
+
+        } catch (MessagingException e) {
+            throw new IllegalStateException("failed to send email");
+        } catch (IOException | URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public static void send2(HttpServletRequest request, String to, String action) {
+        String fromEmail = "20130218@st.hcmuaf.edu.vn";
+        String password = "mymeslmspxoogvoo";
+
+        try {
+            Properties pr = System.getProperties();
+            pr.put("mail.smtp.host", "smtp.gmail.com");
+            pr.put("mail.smtp.port", "465");
+            pr.put("mail.smtp.auth", "true");
+            pr.put("mail.smtp.ssl.enable", "true");
+//        pr.put("mail.smtp.socketFactory.port","465");
+//        pr.put("mail.smtp.socketFactory.class","javax.net.ssl.SSLSocketFactory");
+
+
+            Session session = Session.getInstance(pr, new Authenticator() {
+                @Override
+                protected PasswordAuthentication getPasswordAuthentication() {
+
+                    return new PasswordAuthentication(fromEmail, password);
+                }
+            });
+            session.setDebug(true);
+
+            Message mess = new MimeMessage(session);
+
+            Multipart multipart = new MimeMultipart();
+            MimePart textPart = new MimeBodyPart();
+
+            mess.setFrom(new InternetAddress(fromEmail));
+            mess.addRecipient(Message.RecipientType.TO, new InternetAddress(to));
+
+            mess.setSubject("Hóa đơn mua hàng");
+            multipart.addBodyPart((BodyPart) textPart);
+            textPart.setContent(action, "text/html; charset=utf-8");
             mess.setContent(multipart);
             Transport.send(mess);
 
@@ -52,93 +102,147 @@ public class MailReceipt {
         }
     }
 
-    private static String receiptEmail(int totalNum, int totalPrice, List<CartItem> carts) {
-        String tempCarts = "";
-        for (CartItem cart : carts) {
-            tempCarts += " <tr>\n" +
-                    " <td>" + cart._phone().getName() + "</td>\n" +
-                    " <td>" + cart.getQuantity() + "</td>\n" +
-//                     " <td>"+cart._phone().getPrice()+"</td>\n" +
-                    " </tr>\n";
+    private static String receiptEmail(HttpServletRequest request, int id, String token) throws IOException, URISyntaxException {
+        Order order = new OrderDAO().get(" and id = " + id, Order.class, null).get();
+        String name = order.getUserId() != null ? order._user().getName() : order._customer().getName();
+        String address = order.getUserId() != null ? order._user().getAddress() : order._customer().getAddress();
+        StringBuilder sb = new StringBuilder();
+        sb.append("<!DOCTYPE html>\n")
+                .append("<html>\n")
+                .append("<head>\n")
+                .append("<style>\n")
+                .append("table {\n")
+                .append("  font-family: arial, sans-serif;\n")
+                .append("  border-collapse: collapse;\n")
+                .append("  width: 100%;\n")
+                .append("}\n")
+                .append("\n")
+                .append("td, th {\n")
+                .append("  border: 1px solid #dddddd;\n")
+                .append("  text-align: left;\n")
+                .append("  padding: 8px;\n")
+                .append("}\n")
+                .append("\n")
+                .append("tr:nth-child(even) {\n")
+                .append("  background-color: #dddddd;\n")
+                .append("}\n")
+                .append("</style>\n")
+                .append("</head>\n")
+                .append("<body>\n")
+                .append("\n")
+                .append("<h2>xin chào </h2>\n")
+                .append(name)
+                .append("<table>\n")
+                .append("  <tr>\n")
+                .append("    <th>mã</th>\n")
+                .append("    <th>tên</th>\n")
+                .append("    <th>màu</th>\n")
+                .append("    <th>số lượng</th>\n")
+                .append("    <th>giá gốc</th>\n")
+                .append("    <th>giá sale</th>\n")
+                .append("     <th>tổng</th>\n")
+                .append("    <th>thông số</th>\n")
+                .append("  </tr>\n");
+
+        for (OrderDetail od : order._orderDetails()) {
+            sb.append("  <tr>\n")
+                    .append("    <td>\n")
+                    .append(od.getId())
+                    .append("    <td>\n")
+                    .append(od.getPhoneCap().buildName())
+                    .append(" </td>\n")
+                    .append("    <td>\n")
+                    .append(od.getPhoneColor()._color().getName())
+                    .append("</td>\n")
+                    .append("    <td>\n").append(od.getQuantity())
+                    .append(" Cái")
+                    .append("</td>\n")
+                    .append("    <td>\n")
+                    .append(FormatMoney.format(od.getPhoneCap().getPriceOr()))
+                    .append("</td>\n")
+                    .append("    <td>\n")
+                    .append(FormatMoney.format(od.getPhoneCap().getPriceSale()))
+                    .append("</td>\n")
+                    .append("    <td>\n")
+                    .append(FormatMoney.format(od.getTotalPrice()))
+                    .append("</td>\n")
+                    .append("    <td>\n")
+                    .append(od.getPhone().getHeight())
+                    .append("cm x ")
+                    .append(od.getPhone().getWidth())
+                    .append("cm x ")
+                    .append(od.getPhone().getWeight())
+                    .append("g x ")
+                    .append(od.getPhone().getLength())
+                    .append("cm ")
+                    .append("</td>\n")
+                    .append(" </tr>\n");
         }
-        System.out.println(tempCarts);
-        return "<!DOCTYPE html>\n" +
-                "<html lang=\"en\">\n" +
-                "\n" +
-                "<head>\n" +
-                "    <meta charset=\"UTF-8\">\n" +
-                "    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\n" +
-                "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n" +
-                "    <title>Document</title>\n" +
-                "    <style>\n" +
-                "       h3{" +
-                "        font-size:1rem;}" +
-                "        #customers {\n" +
-                "          font-family: Arial, Helvetica, sans-serif;\n" +
-                "          border-collapse: collapse;\n" +
-                "          width: 100%;\n" +
-                "        }\n" +
-                "        \n" +
-                "        #customers td, #customers th {\n" +
-                "          border: 1px solid #ddd;\n" +
-                "          padding: 8px;\n" +
-                "        }\n" +
-                "        \n" +
-                "        #customers tr:hover {background-color: #ddd;}\n" +
-                "        \n" +
-                "        #customers th {\n" +
-                "          padding-top: 12px;\n" +
-                "          padding-bottom: 12px;\n" +
-                "          text-align: left;\n" +
-                "          background-color: #af1b2e;\n" +
-                "          color: white;\n" +
-                "        }\n" +
-                "        </style>\n" +
-                "</head>\n" +
-                "\n" +
-                "<body>\n" +
-                "    <div style=\"border-style:solid;border-width:thin;border-color:#dadce0;border-radius:8px;padding:40px 20px\"\n" +
-                "        align=\"center\" class=\"m_-3328082088826946890mdv2rw\"><img src=\"/images/fptshop-logo.png\" width=\"74\" height=\"24\"\n" +
-                "            aria-hidden=\"true\" style=\"margin-bottom:16px\" alt=\"logo-shop\" class=\"CToWUd\" data-bit=\"iit\"\n" +
-                "            jslog=\"138226; u014N:xr6bB; 53:W2ZhbHNlLDJd\">\n" +
-                "        <div\n" +
-                "            style=\"font-family:'Google Sans',Roboto,RobotoDraft,Helvetica,Arial,sans-serif;color:rgba(0,0,0,0.87);line-height:32px;padding-bottom:24px;text-align:center;word-break:break-word\">\n" +
-                "            <div style=\"font-size:24px\">Chào bạn</div>\n" +
-                "            <div style=\"font-size:24px\">Đây là danh sách những sẩn phẩm bạn vừa mua từ \n" +
-                "                <a href=\"http://localhost:8080/home?page=1&different=moi\">FPTShop</a>\n" +
-                "            </div>\n" +
-                "            <div style=\"margin-top: 15px;\">\n" +
-                "                <table id=\"customers\">\n" +
-                "                    <tr>\n" +
-                "                      <th>Tên sản phẩm</th>\n" +
-                "                      <th>Số lượng</th>\n" +
-                "                      <th>Giá</th>\n" +
-                "                    </tr>\n" +
-                tempCarts
-                + "                </table>\n" +
-                "                <div style=\"text-align: left;padding-top: 12px;\">\n" +
-                "                    <h3>Tổng số sản phẩm đã mua: " + totalNum + "</h3>\n" +
-                "                    <h3>Tổng tiền: " + totalPrice + "</h3>\n" +
-                "                </div>\n" +
-                "            </div>\n" +
-                "        </div>\n" +
-                "    </div>\n" +
-                "</body>\n" +
-                "\n" +
-                "</html>";
+
+        sb.append("</table>\n")
+                .append("<h3>mã đơn hàng:\n")
+                .append(order.getId())
+                .append("</h3>\n")
+
+                .append("<h3>ngày tạo:\n")
+                .append(FormatTime.format(order.getCreated_at(), false))
+                .append("</h3>\n")
+                .append("<h3>số điện thoại nhận hàng:\n")
+                .append(order.getPhone())
+                .append("</h3>\n")
+                .append("<h3>địa chỉ:\n")
+                .append(address)
+                .append("</h3>\n")
+                .append("<h3>tổng giảm giá:\n")
+                .append(FormatMoney.format(order.getDiscount()))
+                .append("</h3>\n")
+                .append("<h3>tổng số lượng:\n").append(order.getTotalMount()).append(" Cái")
+                .append("</h3>\n")
+                .append("<h3>tổng giá gốc:\n")
+                .append(FormatMoney.format(order.getPriceOr()))
+                .append("</h3>\n")
+                .append("<h3>tổng giá sale:\n")
+                .append(FormatMoney.format(order.getPriceSale()))
+                .append("</h3>\n")
+                .append("<h3>tổng thanh toán:\n")
+                .append(FormatMoney.format(order.getTotal()))
+                .append("</h3>\n")
+                .append("<h3>nơi giao: tỉnh: ")
+                .append(TranportUntil.getNameTinh(request, order.getProvinceID()))
+                .append(" huyện: ")
+                .append(TranportUntil.getNameHuyen(request, order.getProvinceID(), order.getDistrictID()))
+                .append(" xã: \n")
+                .append(TranportUntil.getNameXa(request, order.getProvinceID(), order.getDistrictID(), order.getWardCode()))
+                .append("</h3>\n")
+                .append("<h3>tổng khối lượng:\n")
+                .append(order.getWeight())
+                .append(" g")
+                .append("</h3>\n")
+                .append("<h3>tổng chiều dài:\n")
+                .append(" cm")
+                .append(order.getLength())
+                .append(" cm")
+                .append("</h3>\n")
+                .append("<h3>tổng chiều rộng:\n")
+                .append(" cm")
+                .append(order.getWidth())
+                .append("</h3>\n")
+                .append("<h3>phí ship:\n")
+                .append(FormatMoney.format(order.getFeeship()))
+                .append("</h3>\n")
+                .append("<h3>thời gian ship đến:\n")
+                .append(FormatTime.format(order.getTimeTran(), false))
+                .append("</h3>\n")
+                .append("<h3>trạng thái:\n")
+                .append(order.getStatus())
+                .append("</h3>\n")
+                .append("<a href =\"http://localhost:8088/accept-order?token=" + token + "&action=cancel\" class=\" btn btn-danger px-5 \" > xác nhận đơn hàng</a>\n")
+                .append("<a href =\"http://localhost:8088/accept-order?token=" + token + "&action=accept\" class=\" btn btn-danger px-5 \" > xác nhận đơn hàng</a>\n")
+                .append("</body>\n")
+                .append("</html>\n");
+        return sb.toString();
+
     }
 
-    public static void main(String[] args) {
 
-        String tempCarts = "";
-
-//        for (int i=1;i<3;i++) {
-//
-//            tempCarts+=  " <tr>\n" +
-//                    " <td>"+cart._phone().getName()+"</td>\n" +
-//                    " <td>"+cart.getQuantity()+"</td>\n" +
-//                    " <td>"+cart._phone().getPrice()+"</td>\n" +
-//                    " </tr>\n" ;
-//        }
-    }
 }

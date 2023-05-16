@@ -48,7 +48,7 @@ public class ResetPassHandle extends HttpServlet {
         }
 
         if (errors.isEmpty()) {
-            response.sendRedirect("/home");
+            response.sendRedirect("/home#show");
         } else {
             request.setAttribute("errors", errors);
             request.getRequestDispatcher("/views/web/resetpass.jsp").forward(request, response);

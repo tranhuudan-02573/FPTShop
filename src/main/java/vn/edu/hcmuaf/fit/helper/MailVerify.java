@@ -13,9 +13,6 @@ public class MailVerify {
         String fromEmail = "20130218@st.hcmuaf.edu.vn";
         String password = "mymeslmspxoogvoo";
 
-//        String fromEmail = "sgfdainesend@gmail.com";
-//        String password = "dtgpcnjxhmifbxxs";
-
         try {
             Properties pr = System.getProperties();
             pr.put("mail.smtp.host", "smtp.gmail.com");

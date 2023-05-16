@@ -4,7 +4,7 @@ import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
 import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
 import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
 import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
-import vn.edu.hcmuaf.fit.dao.impl.*;
+import vn.edu.hcmuaf.fit.controller.etc.impl.*;
 import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.controller.api.models.Model;
 import vn.edu.hcmuaf.fit.controller.api.models.ModelDAO;

@@ -230,8 +230,6 @@
                                 </td>
                                 <td><%=promots.get(i).getName()%>
                                 </td>
-                                <td><%=promots.get(i).getKey()%>
-                                </td>
                                 <td><%=promots.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
@@ -323,8 +321,6 @@
                 "pagingType": "full_numbers"
             });
             $('.dataTables_length').addClass('bs-select');
-            // SideNav Initialization
-
 
         })
     </script>

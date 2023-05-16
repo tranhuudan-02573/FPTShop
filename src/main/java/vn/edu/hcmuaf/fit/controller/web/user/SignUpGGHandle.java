@@ -5,6 +5,7 @@ import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccount;
 import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccountDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -42,6 +43,9 @@ public class SignUpGGHandle extends HttpServlet {
                 new UserDAO().updateGG(user);
                 new SocialAccountDAO().updateActive(socialAccount.getId());
                 SessionUntil.set(request, Variable.Global.USER.toString(), user);
+                CookieUntil.add("tinh", user.getProvinceID() + "", 3, response);
+                CookieUntil.add("huyen", user.getDistrictID() + "", 3, response);
+                CookieUntil.add("xa", user.getWardCode(), 3, response);
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đăng nhập thành công");
 
@@ -49,6 +53,7 @@ public class SignUpGGHandle extends HttpServlet {
         }
 
         if (errors.isEmpty()) {
+
             response.sendRedirect("/user-profile#panel21");
         } else {
             request.setAttribute("errors", errors);

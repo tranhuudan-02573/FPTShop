@@ -4,6 +4,10 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
+<%@ page import="java.net.URISyntaxException" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header id="header">
     <%
@@ -11,6 +15,9 @@
         String password = CookieUntil.get("password", request);
         String username2 = (String) SessionUntil.get(request, "username");
         User user = (User) SessionUntil.get(request, "USER");
+
+        List<Agency> agencies = new AgencyDAO().list("", Agency.class, null, null, null, null);
+
         String n = CookieUntil.get("failedAttempts", request);
         if (n == null) n = "0";
 
@@ -76,7 +83,7 @@
 
                         <div class="d-flex justify-content-between">
                             <a href="https://accounts.google.com/o/oauth2/auth?scope=profile+email&redirect_uri=http://localhost:8088/login-google&response_type=code
-		&client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Đăng
+		                            &client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Đăng
                                 nhập bằng Google</a>
                             <a href="https://www.facebook.com/dialog/oauth?client_id=577448040948895&redirect_uri=http://localhost:8088/login-facebook">Đăng
                                 nhập bằng Facebook</a>
@@ -102,32 +109,42 @@
             </div>
         </div>
     </div>
-    <div class="modal fade show" id="city" tabindex="-1" role="dialog"
+    <div class="modal fade show" id="modal_city" tabindex="-1" role="dialog"
          aria-labelledby="myModalLabel" aria-modal="true"
          style="padding-right: 17px; display: none;">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header text-center pt-1 pb-1">
-                    <h4 class="modal-title w-100 font-weight-bold text-uppercase">chon tinh thanh pho</h4>
+                    <h4 class="modal-title w-100 font-weight-bold text-uppercase">chọn tỉnh / thành phố</h4>
                     <button type="button" class="close" data-dismiss="modal"
                             aria-label="Close">
                         <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body mx-3 ">
-                    <select class="mdb-select md-form" searchable="Search here..">
-                        <option value="" disabled selected>Choose your country</option>
-                        <option value="1">USA</option>
-                        <option value="2">Germany</option>
-                        <option value="3">France</option>
-                        <option value="3">Poland</option>
-                        <option value="3">Japan</option>
-                    </select>
-                    <label class="mdb-main-label">Label example</label>
+                    <form id="form_city">
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="tinh2" data-value="number" name="location_tinh">
+                            </select>
+                        </div>
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="huyen2" data-value="number" name="location_huyen">
+                            </select>
+
+                        </div>
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="xa2" name="location_xa">
+                            </select>
+                        </div>
+
+                    </form>
                 </div>
 
                 <div class="modal-footer d-flex justify-content-center pt-1 pb-1">
-                    <button class="btn btn-danger ">Gửi</button>
+                    <button class="btn btn-danger" onclick="$('form#form_city').submit()">Gửi</button>
                 </div>
             </div>
         </div>
@@ -149,13 +166,16 @@
                     <div class="col-7 pull-right d-flex justify-content-end align-items-center d-sm-none text-white"><i
                             class="fa fa-shopping-cart"></i></div>
                     <div class=" " style="max-width: 11.666667% !important;flex:0 0 11.666667% !important;">
-                        <a class="nav-link text-center text-white  " href="/views/user.html" data-toggle="modal"
-                           data-target="#city">
+                        <a class="nav-link text-center text-white  " id="btn_city">
                             <div>
                                 <i class="fa-solid fa-location-dot fa-lg mr-2 fa-bounce "></i>
                             </div>
                             xem giá
-                            tại</a>
+                            tại
+                            <div id="name_tinh">
+                                <%=TranportUntil.getNameTinhCurrent(request)%>
+                            </div>
+                        </a>
                     </div>
                     <%String search = (String) request.getAttribute("search");%>
                     <div class=" p-0 " style="max-width: 30% !important;flex: 0 0 30% !important;">
@@ -241,8 +261,6 @@
         <div class="head-menu bg-dark nav-scroller">
             <div class="container">
                 <ul class="nav row row-sm">
-
-
                     <%
                         List<Brand> brandList = new BrandDAO().list("", Brand.class, null, 10, null, null);
                         for (Brand brand : brandList

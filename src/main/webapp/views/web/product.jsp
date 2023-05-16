@@ -13,6 +13,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneEndow.PhoneEndow" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <%@ page buffer="8192kb" %>
@@ -211,11 +212,20 @@
                                 %>
 
                             </ul>
-                            <div class="media-body">
+                            <div class="media-body d-flex justify-content-between  align-items-center ">
 										<span>
 											<a href="#review" title="" id="tit_review"
                                                class="text-dark font-text"><%=p._reviews().size()%> khách hàng đánh giá</a>
+
+
 										</span>
+                                <span>  <a>
+
+                                                <%if (p.getPhoneCap().getStatus().equalsIgnoreCase("còn hàng")) {%>số lượng còn lại:
+                                                <%=p.getQuantity(request)%>
+                                            <%} else {%><%=p.getPhoneCap().getStatus()%>
+                                                <%}%>
+                                            </a></span>
                             </div>
                         </div>
 
@@ -232,6 +242,7 @@
                                         <i class="fa-regular fa-square-plus fa-sm mr-2"></i> so
                                         sánh
                                     </a>
+                                    <%if (!p.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
                                     <a href="" id="add-wish"
                                        class="add-wish d-flex justify-content-center align-items-center  hvr-pulse-shrink"
                                        val="<%=p.getId()%>"
@@ -241,6 +252,7 @@
                                     >
                                         <i class="fa-regular fa-heart fa-sm mr-2"></i> yêu thích
                                     </a>
+                                    <%}%>
                                 </div>
                                 <div id="carouselSlideImg" class="carousel slide pointer-event mb-4"
                                      data-ride="carousel">
@@ -436,7 +448,8 @@
                                     %>
                                     <div class="p-1  col-4 ">
                                         <div class="form-check p-0 rounded">
-                                            <input type="radio" class=" color_input form-check-input"
+                                            <input type="radio"
+                                                   class=" color_input form-check-input" <%=p.getPhoneCap().getStatus().equalsIgnoreCase("đã ngừng bán")?"disable":""%>
                                                    id="color-<%=phoneColor.getColorId()%>"
                                                    value="<%=phoneColor.getColorId()%>"
                                                    name="colorId" <%=(Objects.equals(p.getPhoneColor().getColorId(), phoneColor.getColorId()))?"checked":""%>  >
@@ -489,22 +502,29 @@
                                             <span class="font-text">Visa , Master card, JCB</span>
                                         </a>
                                     </li>
+                                    <%if (!p.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
                                     <li class="nav-item bg-primary ml-auto  d-inline-block card-shop hvr-round-corners"
                                         style="width: 49%">
-                                        <a id="add-cart" class=" add-cart nav-link text-white p-2  "
-                                           val="<%=p.getId()%>"
-                                           val1="<%=p.getPhoneCap().getCapId()%>"
-                                           val2="<%=p.getPhoneColor().getColorId()%>"
+                                        <a
+                                                class=" <%=p.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%> nav-link text-white p-2  "
+                                                val="<%=p.getId()%>"
+                                                val1="<%=p.getPhoneCap().getCapId()%>"
+                                                val2="<%=p.getPhoneColor().getColorId()%>"
                                         >
                                             <h6>Thêm vào giỏ hàng</h6>
                                             <span class="font-text">Thanh toán sau</span>
                                         </a>
                                     </li>
+                                    <%}%>
                                 </ul>
                             </div>
 
                             <!--end col-xl-5-->
                             <div class="col-xl-4 pl-0 bg-white ">
+                                <%
+                                    if (!p._promots().isEmpty()) {
+                                        List<PhonePromot> promotss = p._promots();
+                                %>
                                 <div class="card border-0 my-4">
                                     <div class="card-header">
                                         <i class="fa fa-clock-o text-danger" aria-hidden="true"></i>
@@ -516,7 +536,7 @@
                                         <ul class="nav flex-column">
 
                                             <%
-                                                for (PhonePromot pp : p._promots()
+                                                for (PhonePromot pp : promotss
                                                 ) {
 
                                             %>
@@ -535,6 +555,11 @@
                                     </div>
 
                                 </div>
+                                <% }%>
+                                <%
+                                    if (!p._endows().isEmpty()) {
+                                        List<PhoneEndow> endows = p._endows();
+                                %>
                                 <div class="card border-0">
                                     <div class="card-header">
                                         <i class="fa fa-clock-o text-danger" aria-hidden="true"></i>
@@ -544,37 +569,36 @@
                                         <h5 class="card-title text-white bg-success nav-link size"
                                             style="border: 1px dashed #d7d7d7;">Khuyến mại thêm</h5>
                                         <ul class="nav flex-column">
+
+                                            <%
+                                                for (int i = 0; i < endows.size(); i++
+                                                ) {
+
+                                            %>
+
                                             <li class="nav-item">
-                                                <a class="nav-link active text-dark" href="#">
-                                                    <i class="fa fa-circle text-success" aria-hidden="true"></i>
-                                                    <span class="font-text">Trả góp 0%</span>
-                                                </a>
+                                                <div class="form-check">
+                                                    <input type="radio" class="form-check-input"
+                                                        <%=i==0?"checked":""%>
+                                                           id="endow<%=endows.get(i)._endow().getId()%>"
+                                                           name="endow">
+                                                    <label class="form-check-label"
+                                                           for="endow<%=endows.get(i)._endow().getId()%>"><%=endows.get(i)._endow().getName()%>
+                                                    </label>
+                                                </div>
                                             </li>
-                                            <li class="nav-item">
-                                                <a class="nav-link active text-dark" href="#">
-                                                    <i class="fa fa-circle text-success" aria-hidden="true"></i>
-                                                    <span class="font-text">Giảm ngay 1,500,000đ (Quà tặng
-																Galaxy)</span>
-                                                </a>
-                                            </li>
-                                            <li class="nav-item ">
-                                                <a class="nav-link active text-dark" href="#">
-                                                    <i class="fa fa-circle text-success" aria-hidden="true"></i>
-                                                    <span class="font-text">Giảm 50% Sim Viettel khi mua kèm
-																máy</span>
-                                                </a>
-                                            </li>
-                                            <li class="nav-item mb-2">
-                                                <a class="nav-link active text-dark" href="#">
-                                                    <i class="fa fa-circle text-success" aria-hidden="true"></i>
-                                                    <span class="font-text">Bảo hành 3 năm</span>
-                                                </a>
-                                            </li>
+                                            <!-- Group of material radios - option 1 -->
+
+
+                                            <!-- Group of material radios - option 2 -->
+
+                                            <%}%>
 
                                         </ul>
                                     </div>
 
                                 </div>
+                                <%}%>
 
 
                             </div>
@@ -604,8 +628,6 @@
                 }
                 list2 = temp2List;
             }
-
-
 
 
         %>
@@ -1267,7 +1289,7 @@
                                                                     <div class="form-check form-check-inline">
                                                                         <input type="radio" class="form-check-input"
                                                                                id="ratting-<%=i%>"
-                                                                               data-value-type="number"
+                                                                               required data-value-type="number"
                                                                                value="<%=i%>"
                                                                                name="star" <%=(i==5)?"checked":""%> >
                                                                         <label class="form-check-label"
@@ -1282,9 +1304,14 @@
                                             													<textarea id="form18"
                                                                                                           name="content"
                                                                                                           class="md-textarea form-control validate mb-0 pb-0"
+                                                                                                          required
+                                                                                                          pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                                                                          title="ít nhất 2 từ trở lên"
                                                                                                           style="padding-top: 30px;"
                                                                                                           rows="3"></textarea>
-                                                                <label for="form18">Cãm nhận của bạn về sản phẩm</label>
+                                                                <label data-error="wrong"
+                                                                       data-success="right" for="form18">Cãm nhận của
+                                                                    bạn về sản phẩm</label>
                                                             </div>
                                                             <%
 
@@ -1293,10 +1320,12 @@
                                                             <div class="pr-0">
                                                                 <div class="md-form col-12 pl-0 pr-0">
                                                                     <input id="name-horizontal" type="text" name="name"
-                                                                           class="validate form-control m-0"
-                                                                           required="">
+                                                                           class="validate form-control m-0" required
+                                                                           pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                                           title="tên phải 2 cụm trở lên">
                                                                     <label id="name-label" class=""
-                                                                           for="name-horizontal">Nhập
+                                                                           data-error="wrong"
+                                                                           data-success="right" for="name-horizontal">Nhập
                                                                         họ
                                                                         tên</label>
                                                                 </div>
@@ -1306,16 +1335,18 @@
                                                                     <input id="phone-horizontal" type="text"
                                                                            name="phone"
                                                                            class="validate form-control m-0"
-                                                                           required="">
+                                                                           required pattern="^0\d{9}$"
+                                                                           title="số điện thoại phải bắt đầu là 0 và có 10 chữ số">
                                                                     <label id="phone-label" class=""
-                                                                           for="phone-horizontal">Nhập
+                                                                           data-error="wrong"
+                                                                           data-success="right" for="phone-horizontal">Nhập
                                                                         số
                                                                         điện thoại</label>
                                                                 </div>
                                                             </div>
                                                             <div class="md-form mb-2 mt-2">
                                                                 <input type="email" id="email-horizontal" name="email"
-                                                                       class="form-control validate m-0">
+                                                                       class="form-control validate m-0" required>
                                                                 <label data-error="Vui lòng kiểm tra lại thông tin"
                                                                        data-success="right" for="email-horizontal">Nhập
                                                                     email</label>
@@ -1811,6 +1842,10 @@
                                                                    value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                         <jsp:param name="phoneCap"
                                                                    value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                        <jsp:param name="addcart"
+                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                        <jsp:param name="addwish"
+                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                                     </jsp:include>
                                                 </div>
                                             </div>
@@ -1859,6 +1894,10 @@
                                                                    value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                         <jsp:param name="phoneCap"
                                                                    value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                        <jsp:param name="addcart"
+                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                        <jsp:param name="addwish"
+                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                                     </jsp:include>
                                                 </div>
                                             </div>
@@ -1914,6 +1953,10 @@
                                                                    value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                         <jsp:param name="phoneCap"
                                                                    value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                        <jsp:param name="addcart"
+                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                        <jsp:param name="addwish"
+                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                                     </jsp:include>
                                                 </div>
                                             </div>
@@ -1964,6 +2007,7 @@
                 $('#add-cart').attr('val2', color)
                 $('#add-wish').attr('val2', color)
                 var size = <%=images.size()%>;
+                $("div.loading").show();
                 $.ajax({
                     type: 'GET', url: 'image-color/list?colorId=' + color + '&phoneId=<%=p.getId()%>',
                     dataType: 'json',
@@ -2007,7 +2051,9 @@
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                })
+                }).always(function () {
+                    $("div.loading").hide();
+                });
             }
 
             $('input[name="colorId"]').on('change', function (e) {
@@ -2055,6 +2101,7 @@
             }
 
             function repairStar(star) {
+                $("div.loading").show();
                 $.ajax({
                     type: 'GET', url: "/api/phone/review?star=" + star + "&phoneId=<%=p.getId()%>",
                     dataType: 'json',
@@ -2082,7 +2129,9 @@
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                })
+                }).always(function () {
+                    $("div.loading").hide();
+                });
             }
 
             $('form#form-rating').on('submit', function (e) {
@@ -2092,6 +2141,7 @@
                 data = form.serializeJSON();
                 data['phoneId'] =  <%=p.getId()%>;
                 data['userId'] = <%=user!=null?user.getId():null%>;
+                $("div.loading").show();
                 $.ajax({
                     type: 'POST', url: "/api/review",
                     dataType: 'json',
@@ -2107,7 +2157,9 @@
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                })
+                }).always(function () {
+                    $("div.loading").hide();
+                });
             })
 
             function renderPagination(total, paginationnum) {
@@ -2142,6 +2194,8 @@
             repairReview(1)
 
             function repairReview(page) {
+                $("div.loading").show();
+
                 $.ajax({
                     type: 'GET', url: "/api/review?page=" + page + "&phoneId=<%=p.getId()%>",
                     dataType: 'json',
@@ -2161,7 +2215,9 @@
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                })
+                }).always(function () {
+                    $("div.loading").hide();
+                });
             }
 
             $('#pagination').on('click', 'a.page-link', function (e) {

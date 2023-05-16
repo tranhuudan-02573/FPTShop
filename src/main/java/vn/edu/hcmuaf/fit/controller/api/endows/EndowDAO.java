@@ -1,0 +1,46 @@
+package vn.edu.hcmuaf.fit.controller.api.endows;
+
+import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+
+public class EndowDAO extends AbstractDAO<Endow> {
+
+    public EndowDAO() {
+        super("endows");
+
+    }
+
+
+//    public List<Promot> list(int[] s) {
+//        List<Promot> rs = new ArrayList<>();
+//
+//        for (int i : s
+//        ) {
+//            rs.add(get(" and id = " + i, Promot.class, null).get());
+//        }
+//        return rs;
+//
+//    }
+
+//    public int insertPromot(Promot pp) {
+//
+//        pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
+//        pp.setUpdated_at(new Timestamp(System.currentTimeMillis()));
+//
+//        return insertWithId("insert into promots (name,created_at,updated_at)" +
+//                        " values(:t.name,:t.created_at,:t.updated_at)",
+//                pp);
+//    }
+
+//    public void deletePromot(Promot c) {
+//        delete("delete from promots  where id = :t.id", c);
+//
+//    }
+
+
+//    public void updatePromot(Promot c) {
+//        c.setUpdated_at(new Timestamp(System.currentTimeMillis()));
+//        update("update promots set name = :t.name,updated_at = :t.updated_at where id = :t.id", c);
+//
+//
+//    }
+}

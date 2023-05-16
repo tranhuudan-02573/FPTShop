@@ -25,6 +25,7 @@ public class Customer extends Base<Customer> implements Serializable {
     private String email;
     private String address;
 
+
     public String avatar() {
         StringBuilder rs = new StringBuilder();
         StringTokenizer st = new StringTokenizer(this.name);

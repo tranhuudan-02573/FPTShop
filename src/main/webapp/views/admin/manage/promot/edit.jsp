@@ -49,7 +49,8 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-repeat"></i>
                         </button>
-                        <button type="button" onclick="$('form#form').submit()" class="btn btn-outline-white btn-rounded btn-sm px-2">
+                        <button type="button" onclick="$('form#form').submit()"
+                                class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-regular fa-floppy-disk"></i>
                         </button>
                     </div>
@@ -74,12 +75,6 @@
                                         <input id="name" type="text" name="name" class="form-control"
                                                value="<%=(promot.getName()!=null)?promot.getName():""%>">
                                         <label for="name"></label>
-                                </tr>
-                                <tr>
-                                    <th>key</th>
-                                    <td><input id="key" type="text" name="key" class="form-control"
-                                               value="<%=(promot.getKey()!=null)?promot.getKey():""%>">
-                                        <label for="key"></label></td>
                                 </tr>
 
                                 </tbody>

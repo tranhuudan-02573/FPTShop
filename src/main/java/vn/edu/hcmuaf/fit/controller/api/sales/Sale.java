@@ -3,13 +3,15 @@ package vn.edu.hcmuaf.fit.controller.api.sales;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.joda.time.DateTime;
+import org.joda.time.Duration;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import org.joda.time.Period;
 
 import java.io.Serializable;
 import java.sql.Timestamp;
-import java.time.Period;
 import java.util.List;
 
 @Data
@@ -29,17 +31,31 @@ public class Sale extends Base<Sale> implements Serializable {
         return new AbstractDAO<Phone>("phones").list(" and saleId = " + this.id, Phone.class, null, null, null, null);
     }
 
-    public static void main(String[] args) {
-        Sale s =new Sale();
-        s.setId(1);
-        System.out.println(s._phones());
+
+    public Period getPeriod() {
+
+        if (new Timestamp(System.currentTimeMillis()).after(start_at) && new Timestamp(System.currentTimeMillis()).before(end_at)) {
+            Duration duration = new Duration(new DateTime(), new DateTime(end_at.getTime()));
+            return duration.toPeriod().normalizedStandard();
+        } else if (new Timestamp(System.currentTimeMillis()).before(start_at)) {
+            Duration duration = new Duration(new DateTime(), new DateTime(start_at.getTime()));
+            return duration.toPeriod().normalizedStandard();
+        } else if (new Timestamp(System.currentTimeMillis()).after(end_at)) {
+            Duration duration = new Duration(new DateTime(end_at.getTime()), new DateTime());
+            return duration.toPeriod().normalizedStandard();
+        } else return null;
+
     }
 
-    public Period period() {
-
-        return Period.between(new Timestamp(System.currentTimeMillis()).toLocalDateTime().toLocalDate(), end_at.toLocalDateTime().toLocalDate());
+    public Period getPeriod2() {
+        Duration duration = new Duration(new DateTime(), new DateTime(start_at.getTime()));
+        Period period = duration.toPeriod().normalizedStandard();
+        int daysDiff = period.getDays();
+        int hoursDiff = period.getHours();
+        int minutesDiff = period.getMinutes();
+        int secondsDiff = period.getSeconds();
+        return period;
     }
-
 
 
 }

@@ -51,7 +51,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     private Timestamp birthD;
     private Integer provinceID;
     private Integer districtID;
-    private Integer wardCode;
+    private String wardCode;
 
 
 //    public User _deleteBy() {
@@ -184,7 +184,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
                 c.setUserId(user.getId());
                 new CartItemDAO().save(c);
             }
-            event.getSession().setAttribute(Variable.Global.CART.toString(),  new Carts());
+            event.getSession().setAttribute(Variable.Global.CART.toString(), new Carts());
         }
     }
 }

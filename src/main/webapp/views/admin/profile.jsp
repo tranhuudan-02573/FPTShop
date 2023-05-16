@@ -2,7 +2,6 @@
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.UserState" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -18,15 +17,10 @@
 </head>
 <body class="fixed-sn mdb-skin">
 
-<!--Double navigation-->
-<%
-    List<UserState> us = (List<UserState>) request.getAttribute("userStates");
-
-%>
 <!--/.Double navigation-->
 <main class="mt-1">
     <%
-        User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+        User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
     %>
     <div class="container-fluid panel-scroll">
@@ -149,28 +143,6 @@
                                                            name="role"  <%=(user.getPermission().equals(Variable.Global.USER.toString()))?"checked":""%>>
                                                     <label class="form-check-label" for="role2">User</label>
                                                 </div>
-                                            </div>
-                                            <div class="col-md-4 my-2">
-                                                <h6>Trạng thái</h6>
-                                                <div class="form-check form-check-inline">
-                                                    <select data-value-type="number" class="mdb-select md-form"
-                                                            name="user_stateId">
-                                                        <%
-
-                                                            for (UserState pc : us
-                                                            ) {
-                                                        %>
-                                                        <option <%=(user.getUser_stateId() != null && pc.getId() == user.getUser_stateId()) ? "selected" : ""%>
-                                                                value="<%=pc.getId()%>">
-                                                            <%=pc.getName()%>
-                                                        </option>
-                                                        <%
-                                                            }
-                                                        %>
-                                                    </select>
-
-                                                </div>
-
                                             </div>
 
                                         </div>

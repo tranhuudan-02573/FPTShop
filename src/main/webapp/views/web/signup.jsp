@@ -55,9 +55,11 @@
                             <div class="md-form mb-5">
                                 <i class="fas fa-user prefix text-danger"></i>
                                 <input type="text" id="name" name="name" class="form-control validate "
+                                       style="text-transform: capitalize"
                                        value="<%=(name!=null)?name:""%>" required
-                                       pattern="^[A-Z][a-z]*( [A-Z][a-z]*){1,2}$" title="tên phải 2 cụm trở lên">
-                                <label data-success="right" for="name">Họ và tên</label>
+                                       pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                       title="tên phải 2 cụm trở lên">
+                                <label data-error="wrong" data-success="right" for="name">Họ và tên</label>
                             </div>
 
                             <div class="md-form mb-5">
@@ -115,7 +117,7 @@
                             <div class="d-flex justify-content-between">
                             </div>
                             <div class=" d-flex justify-content-between align-items-center">
-											<span>Bạn đã có tài khoản? <a href="/login"
+											<span>Bạn đã có tài khoản? <a href="/home#show"
                                                                           target="_parent"
                                                                           class="text-danger">Đăng nhập</a></span>
                                 <button type="submit" class="btn btn-danger waves-effect" id="btn-register">

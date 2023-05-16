@@ -74,7 +74,8 @@
                                 <tr>
                                     <th>PromotId</th>
                                     <td>
-                                        <select data-value-type="number" class="  mdb-select mdb-select2 md-form" name="promotId"
+                                        <select data-value-type="number" class="  mdb-select mdb-select2 md-form"
+                                                name="promotId"
                                                 searchable="Search and add here..." data-stop-refresh="false">
                                             <%
                                                 for (Promot p : promots

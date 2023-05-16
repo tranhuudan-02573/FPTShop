@@ -13,6 +13,10 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
+<%@ page import="java.net.URISyntaxException" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -56,6 +60,133 @@
         String log = (String) SessionUntil.get(request, "log");
 
     %>
+    <%if (user != null) {%>
+    <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <!--Header-->
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">thông tin chi tiết</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <!--Body-->
+                <div class="modal-body">
+
+                    <table class="table table-hover border">
+                        <thead>
+
+                        </thead>
+                        <tbody>
+
+                        <tr>
+                            <th>order Id</th>
+                            <td class="font-weight-normal align-left-10 order-id"></td>
+                        </tr>
+                        <tr>
+                            <th>order detail Id</th>
+                            <td class="font-weight-normal align-left-10 order-detail-id"></td>
+                        </tr>
+                        <tr>
+                            <th>hình ảnh</th>
+                            <td class="font-weight-normal align-left-10 img">
+                                <img src="" alt="" class="img-fluid" width="50px" height="50px">
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>name</th>
+                            <td class="font-weight-normal align-left-10 name"></td>
+                        </tr>
+                        <tr>
+                            <th>color</th>
+                            <td class="font-weight-normal align-left-10 color"></td>
+                        </tr>
+                        <tr>
+                            <th>quantity</th>
+                            <td class="font-weight-normal align-left-10 quantity"></td>
+                        </tr>
+                        <tr>
+                            <th>giá gốc</th>
+                            <td class="font-weight-normal align-left-10 priceOr"></td>
+                        </tr>
+                        <tr>
+                            <th>giá sale</th>
+                            <td class="font-weight-normal align-left-10 priceSale"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng</th>
+                            <td class="font-weight-normal align-left-10 total"></td>
+                        </tr>
+                        <tr>
+                            <th>thông số</th>
+                            <td class="font-weight-normal align-left-10 weight"></td>
+                        </tr>
+                        <tr>
+                            <th>phí ship</th>
+                            <td class="font-weight-normal align-left-10 fee"></td>
+                        </tr>
+                        <tr>
+                            <th>ngày tạo đơn</th>
+                            <td class="font-weight-normal align-left-10 time-create"></td>
+                        </tr>
+                        <tr>
+                            <th>ngày giao</th>
+                            <td class="font-weight-normal align-left-10 time-ship"></td>
+                        </tr>
+                        <tr>
+                            <th>số điện thoại</th>
+                            <td class="font-weight-normal align-left-10 phone"></td>
+                        </tr>
+                        <tr>
+                            <th>địa chỉ</th>
+                            <td class="font-weight-normal align-left-10 address"></td>
+                        </tr>
+                        <tr>
+                            <th>nơi giao</th>
+                            <td class="font-weight-normal align-left-10 address2"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng giảm giá</th>
+                            <td class="font-weight-normal align-left-10 discount"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng số lượng</th>
+                            <td class="font-weight-normal align-left-10 totalmount"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng chiều dài</th>
+                            <td class="font-weight-normal align-left-10 length"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng cân nặng</th>
+                            <td class="font-weight-normal align-left-10 weight2"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng chiều cao</th>
+                            <td class="font-weight-normal align-left-10 height"></td>
+                        </tr>
+                        <tr>
+                            <th>tổng chiều rộng</th>
+                            <td class="font-weight-normal align-left-10 width"></td>
+                        </tr>
+                        <tr>
+                            <th>trạng thái</th>
+                            <td class="font-weight-normal align-left-10 status"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+                <!--Footer-->
+                <div class="modal-footer">
+                    <div id="huy2"></div>
+                    <a href="" class="btn btn-danger text-uppercase" data-dismiss="modal">đóng</a>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="modal fade" id="modal_change_pass" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -135,7 +266,7 @@
             </div>
         </div>
     </div>
-
+    <%}%>
 
     <div class="container">
         <div id="breadcrumb"></div>
@@ -182,9 +313,13 @@
                     if (user != null) {%>
                 <div class="">
                     <a class="btn btn-danger btn-sm float-right" href="/logout">Thoát</a>
+                    <%
+                        if (user.getMethod_pass()) {
+                    %>
                     <a id="btn_change_pass"
                        class="btn btn-danger btn-sm float-right">Đổi mật khẩu
                     </a>
+                    <%}%>
                 </div>
                 <%}%>
             </div>
@@ -222,10 +357,11 @@
                                         <div class="md-form m-0 mb-4">
                                             <i class="fas fa-user prefix text-danger"></i>
                                             <input type="text" name="name" id="name" class="form-control" required
-                                                   pattern="^[A-Z][a-z]*( [A-Z][a-z]*){1,2}$"
+                                                   style="text-transform: capitalize"
+                                                   pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                                    title="tên phải 2 cụm trở lên"
                                                    value="<%=(name!=null)?name:((user.getName()!=null)?user.getName():"")%>">
-                                            <label for="name">Tên đầy đủ</label>
+                                            <label data-error="wrong" data-success="right" for="name">Tên đầy đủ</label>
                                         </div>
                                         <div class="row mb-4">
                                             <div class="col-6">
@@ -260,11 +396,10 @@
                                             <input type="text" name="address" id="address" class="form-control"
                                                    required
                                                    value="<%=(address!=null?address:(user.getAddress()!=null?user.getAddress():""))%>">
-                                            <label for="address">địa chỉ</label>
+                                            <label data-error="wrong" data-success="right" for="address">địa chỉ</label>
                                         </div>
                                         <select class="mdb-select md-form" data-value-type="number" name="ProvinceID"
                                                 id="tinh">
-
                                         </select>
 
                                     </div>
@@ -275,7 +410,7 @@
                                             <input type="email" name="email" id="email" class="form-control"
                                                    required
                                                    value="<%=(email!=null?email:((user.getEmail()!=null)?user.getEmail():""))%>">
-                                            <label for="email">Email</label>
+                                            <label data-error="wrong" data-success="right" for="email">Email</label>
                                         </div>
                                         <div class="md-form m-0 mb-4">
 
@@ -286,15 +421,14 @@
                                                    required
                                                    value="<%=(phone!=null?phone:((user.getPhone()!=null)?user.getPhone():""))%>"
                                                    name="phone">
-                                            <label for="phone">Số điện thoại</label>
+                                            <label data-error="wrong" data-success="right" for="phone">Số điện
+                                                thoại</label>
                                         </div>
                                         <select class="mdb-select md-form" data-value-type="number" name="DistrictID"
                                                 id="huyen">
-
                                         </select>
                                         <select class="mdb-select md-form" data-value-type="number" name="WardCode"
                                                 id="xa">
-
                                         </select>
 
                                     </div>
@@ -329,6 +463,7 @@
                                     <th scope="col">Giá</th>
                                     <th scope="col">Ngày đặt mua</th>
                                     <th scope="col"> Trạng thái</th>
+                                    <th scope="col"> thao tác</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -336,20 +471,21 @@
                                 <%
 
 
-                                    for (Order o : orders
+                                    for (int i = 0; i < orders.size(); i++
                                     ) {
-                                        for (OrderDetail od : o._orderDetails()
+                                        List<OrderDetail> orderDetails = orders.get(i)._orderDetails();
+                                        for (int j = 0; j < orderDetails.size(); j++
                                         ) {
-                                            PhoneColor pc = od.getPhoneColor();
+                                            PhoneColor pc = orderDetails.get(j).getPhoneColor();
                                             Phone p = pc._phone();
-                                            PhoneCap phc = od.getPhoneCap();
+                                            PhoneCap phc = orderDetails.get(j).getPhoneCap();
 
 
                                 %>
                                 <tr>
-                                    <th scope="row" class="align-middle text-primary"><%=o.getId()%>
+                                    <th scope="row" class="align-middle text-primary"><%=orders.get(i).getId()%>
                                     </th>
-                                    <td style="width: 45%;">
+                                    <td style="width: 30%;">
                                         <a href="" style="width: 50px;" class="float-left">
                                             <img class="object-fit d-block w-100"
                                                  src="<%=pc.getImg()%>"
@@ -357,7 +493,7 @@
                                         </a>
                                         <div style="margin-left: 60px;">
                                             <a href=""
-                                               class="text-truncate w-50 text-truncate text-wrap text-break text-ellipsis overflow-hidden"><%=od._phone().getName()%>
+                                               class="text-truncate w-50 text-truncate text-wrap text-break text-ellipsis overflow-hidden"><%=phc.buildName()%>
                                             </a>
                                             <div class="d-block mb-1 ">
                                                 <a href="/phone-detail?id=<%=p.getId()%>&colorId=<%=pc.getColorId()%>&capId=<%=phc.getCapId()%>"
@@ -368,15 +504,38 @@
                                         </div>
                                     </td>
                                     <td class="text-danger">
-                                        <%=FormatMoney.format(od.getPriceOr())%>
-                                        </br>
-                                        <%=FormatMoney.format(od.getPriceSale())%>
+                                        <p style="text-decoration: line-through"><%=FormatMoney.format(orderDetails.get(j).getPriceOr())%>
+                                        </p>
+                                        <p><%=FormatMoney.format(orderDetails.get(j).getPriceSale())%>
+                                        </p>
+
                                     </td>
-                                    <td><%=FormatTime.format(od.getCreated_at(), false)%>
+                                    <td><%=FormatTime.format(orderDetails.get(j).getCreated_at(), false)%>
                                     </td>
                                     <td class="text-danger">
-                                        <%=o.getStatus()%>
+                                        <%=orders.get(i).getStatus()%>
                                     </td>
+
+
+                                    <td class="text-danger">
+                                        <%
+                                            if (new Timestamp(System.currentTimeMillis()).before(orders.get(i).getTimeTran()) && orders.get(i).getTranportId() != null && orders.get(i).getStatus().equalsIgnoreCase("Đang vận chuyển")) {
+                                                if (j == 0) {%>
+                                        <a
+                                                class="huy"
+                                                val="<%=orders.get(i).getId()%>"><i
+                                                class="fa-solid fa-circle-minus"></i>
+                                            Hủy vận chuyển
+                                        </a>
+                                        <%
+                                                }
+                                            }
+                                        %>
+                                        <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
+                                                class="fa-solid fa-arrows-to-eye"></i>
+                                            chi tiết </a>
+                                    </td>
+
                                 </tr>
                                 <%
                                         }
@@ -472,29 +631,80 @@
 
                 <div class="tab-pane fade  <%=(user==null)?"show active":""%>" id="panel23" role="panel23"
                      aria-labelledby="panel23-tab">
-                    <div>
-
-                    </div>
                     <div class="card">
 
                         <%
-                            List<CartItem> keys = carts.getAll(true);
+                            List
+                                    <
+                                            CartItem
+                                            >
+                                    keys
+                                    =
+                                    carts
+                                            .
+                                            getAll
+                                                    (
+                                                            true
+                                                    );
 
                         %>
 
                         <div class="card-header d-flex justify-content-between align-items-center ">
-                            <%if (user != null && user.nearWish() != null) {%>
+                            <%
+                                if
+                                (
+                                        user
+                                                !=
+                                                null
+                                ) {
+                                    if
+                                    (
+                                            user
+                                                    .
+                                                    nearWish
+                                                            (
+                                                            )
+                                                    !=
+                                                    null
+                                    ) {
+                            %>
                             <h5 class="my-2 h5 text-danger d-inline-block">Ngày yêu thích cuối
-                                cùng:<%=FormatTime.format(user.nearWish(), false)%>
+                                cùng:<%=FormatTime
+                                        .
+                                        format
+                                                (
+                                                        user
+                                                                .
+                                                                nearWish
+                                                                        (
+                                                                        )
+                                                        ,
+                                                        false
+                                                )%>
                             </h5>
-                            <%}%>
+                            <%
+                                    }
+                                }%>
                             <h5 class="my-2 h5 text-danger d-inline-block" id="mount_wish">Số lượng yêu
-                                thích: <%=keys.size()%>
+                                thích: <%=keys
+                                        .
+                                        size
+                                                (
+                                                )%>
                             </h5>
                         </div>
                         <div class="card-body">
                             <%
-                                if (keys.size() != 0) {
+                                if
+                                (
+                                        keys
+                                                .
+                                                size
+                                                        (
+                                                        )
+                                                !=
+                                                0
+                                ) {
                             %>
 
                             <table id="dtMaterialDesignExample2" class="table " cellspacing="0" width="100%">
@@ -512,24 +722,60 @@
                                 <tbody>
                                 <%
 
-                                    for (CartItem item : keys
+                                    for
+                                    (
+                                            CartItem
+                                                    item
+                                            :
+                                            keys
                                     ) {
-                                        Phone phone2 = item._phone();
-                                        PhoneCap phoneCap = item._phoneCap();
-                                        PhoneColor phoneColor = item._phoneColor();
+                                        Phone
+                                                phone2
+                                                =
+                                                item
+                                                        .
+                                                        _phone
+                                                                (
+                                                                );
+                                        PhoneCap
+                                                phoneCap
+                                                =
+                                                item
+                                                        .
+                                                        _phoneCap
+                                                                (
+                                                                );
+                                        PhoneColor
+                                                phoneColor
+                                                =
+                                                item
+                                                        .
+                                                        _phoneColor
+                                                                (
+                                                                );
 
                                 %>
 
                                 <tr>
                                     <td class="align-middle justify-content-center"><%=phoneCap
                                             .
-                                            buildName()
+                                            buildName
+                                                    (
+                                                    )
                                     %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
                                              src="<%=phoneColor.getImg()%>"
                                              alt=""></td>
-                                    <td class="align-middle justify-content-center"><%=phoneColor._color().getName()%>
+                                    <td class="align-middle justify-content-center"><%=phoneColor
+                                            .
+                                            _color
+                                                    (
+                                                    )
+                                                    .
+                                            getName
+                                                    (
+                                                    )%>
                                     </td>
                                     <td class="justify-content-center align-middle"><%=FormatMoney
                                             .
@@ -537,7 +783,9 @@
                                                     (
                                                             phoneCap
                                                                     .
-                                                                    getPriceOr()
+                                                                    getPriceOr
+                                                                            (
+                                                                            )
 
 
                                                     )%>
@@ -554,15 +802,16 @@
                                                         )%>
                                     </td>
 
-                                    <td class="justify-content-center align-middle"><%=phone2
+                                    <td class="justify-content-center align-middle"><%=phoneCap
                                             .
                                             getStatus
                                                     (
-                                                    )%>
+                                                    )  %>
                                     </td>
                                     <td class="justify-content-center align-middle group-selectBTN">
                                         <div class="ILB mr-3" style="display: inline-block; cursor: pointer;">
-                                            <a class="add-cart" val="<%=item.getPhoneId()%>"
+                                            <a class=" <%=phoneCap.getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>"
+                                               val="<%=item.getPhoneId()%>"
                                                val2="<%=item.getColorId()%>"
                                                val1="<%=item.getCapId()%>"
 
@@ -625,6 +874,12 @@
 <content tag="local_script">
     <script src="/lib/mdb4/js/addons/datatables.min.js"></script>
     <script>
+        <%if(user!=null){
+            int idTinh2 = user.getProvinceID();
+            int idHuyen2 = user.getDistrictID();
+            String idXa2 = user.getWardCode();
+            %>
+
         function checkPasswordMatch2() {
             const password = $("#password");
             const repassword = $("#repassword");
@@ -665,17 +920,14 @@
             });
         }
 
-        getTinh();
-
-
-        const provinceId = <%=user.getProvinceID()%>;
-        const districId = <%=user.getDistrictID()%>;
-        const wardCode = <%=user.getWardCode()%>;
 
         const provinceId2 = <%=provinceId%>;
         const districId2 = <%=districId%>;
         const wardCode2 = <%=wardCode%>;
 
+        const provinceId6 = <%=idTinh2%>;
+        const districId6 = <%=idHuyen2%>;
+        const wardCode6 = <%=idXa2%>;
 
         function getTinh() {
             getAccessToken().then(function (token) {
@@ -692,7 +944,7 @@
                         let data = responseText.original.data;
                         let html = '';
                         for (let i = 0; i < data.length; i++) {
-                            html += '<option value="' + data[i].ProvinceID + '" ' + (provinceId2 != null ? (provinceId2 === data[i].ProvinceID ? "selected" : (i === 0 ? "selected" : "")) : ((provinceId != null ? (provinceId == data[i].ProvinceID ? "selected" : "") : (i === 0 ? "selected" : "")))) + ' >' + data[i].ProvinceName + '</option>';
+                            html += '<option value="' + data[i].ProvinceID + '" ' + (provinceId2 !== null ? (provinceId2 === data[i].ProvinceID ? "selected" : "") : (provinceId6 === data[i].ProvinceID ? "selected" : "")) + ' >' + data[i].ProvinceName + '</option>';
                         }
                         $('#tinh').html("");
                         $('#tinh').html(html);
@@ -710,6 +962,42 @@
                 console.error(error);
             });
         }
+
+        $('.huy').on('click', function () {
+            const data1 = {
+                "orderId": $(this).attr('val')
+            }
+            Swal.fire({
+                title: 'Are you sure cancel?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, cancel it!'
+            }).then((result) => {
+                if (result.value === true) {
+                    $("div.loading").show();
+                    $.ajax({
+                        type: 'PUT', url: "/payment",
+                        dataType: 'json',
+                        contentType: 'application/json;charset=utf-8',
+                        data: JSON.stringify(data1),
+
+                    }).done(function (responseText) {
+                        alert('Hủy thành công', 'success');
+                        window.location.reload();
+                    }).fail(function (jqXHR, status, error) {
+                        if (jqXHR.status !== 500) {
+                            warningAlert(jqXHR.responseText);
+                        } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                    }).always(function () {
+                        $("div.loading").hide();
+                    });
+
+                }
+            })
+        });
 
         function getHuyen(huyen) {
             getAccessToken().then(function (token) {
@@ -729,7 +1017,7 @@
                         let data = responseText.original.data;
                         let html = '';
                         for (let i = 0; i < data.length; i++) {
-                            html += '<option value="' + data[i].DistrictID + '" ' + (districId2 != null ? (districId2 === data[i].DistrictID ? "selected" : (i === 0 ? "selected" : "")) : ((districId != null ? (districId == data[i].DistrictID ? "selected" : "") : (i === 0 ? "selected" : "")))) + ' >' + data[i].DistrictName + '</option>';
+                            html += '<option value="' + data[i].DistrictID + '" ' + (districId2 !== null ? (districId2 === data[i].DistrictID ? "selected" : "") : (districId6 === data[i].DistrictID ? "selected" : "")) + '>' + data[i].DistrictName + '</option>';
                         }
                         $('#huyen').html("");
                         $('#huyen').html(html);
@@ -737,6 +1025,7 @@
                         // $('.mdb-select').materialSelect();
                         $('#huyen').materialSelect();
                     }
+
                 }).fail(function (jqXHR, status, error) {
                     alert('that bai', 'warning')
                     if (jqXHR.status !== 500) {
@@ -772,7 +1061,7 @@
                         let data = responseText.original.data;
                         let html = '';
                         for (let i = 0; i < data.length; i++) {
-                            html += '<option value="' + data[i].WardCode + '" ' + (wardCode2 != null ? (wardCode2 === data[i].WardCode ? "selected" : (i === 0 ? "selected" : "")) : ((wardCode != null ? (wardCode == data[i].WardCode ? "selected" : "") : (i === 0 ? "selected" : "")))) + ' >' + data[i].WardName + '</option>';
+                            html += '<option value="' + data[i].WardCode + '" ' + (wardCode2 !== null ? (wardCode2 === data[i].WardCode ? "selected" : "") : (String(wardCode6) === data[i].WardCode ? "selected" : "")) + ' >' + data[i].WardName + '</option>';
                         }
                         $('#xa').html("");
                         $('#xa').html(html);
@@ -817,6 +1106,7 @@
                     confirmButtonText: 'Yes, delete it!'
                 }).then((result) => {
                     if (result.value === true) {
+                        $("div.loading").show();
                         var row = table2.row(current.parents('tr'));
                         $.ajax({
                             type: 'DELETE', url: "/api/history-login",
@@ -831,11 +1121,56 @@
                             if (jqXHR.status !== 500) {
                                 warningAlert(jqXHR.responseText);
                             } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
-                        })
+                        }).always(function () {
+                            $("div.loading").hide();
+                        });
 
                     }
                 })
             });
+            $('.xem-order').on('click', function (e) {
+                const id = $(this).attr('val');
+                console.log(id)
+                $.ajax({
+                    type: 'GET', url: "/OrderDetailController" + "?id=" + id
+                }).done(function (responseText) {
+                    $('#viewDetail').modal();
+                    $('#viewDetail .order-id').text(responseText['order-id']);
+                    $('#viewDetail .order-detail-id').text(responseText['order-detail-id']);
+                    $('#viewDetail .name').text(responseText.name);
+                    $('#viewDetail .color').text(responseText.color);
+                    $('#viewDetail .quantity').text(responseText.quantity);
+                    $('#viewDetail .priceOr').text(responseText.priceOr);
+                    $('#viewDetail .priceSale').text(responseText.priceSale);
+                    $('#viewDetail .total').text(responseText.total);
+                    $('#viewDetail .weight').text(responseText.weight);
+                    $('#viewDetail .fee').text(responseText.fee);
+                    $('#viewDetail .time-create').text(responseText['time-create']);
+                    $('#viewDetail .time-ship').text(responseText['time-ship']);
+                    $('#viewDetail .phone').text(responseText.phone);
+                    $('#viewDetail .address').text(responseText.address);
+                    $('#viewDetail .address2').text(responseText.address2);
+                    $('#viewDetail .discount').text(responseText.discount);
+                    $('#viewDetail .totalmount').text(responseText.totalmount);
+                    $('#viewDetail .length').text(responseText.length);
+                    $('#viewDetail .weight2').text(responseText.weight2);
+                    $('#viewDetail .height').text(responseText.height);
+                    $('#viewDetail .width').text(responseText.width);
+                    $('#viewDetail .status').text(responseText.status);
+                    $('#viewDetail .huy').attr('val', responseText['order-id'])
+                    $('#viewDetail .img img').attr('src', responseText['img'])
+                    if (Boolean(responseText['huy'])) {
+                        $('#huy2').html("")
+                        $('#huy2').html('<button type="button" class="btn btn-outline-danger text-uppercase" val="' + responseText['order-id'] + '">Hủy vận chuyển</button>');
+                    }
+                    $('#viewDetail .img img').attr('src', responseText['img'])
+
+                }).fail(function (jqXHR, status, error) {
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                })
+            })
 
 
             $('#delete-log-all').on('click', function () {
@@ -850,6 +1185,7 @@
                     confirmButtonText: 'Yes, delete all it!'
                 }).then((result) => {
                     if (result.value === true) {
+                        $("div.loading").show();
                         $.ajax({
                             type: 'DELETE', url: "/api/history-login",
                             dataType: 'json',
@@ -883,8 +1219,16 @@
                 if (location.hash) {
                     const hash = url.split("#")[1];
                     tabId = "#" + hash;
-
+                    if (hash === 'panel21' || hash === '') getTinh()
                     $('#myTabProductList a[href="#' + hash + '"]').tab("show");
+                    const newUrl = location.href.replace(/\/#/, "#");
+                    history.replaceState(null, null, newUrl);
+                    setTimeout(() => {
+                        $(window).scrollTop(0);
+                    }, 400);
+                } else {
+                    getTinh()
+                    $('#myTabProductList a[href="#panel21"]').tab("show");
                     const newUrl = location.href.replace(/\/#/, "#");
                     history.replaceState(null, null, newUrl);
                     setTimeout(() => {
@@ -901,6 +1245,7 @@
 // Update the URL when a tab is clicked
                 $('a[data-toggle="tab"]').on("click", function () {
                     tabId = $(this).attr("href");
+                    if (tabId === '#panel21') getTinh();
                     const newUrl = url.split("#")[0] + tabId;
                     history.replaceState(null, null, newUrl);
                 });
@@ -926,7 +1271,7 @@
 
             $('#dtMaterialDesignExample').DataTable();
             table2 = $('#dtMaterialDesignExample3').DataTable();
-            table = $('#dtMaterialDesignExample2').DataTable();
+
             $('#dtMaterialDesignExample_wrapper').find('label').each(function () {
                 $(this).parent().append($(this).children());
             });
@@ -943,8 +1288,8 @@
             $('#dtMaterialDesignExample_wrapper .mdb-select').materialSelect();
             $('#dtMaterialDesignExample_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample_paginate .pagination').addClass('pg-red');
-
-
+            <%}%>
+            table = $('#dtMaterialDesignExample2').DataTable();
             $('#dtMaterialDesignExample2_wrapper').find('label').each(function () {
                 $(this).parent().append($(this).children());
             });
