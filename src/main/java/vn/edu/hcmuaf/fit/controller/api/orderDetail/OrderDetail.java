@@ -35,12 +35,9 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
     private Integer phoneId;
     private Integer colorId;
     private Integer capId;
-<<<<<<< Updated upstream
     private Integer totalPrice;
     private Integer priceUnitOr;
     private Integer priceUnitSale;
-=======
->>>>>>> Stashed changes
 
     public PhoneColor getPhoneColor() {
         return _phoneColor();
@@ -91,13 +88,4 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
     }
 
 
-<<<<<<< Updated upstream
-=======
-    public BigDecimal getTotal() {
-        BigDecimal total = new BigDecimal(priceSale * quantity);
-        return total;
-    }
-
-
->>>>>>> Stashed changes
 }

@@ -37,16 +37,7 @@ public class UserDAO extends AbstractDAO<User> {
 
     public boolean update(User u) {
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-<<<<<<< Updated upstream
         return update(" update users set phone=:t.phone,name=:t.name,address=:t.address,gender=:t.gender,email=:t.email,updated_at=:t.updated_at,birthD = :t.birthD,DistrictID = :t.districtID,ProvinceID = :t.provinceID,WardCode = :t.wardCode where id=:t.id", u);
-=======
-        return update(" update users set enable=:t.enable ,phone=:t.phone,name=:t.name,address=:t.address,active=:t.active,gender=:t.gender,email=:t.email,updated_at=:t.updated_at where id=" + u.getId(), u);
-    }
-
-    public boolean updateName(User u) {
-        u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return update(" update users set name=:t.name,gender = :t.gender,updated_at=:t.updated_at where id=" + u.getId(), u);
->>>>>>> Stashed changes
     }
 
 

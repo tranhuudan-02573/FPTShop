@@ -4,30 +4,19 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
-<<<<<<< Updated upstream
 <%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
 <%@ page import="java.net.URISyntaxException" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
-=======
->>>>>>> Stashed changes
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header id="header">
     <%
-<<<<<<< Updated upstream
         String username = CookieUntil.get("username", request);
         String password = CookieUntil.get("password", request);
         String username2 = (String) SessionUntil.get(request, "username");
         User user = (User) SessionUntil.get(request, "USER");
 
         List<Agency> agencies = new AgencyDAO().list("", Agency.class, null, null, null, null);
-
-=======
-        String password = (String) request.getAttribute("password");
-        String username = (String) request.getAttribute("username");
-        String username2 = (String) SessionUntil.get(request, "username");
-        User user = (User) SessionUntil.get(request, "USER");
->>>>>>> Stashed changes
         String n = CookieUntil.get("failedAttempts", request);
         if (n == null) n = "0";
 
@@ -66,56 +55,34 @@
                         </button>
                     </div>
                     <%
-<<<<<<< Updated upstream
 
                         }
                         SessionUntil.delItem(request, "errors");
-=======
-                            SessionUntil.delItem(request, "errors");
-                        }
-
->>>>>>> Stashed changes
                     %>
                     <div class="modal-body mx-3">
                         <div class="md-form mb-3">
                             <i class="fas fa-envelope prefix grey-text text-danger"></i>
-<<<<<<< Updated upstream
                             <input type="email" name="fEmail"
                                    value="<%=(username!=null)?username:((username2!=null)?username2:"")%>"
                                    id="defaultForm-email" class="form-control validate" required>
                             <label data-error="wrong" data-success="right" for="defaultForm-email"> Email</label>
                         </div>
                         <input type="hidden" name="path" value="<%=currentUrl%>">
-=======
-                            <input type="email" name="fEmail" value="<%=(username2!=null)?username2:""%>"
-                                   id="defaultForm-email" class="form-control validate" required>
-                            <label data-error="wrong" data-success="right" for="defaultForm-email"> Email</label>
-                        </div>
-                        <input type="hidden" name="path" value="<%=request.getServletPath()%>">
->>>>>>> Stashed changes
                         <div class="md-form mb-4">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
                             <input type="password" name="fPass" id="defaultForm-pass"
                                    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
                                    title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
-<<<<<<< Updated upstream
                                    class="form-control validate"
                                    value="<%=password!=null ?password:""%>"
                                    required>
-=======
-                                   class="form-control validate" required>
->>>>>>> Stashed changes
                             <label data-error="wrong" data-success="right" for="defaultForm-pass">Mật khẩu</label>
 
                         </div>
 
                         <div class="d-flex justify-content-between">
                             <a href="https://accounts.google.com/o/oauth2/auth?scope=profile+email&redirect_uri=http://localhost:8088/login-google&response_type=code
-<<<<<<< Updated upstream
 		                            &client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Đăng
-=======
-		&client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Đăng
->>>>>>> Stashed changes
                                 nhập bằng Google</a>
                             <a href="https://www.facebook.com/dialog/oauth?client_id=577448040948895&redirect_uri=http://localhost:8088/login-facebook">Đăng
                                 nhập bằng Facebook</a>
@@ -198,25 +165,16 @@
                     <div class="col-7 pull-right d-flex justify-content-end align-items-center d-sm-none text-white"><i
                             class="fa fa-shopping-cart"></i></div>
                     <div class=" " style="max-width: 11.666667% !important;flex:0 0 11.666667% !important;">
-<<<<<<< Updated upstream
                         <a class="nav-link text-center text-white  " id="btn_city">
-=======
-                        <a class="nav-link text-center text-white  " href="/views/user.html" data-toggle="modal"
-                           data-target="#city">
->>>>>>> Stashed changes
                             <div>
                                 <i class="fa-solid fa-location-dot fa-lg mr-2 fa-bounce "></i>
                             </div>
                             xem giá
-<<<<<<< Updated upstream
                             tại
                             <div id="name_tinh">
                                 <%=TranportUntil.getNameTinhCurrent(request)%>
                             </div>
                         </a>
-=======
-                            tại</a>
->>>>>>> Stashed changes
                     </div>
                     <%String search = (String) request.getAttribute("search");%>
                     <div class=" p-0 " style="max-width: 30% !important;flex: 0 0 30% !important;">
@@ -274,12 +232,7 @@
                                     if (user == null) {
                                 %>
                                 <a class="nav-link text-center text-white" id="btn-login"
-<<<<<<< Updated upstream
 
-=======
-                                   data-toggle="modal"
-                                   data-target="#modal_show"
->>>>>>> Stashed changes
                                 >
                                     <div><i class="fa fa-user fa-lg fa-flip" aria-hidden="true"
                                             style="line-height: 1;"></i>
@@ -307,10 +260,6 @@
         <div class="head-menu bg-dark nav-scroller">
             <div class="container">
                 <ul class="nav row row-sm">
-<<<<<<< Updated upstream
-=======
-
->>>>>>> Stashed changes
                     <%
                         List<Brand> brandList = new BrandDAO().list("", Brand.class, null, 10, null, null);
                         for (Brand brand : brandList

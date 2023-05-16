@@ -11,13 +11,7 @@ import java.io.IOException;
 public class UserController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-<<<<<<< Updated upstream
         request.getRequestDispatcher("/views/web/user.jsp").forward(request, response);
-=======
-
-
-        request.getRequestDispatcher("/views/web/user.jsp#panel21").forward(request, response);
->>>>>>> Stashed changes
     }
 
 }

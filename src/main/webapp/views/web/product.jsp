@@ -451,12 +451,8 @@
                                     %>
                                     <div class="p-1  col-4 ">
                                         <div class="form-check p-0 rounded">
-<<<<<<< Updated upstream
                                             <input type="radio"
                                                    class=" color_input form-check-input" <%=p.getPhoneCap().getStatus().equalsIgnoreCase("đã ngừng bán")?"disable":""%>
-=======
-                                            <input type="radio" class=" color_input form-check-input"
->>>>>>> Stashed changes
                                                    id="color-<%=phoneColor.getColorId()%>"
                                                    value="<%=phoneColor.getColorId()%>"
                                                    name="colorId" <%=(Objects.equals(p.getPhoneColor().getColorId(), phoneColor.getColorId()))?"checked":""%>  >

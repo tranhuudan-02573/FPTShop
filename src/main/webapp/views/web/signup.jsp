@@ -18,11 +18,6 @@
 </head>
 <div class="container ">
     <%
-<<<<<<< Updated upstream
-=======
-
-        List<String> errors = (List<String>) request.getAttribute("errors");
->>>>>>> Stashed changes
 
         List<String> errors = (List<String>) request.getAttribute("errors");
 
@@ -38,7 +33,6 @@
             <div class="col-xl-6 p-4 ">
 
                 <div class="card" id="form-register">
-<<<<<<< Updated upstream
                     <form action="/register-handle" method="post" onsubmit="return checkPasswordMatch()">
                         <div class="card-header text-white text-center bg-danger text-uppercase font-weight-bold ">
                             <h4 class="mt-2"> đăng ký tài khoản</h4>
@@ -46,13 +40,6 @@
                         <%
 
                             if (errors != null && !errors.isEmpty()) { %>
-=======
-                    <form action="/register-handle" method="post" id="form" >
-                        <div class="card-header text-white text-center bg-danger text-uppercase font-weight-bold ">
-                            <h4 class="mt-2"> đăng ký tài khoản</h4>
-                        </div>
-                        <% if (errors != null && !errors.isEmpty()) { %>
->>>>>>> Stashed changes
                         <div class="alert alert-warning alert-dismissible fade show" role="alert">
                             <% for (String error : errors) { %> <strong><%= error %>
                         </strong> <br> <% } %>
@@ -68,17 +55,11 @@
                             <div class="md-form mb-5">
                                 <i class="fas fa-user prefix text-danger"></i>
                                 <input type="text" id="name" name="name" class="form-control validate "
-<<<<<<< Updated upstream
                                        style="text-transform: capitalize"
                                        value="<%=(name!=null)?name:""%>" required
                                        pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                        title="tên phải 2 cụm trở lên">
                                 <label data-error="wrong" data-success="right" for="name">Họ và tên</label>
-=======
-                                       value="<%=(name!=null)?name:""%>" required
-                                       pattern="^[A-Z][a-z]*( [A-Z][a-z]*){1,2}$" title="tên phải 2 cụm trở lên">
-                                <label data-success="right" for="name">Họ và tên</label>
->>>>>>> Stashed changes
                             </div>
 
                             <div class="md-form mb-5">
@@ -112,11 +93,7 @@
 
                             <div class="md-form mb-4">
                                 <i class="fas fa-lock prefix text-danger"></i>
-<<<<<<< Updated upstream
                                 <input id="password" type="password" name="pass" class="form-control validate"
-=======
-                                <input id="password" type="password"  name="pass" class="form-control validate"
->>>>>>> Stashed changes
                                        required
                                        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
                                        title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
@@ -126,22 +103,14 @@
                             </div>
                             <div class="md-form mb-4">
                                 <i class="fa-solid fa-repeat prefix text-danger"></i>
-<<<<<<< Updated upstream
                                 <input id="repassword" type="password" name="repass"
-=======
-                                <input id="repassword" type="password"  name="repass"
->>>>>>> Stashed changes
                                        class="form-control validate "
                                        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
                                        title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
                                        onblur="checkPasswordMatch()"
                                        required>
-<<<<<<< Updated upstream
                                 <label data-error="Mật khẩu nhập lại không chính xác" data-success="right"
                                        for="repassword">Nhập
-=======
-                                <label data-error="Mật khẩu nhập lại không chính xác" data-success="right" for="repassword">Nhập
->>>>>>> Stashed changes
                                     lại mật
                                     khẩu</label>
                             </div>
