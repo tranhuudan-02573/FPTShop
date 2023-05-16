@@ -24,7 +24,7 @@ public class OrderAdminFilter implements Filter {
         HttpServletResponse response1 = (HttpServletResponse) response;
         User user = (User) SessionUntil.get(request1, Variable.Global.ADMIN.toString());
         if (user != null) {
-            if (user.get("ORDER") != null) {
+            if (user.get("ORDER") != null&& user.get("INFO").isLicensed()) {
                 chain.doFilter(request, response);
             } else {
                 SessionUntil.set(request1, Variable.Global.TYPE.toString(), "error");

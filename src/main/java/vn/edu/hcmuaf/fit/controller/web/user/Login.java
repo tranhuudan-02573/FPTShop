@@ -43,10 +43,7 @@ public class Login extends HttpServlet {
                     // check active
                     if (!user.isActive()) {
                         String code = UUID.randomUUID().toString();
-                        SessionUntil.set(request, "type", "success");
-                        SessionUntil.set(request, "message", "Vui lòng kiểm tra và xác thực tài khoản trong email của bạn");
-//                        if (!new ConfirmationTokenDAO().get(" and userId=" + user.getId() + " and method='REGISTER' and expired_at > NOW() and confirmed_at is null", ConfirmationToken.class, null).isPresent())
-//                            response.sendRedirect("/active?email=" + userName + "&key=" + code + "&name=" + user.getName());
+                        errors.add("Vui lòng kiểm tra và xác thực tài khoản trong email của bạn");
                         ConfirmationToken code1 = new ConfirmationToken();
                         code1.setToken(code);
                         code1.setUserId(user.getId());

@@ -38,7 +38,8 @@ public class ChangePass extends HttpServlet {
                 SessionUntil.set(request, "message", "Đổi mật khẩu thành công");
                 SessionUntil.set(request, "USER", u);
 
-                CookieUntil.add("password", passN, 3, response);
+                if (CookieUntil.get("password", request) != null)
+                    CookieUntil.add("password", passN, 3, response);
 
 
             } else {

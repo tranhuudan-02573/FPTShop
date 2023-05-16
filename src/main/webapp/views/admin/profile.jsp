@@ -161,7 +161,6 @@
         </div>
     </div>
 
-    </div>
 </main>
 <content tag="local_script">
 
@@ -206,7 +205,7 @@
                 }).done(function (data) {
                     console.log(data)
                     URL.revokeObjectURL(file.preview);
-                    $("#avatar").attr("src",  data?.avatar)
+                    $("#avatar").attr("src", data?.avatar)
                     $("#buttonHandleAvatarContainer").addClass("hidden")
                 })
 
@@ -223,10 +222,6 @@
             };
 
             // SideNav Initialization
-            $(".button-collapse").sideNav({
-                slim: true
-            });
-            new WOW().init();
 
             $('#tableData').DataTable();
 

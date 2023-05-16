@@ -6,7 +6,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.actions.Action;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItemDAO;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.Carts;
@@ -64,11 +63,11 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 //    }
 
 
-    public Action get(String v) {
+    public PermissionAction get(String v) {
         List<PermissionAction> acs = _actions();
         for (PermissionAction a : acs
         ) {
-            if (a._action().getCode().equals(v)) return a._action();
+            if (a._action().getCode().equals(v)) return a;
         }
         return null;
 

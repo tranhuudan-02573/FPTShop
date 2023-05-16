@@ -1,59 +1,15 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
+<%@ page import="java.util.List" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<%User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString()); %>
-<div class="modal fade" id="modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-     aria-hidden="true">
+<%
+    User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
+    List<String> errors2 = (List<String>) SessionUntil.get(request, "errors2");
 
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <form action="/change-pass" method="post" id="form2">
-                <input hidden name="action" value="update-pass">
-                <div class="modal-header text-center">
-                    <h4 class="modal-title w-100 font-weight-bold text-uppercase ">Đổi mật khẩu tài khoản</h4>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-                <div class="modal-body mx-3">
-                    <div class="md-form mb-5">
-                        <i class="fas fa-envelope prefix grey-text text-danger"></i>
-                        <input type="password" id="pass-old" name="pass-old" class="form-control validate">
-                        <label data-error="wrong" data-success="right" for="pass-old">Mật khẩu cũ</label>
-                    </div>
-                    <div class="md-form mb-5">
-                        <i class="fas fa-lock prefix grey-text text-danger"></i>
-                        <input type="password" id="pass-new" name="pass-new" class="form-control validate">
-                        <label data-error="wrong" data-success="right" for="pass-new">Mật khẩu mới</label>
-                    </div>
-
-                    <div class="md-form mb-4">
-                        <i class="fas fa-repeat prefix grey-text text-danger"></i>
-                        <input type="password" id="repass-new" name="repass-new" class="form-control validate">
-                        <label data-error="wrong" data-success="right" for="repass-new">Nhập lại mật khẩu</label>
-
-                    </div>
-                    <div class="d-flex justify-content-between">
-                        <!-- Material checked -->
-                        <!-- Material checked -->
-                        <div class="form-check p-0">
-                            <input type="checkbox" class="form-check-input" name="log" id="log" checked>
-                            <label class="form-check-label" for="log">Dùy trì đăng nhập</label>
-                        </div>
-                        <a href="/reset-pass" class="text-danger">Quên mật khẩu</a>
-                    </div>
-                </div>
-                <div class="modal-footer d-flex justify-content-between">
-                    <span> Đăng nhập tài khoản khác? <a href="/logout" class="text-danger">Thoát</a></span>
-                    <button type="submit" onclick="document.getElementById('form2').submit()"
-                            class="btn btn-danger waves-effect ">Thay đổi
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
+    String pass = (String) SessionUntil.get(request, "password");
+    String log = (String) SessionUntil.get(request, "log");
+%>
 <header>
     <!-- Sidebar navigation -->
     <div id="slide-out" class="side-nav fixed wide sn-bg-1">
@@ -230,7 +186,7 @@
                 </a>
                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownMenuLink">
                     <a class="dropdown-item " href="/admin/info">Thông tin</a>
-                    <a class="dropdown-item" data-target="#modal" data-toggle="modal">Đổi mật khẩu</a>
+                    <a class="dropdown-item" href="/admin/info/change-pass">Đổi mật khẩu</a>
                     <a class="dropdown-item" href="/forgot-pass/admin">Quên mật khẩu</a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" href="#">Thoát</a>

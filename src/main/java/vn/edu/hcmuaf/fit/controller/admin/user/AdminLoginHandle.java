@@ -41,10 +41,7 @@ public class AdminLoginHandle extends HttpServlet {
                     // check active
                     if (!user.isActive()) {
                         String code = UUID.randomUUID().toString();
-                        SessionUntil.set(request, "type", "success");
-                        SessionUntil.set(request, "message", "Vui lòng kiểm tra và xác thực tài khoản trong email của bạn");
-//                        if (!new ConfirmationTokenDAO().get(" and userId=" + user.getId() + " and method='REGISTER' and expired_at > NOW() and confirmed_at is null", ConfirmationToken.class, null).isPresent())
-//                            response.sendRedirect("/active?email=" + userName + "&key=" + code + "&name=" + user.getName());
+                        errors.add("Vui lòng kiểm tra và xác thực tài khoản trong email của bạn");
                         ConfirmationToken code1 = new ConfirmationToken();
                         code1.setToken(code);
                         code1.setUserId(user.getId());
@@ -75,6 +72,8 @@ public class AdminLoginHandle extends HttpServlet {
 
                     }
                     errors.add("Sai mật khẩu vui lòng đăng nhập lại");
+                    request.setAttribute("username", userName);
+
                 }
 
             } else {
@@ -86,14 +85,13 @@ public class AdminLoginHandle extends HttpServlet {
         if (!errors.isEmpty()) {
 
             request.setAttribute("errors", errors);
-            request.setAttribute("username", userName);
 
             request.getRequestDispatcher("/views/admin/login.jsp").forward(request, response);
         } else {
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Đăng nhập thành công");
             SessionUntil.set(request, Variable.Global.ADMIN.toString(), user);
-            CookieUntil.addM("failedAttempts", "0", 0, response);
+            CookieUntil.addM("failedAttempts2", "0", 0, response);
             response.sendRedirect("/admin/home");
         }
 
