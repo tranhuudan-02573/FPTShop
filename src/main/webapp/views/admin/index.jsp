@@ -15,9 +15,11 @@
     <title>Document</title>
 
     <content tag="local_style">
-        body {
-        background-color: #eee;
-        }
+        <style>
+            body {
+                background-color: #eee;
+            }
+        </style>
     </content>
 
 </head>

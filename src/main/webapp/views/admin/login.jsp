@@ -19,6 +19,7 @@
     String username = CookieUntil.get("username2", request);
     String password = CookieUntil.get("password2", request);
     String username2 = (String) request.getAttribute("username");
+    String remem = (String) request.getAttribute("remem");
 
     String n = CookieUntil.get("failedAttempts2", request);
     if (n == null) n = "0";
@@ -141,7 +142,7 @@
                                     <!-- Material checked -->
                                     <div class="form-check p-0">
                                         <input type="checkbox" class="form-check-input"
-                                               name="remem" <%=(username!=null&&password!=null)?"checked":""%>
+                                               name="remem" <%=remem!=null?remem:(username!=null&&password!=null)?"checked":""%>
                                                id="remem">
                                         <label class="form-check-label" for="remem">Remember me</label>
                                     </div>

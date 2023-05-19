@@ -87,10 +87,15 @@ public class Login extends HttpServlet {
         if (!errors.isEmpty()) {
             SessionUntil.set(request, "errors", errors);
             SessionUntil.set(request, "username", userName);
+            if (remember != null) SessionUntil.set(request, "remem", "checked");
         } else {
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Đăng nhập thành công");
             SessionUntil.set(request, Variable.Global.USER.toString(), user);
+            String name = (String) SessionUntil.get(request, "username");
+            String re = (String) SessionUntil.get(request, "remem");
+            if (name != null) SessionUntil.delItem(request, "username");
+            if (re != null) SessionUntil.delItem(request, "remem");
             Agency agency = new AgencyDAO().getMin(user.getProvinceID(), user.getDistrictID(), user.getWardCode());
 
             CookieUntil.add("tinh", agency.getProvinceID() + "", 3, response);
