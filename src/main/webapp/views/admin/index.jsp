@@ -3,6 +3,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
 <%@ page import="java.util.Map" %>
+<%@ page import="java.util.List" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -34,6 +35,7 @@
         User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
         Map<String, Integer> map = (Map<String, Integer>) request.getAttribute("map");
+        Map<String, List<String>> map2 = (Map<String, List<String>>) request.getAttribute("map2");
     %>
     <div class="container-fluid panel-scroll">
 
@@ -884,14 +886,24 @@
             }
         });
         //line
+        var labels2 = [];
+        var data2 = [];
+        var data3 = [];
+
+        <% for (Map.Entry<String, List<String>> entry : map2.entrySet()) { %>
+        labels2.push("Tháng <%= entry.getKey() %> ");
+        data2.push(<%= entry.getValue().get(0) %>);
+        data3.push(<%= entry.getValue().get(1)%>);
+        <% } %>
+
         var ctxL = document.getElementById("lineChart").getContext('2d');
         var myLineChart = new Chart(ctxL, {
             type: 'line',
             data: {
-                labels: ["January", "February", "March", "April", "May", "June", "July"],
+                labels: labels2,
                 datasets: [{
                     label: "My First dataset",
-                    data: [65, 59, 80, 81, 56, 55, 40],
+                    data: data2,
                     backgroundColor: [
                         'rgba(105, 0, 132, .2)',
                     ],
@@ -902,7 +914,7 @@
                 },
                     {
                         label: "My Second dataset",
-                        data: [28, 48, 40, 19, 86, 27, 90],
+                        data: data3,
                         backgroundColor: [
                             'rgba(0, 137, 132, .2)',
                         ],
