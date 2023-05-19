@@ -70,7 +70,6 @@ public class PhoneDetailController extends HttpServlet {
 //                r.setQuestion(false);
 //                r.setReply(false);
                 r.setStar(Integer.parseInt(star));
-                new LogDAO().saveLogALERT((User) SessionUntil.get(request, "USER"), PhoneDetailController.class, r, request, new ReviewDAO());
                 new ReviewDAO().save(r);
                 SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
                 SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong review");

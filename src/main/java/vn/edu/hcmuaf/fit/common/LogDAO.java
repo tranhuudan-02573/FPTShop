@@ -1,81 +1,75 @@
 package vn.edu.hcmuaf.fit.common;
 
+import org.jdbi.v3.core.statement.Update;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.db.JDBiConnector;
 import vn.edu.hcmuaf.fit.model.common.Log;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.until.RequestUtil;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.http.HttpServletRequest;
 import java.sql.Timestamp;
 
-public class LogDAO<T> extends AbstractDAO<Log> {
+public class LogDAO<T> {
 
+    AbstractDAO<T> dao;
 
-    public LogDAO() {
-        super("logs");
+    public LogDAO(AbstractDAO<T> dao) {
+        this.dao = dao;
     }
 
-    public int save(Log log) {
+    public void insert(String sql, Log log) {
+        int i = JDBiConnector.get().withHandle(handle -> {
+            Update u = handle.createUpdate(sql);
+            if (log != null)
+                u.bindBean("t", log);
+            return u.execute();
+        });
+    }
+
+    public void save(Log log) {
         log.setCreated_at(new Timestamp(System.currentTimeMillis()));
 
-        return insertWithId(" insert into logs(`level`,userId,url,created_at,content,src,ip,`table`,`method`) values(:t.level,:t.userId,:t.url,:t.created_at,:t.content,:t.src,:t.ip,:t.table,:t.method)", log);
+        insert(" insert into logs(`level`,userId,url,created_at,content,src,ip,`table`,`method`) values(:t.level,:t.userId,:t.url,:t.created_at,:t.content,:t.src,:t.ip,:t.table,:t.method)", log);
 
     }
 
-    public int saveLog(Log log, HttpServletRequest request, String level, AbstractDAO<T> a) {
-
+    public void saveLog(String level) {
+        Log log = new Log();
+        HttpServletRequest request = RequestUtil.getRequest();
         String ip = request.getHeader("X-FORWARDED-FOR");
-
+        User user = (User) SessionUntil.get(request, "USER");
+        log.setUserId(user == null ? null : user.getId());
         if (ip == null || ip.isEmpty()) {
             ip = request.getRemoteAddr();
         }
         log.setLevel(level);
         log.setIp(ip);
         log.setUrl(request.getRequestURL().toString() + "?" + request.getQueryString());
-        log.setTable(a.getTable());
+        log.setTable(dao.getTable());
         log.setMethod(request.getMethod());
 
-        return save(log);
+        save(log);
     }
 
-    public int saveLogInfo(User user, Class<T> cl, HttpServletRequest request, AbstractDAO<T> a) {
-        Log log = new Log();
-        log.setUserId(user == null ? null : user.getId());
-        log.setSrc(cl.getName());
-        log.setContent(cl.toString());
-        return saveLog(log, request, "INFO", a);
+    public void saveLogInfo() {
+
+        saveLog("INFO");
     }
 
-    public int saveLogWarning(User user, Class<T> cl, HttpServletRequest request, AbstractDAO<T> a) {
-        Log log = new Log();
-        log.setUserId(user == null ? null : user.getId());
-        log.setSrc(cl.getName());
-        log.setContent(cl.toString());
-        return saveLog(log, request, "WARNING", a);
+    public void saveLogWarning(AbstractDAO<T> a) {
+        saveLog("WARNING");
     }
 
-    public int saveLogDANGER(User user, Class<T> cl, HttpServletRequest request, AbstractDAO<T> a) {
-        Log log = new Log();
-        log.setUserId(user == null ? null : user.getId());
-        log.setSrc(cl.getName());
-        log.setContent(cl.toString());
-        return saveLog(log, request, "DANGER", a);
+    public void saveLogDANGER(AbstractDAO<T> a) {
+        saveLog("DANGER");
     }
 
-    public int saveLogALERT(User user, Class<T> cl, HttpServletRequest request, AbstractDAO<T> a) {
-        Log log = new Log();
-        log.setUserId(user == null ? null : user.getId());
-        log.setSrc(cl.getName());
-        log.setContent(cl.toString());
-        return saveLog(log, request, "ALERT", a);
-    }
 
-    public int saveLogALERT(User user, Class<T> cl, T s, HttpServletRequest request, AbstractDAO<T> a) {
-        Log log = new Log();
-        log.setUserId(user == null ? null : user.getId());
-        log.setSrc(cl.getName());
-        log.setContent(cl.toString());
+    public void saveLogALERT(AbstractDAO<T> a) {
 
-        return saveLog(log, request, "ALERT", a);
+        saveLog("ALERT");
     }
 
 
