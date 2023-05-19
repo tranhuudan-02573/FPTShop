@@ -11,65 +11,54 @@ import vn.edu.hcmuaf.fit.until.SessionUntil;
 import javax.servlet.http.HttpServletRequest;
 import java.sql.Timestamp;
 
-public class LogDAO<T> {
+public class LogDAO extends AbstractDAO<Log> {
 
-    AbstractDAO<T> dao;
 
-    public LogDAO(AbstractDAO<T> dao) {
-        this.dao = dao;
-    }
-
-    public void insert(String sql, Log log) {
-        int i = JDBiConnector.get().withHandle(handle -> {
-            Update u = handle.createUpdate(sql);
-            if (log != null)
-                u.bindBean("t", log);
-            return u.execute();
-        });
+    public LogDAO() {
+        super("logs");
     }
 
     public void save(Log log) {
         log.setCreated_at(new Timestamp(System.currentTimeMillis()));
 
-        insert(" insert into logs(`level`,userId,url,created_at,content,src,ip,`table`,`method`) values(:t.level,:t.userId,:t.url,:t.created_at,:t.content,:t.src,:t.ip,:t.table,:t.method)", log);
+        insert(" insert into logs(`level`,userId,url,created_at,content,src,ip,`method`) values(:t.level,:t.userId,:t.url,:t.created_at,:t.content,:t.src,:t.ip,:t.method)", log);
 
     }
 
-    public void saveLog(String level) {
-        Log log = new Log();
-        HttpServletRequest request = RequestUtil.getRequest();
-        String ip = request.getHeader("X-FORWARDED-FOR");
+    public void saveLog(HttpServletRequest request, Log log, String level, String content) {
         User user = (User) SessionUntil.get(request, "USER");
         log.setUserId(user == null ? null : user.getId());
-        if (ip == null || ip.isEmpty()) {
-            ip = request.getRemoteAddr();
-        }
         log.setLevel(level);
-        log.setIp(ip);
+        log.setContent(content);
+        log.setIp(request.getRemoteAddr());
         log.setUrl(request.getRequestURL().toString() + "?" + request.getQueryString());
-        log.setTable(dao.getTable());
         log.setMethod(request.getMethod());
-
         save(log);
     }
 
-    public void saveLogInfo() {
-
-        saveLog("INFO");
+    public void saveLogInfo(HttpServletRequest request, String content, Class cl) {
+        Log log = new Log();
+        log.setSrc(cl.getName());
+        saveLog(request, log, "INFO", content);
     }
 
-    public void saveLogWarning(AbstractDAO<T> a) {
-        saveLog("WARNING");
+    public void saveLogWarning(HttpServletRequest request, String content, Class cl) {
+        Log log = new Log();
+        log.setSrc(cl.getName());
+        saveLog(request, log, "WARNING", content);
     }
 
-    public void saveLogDANGER(AbstractDAO<T> a) {
-        saveLog("DANGER");
+    public void saveLogDANGER(HttpServletRequest request, String content, Class cl) {
+        Log log = new Log();
+        log.setSrc(cl.getName());
+        saveLog(request, log, "DANGER", content);
     }
 
 
-    public void saveLogALERT(AbstractDAO<T> a) {
-
-        saveLog("ALERT");
+    public void saveLogALERT(HttpServletRequest request, String content, Class cl) {
+        Log log = new Log();
+        log.setSrc(cl.getName());
+        saveLog(request, log, "ALERT", content);
     }
 
 

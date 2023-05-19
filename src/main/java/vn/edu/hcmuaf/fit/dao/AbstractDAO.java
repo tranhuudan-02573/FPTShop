@@ -16,7 +16,6 @@ import java.util.Optional;
 public class AbstractDAO<T> {
     protected String table;
 
-//    LogDAO<T> logDAO = new LogDAO<>(this);
 
     public String getTable() {
         return this.table;
