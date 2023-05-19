@@ -2150,6 +2150,9 @@
                 }).done(function (responseText) {
                     repairStar(responseText.star)
                     repairReview(1)
+                    $('#form-rating').hide();
+                    $('.modal-backdrop').remove();
+                    $('form#form-rating').trigger('reset');
 
                     alert("thành công", 'success');
                 }).fail(function (jqXHR, status, error) {

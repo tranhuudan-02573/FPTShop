@@ -2,6 +2,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
+<%@ page import="java.util.Map" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -29,8 +30,11 @@
 <!--Double navigation-->
 <!--/.Double navigation-->
 <main class="mt-1">
-    <%User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());%>
-    <%Order order = (Order) SessionUntil.get(request, Variable.Global.ORDER.toString()); %>
+    <%
+        User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
+
+        Map<String, Integer> map = (Map<String, Integer>) request.getAttribute("map");
+    %>
     <div class="container-fluid panel-scroll">
 
         <div id="container">
@@ -278,7 +282,6 @@
                         </div>
                         <%}%>
                     </div>
-                    <div id="simpleChartExample"></div>
 
                     <section class="my-3">
                         <div class="row">
@@ -857,14 +860,21 @@
             }
         });
         //
+        var labels = [];
+        var data = [];
+
+        <% for (Map.Entry<String, Integer> entry : map.entrySet()) { %>
+        labels.push("<%= entry.getKey() %>");
+        data.push(<%= entry.getValue() %>);
+        <% } %>
         //doughnut
         var ctxD = document.getElementById("doughnutChart").getContext('2d');
         var myLineChart = new Chart(ctxD, {
             type: 'doughnut',
             data: {
-                labels: ["Red", "Green", "Yellow", "Grey", "Dark Grey"],
+                labels: labels,
                 datasets: [{
-                    data: [300, 50, 100, 40, 120],
+                    data: data,
                     backgroundColor: ["#F7464A", "#46BFBD", "#FDB45C", "#949FB1", "#4D5360"],
                     hoverBackgroundColor: ["#FF5A5E", "#5AD3D1", "#FFC870", "#A8B3C5", "#616774"]
                 }]
@@ -926,28 +936,6 @@
             options: {
                 responsive: true
             }
-        });
-        const simpleChart = document.getElementById('simpleChartExample');
-        new OrganizationChart(simpleChart, {
-            data: {
-                label: 'CEO',
-                children: [
-                    {
-                        label: 'Director',
-                        children: [
-                            { label: 'Manager', children: [{ label: 'Employee' }] },
-                            { label: 'Manager', children: [{ label: 'Employee' }, { label: 'Employee' }] },
-                        ],
-                    },
-                    {
-                        label: 'Director',
-                        children: [
-                            { label: 'Manager', children: [{ label: 'Employee' }, { label: 'Employee' }] },
-                            { label: 'Manager', children: [{ label: 'Employee' }] },
-                        ],
-                    },
-                ],
-            },
         });
     </script>
 
