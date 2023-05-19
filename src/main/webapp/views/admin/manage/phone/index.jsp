@@ -2,8 +2,6 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
@@ -28,12 +26,11 @@
 
 <%
     List<Phone> phones = (List<Phone>) request.getAttribute("phones");
-    User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+    User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
     List<Brand> brands = (List<Brand>) request.getAttribute("brands");
     List<Sale> sales = (List<Sale>) request.getAttribute("sales");
     List<Cap> caps = (List<Cap>) request.getAttribute("caps");
     List<Model> models = (List<Model>) request.getAttribute("models");
-    List<State> phoneStates = (List<State>) request.getAttribute("state");
 
 %>
 
@@ -193,23 +190,6 @@
                                 </select>
                             </td>
                         </tr>
-                        <tr>
-                            <th>state</th>
-                            <td>
-                                <select data-value-type="number" class="mdb-select md-form" name="phone_stateId">
-                                    <%
-
-                                        for (State pc : phoneStates
-                                        ) {
-                                    %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
-                                    </option>
-                                    <%
-                                        }
-                                    %>
-                                </select>
-                            </td>
-                        </tr>
 
                         </tbody>
                     </table>
@@ -322,10 +302,6 @@
                     <tr>
                         <th>delete by</th>
                         <td class="font-weight-normal align-left-10 detail-delete_by"></td>
-                    </tr>
-                    <tr>
-                        <th>phoneStateID</th>
-                        <td class="font-weight-normal align-left-10 detail-phoneStateId"></td>
                     </tr>
                     <tr>
                         <th>isnew</th>
@@ -571,7 +547,6 @@
                     $('#viewDetail .detail-updated_by').text(responseText.updated_by);
                     $('#viewDetail .detail-deleted_at').text(responseText.deleted_at);
                     $('#viewDetail .detail-delete_by').text(responseText.deleted_by);
-                    $('#viewDetail .detail-phoneStateId').text(responseText.phone_stateId);
                     $('#viewDetail .detail-isnew').text(responseText.isNew);
                     $('#viewDetail #edit').attr('href', '/admin/manage/phone/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);

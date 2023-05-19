@@ -1,13 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.user;
 
-import vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO;
-import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO;
-import vn.edu.hcmuaf.fit.controller.etc.impl.StateDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.controller.api.actions.Action;
+import vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO;
 import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction;
+import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -40,13 +38,10 @@ public class IndexHandle extends HttpServlet {
                 List<Action> actions1 = new ActionDAO().list(" and id not in (<id>)", Action.class, null, null, map, null);
                 request.setAttribute("actions1", actions1);
                 page = "/views/admin/manage/permissionAction/index.jsp";
-
             }
         } else {
-            List<State> us = new StateDAO().list(" and `table`='users'", State.class, null, null, null, null);
             List<User> users = new UserDAO().list(" and isDelete = 0 or isDelete is null", User.class, null, null, null, null);
             request.setAttribute("users", users);
-            request.setAttribute("us", us);
             page = "/views/admin/manage/user/index.jsp";
         }
         request.getRequestDispatcher(page).forward(request, response);

@@ -3,7 +3,6 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
@@ -24,7 +23,7 @@
 <%
     List<User> users = (List<User>) request.getAttribute("users");
 
-    User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+    User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
 %>
 
@@ -89,21 +88,18 @@
                             <td><input id="input-char-counter4" name="email" type="text" length="10"
                                        class="form-control">
                                 <label for="input-char-counter4"></label></td>
-                            </td>
                         </tr>
                         <tr>
                             <th>phone</th>
                             <td><input id="input-char-counter5" name="phone" type="text" length="10"
                                        class="form-control">
                                 <label for="input-char-counter5"></label></td>
-                            </td>
                         </tr>
                         <tr>
                             <th>password</th>
                             <td><input id="pass" name="password" type="password"
                                        class="form-control">
                                 <label for="pass"></label></td>
-                            </td>
                         </tr>
                         <tr>
                             <th>active</th>
@@ -142,25 +138,6 @@
                                            name="permission" value="ADMIN">
                                     <label class="form-check-label" for="admin">ADMIN</label>
                                 </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>status</th>
-                            <td>
-                                <select data-value-type="number" class="mdb-select md-form" name="user_stateId">
-                                    <%
-                                        List<State> us = (List<State>) request.getAttribute("us");
-                                        for (int i = 0; i < us.size(); i++) {
-
-                                    %>
-                                    <option <%=(i == 0) ? "selected" : ""%>
-                                            value="<%=us.get(i).getId()%>"><%=us.get(i).getName()%>
-                                    </option>
-                                    <%
-                                        }
-                                    %>
-                                </select>
-
                             </td>
                         </tr>
 
@@ -206,7 +183,7 @@
                     <a href="" class="white-text mx-3 text-uppercase ">danh sách người dùng</a>
 
                     <div>
-                        <button type="button" onclick="location.reload()"
+                        <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
@@ -293,12 +270,9 @@
                                         <th>enable</th>
                                         <td class="font-weight-normal align-left-10 detail-enable"></td>
                                     </tr>
-                                    <th>Permission</th>
-                                    <td class="font-weight-normal align-left-10 detail-permission"></td>
-                                    </tr>
                                     <tr>
-                                        <th>Status</th>
-                                        <td class="font-weight-normal align-left-10 detail-status"></td>
+                                        <th>Permission</th>
+                                        <td class="font-weight-normal align-left-10 detail-permission"></td>
                                     </tr>
 
                                     </tbody>
@@ -464,7 +438,6 @@
                     $('#viewDetail .detail-active').text(responseText.active);
                     $('#viewDetail .detail-enable').text(responseText.enable);
                     $('#viewDetail .detail-permission').text(responseText.permission);
-                    $('#viewDetail .detail-status').text(responseText.user_stateId);
                     $('#viewDetail #edit').attr('href', '/admin/manage/user/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);
                 }).fail(function (jqXHR, status, error) {

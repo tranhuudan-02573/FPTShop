@@ -1321,6 +1321,7 @@
                                                                 <div class="md-form col-12 pl-0 pr-0">
                                                                     <input id="name-horizontal" type="text" name="name"
                                                                            class="validate form-control m-0" required
+
                                                                            pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                                                            title="tên phải 2 cụm trở lên">
                                                                     <label id="name-label" class=""

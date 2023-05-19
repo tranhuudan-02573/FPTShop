@@ -35,8 +35,6 @@ public class Home extends HttpServlet {
             ) {
                 if (map.size() < 5)
                     map.put(orderDetail.getPhone().getName(), orderDetail._phone()._reviews().size());
-
-
             }
 
         }
