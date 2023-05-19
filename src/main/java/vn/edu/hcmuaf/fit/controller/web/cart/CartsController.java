@@ -1,6 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.web.cart;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.controller.web.phone.PhoneDetailController;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -15,6 +17,7 @@ import java.io.IOException;
 public class CartsController extends HttpServlet {
         @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+            new LogDAO().saveLogInfo(request, "Vào trang Carts", CartsController.class);
 
             request.getRequestDispatcher("/views/web/cart.jsp").forward(request, response);
         }

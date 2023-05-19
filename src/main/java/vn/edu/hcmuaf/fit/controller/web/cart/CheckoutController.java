@@ -1,7 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.web.cart;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.Carts;
+import vn.edu.hcmuaf.fit.controller.web.phone.PhoneDetailController;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -19,8 +21,13 @@ public class CheckoutController extends HttpServlet {
         if (carts.getAll(false).size() == 0) {
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "bạn chưa có sản phẩm nào trong giỏ hàng");
+            new LogDAO().saveLogInfo(request, "không có sản phẩm khi Vào trang carts", CheckoutController.class);
+
             response.sendRedirect("/carts");
+
         } else {
+            new LogDAO().saveLogInfo(request, " Vào trang carts", CheckoutController.class);
+
             request.getRequestDispatcher("/views/web/checkout.jsp").forward(request, response);
         }
 

@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.web.phone;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
 import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
@@ -15,6 +16,7 @@ import vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO;
 import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
 import vn.edu.hcmuaf.fit.controller.api.specs.Spec;
 import vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO;
+import vn.edu.hcmuaf.fit.controller.web.Home;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.db.JDBiConnector;
 
@@ -32,6 +34,7 @@ public class PhoneFilterController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        new LogDAO().saveLogInfo(request, "Vào trang Filter", PhoneFilterController.class);
         int size = 0;
         String search = request.getParameter("search");
 

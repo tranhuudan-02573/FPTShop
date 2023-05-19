@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
@@ -20,26 +21,24 @@ import java.sql.Timestamp;
 public class ActiveEmail extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-//        String email = request.getParameter("email");
-//        String key = request.getParameter("key");
-//        String userName = request.getParameter("name");
-//        MailVerify.send(email, userName, key);
-//        new ConfirmationTokenDAO().save(key);
-//        SessionUntil.set(request, "type", "success");
-//        SessionUntil.set(request, "message", "kiem tra mail cua ban");
-//        request.getRequestDispatcher("/home?page=1&different=moi").forward(request, response);
-
         String key = request.getParameter("token");
         String page = "/home";
         ConfirmationToken confirmationToken = new AbstractDAO<ConfirmationToken>("confirmationtoken").get(" and token='" + key + "' and method = 'register'", ConfirmationToken.class, null).orElse(null);
         if (confirmationToken != null) {
             if (confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
+                new LogDAO().saveLogInfo(request, " token đã hết hạn vui lòng đăng nhập lại", ActiveEmail.class);
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "token đã hết hạn vui lòng đăng nhập lại");
             } else if (confirmationToken.getConfirmed_at() != null) {
+
+                new LogDAO().saveLogInfo(request, "token đã được sử dụng vui lòng đăng nhập lại", ActiveEmail.class);
+
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "token đã được sử dụng vui lòng đăng nhập lại");
             } else {
+
+                new LogDAO().saveLogInfo(request, "chúc mừng bạn đã kích hoạt tài khoản thành công", ActiveEmail.class);
+
                 Integer userId = confirmationToken.getUserId();
                 new ConfirmationTokenDAO().active(key);
                 new UserDAO().active(userId);

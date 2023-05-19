@@ -32,6 +32,7 @@ public class PhoneDetailController extends HttpServlet {
     @Override
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         // Đoạn mã của bạn
+        new LogDAO().saveLogInfo(request, "Vào trang Detail", PhoneDetailController.class);
 
         String id = request.getParameter("id");
         String capId = request.getParameter("capId");
@@ -51,7 +52,6 @@ public class PhoneDetailController extends HttpServlet {
     @Override
     public void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 // get reCAPTCHA request param
-
         String gRecaptchaResponse = request.getParameter("g-recaptcha-response");
         boolean verify = VerifyRecaptcha.verify(gRecaptchaResponse);
         User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());

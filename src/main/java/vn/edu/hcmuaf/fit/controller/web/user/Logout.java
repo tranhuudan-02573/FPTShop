@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
@@ -26,6 +27,7 @@ public class Logout extends HttpServlet {
             CookieUntil.add("password", "", 0, response);
 
         }
+        new LogDAO().saveLogInfo(request, " thoát", Logout.class);
         response.sendRedirect("/home");
     }
 
