@@ -4,8 +4,6 @@ import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
 import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
 import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
 import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
-import vn.edu.hcmuaf.fit.controller.etc.impl.*;
-import vn.edu.hcmuaf.fit.model.common.State;
 import vn.edu.hcmuaf.fit.controller.api.models.Model;
 import vn.edu.hcmuaf.fit.controller.api.models.ModelDAO;
 import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
@@ -35,13 +33,11 @@ public class EditHandle extends HttpServlet {
                 request.setAttribute("phone", u);
                 List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
                 List<Model> models = new ModelDAO().list("", Model.class, null, null, null, null);
-                List<State> phoneStates = new StateDAO().list(" and table = 'phones'", State.class, null, null, null, null);
 
                 List<Cap> caps = new CapDAO().list("", Cap.class, null, null, null, null);
                 List<Sale> sales = new SaleDAO().list("", Sale.class, null, null, null, null);
                 request.setAttribute("sales", sales);
                 request.setAttribute("brands", brands);
-                request.setAttribute("state", phoneStates);
                 request.setAttribute("caps", caps);
                 request.setAttribute("models", models);
             }

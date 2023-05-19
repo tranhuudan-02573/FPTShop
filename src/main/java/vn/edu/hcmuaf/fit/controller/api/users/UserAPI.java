@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.api.users;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.json.JSONObject;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.ServletException;
@@ -15,16 +16,17 @@ public class UserAPI extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         String id = request.getParameter("id");
 
-        if (id != null) {
-            User users = new UserDAO().get(" and id= " + id, User.class, null).get();
-            mapper.writeValue(response.getOutputStream(), users);
-        } else
-            mapper.writeValue(response.getOutputStream(), "{}");
+        User users = new UserDAO().get(" and id= " + id, User.class, null).get();
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("user", users);
+        jsonObject.put("permission_action", users._actions());
+
+
+        response.getWriter().write(jsonObject.toString());
     }
 
 

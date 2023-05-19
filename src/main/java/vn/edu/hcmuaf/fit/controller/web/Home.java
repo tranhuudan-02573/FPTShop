@@ -21,7 +21,7 @@ public class Home extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         new LogDAO().saveLogInfo(request, "Vào trang Home", Home.class);
-        List<Sale> saleList = new AbstractDAO<Sale>("sales").list(" and ( NOW() BETWEEN start_at AND end_at   OR NOW() > DATE_SUB(start_at, INTERVAL 5 HOUR) OR NOW() < DATE_ADD(end_at, INTERVAL 5 HOUR) )", Sale.class, null, null, null, null);
+        List<Sale> saleList = new AbstractDAO<Sale>("sales").list(" and (  (CURRENT_TIMESTAMP() < DATE_SUB(start_at, INTERVAL 5 HOUR)) OR (CURRENT_TIMESTAMP() < DATE_ADD(end_at,INTERVAL  5 HOUR)) )", Sale.class, null, null, null, null);
         List<Sale> saleListCarousel = new AbstractDAO<Sale>("sales").list(" and now() between start_at and end_at ", Sale.class, null, 6, null, null);
         List<Brand> brandList = new AbstractDAO<Brand>("brands").list("", Brand.class, null, 14, null, null);
 

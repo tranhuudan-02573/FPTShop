@@ -3,14 +3,15 @@ package vn.edu.hcmuaf.fit.controller.api.brands;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import vn.edu.hcmuaf.fit.controller.api.models.Model;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
-import vn.edu.hcmuaf.fit.controller.api.models.Model;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 
 import java.io.Serializable;
 import java.util.List;
+import java.util.Objects;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -19,6 +20,20 @@ public class Brand extends Base<Brand> implements Serializable {
     private String name;
     private String logo;
     private String country;
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        Brand brand = (Brand) o;
+        return Objects.equals(name, brand.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), name);
+    }
 
     public List<Model> _models() {
         return new AbstractDAO<Model>("models").list(" and brandId =" + this.id, Model.class, null, null, null, null);

@@ -37,15 +37,14 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Timestamp;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class Phone extends Base<Phone> implements Serializable {
+
+
     private String name;
     private Double avgstar;
     private String content;
@@ -266,5 +265,17 @@ public class Phone extends Base<Phone> implements Serializable {
         return new ModelDAO().get(" and id=" + this.modelId, Model.class, null).get();
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        Phone phone = (Phone) o;
+        return Objects.equals(phoneCap, phone.phoneCap);
+    }
 
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), phoneCap);
+    }
 }
