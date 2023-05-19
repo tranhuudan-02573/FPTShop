@@ -3,6 +3,8 @@ package vn.edu.hcmuaf.fit.controller.web.user;
 import vn.edu.hcmuaf.fit.common.GooglePojo;
 import vn.edu.hcmuaf.fit.common.GoogleUtils;
 import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
+import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
 import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccount;
 import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccountDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
@@ -68,9 +70,12 @@ public class LoginGoogle extends HttpServlet {
                 } else {
                     if (sa.getActive()) {
                         SessionUntil.set(request, Variable.Global.USER.toString(), user);
-                        CookieUntil.add("tinh", user.getProvinceID() + "", 3, response);
-                        CookieUntil.add("huyen", user.getDistrictID() + "", 3, response);
-                        CookieUntil.add("xa", user.getWardCode(), 3, response);
+
+                        Agency agency = new AgencyDAO().getMin(user.getProvinceID(), user.getDistrictID() ,  user.getWardCode());
+
+                        CookieUntil.add("tinh", agency.getProvinceID()+"", 3, response);
+                        CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);
+                        CookieUntil.add("xa", agency.getWardCode(), 3, response);
                         SessionUntil.set(request, "type", "success");
                         SessionUntil.set(request, "message", "Đăng nhập thành công");
                         if (user.getPermission().equals("USER")) response.sendRedirect("user-profile#panel21");

@@ -1321,7 +1321,7 @@
             $('#dtMaterialDesignExample3_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample3_paginate .pagination').addClass('pg-red');
         });
-
+        <%}%>
     </script>
     <%@include file="/common/web/apicart.jsp" %>
 </content>

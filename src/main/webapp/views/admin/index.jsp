@@ -1,6 +1,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -27,6 +28,7 @@
 <!--/.Double navigation-->
 <main class="mt-1">
     <%User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());%>
+    <%Order order =(Order) SessionUntil.get(request, Variable.Global.ORDER.toString()); %>
     <div class="container-fluid panel-scroll">
 
         <div id="container">

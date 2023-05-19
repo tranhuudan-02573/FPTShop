@@ -19,6 +19,7 @@ import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
+import vn.edu.hcmuaf.fit.until.RequestUtil;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSessionBindingEvent;
@@ -143,8 +144,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
             event.getSession().setAttribute(Variable.Global.CART.toString(), cart.merge(user._carts()));
             System.out.println(cart);
-            HttpServletRequest request = (HttpServletRequest) event.getSession().getServletContext()
-                    .getAttribute("currentRequest");
+            HttpServletRequest request = RequestUtil.getRequest();
 
             if (request != null) {
                 String userAgentString = request.getHeader("User-Agent");

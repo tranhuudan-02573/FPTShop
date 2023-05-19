@@ -67,11 +67,7 @@
                                 <input type="text" id="phone" name="phone" value="<%=(phone!=null)?phone:""%>"
                                        class="form-control validate" required pattern="^0\d{9}$"
                                        title="số điện thoại phải bắt đầu là 0 và có 10 chữ số">
-<<<<<<< Updated upstream
                                 <label data-error="error" data-success="right" for="phone">Số điện thoại</label>
-=======
-                                <label data-success="right" for="phone">Số điện thoại</label>
->>>>>>> Stashed changes
                             </div>
                             <div class="md-form mb-5">
                                 <i class="fa-solid fa-address-card prefix text-danger"></i>
