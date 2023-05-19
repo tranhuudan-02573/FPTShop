@@ -30,7 +30,7 @@
 <!--/.Double navigation-->
 <main class="mt-1">
     <%User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());%>
-    <%Order order =(Order) SessionUntil.get(request, Variable.Global.ORDER.toString()); %>
+    <%Order order = (Order) SessionUntil.get(request, Variable.Global.ORDER.toString()); %>
     <div class="container-fluid panel-scroll">
 
         <div id="container">
@@ -278,7 +278,19 @@
                         </div>
                         <%}%>
                     </div>
+                    <div id="simpleChartExample"></div>
 
+                    <section class="my-3">
+                        <div class="row">
+                            <div class="col-6">
+                                <canvas id="lineChart"></canvas>
+                            </div>
+                            <div class="col-6">
+                                <canvas id="polarChart"></canvas>
+                            </div>
+                        </div>
+
+                    </section>
                     <section class="section my-3">
                         <div class="row">
                             <div class="col-6">
@@ -759,6 +771,8 @@
 
 </main>
 <content tag="local_script">
+    <script src="../../lib/mdb4/js/addons-pro/simple-charts.min.js"></script>
+
     <script>
 
         var ctxB = document.getElementById("barChart").getContext('2d');
@@ -859,8 +873,84 @@
                 responsive: true
             }
         });
+        //line
+        var ctxL = document.getElementById("lineChart").getContext('2d');
+        var myLineChart = new Chart(ctxL, {
+            type: 'line',
+            data: {
+                labels: ["January", "February", "March", "April", "May", "June", "July"],
+                datasets: [{
+                    label: "My First dataset",
+                    data: [65, 59, 80, 81, 56, 55, 40],
+                    backgroundColor: [
+                        'rgba(105, 0, 132, .2)',
+                    ],
+                    borderColor: [
+                        'rgba(200, 99, 132, .7)',
+                    ],
+                    borderWidth: 2
+                },
+                    {
+                        label: "My Second dataset",
+                        data: [28, 48, 40, 19, 86, 27, 90],
+                        backgroundColor: [
+                            'rgba(0, 137, 132, .2)',
+                        ],
+                        borderColor: [
+                            'rgba(0, 10, 130, .7)',
+                        ],
+                        borderWidth: 2
+                    }
+                ]
+            },
+            options: {
+                responsive: true
+            }
+        });
+        //polar
+        var ctxPA = document.getElementById("polarChart").getContext('2d');
+        var myPolarChart = new Chart(ctxPA, {
+            type: 'polarArea',
+            data: {
+                labels: ["Red", "Green", "Yellow", "Grey", "Dark Grey"],
+                datasets: [{
+                    data: [300, 50, 100, 40, 120],
+                    backgroundColor: ["rgba(219, 0, 0, 0.1)", "rgba(0, 165, 2, 0.1)", "rgba(255, 195, 15, 0.2)",
+                        "rgba(55, 59, 66, 0.1)", "rgba(0, 0, 0, 0.3)"
+                    ],
+                    hoverBackgroundColor: ["rgba(219, 0, 0, 0.2)", "rgba(0, 165, 2, 0.2)",
+                        "rgba(255, 195, 15, 0.3)", "rgba(55, 59, 66, 0.1)", "rgba(0, 0, 0, 0.4)"
+                    ]
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+        const simpleChart = document.getElementById('simpleChartExample');
+        new OrganizationChart(simpleChart, {
+            data: {
+                label: 'CEO',
+                children: [
+                    {
+                        label: 'Director',
+                        children: [
+                            { label: 'Manager', children: [{ label: 'Employee' }] },
+                            { label: 'Manager', children: [{ label: 'Employee' }, { label: 'Employee' }] },
+                        ],
+                    },
+                    {
+                        label: 'Director',
+                        children: [
+                            { label: 'Manager', children: [{ label: 'Employee' }, { label: 'Employee' }] },
+                            { label: 'Manager', children: [{ label: 'Employee' }] },
+                        ],
+                    },
+                ],
+            },
+        });
     </script>
-    <script src="../../lib/mdb4/js/addons-pro/simple-charts.min.js"></script>
+
     <script src="/src/js/admin/form.js"></script>
 </content>
 </body>
