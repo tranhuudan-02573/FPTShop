@@ -14,6 +14,7 @@
         String username = CookieUntil.get("username", request);
         String password = CookieUntil.get("password", request);
         String username2 = (String) SessionUntil.get(request, "username");
+        String remem = (String) SessionUntil.get(request, "remem");
         User user = (User) SessionUntil.get(request, "USER");
 
         List<Agency> agencies = new AgencyDAO().list("", Agency.class, null, null, null, null);
@@ -92,7 +93,7 @@
                             <div class="form-check p-0">
                                 <input type="checkbox" name="remember" class="form-check-input"
                                        id="remember"
-                                    <%=(username!=null&&password!=null)?"checked":""%>>
+                                    <%=remem!=null?remem: (username!=null&&password!=null)?"checked":""%>>
                                 <label class="form-check-label" for="remember">Nhớ mật khẩu</label>
                             </div>
                             <a href="/reset-pass" class="text-danger">Quên mật khẩu</a>

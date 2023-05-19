@@ -73,6 +73,7 @@ public class AdminLoginHandle extends HttpServlet {
                     }
                     errors.add("Sai mật khẩu vui lòng đăng nhập lại");
                     request.setAttribute("username", userName);
+                    if (remember != null) request.setAttribute("remem", "checked");
 
                 }
 

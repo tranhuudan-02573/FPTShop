@@ -168,7 +168,7 @@
         </div>
         <!-- Breadcrumb-->
         <div class="breadcrumb-dn mr-auto">
-            <a href="/">Trang bán hàng</a>
+            <%@include file="/common/admin/breadcrumb.jsp" %>
         </div>
         <ul class="nav navbar-nav nav-flex-icons ml-auto">
             <li class="nav-item">
@@ -188,6 +188,9 @@
                     <a class="dropdown-item " href="/admin/info">Thông tin</a>
                     <a class="dropdown-item" href="/admin/info/change-pass">Đổi mật khẩu</a>
                     <a class="dropdown-item" href="/forgot-pass/admin">Quên mật khẩu</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item" href="/">Trang bán hàng</a>
+                    <a class="dropdown-item" href="/admin/home">Trang quản lý</a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" href="#">Thoát</a>
                 </div>
