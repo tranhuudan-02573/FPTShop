@@ -8,8 +8,8 @@ import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItemDAO;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.Carts;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken2;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO2;
+import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.customer.Customer;
 import vn.edu.hcmuaf.fit.controller.api.customer.CustomerDAO;
 import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
@@ -139,11 +139,11 @@ public class PaymentController extends HttpServlet {
         }
 
 
-        ConfirmationToken2 token = new ConfirmationToken2();
+        ConfirmationToken token = new ConfirmationToken();
         token.setToken(UUID.randomUUID().toString());
         token.setOrderId(id);
 
-        new ConfirmationTokenDAO2().save(token);
+        new ConfirmationTokenDAO().save2(token);
 
         MailReceipt.send(request, cusEmail, id, token.getToken());
         carts.clear();

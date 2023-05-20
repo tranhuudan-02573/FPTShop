@@ -19,16 +19,6 @@ public class PermissionAction extends Base<PermissionAction> implements Serializ
     private Integer actionId;
     private boolean licensed;
 
-    private User user;
-    private Action action;
-
-    public User getUser() {
-        return _user();
-    }
-
-    public Action getAction() {
-        return _action();
-    }
 
     public User _user() {
         return new AbstractDAO<User>("users").get(" and id= " + this.userId, User.class, null).get();

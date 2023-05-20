@@ -12,9 +12,17 @@ public class ConfirmationTokenDAO extends AbstractDAO<ConfirmationToken> {
 
     }
 
+    public void save2(ConfirmationToken confirmationToken) {
+        insertWithId("INSERT INTO confirmationtoken(token,created_at,orderId) VALUES(:t.token,CURRENT_TIMESTAMP,:t.orderId)", confirmationToken);
+
+    }
 
     public void active(String key) {
         update(" update confirmationtoken set confirmed_at = CURRENT_TIMESTAMP where token ='" + key + "'", null);
+    }
+
+    public void active2(String key, String action) {
+        update(" update confirmationtoken set confirmed_at = CURRENT_TIMESTAMP,method='" + action + "'  where token ='" + key + "'", null);
     }
 
 

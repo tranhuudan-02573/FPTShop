@@ -476,9 +476,9 @@
                                         List<OrderDetail> orderDetails = orders.get(i)._orderDetails();
                                         for (int j = 0; j < orderDetails.size(); j++
                                         ) {
-                                            PhoneColor pc = orderDetails.get(j).getPhoneColor();
+                                            PhoneColor pc = orderDetails.get(j)._phoneColor();
                                             Phone p = pc._phone();
-                                            PhoneCap phc = orderDetails.get(j).getPhoneCap();
+                                            PhoneCap phc = orderDetails.get(j)._phoneCap();
 
 
                                 %>

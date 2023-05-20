@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.web.cart;
 
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken2;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO2;
+import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.helper.MailReceipt;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -22,7 +22,7 @@ public class AcceptOrderController extends HttpServlet {
         String action = request.getParameter("action");
 
 
-        ConfirmationToken2 confirmationToken = new ConfirmationTokenDAO2().get(" and token = '" + token + "'", ConfirmationToken2.class, null).orElse(null);
+        ConfirmationToken confirmationToken = new ConfirmationTokenDAO().get(" and token = '" + token + "'", ConfirmationToken.class, null).orElse(null);
         if (confirmationToken != null) {
             if (confirmationToken.getConfirmed_at() != null) {
                 SessionUntil.set(request, "type", "error");
@@ -45,7 +45,7 @@ public class AcceptOrderController extends HttpServlet {
                     MailReceipt.send2(request, confirmationToken._order().getEmail(), "Đã hủy thành công");
                 }
 
-                new ConfirmationTokenDAO2().active(token, action);
+                new ConfirmationTokenDAO().active2(token, action);
             }
         }
         response.sendRedirect("/user-profile");

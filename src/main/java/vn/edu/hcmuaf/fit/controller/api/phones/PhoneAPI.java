@@ -1,6 +1,10 @@
 package vn.edu.hcmuaf.fit.controller.api.phones;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.json.JSONArray;
+import org.json.JSONObject;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
+import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor;
 import vn.edu.hcmuaf.fit.helper.FileManage;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
@@ -24,12 +28,32 @@ public class PhoneAPI extends HttpServlet {
         response.setContentType("application/json");
         String id = request.getParameter("id");
 
-        if (id != null) {
-            Phone users = new PhoneDAO().get(" and id= " + id, Phone.class, null).get();
-//           users.api();
-            mapper.writeValue(response.getOutputStream(), users);
-        } else
-            mapper.writeValue(response.getOutputStream(), "{}");
+        Phone users = new PhoneDAO().get(" and id= " + id, Phone.class, null).get();
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("phone", new JSONObject(users));
+        JSONArray jsonArray = new JSONArray();
+        for (PhoneColor per : users._colors()
+        ) {
+
+            JSONObject jsonObject1 = new JSONObject();
+            jsonObject1.put("phoneColor", new JSONObject(per));
+            jsonObject1.put("color", new JSONObject(per._color()));
+            jsonArray.put(jsonObject1);
+
+        }
+        jsonObject.put("phoneColors", jsonArray);
+        JSONArray jsonArray2 = new JSONArray();
+        for (PhoneCap per : users._caps()
+        ) {
+
+            JSONObject jsonObject1 = new JSONObject();
+            jsonObject1.put("phoneCap", new JSONObject(per));
+            jsonObject1.put("cap", new JSONObject(per._cap()));
+            jsonArray.put(jsonObject1);
+
+        }
+        jsonObject.put("phoneCaps", jsonArray2);
+        response.getWriter().write(jsonObject.toString());
     }
 
     @Override

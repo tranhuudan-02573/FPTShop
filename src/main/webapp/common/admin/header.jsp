@@ -45,6 +45,18 @@
                                     <span class="sv-slim"> DSQ </span>
                                     <span class="sv-normal">Danh sách quyền</span></a>
                                 </li>
+                                <li><a href="/admin/manage/reviewer" class="waves-effect">
+                                    <span class="sv-slim"> DSQ </span>
+                                    <span class="sv-normal">Danh sách reviewer</span></a>
+                                </li>
+                                <li><a href="/admin/manage/customer" class="waves-effect">
+                                    <span class="sv-slim"> DSQ </span>
+                                    <span class="sv-normal">Danh sách customer</span></a>
+                                </li>
+                                <li><a href="/admin/manage/admin" class="waves-effect">
+                                    <span class="sv-slim"> DSQ </span>
+                                    <span class="sv-normal">Danh sách admin</span></a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -62,35 +74,6 @@
                                         <span class="sv-normal"> Danh sách điện thoại</span>
                                     </a>
                                 </li>
-                            </ul>
-                        </div>
-                    </li>
-
-                    <%}%>
-                    <li>
-                        <a class="collapsible-header waves-effect arrow-r"><i
-                                class="sv-slim-icon fa-solid fa-comment"></i>Review<i
-                                class="fas fa-angle-down rotate-icon"></i></a>
-                        <div class="collapsible-body">
-                            <ul>
-                                <li>
-                                    <a href="/admin/manage/review" class="waves-effect">
-                                        <span class="sv-slim"> DSRV </span>
-                                        <span class="sv-normal">Danh sách Review</span>
-                                    </a>
-                                </li>
-                            </ul>
-                        </div>
-                    </li>
-
-
-                    <%if (user.get(Variable.Global.DIFFERENCE.toString()) != null) {%>
-                    <li>
-                        <a class="collapsible-header waves-effect arrow-r"><i
-                                class="sv-slim-icon fa-brands fa-squarespace"></i>Difference<i
-                                class="fas fa-angle-down rotate-icon"></i></a>
-                        <div class="collapsible-body">
-                            <ul>
                                 <li>
                                     <a href="/admin/manage/color" class="waves-effect">
                                         <span class="sv-slim"> CL </span>
@@ -127,11 +110,61 @@
                                         <span class="sv-normal">Brand</span>
                                     </a>
                                 </li>
+                                <li>
+                                    <a href="/admin/manage/endow" class="waves-effect">
+                                        <span class="sv-slim">E</span>
+                                        <span class="sv-normal">Endow</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>
 
                     <%}%>
+                    <li>
+                        <a class="collapsible-header waves-effect arrow-r"><i
+                                class="sv-slim-icon fa-solid fa-comment"></i>Review<i
+                                class="fas fa-angle-down rotate-icon"></i></a>
+                        <div class="collapsible-body">
+                            <ul>
+                                <li>
+                                    <a href="/admin/manage/review" class="waves-effect">
+                                        <span class="sv-slim"> DSRV </span>
+                                        <span class="sv-normal">Danh sách Review</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li>
+                        <a class="collapsible-header waves-effect arrow-r"><i
+                                class="sv-slim-icon fa-solid fa-comment"></i>Chi nhánh<i
+                                class="fas fa-angle-down rotate-icon"></i></a>
+                        <div class="collapsible-body">
+                            <ul>
+                                <li>
+                                    <a href="/admin/manage/agency" class="waves-effect">
+                                        <span class="sv-slim"> DSRV </span>
+                                        <span class="sv-normal">Danh sách Chi nhánh</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/manage/import" class="waves-effect">
+                                        <span class="sv-slim"> DSRV </span>
+                                        <span class="sv-normal">Danh sách nhập</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/manage/export" class="waves-effect">
+                                        <span class="sv-slim"> DSRV </span>
+                                        <span class="sv-normal">Danh sách xuất</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+
                     <%if (user.get(Variable.Global.ORDER.toString()) != null) {%>
                     <li>
                         <a class="collapsible-header waves-effect arrow-r"><i
@@ -143,6 +176,12 @@
                                     <a href="/admin/manage/order" class="waves-effect">
                                         <span class="sv-slim"> DSDH </span>
                                         <span class="sv-normal">Danh sách đơn hàng</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/manage/tranport" class="waves-effect">
+                                        <span class="sv-slim"> DSDH </span>
+                                        <span class="sv-normal">Danh sách vận chuyển</span>
                                     </a>
                                 </li>
                             </ul>
@@ -176,8 +215,12 @@
                         class="clearfix d-none d-sm-inline-block">Khôi phục</span></a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="/admin/home"></i><span
-                        class="clearfix d-none d-sm-inline-block">Trang quản lý</span></a>
+                <a class="nav-link" href="/admin/log"></i><span
+                        class="clearfix d-none d-sm-inline-block">Log</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/admin/token"></i><span
+                        class="clearfix d-none d-sm-inline-block">Token</span></a>
             </li>
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"

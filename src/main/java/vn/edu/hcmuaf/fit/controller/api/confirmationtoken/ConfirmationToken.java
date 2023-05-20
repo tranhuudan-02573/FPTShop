@@ -3,6 +3,8 @@ package vn.edu.hcmuaf.fit.controller.api.confirmationtoken;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import vn.edu.hcmuaf.fit.controller.api.orders.Order;
+import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
@@ -21,6 +23,12 @@ public class ConfirmationToken implements Serializable {
     private Timestamp confirmed_at;
     private Integer userId;
     private String method;
+
+    private Integer orderId;
+
+    public Order _order() {
+        return new OrderDAO().get("and id= " + this.orderId, Order.class, null).get();
+    }
 
 
     public static void delActiveCode(String code) {

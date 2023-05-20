@@ -39,19 +39,12 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
     private Integer priceUnitOr;
     private Integer priceUnitSale;
 
-    public PhoneColor getPhoneColor() {
-        return _phoneColor();
-    }
 
-    public PhoneCap getPhoneCap() {
-        return _phoneCap();
-    }
-
-    private PhoneCap _phoneCap() {
+    public PhoneCap _phoneCap() {
         return new PhoneCapDAO().get(" and phoneId=" + this.phoneId + " and capId=" + this.capId, PhoneCap.class, null).get();
     }
 
-    private PhoneColor _phoneColor() {
+    public PhoneColor _phoneColor() {
         return new PhoneColorDAO().get(" and phoneId=" + this.phoneId + " and colorId=" + this.colorId, PhoneColor.class, null).get();
     }
 

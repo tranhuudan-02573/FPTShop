@@ -20,12 +20,8 @@ import java.io.Serializable;
 public class Image extends Base<Image> implements Serializable {
     private Integer phoneId;
     private String link;
-    private Phone phone;
 
 
-    public Phone getPhone() {
-        return _phone();
-    }
 
     public Phone _phone() {
         return new PhoneDAO().get("and id= " + this.phoneId, Phone.class, null).get();
