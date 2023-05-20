@@ -2,6 +2,7 @@ package vn.edu.hcmuaf.fit.filter;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.model.common.Breadcrumb;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.*;
@@ -9,6 +10,8 @@ import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 @WebFilter(urlPatterns = {"/admin/manage/user/*"})
 public class UserAdminFilter implements Filter {
@@ -24,7 +27,25 @@ public class UserAdminFilter implements Filter {
         HttpServletResponse response1 = (HttpServletResponse) response;
         User user = (User) SessionUntil.get(request1, Variable.Global.ADMIN.toString());
         if (user != null) {
-            if (user.get("USER") != null&& user.get("USER").isLicensed()) {
+            if (user.get("USER") != null && user.get("USER").isLicensed()) {
+                HttpServletRequest httpRequest = (HttpServletRequest) request;
+                String requestUrl = httpRequest.getServletPath();
+
+                List<Breadcrumb> bread = new ArrayList<>();
+                bread.add(new Breadcrumb("Home", "/"));
+
+                switch (requestUrl) {
+
+                    case "/admin/manage/user":
+                        bread.add(new Breadcrumb("User List", "/"));
+                        String id = request.getParameter("id");
+                        if (id != null) {
+                            bread.add(new Breadcrumb("User", "/admin/manage/user"));
+                            request.setAttribute("breadcrumb2", bread);
+                            break;
+
+                        }
+                }
                 chain.doFilter(request, response);
             } else {
                 SessionUntil.set(request1, Variable.Global.TYPE.toString(), "error");

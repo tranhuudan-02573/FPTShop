@@ -57,13 +57,6 @@ public class Order extends Base<Order> implements Serializable {
     }
 
 
-    public User getBiller() {
-        return _biller();
-    }
-
-    public Customer getCustomer() {
-        return _customer();
-    }
 
 
 //    public void setState(String s) {
@@ -79,11 +72,6 @@ public class Order extends Base<Order> implements Serializable {
         return new AbstractDAO<OrderDetail>("order_detail").list(" and orderId =" + this.id, OrderDetail.class, null, null, null, null);
     }
 
-    public static void main(String[] args) {
-        Order order = new Order();
-        order.setId(0);
-        System.out.println(order._orderDetails().size());
-    }
 
 
 //    public Code _code() {

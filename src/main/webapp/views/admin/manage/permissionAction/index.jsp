@@ -2,6 +2,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -18,7 +19,6 @@
 <!-- Central Modal Medium Success -->
 <%
     List<PermissionAction> permissionActionList = (List<PermissionAction>) request.getAttribute("actions");
-    User user = (User) request.getAttribute("user");
     List<Action> actions = (List<Action>) request.getAttribute("actions1");
 %>
 <div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -28,7 +28,7 @@
         <div class="modal-content">
             <!--Header-->
             <div class="modal-header">
-                <p class="heading lead text-uppercase">thêm quyen</p>
+                <p class="heading lead text-uppercase">Thêm quyền</p>
 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="white-text">&times;</span>
@@ -141,7 +141,8 @@
                         </a>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách quyen <%=user.getName()%>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách
+                        quyen <%=permissionActionList.get(0)._user().getName()%>
                     </a>
 
                     <div>
@@ -324,9 +325,9 @@
                                     <a><i val="<%=permissionActionList.get(i).getUserId()%>"
                                           val2="<%=permissionActionList.get(i).getActionId()%>"
                                           class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/user/edit?userId=<%=user.getId()%>&actionId=<%=permissionActionList.get(i).getActionId()%>"><i
+                                    <a href="/admin/manage/user/edit?userId=<%=permissionActionList.get(0).getUserId()%>&actionId=<%=permissionActionList.get(i).getActionId()%>"><i
                                             class="far fa-edit"></i></a>
-                                    <a><i val="<%=user.getId()%>"
+                                    <a><i val="<%=permissionActionList.get(0).getUserId()%>"
                                           val2="<%=permissionActionList.get(i).getActionId()%>"
                                           class="far fa-trash-alt"></i></a>
                                 </td>
@@ -358,7 +359,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['userId'] = <%=user.getId()%>;
+                j['userId'] = <%=permissionActionList.get(0).getUserId()%>;
                 add(j, "/api/permission-action");
             });
             $(' tbody').on('click', 'i.fa-trash-alt', function () {

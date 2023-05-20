@@ -19,11 +19,7 @@ public class Model extends Base<Model> implements Serializable {
     private String name;
     private String img;
     private Integer brandId;
-    private Brand brand;
 
-    public Brand getBrand() {
-        return _brand();
-    }
 
     public Brand _brand() {
         return new AbstractDAO<Brand>("brands").get(" and id = " + this.brandId, Brand.class, null).orElse(null);

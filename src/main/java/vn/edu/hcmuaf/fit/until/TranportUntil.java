@@ -1,5 +1,7 @@
 package vn.edu.hcmuaf.fit.until;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpHeaders;
 import org.apache.http.HttpResponse;
@@ -17,16 +19,15 @@ import org.apache.http.message.BasicNameValuePair;
 import org.apache.http.util.EntityUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import vn.edu.hcmuaf.fit.common.Transport;
+import vn.edu.hcmuaf.fit.common.UTransport;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 public class TranportUntil {
 
@@ -77,7 +78,7 @@ public class TranportUntil {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/registerTransport");
-        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
 
         StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
 
@@ -98,13 +99,36 @@ public class TranportUntil {
         return ja.getInt("id");
     }
 
+    public static Boolean changePass(String old_pass, String new_pass, String new_pass_conf) throws IOException {
+        HttpClient httpClient = HttpClients.createDefault();
+
+        HttpPost httpPost = new HttpPost("http://140.238.54.136/api/auth/change_pass");
+        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        JSONObject requestBody = new JSONObject();
+        requestBody.put("old_password", old_pass);
+        requestBody.put("new_password", new_pass);
+        requestBody.put("new_password_confirmation", new_pass_conf);
+
+        StringEntity requestEntity = new StringEntity(requestBody.toString(), ContentType.APPLICATION_JSON);
+
+        httpPost.setEntity(requestEntity);
+
+        HttpResponse httpResponse = httpClient.execute(httpPost);
+
+        HttpEntity responseEntity = httpResponse.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+        JSONObject loginJson = new JSONObject(responseString);
+        Integer user = loginJson.getInt("user");
+        return user == 1;
+    }
+
 
     public static Timestamp getLeadTime(int from_district_id, String from_ward_id, int to_district_id, String
             to_ward_id, double height, double length, double width, double weight) throws IOException {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/leadTime");
-        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
 
         StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
 
@@ -129,7 +153,7 @@ public class TranportUntil {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/calculateFee");
-        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
 
         StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
 
@@ -154,7 +178,7 @@ public class TranportUntil {
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/province");
 
-        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
         httpGet.addHeader("Content-Type", "application/json");
 
         CloseableHttpResponse response = client.execute(httpGet);
@@ -184,7 +208,7 @@ public class TranportUntil {
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/district?provinceID=" + provinceID);
 
-        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
         httpGet.addHeader("Content-Type", "application/json");
 
         CloseableHttpResponse response = client.execute(httpGet);
@@ -272,7 +296,7 @@ public class TranportUntil {
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/ward?districtID=" + districID);
 
-        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12345"));
+        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
         httpGet.addHeader("Content-Type", "application/json");
 
         CloseableHttpResponse response = client.execute(httpGet);
@@ -293,6 +317,52 @@ public class TranportUntil {
         response.close();
 
         return provinceMap;
+    }
+
+    public static List<Transport> getAllTranport() throws IOException {
+        ObjectMapper objectMapper = new ObjectMapper();
+
+        CloseableHttpClient client = HttpClients.createDefault();
+
+        HttpGet httpGet = new HttpGet("http://140.238.54.136/api/allTransports");
+        httpGet.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpGet.addHeader("Content-Type", "application/json");
+
+        CloseableHttpResponse response = client.execute(httpGet);
+
+        HttpEntity responseEntity = response.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+//        Transport[] transportList = HttpUtil.of(request.getReader()).listModel(Transport[].class);
+        List<Transport> transportList = objectMapper.readValue(responseString, new TypeReference<List<Transport>>() {
+        });
+
+        return transportList;
+    }
+
+    public static UTransport getInfoTranport() throws IOException {
+        ObjectMapper objectMapper = new ObjectMapper();
+
+        CloseableHttpClient client = HttpClients.createDefault();
+
+        HttpPost httpGet = new HttpPost("http://140.238.54.136/api/auth/me");
+        httpGet.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+
+        CloseableHttpResponse response = client.execute(httpGet);
+
+        HttpEntity responseEntity = response.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+//        Transport[] transportList = HttpUtil.of(request.getReader()).listModel(Transport[].class);
+        JSONObject all = new JSONObject(responseString);
+        JSONObject dataObject = all.getJSONObject("data");
+        String dataJson = dataObject.toString();
+        UTransport transportList = objectMapper.readValue(dataJson, UTransport.class);
+
+
+        return transportList;
+    }
+
+    public static void main(String[] args) throws IOException {
+        System.out.println(changePass("@Bc123456", "@Bc1231236", "@Bc123123"));
     }
 
 

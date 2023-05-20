@@ -1,7 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.api.users;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.json.JSONArray;
 import org.json.JSONObject;
+import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.ServletException;
@@ -22,10 +24,18 @@ public class UserAPI extends HttpServlet {
 
         User users = new UserDAO().get(" and id= " + id, User.class, null).get();
         JSONObject jsonObject = new JSONObject();
-        jsonObject.put("user", users);
-        jsonObject.put("permission_action", users._actions());
+        jsonObject.put("user", new JSONObject(users));
+        JSONArray jsonArray = new JSONArray();
+        for (PermissionAction per : users._actions()
+        ) {
 
+            JSONObject jsonObject1 = new JSONObject();
+            jsonObject1.put("permission", new JSONObject(per));
+            jsonObject1.put("action", new JSONObject(per._action()));
+            jsonArray.put(jsonObject1);
 
+        }
+        jsonObject.put("permission_action", jsonArray);
         response.getWriter().write(jsonObject.toString());
     }
 

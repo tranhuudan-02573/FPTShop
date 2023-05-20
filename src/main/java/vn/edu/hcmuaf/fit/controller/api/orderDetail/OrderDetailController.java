@@ -27,8 +27,8 @@ public class OrderDetailController extends HttpServlet {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("order-id", od.getOrderId());
         jsonObject.put("order-detail-id", od.getId());
-        jsonObject.put("name", od.getPhoneCap().buildName());
-        jsonObject.put("color", od.getPhoneColor()._color().getName());
+        jsonObject.put("name", od._phoneCap().buildName());
+        jsonObject.put("color", od._phoneColor()._color().getName());
         jsonObject.put("quantity", od.getQuantity());
         jsonObject.put("priceOr", FormatMoney.format(od.getPriceOr()));
         jsonObject.put("priceSale", FormatMoney.format(od.getPriceSale()));
@@ -51,7 +51,7 @@ public class OrderDetailController extends HttpServlet {
         jsonObject.put("height", od._order().getHeight() + " cm");
         jsonObject.put("width", od._order().getWidth() + " cm");
         jsonObject.put("status", od._order().getStatus());
-        jsonObject.put("img", od.getPhoneColor().getImg());
+        jsonObject.put("img", od._phoneColor().getImg());
         jsonObject.put("huy", new Timestamp(System.currentTimeMillis()).before(od._order().getTimeTran()) && od._order().getTranportId() != null && od._order().getStatus().equalsIgnoreCase("Đang vận chuyển"));
         response.getWriter().write(jsonObject.toString());
 
