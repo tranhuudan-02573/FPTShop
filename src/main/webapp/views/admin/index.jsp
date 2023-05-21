@@ -107,7 +107,7 @@
                                                 <p class="mb-0"> Agencys</p>
                                             </div>
                                             <div>
-                                                <i class="fas fa-chart-bar fa-4x text-black-40"></i>
+                                                <i class="fa-solid fa-code-branch fa-4x text-black-40"></i>
                                             </div>
                                         </div>
                                         <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/people/user">More
@@ -204,7 +204,7 @@
                                                 <p class="mb-0">Vendor</p>
                                             </div>
                                             <div>
-                                                <i class="fas fa-shopping-bag fa-4x text-black-40"></i>
+                                                <i class="fa-solid fa-person-pregnant fa-4x text-black-40"></i>
                                             </div>
                                         </div>
                                         <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/order">More
@@ -248,7 +248,7 @@
                                                 <p class="mb-0">Promote</p>
                                             </div>
                                             <div>
-                                                <i class="fas fa-user-plus fa-4x text-black-40"></i>
+                                                <i class="fa-solid fa-gift fa-4x text-black-40"></i>
                                             </div>
                                         </div>
                                         <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/phone/promot">More
@@ -270,7 +270,7 @@
                                                 <p class="mb-0">endow</p>
                                             </div>
                                             <div>
-                                                <i class="fas fa-chart-pie fa-4x text-black-40"></i>
+                                                <i class="fa-solid fa-circle-dollar-to-slot fa-4x text-black-40"></i>
                                             </div>
                                         </div>
                                         <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/phone/endow">More
