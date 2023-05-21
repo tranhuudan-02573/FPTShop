@@ -189,6 +189,60 @@
                     </li>
 
                     <%}%>
+                    <%
+                        if (user.get("SYSTEM") != null || user.get("RESTORE") != null) {
+                    %>
+                    <li>
+                        <a class="collapsible-header waves-effect arrow-r"><i
+                                class="sv-slim-icon fa-solid fa-cart-shopping"></i>Hệ thống<i
+                                class="fas fa-angle-down rotate-icon"></i></a>
+                        <div class="collapsible-body">
+                            <ul>
+                                <%if (user.get("RESTORE") != null) {%>
+                                <li>
+                                    <a href="/admin/system/store/phone-store" class="waves-effect">
+                                        <span class="sv-slim"> DSKP </span>
+                                        <span class="sv-normal">Khôi phục điện thoại</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/system/store/user-store" class="waves-effect">
+                                        <span class="sv-slim"> DSKU </span>
+                                        <span class="sv-normal">Khôi phục user</span>
+                                    </a>
+                                </li>
+                                <%}%>
+                                <%if (user.get("SYSTEM") != null) {%>
+                                <li>
+                                    <a href="/admin/system/log" class="waves-effect">
+                                        <span class="sv-slim"> L </span>
+                                        <span class="sv-normal">Log</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/system/token" class="waves-effect">
+                                        <span class="sv-slim"> T </span>
+                                        <span class="sv-normal">Token</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/system/history/user" class="waves-effect">
+                                        <span class="sv-slim"> LSDNU </span>
+                                        <span class="sv-normal">Lịch sử đăng nhập người dùng</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/system/history/admin" class="waves-effect">
+                                        <span class="sv-slim"> LSDNA </span>
+                                        <span class="sv-normal">Lịch sử đăng nhập admin</span>
+                                    </a>
+                                </li>
+                                <%}%>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <%}%>
                     <li><a id="toggle" class="waves-effect"><i class="sv-slim-icon fas fa-angle-double-left"></i>Minimize
                         menu</a>
                     </li>
@@ -210,18 +264,7 @@
             <%@include file="/common/admin/breadcrumb.jsp" %>
         </div>
         <ul class="nav navbar-nav nav-flex-icons ml-auto">
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/store"></i></i><span
-                        class="clearfix d-none d-sm-inline-block">Khôi phục</span></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/log"></i><span
-                        class="clearfix d-none d-sm-inline-block">Log</span></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="/admin/token"></i><span
-                        class="clearfix d-none d-sm-inline-block">Token</span></a>
-            </li>
+
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink" data-toggle="dropdown"
                    aria-haspopup="true" aria-expanded="false">
