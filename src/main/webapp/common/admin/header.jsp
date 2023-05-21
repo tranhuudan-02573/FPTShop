@@ -144,7 +144,7 @@
                     </li>
                     <li>
                         <a class="collapsible-header waves-effect arrow-r"><i
-                                class="sv-slim-icon fa-solid fa-comment"></i>Chi nhánh<i
+                                class=" sv-slim-icon fa-solid fa-code-branch"></i>Chi nhánh<i
                                 class="fas fa-angle-down rotate-icon"></i></a>
                         <div class="collapsible-body">
                             <ul>
@@ -200,7 +200,7 @@
                     %>
                     <li>
                         <a class="collapsible-header waves-effect arrow-r"><i
-                                class="sv-slim-icon fa-solid fa-cart-shopping"></i>Hệ thống<i
+                                class=" sv-slim-icon fa-brands fa-ubuntu"></i>Hệ thống<i
                                 class="fas fa-angle-down rotate-icon"></i></a>
                         <div class="collapsible-body">
                             <ul>
@@ -280,6 +280,11 @@
                     <a class="dropdown-item " href="/admin/info">Thông tin</a>
                     <a class="dropdown-item" href="/admin/info/change-pass">Đổi mật khẩu</a>
                     <a class="dropdown-item" href="/forgot-pass/admin">Quên mật khẩu</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item " href="/admin/info/transport/all">Danh sách tài khoản vận chuyển</a>
+                    <a class="dropdown-item " href="/admin/info/transport">Thông tin tài khoản vận chuyển</a>
+                    <a class="dropdown-item" href="/admin/info/transport/change-pass">Đổi mật khẩu tài khoản vận
+                        chuyển</a>
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" href="/">Trang bán hàng</a>
                     <a class="dropdown-item" href="/admin/home">Trang quản lý</a>

@@ -21,6 +21,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import vn.edu.hcmuaf.fit.common.Transport;
 import vn.edu.hcmuaf.fit.common.UTransport;
+import vn.edu.hcmuaf.fit.controller.api.transport.TransportDAO;
+import vn.edu.hcmuaf.fit.controller.api.transport.TransportModel;
 
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
@@ -66,7 +68,6 @@ public class TranportUntil {
                 for (Map.Entry<Integer, String> entry2 : getDistrictsByProvinceID(key).entrySet()) {
                     Integer key2 = entry2.getKey();
                     String value2 = entry2.getValue();
-
                     if (key2 == dic) {
                         return key;
                     }
@@ -81,7 +82,8 @@ public class TranportUntil {
 
     public static String getAccessToken() throws IOException {
         if (access_token == null || expiration_time.before(new Timestamp(System.currentTimeMillis()))) {
-            access_token = getAccessToken("danlathangcho@gmail.com", "@Bc123123");
+            TransportModel tran = new TransportDAO().get(" and active is true", TransportModel.class, null).get();
+            access_token = getAccessToken(tran.getEmail(), tran.getPass());
         }
         return access_token;
     }
@@ -95,7 +97,6 @@ public class TranportUntil {
                     if (key2.equals(xa)) {
                         return true;
                     }
-
                 }
             }
         }
@@ -271,8 +272,10 @@ public class TranportUntil {
         } catch (IOException | URISyntaxException e) {
             throw new RuntimeException(e);
         }
+        System.out.println(rs);
         return rs;
     }
+
 
     public static String getNameTinh(int tinh) {
         String rs = "";
@@ -450,7 +453,6 @@ public class TranportUntil {
     }
 
     public static void main(String[] args) throws IOException {
-        System.out.println(getAllTranport());
-        System.out.println(getNameXa2(260, "390103"));
+        System.out.println(new TransportDAO().get(" and active is true", TransportModel.class, null).get());
     }
 }

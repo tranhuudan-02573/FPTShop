@@ -23,7 +23,8 @@ public class UserDAO extends AbstractDAO<User> {
     }
 
     public boolean updatePass(User user, String pass) {
-        return update(" update users set password ='" + pass + "' where id=:t.id", user);
+        user.setUpdated_at(new Timestamp(System.currentTimeMillis()));
+        return update(" update users set updated_at = :t.updated_at, password ='" + pass + "' where id=:t.id", user);
     }
 
     public void deleteSoftUser(User phone) {

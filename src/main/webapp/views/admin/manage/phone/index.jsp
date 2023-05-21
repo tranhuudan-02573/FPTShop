@@ -386,9 +386,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     img
                                 </th>
@@ -420,24 +417,23 @@
                                 </th>
                                 <th><%=i%>
                                 </th>
-                                <th><%=phones.get(i).getId()%>
-                                </th>
                                 <td><img
                                         src="<%=phones.get(i).getThumbnail()%>"
                                         width="70px" height="70px" class="img-fluid " alt=""></td>
-                                <td><%=phones.get(i).getName()%>
+                                <td><%=phones.get(i).getPhoneCap().buildName()%>
                                 </td>
-                                <td><%=phones.get(i).getCreated_by()%>
+                                <td><%=phones.get(i)._createdBy().getEmail()%>
                                 </td>
-                                <td><%=phones.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=phones.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=phones.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
                                     <a><i val="<%=phones.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
                                     <a href="/admin/manage/phone/edit?id=<%=phones.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
-
-
                                     <%if (phones.get(i)._createdBy().getId() == user.getId()) { %>
                                     <a><i val="<%=phones.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
