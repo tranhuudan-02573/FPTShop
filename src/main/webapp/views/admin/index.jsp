@@ -36,6 +36,14 @@
 
         Map<String, Integer> map = (Map<String, Integer>) request.getAttribute("map");
         Map<String, List<String>> map2 = (Map<String, List<String>>) request.getAttribute("map2");
+        int numberOrder = (int) request.getAttribute("numberOrder");
+        int numberUser = (int) request.getAttribute("numberUser");
+        int numberAgency = (int) request.getAttribute("numberAgency");
+        int numberCustomer = (int) request.getAttribute("numberCustomer");
+        int numberSale = (int) request.getAttribute("numberSale");
+        int numberVendor = (int) request.getAttribute("numberVendor");
+        int numberPromote = (int) request.getAttribute("numberPromote");
+        int numberEndow = (int) request.getAttribute("numberEndow");
     %>
     <div class="container-fluid panel-scroll">
 
@@ -73,14 +81,14 @@
                                     <div class="card primary-color white-text">
                                         <div class="card-body d-flex justify-content-between align-items-center">
                                             <div>
-                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0">150</p>
-                                                <p class="mb-0">New Orders</p>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0"><%=numberOrder%></p>
+                                                <p class="mb-0">Orders</p>
                                             </div>
                                             <div>
                                                 <i class="fas fa-shopping-bag fa-4x text-black-40"></i>
                                             </div>
                                         </div>
-                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2">More
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/order">More
                                             info<i class="fas fa-arrow-circle-right pl-2"></i></a>
                                     </div>
                                     <!-- Card -->
@@ -95,14 +103,14 @@
                                     <div class="card warning-color white-text">
                                         <div class="card-body d-flex justify-content-between align-items-center">
                                             <div>
-                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0">53 %</p>
-                                                <p class="mb-0">Bounce Rate</p>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0"><%=numberAgency%></p>
+                                                <p class="mb-0"> Agencys</p>
                                             </div>
                                             <div>
                                                 <i class="fas fa-chart-bar fa-4x text-black-40"></i>
                                             </div>
                                         </div>
-                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2">More
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/people/user">More
                                             info<i class="fas fa-arrow-circle-right pl-2"></i></a>
                                     </div>
                                     <!-- Card -->
@@ -117,14 +125,14 @@
                                     <div class="card light-blue lighten-1 white-text">
                                         <div class="card-body d-flex justify-content-between align-items-center">
                                             <div>
-                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0">44</p>
-                                                <p class="mb-0">User </p>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0"><%=numberUser%></p>
+                                                <p class="mb-0">Users</p>
                                             </div>
                                             <div>
                                                 <i class="fas fa-user-plus fa-4x text-black-40"></i>
                                             </div>
                                         </div>
-                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2">More
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/agency">More
                                             info<i class="fas fa-arrow-circle-right pl-2"></i></a>
                                     </div>
                                     <!-- Card -->
@@ -139,14 +147,133 @@
                                     <div class="card red accent-2 white-text">
                                         <div class="card-body d-flex justify-content-between align-items-center">
                                             <div>
-                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0">65</p>
-                                                <p class="mb-0">Unique Visitors</p>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0"><%=numberCustomer%></p>
+                                                <p class="mb-0">Customer</p>
                                             </div>
                                             <div>
                                                 <i class="fas fa-chart-pie fa-4x text-black-40"></i>
                                             </div>
                                         </div>
-                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2">More
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/people/customer">More
+                                            info<i class="fas fa-arrow-circle-right pl-2"></i></a>
+                                    </div>
+                                    <!-- Card -->
+
+                                </div>
+                                <!-- Grid column -->
+
+                            </div>
+                            <!-- Grid row -->
+
+                        </section>
+                        <!-- Section: Block Content -->
+
+                    </div>
+                    <div class="container-fluid ">
+
+                        <!-- Section: Block Content -->
+                        <section>
+
+                            <style>
+                                .footer-hover {
+                                    background-color: rgba(0, 0, 0, 0.1);
+                                    -webkit-transition: all .3s ease-in-out;
+                                    transition: all .3s ease-in-out
+                                }
+
+                                .footer-hover:hover {
+                                    background-color: rgba(0, 0, 0, 0.2)
+                                }
+
+                                .text-black-40 {
+                                    color: rgba(0, 0, 0, 0.4)
+                                }
+                            </style>
+
+                            <!-- Grid row -->
+                            <div class="row">
+
+                                <!-- Grid column -->
+                                <div class="col-md-6 col-lg-3 mb-4 pl-0">
+
+                                    <!-- Card -->
+                                    <div class="card warning-color-dark white-text">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0"><%=numberVendor%></p>
+                                                <p class="mb-0">Vendor</p>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-shopping-bag fa-4x text-black-40"></i>
+                                            </div>
+                                        </div>
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/order">More
+                                            info<i class="fas fa-arrow-circle-right pl-2"></i></a>
+                                    </div>
+                                    <!-- Card -->
+
+                                </div>
+                                <!-- Grid column -->
+
+                                <!-- Grid column -->
+                                <div class="col-md-6 col-lg-3 mb-4 pl-0">
+
+                                    <!-- Card -->
+                                    <div class="card danger-color-dark white-text">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0"><%=numberSale%></p>
+                                                <p class="mb-0">Sales</p>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-chart-bar fa-4x text-black-40"></i>
+                                            </div>
+                                        </div>
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/phone/sale">More
+                                            info<i class="fas fa-arrow-circle-right pl-2"></i></a>
+                                    </div>
+                                    <!-- Card -->
+
+                                </div>
+                                <!-- Grid column -->
+
+                                <!-- Grid column -->
+                                <div class="col-md-6 col-lg-3 mb-4 pl-0">
+
+                                    <!-- Card -->
+                                    <div class="card success-color-dark lighten-1 white-text">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0"><%=numberPromote%></p>
+                                                <p class="mb-0">Promote</p>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-user-plus fa-4x text-black-40"></i>
+                                            </div>
+                                        </div>
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/phone/promot">More
+                                            info<i class="fas fa-arrow-circle-right pl-2"></i></a>
+                                    </div>
+                                    <!-- Card -->
+
+                                </div>
+                                <!-- Grid column -->
+
+                                <!-- Grid column -->
+                                <div class="col-md-6 col-lg-3 mb-4 pl-0">
+
+                                    <!-- Card -->
+                                    <div class="card secondary-color accent-2 white-text">
+                                        <div class="card-body d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <p class="h2-responsive font-weight-bold mt-n2 mb-0"><%=numberEndow%></p>
+                                                <p class="mb-0">endow</p>
+                                            </div>
+                                            <div>
+                                                <i class="fas fa-chart-pie fa-4x text-black-40"></i>
+                                            </div>
+                                        </div>
+                                        <a class="card-footer footer-hover small text-center white-text border-0 p-2" href="/admin/manage/phone/endow">More
                                             info<i class="fas fa-arrow-circle-right pl-2"></i></a>
                                     </div>
                                     <!-- Card -->
