@@ -3,7 +3,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <c:url var="APIurl" value="/api/color"/>
-<c:url var="ColorURL" value="/admin/manage/color"/>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -196,10 +195,7 @@
                                     name
                                 </th>
                                 <th class="th-lg">
-                                    created_at
-                                </th>
-                                <th class="th-lg">
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -228,15 +224,14 @@
                                 </td>
                                 <td><%=colors.get(i).getName()%>
                                 </td>
-                                <td><%=colors.get(i).getCreated_at()%>
-                                </td>
-                                <td><%=colors.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=colors.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=colors.get(i).getUpdated_at()%>
                                 </td>
 
                                 <td>
-                                    <a> <i class="fa-regular fa-eye view-detail"
-                                           val="<%=colors.get(i).getId()%>"></i></a>
-                                    <a href="/admin/manage/color/edit?id=<%=colors.get(i).getId()%>"><i
+                                    <a href="/admin/manage/phone/color/edit?id=<%=colors.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=colors.get(i).getId()%>" class="far fa-trash-alt"></i></a>

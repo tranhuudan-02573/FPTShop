@@ -11,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(urlPatterns = {"/admin/manage/user"})
+@WebServlet(urlPatterns = {"/admin/manage/people/user"})
 public class IndexHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -34,11 +34,10 @@ public class IndexHandle extends HttpServlet {
 //                page = "/views/admin/manage/permissionAction/index.jsp";
 //            }
 //        } else {
-        List<User> users = new UserDAO().list(" and isDelete = 0 or isDelete is null", User.class, null, null, null, null);
+        List<User> users = new UserDAO().list(" and isDelete = 0 or isDelete is null and permission ='USER'", User.class, null, null, null, null);
         request.setAttribute("users", users);
-        page = "/views/admin/manage/user/index.jsp";
 //        }
-        request.getRequestDispatcher(page).forward(request, response);
+        request.getRequestDispatcher("/views/admin/manage/user/index.jsp").forward(request, response);
     }
 
 

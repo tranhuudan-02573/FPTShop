@@ -196,11 +196,7 @@
                                     cap
                                 </th>
                                 <th class="th-lg">
-                                    create_at
-                                </th>
-                                <th class="th-lg">
-
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -208,9 +204,6 @@
                                 </th>
                             </tr>
                             </thead>
-                            <!--Table head-->
-
-                            <!--Table body-->
                             <tbody>
                             <%
                                 for (int i = 0; i < listCap.size(); i++) {
@@ -224,15 +217,14 @@
                                 </th>
                                 <td><%= i%>
                                 </td>
-                                <td><%= listCap.get(i).getCap()%>
+                                <td><%= listCap.get(i).getCap() + " " + listCap.get(i).getUnit()%>
                                 </td>
                                 <td><%= listCap.get(i).getCreated_at()%>
-                                </td>
-                                <td><%= listCap.get(i).getUpdated_at()%>
+                                    </br>
+                                    <%= listCap.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=listCap.get(i).getId()%>" class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/cap/edit?id=<%=listCap.get(i).getId()%>"><i
+                                    <a href="/admin/manage/phone/cap/edit?id=<%=listCap.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=listCap.get(i).getId()%>" class="far fa-trash-alt"></i></a>

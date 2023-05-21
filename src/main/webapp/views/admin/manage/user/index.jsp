@@ -203,9 +203,6 @@
         <!--/.Content-->
     </div>
 </div>
-<!-- Central Modal Medium Success -->
-<!-- Central Modal Medium Success-->
-<!--Main Layout-->
 <main class="mt-1">
     <div class="container-fluid panel-scroll">
 

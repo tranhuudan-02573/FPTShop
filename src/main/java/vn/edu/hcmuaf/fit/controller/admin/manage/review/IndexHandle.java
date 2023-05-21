@@ -16,13 +16,7 @@ public class IndexHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        String id = request.getParameter("id");
-        String sql = " and isQuestion is false and typeId is null and star is not null and isReply is false";
-
-        if (id != null) {
-            sql = " and phoneId=" + id;
-        }
-        List<Review> reviews = new ReviewDAO().list(sql, Review.class, null, null, null, null);
+        List<Review> reviews = new ReviewDAO().list("", Review.class, null, null, null, null);
         request.setAttribute("reviews", reviews);
         request.getRequestDispatcher("/views/admin/manage/review/index.jsp").forward(request, response);
 

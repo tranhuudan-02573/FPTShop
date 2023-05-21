@@ -228,8 +228,11 @@
                                     img
                                 </th>
                                 <th class="th-lg">
+                                    brand
+                                </th>
+                                <th class="th-lg">
 
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -255,11 +258,14 @@
                                 <td><%=listModel.get(i).getName()%>
                                 </td>
                                 <td><img style="height: 50px;" src="<%=listModel.get(i).getImg()%>"></td>
-                                <td><%=listModel.get(i).getUpdated_at()%>
+                                <td><%=listModel.get(i)._brand().getName()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=listModel.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
+                                    <%=listModel.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=listModel.get(i).getUpdated_at()%>
+                                </td>
+                                <td>
                                     <a href="/admin/manage/model/edit?id=<%=listModel.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 

@@ -93,7 +93,7 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách người dùng</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách khuyến mãi</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -200,7 +200,11 @@
                                 </th>
                                 <th class="th-lg">
 
-                                    updated_at
+                                    create
+                                </th>
+                                <th class="th-lg">
+
+                                    start
                                 </th>
                                 <th class="th-lg">
 
@@ -225,12 +229,18 @@
                                 </td>
                                 <td><%=promots.get(i).getName()%>
                                 </td>
-                                <td><%=promots.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=promots.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=promots.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=promots.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/promot/edit?id=<%=promots.get(i).getId()%>"><i
+                                    <%=promots.get(i).getStart_at()%>
+                                    </br>
+                                    <%=promots.get(i).getEnd_at()%>
+                                </td>
+                                <td>
+                                    <a href="/admin/manage/phone/promot/edit?id=<%=promots.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=promots.get(i).getId()%>"

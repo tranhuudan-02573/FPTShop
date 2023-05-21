@@ -1,8 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.cap;
 
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
 import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
+import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -11,7 +10,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet(urlPatterns = {"/admin/manage/cap/edit"})
+@WebServlet(urlPatterns = {"/admin/manage/cap/phone/edit"})
 public class EditHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
