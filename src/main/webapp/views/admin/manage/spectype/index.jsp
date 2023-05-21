@@ -93,7 +93,7 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách thông số</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách loại thông số</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -191,18 +191,12 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     name
                                 </th>
                                 <th class="th-lg">
-                                    Key
-                                </th>
-                                <th class="th-lg">
 
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -226,23 +220,20 @@
                                 </th>
                                 <td><%= i%>
                                 </td>
-                                <td><%=specTypes.get(i).getId()%>
-                                </td>
                                 <td><%=specTypes.get(i).getName()%>
                                 </td>
-                                <td><%=specTypes.get(i).getKey()%>
-                                </td>
-                                <td><%=specTypes.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=specTypes.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=specTypes.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=specTypes.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/spectype/edit?id=<%=specTypes.get(i).getId()%>"><i
+                                    <a href="/admin/manage/phone/spectype/edit?id=<%=specTypes.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=specTypes.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
-                                    <a href="/admin/manage/spectype?id=<%=specTypes.get(i).getId()%>">
+                                    <a href="/admin/manage/phone/spectype?id=<%=specTypes.get(i).getId()%>">
                                         <i class="fa-solid fa-up-right-from-square mr-1"></i></a>
                                 </td>
 

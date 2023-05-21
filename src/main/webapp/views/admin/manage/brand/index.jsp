@@ -99,7 +99,7 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách brnad</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách hãng</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -211,7 +211,7 @@
                                 </th>
                                 <th class="th-lg">
 
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -237,17 +237,20 @@
                                 <td><%= listBrand.get(i).getName()%>
                                 </td>
                                 <td><img style=" height: 50px;" src="<%= listBrand.get(i).getLogo()%>"></td>
-                                <td><%= listBrand.get(i).getUpdated_at()%>
+                                <td>
+                                <td><%= listBrand.get(i).getCountry()%>
+                                </td>
+                                <td>
+                                    <%= listBrand.get(i).getCreated_at()%>
+                                    </br>
+                                    <%= listBrand.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
                                 <td>
-                                    <a><i val="<%=listBrand.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/brand/edit?id=<%=listBrand.get(i).getId()%>"><i
+                                    <a href="/admin/manage/phone/brand/edit?id=<%=listBrand.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
                                     <a><i val="<%=listBrand.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
-                                </td>
                                 </td>
 
                             </tr>

@@ -17,7 +17,6 @@
 <body class="fixed-sn mdb-skin">
 <%
     List<Review> reviews = (List<Review>) request.getAttribute("reviews");
-    String question = (String) request.getAttribute("question");
 %>
 <!--Double navigation-->
 
@@ -42,7 +41,7 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách người dùng</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách review</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -149,20 +148,20 @@
                                     #
                                 </th>
                                 <th class="th-lg">
-                                    user name
+                                    name
                                 </th>
                                 <th class="th-lg">
-                                    phone name
+                                    phone
                                 </th>
                                 <th class="th-lg">
                                     star
                                 </th>
                                 <th class="th-lg">
-                                    status
+                                    content
                                 </th>
                                 <th class="th-lg">
 
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -187,16 +186,18 @@
                                 </td>
                                 <td><%=reviews.get(i).getStar()%>
                                 </td>
-                                <td><%=reviews.get(i).getUpdated_at()%>
+                                <td><%=reviews.get(i).getContent()%>
+                                </td>
+                                <td>
+                                    <%=reviews.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=reviews.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
                                     <a><i val="<%=reviews.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
-
-                                    <%if (question != null) {%>
-                                    <a href="/admin/manage/question/reply?id=<%=reviews.get(i).getId()%>"> <i
-                                            class="fa-solid fa-reply"></i></a>
-                                    <%}%>
+                                    <a><i val="<%=reviews.get(i).getId()%>"
+                                          class="far fa-trash-alt"></i></a>
                                 </td>
 
                             </tr>

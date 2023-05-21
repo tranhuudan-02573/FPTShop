@@ -64,8 +64,9 @@ public class PaymentController extends HttpServlet {
         order.setPriceSale(carts.totalSale());
         order.setPhone(cusPhone);
         order.setEmail(cusEmail);
-
-
+        order.setProvinceID(Integer.parseInt(ProvinceID));
+        order.setDistrictID(Integer.parseInt(DistrictID));
+        order.setWardCode(WardID);
         order.setFeeship(carts.totalFee(request, agency, Integer.parseInt(DistrictID), WardID));
         order.setProvinceID(Integer.parseInt(ProvinceID));
         order.setDistrictID(Integer.parseInt(DistrictID));

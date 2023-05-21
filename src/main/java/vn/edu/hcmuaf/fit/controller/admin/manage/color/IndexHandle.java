@@ -1,8 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.color;
 
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
 import vn.edu.hcmuaf.fit.controller.api.colors.Color;
+import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -12,7 +11,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet(urlPatterns = {"/admin/manage/color"})
+@WebServlet(urlPatterns = {"/admin/manage/phone/color"})
 public class IndexHandle extends HttpServlet {
 
     @Override

@@ -217,7 +217,7 @@
                                 </th>
                                 <th class="th-lg">
 
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -243,14 +243,15 @@
                                 </td>
                                 <td><%=listSpec.get(i).getName()%>
                                 </td>
-                                <td><%=listSpec.get(i).getSpec_typeId()%>
-                                </td>
-                                <td><%=listSpec.get(i).getUpdated_at()%>
+                                <td><%=listSpec.get(i)._specType().getName()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=listSpec.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/spec/edit?id=<%=listSpec.get(i).getId()%>"><i
+                                    <%=listSpec.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=listSpec.get(i).getUpdated_at()%>
+                                </td>
+                                <td>
+                                    <a href="/admin/manage/phone/spec/edit?id=<%=listSpec.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=listSpec.get(i).getId()%>"

@@ -28,7 +28,7 @@
                 <ul class="collapsible collapsible-accordion">
                     <li><a href="/admin/home" class="waves-effect"><i class="sv-slim-icon fa-brands fa-flipboard"></i>DashBoard</a>
                     </li>
-                    <%if (user.get(Variable.Global.USER.toString()) != null) {%>
+                    <%if (user.get("PEOPLE") != null) {%>
                     <li>
                         <a class="collapsible-header waves-effect arrow-r"><i
                                 class="sv-slim-icon fa-solid fa-users"></i> Người
@@ -36,7 +36,7 @@
                         <div class="collapsible-body">
                             <ul>
                                 <li>
-                                    <a href="/admin/manage/user" class="waves-effect">
+                                    <a href="/admin/manage/people/user" class="waves-effect">
                                         <span class="sv-slim"> DSND </span>
                                         <span class="sv-normal">Danh sách người dùng</span>
                                     </a>
@@ -45,15 +45,15 @@
                                     <span class="sv-slim"> DSQ </span>
                                     <span class="sv-normal">Danh sách quyền</span></a>
                                 </li>
-                                <li><a href="/admin/manage/reviewer" class="waves-effect">
+                                <li><a href="/admin/manage/people/reviewer" class="waves-effect">
                                     <span class="sv-slim"> DSQ </span>
                                     <span class="sv-normal">Danh sách reviewer</span></a>
                                 </li>
-                                <li><a href="/admin/manage/customer" class="waves-effect">
+                                <li><a href="/admin/manage/people/customer" class="waves-effect">
                                     <span class="sv-slim"> DSQ </span>
                                     <span class="sv-normal">Danh sách customer</span></a>
                                 </li>
-                                <li><a href="/admin/manage/admin" class="waves-effect">
+                                <li><a href="/admin/manage/people/admin" class="waves-effect">
                                     <span class="sv-slim"> DSQ </span>
                                     <span class="sv-normal">Danh sách admin</span></a>
                                 </li>
@@ -75,43 +75,49 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/color" class="waves-effect">
+                                    <a href="/admin/manage/phone/color" class="waves-effect">
                                         <span class="sv-slim"> CL </span>
                                         <span class="sv-normal">Color</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/spec" class="waves-effect">
+                                    <a href="/admin/manage/phone/spec" class="waves-effect">
                                         <span class="sv-slim"> SP </span>
                                         <span class="sv-normal">Spec</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/cap" class="waves-effect">
+                                    <a href="/admin/manage/phone/spectype" class="waves-effect">
+                                        <span class="sv-slim"> SPT </span>
+                                        <span class="sv-normal">Spec Type</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="/admin/manage/phone/cap" class="waves-effect">
                                         <span class="sv-slim"> C </span>
                                         <span class="sv-normal">Cap</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/sale" class="waves-effect">
+                                    <a href="/admin/manage/phone/sale" class="waves-effect">
                                         <span class="sv-slim"> S </span>
                                         <span class="sv-normal">Sale</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/model" class="waves-effect">
+                                    <a href="/admin/manage/phone/model" class="waves-effect">
                                         <span class="sv-slim"> M </span>
                                         <span class="sv-normal">Model</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/brand" class="waves-effect">
+                                    <a href="/admin/manage/phone/brand" class="waves-effect">
                                         <span class="sv-slim"> B</span>
                                         <span class="sv-normal">Brand</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/endow" class="waves-effect">
+                                    <a href="/admin/manage/phone/endow" class="waves-effect">
                                         <span class="sv-slim">E</span>
                                         <span class="sv-normal">Endow</span>
                                     </a>
@@ -149,13 +155,13 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/import" class="waves-effect">
+                                    <a href="/admin/manage/agency/import" class="waves-effect">
                                         <span class="sv-slim"> DSRV </span>
                                         <span class="sv-normal">Danh sách nhập</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/export" class="waves-effect">
+                                    <a href="/admin/manage/agency/export" class="waves-effect">
                                         <span class="sv-slim"> DSRV </span>
                                         <span class="sv-normal">Danh sách xuất</span>
                                     </a>
