@@ -183,7 +183,10 @@
             toast.addEventListener('mouseleave', Swal.resumeTimer)
         }
     })
-    <%if (SessionUntil.get(request, "message") != null) { %>
+    <%
+
+
+    if (SessionUntil.get(request, "message") != null) { %>
 
 
     Toast.fire({

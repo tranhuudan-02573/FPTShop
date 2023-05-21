@@ -315,16 +315,6 @@
 
                                 <!--Grid row-->
                                 <div class="row mb-3">
-
-                                    <!--Grid column-->
-                                    <div class="col-md-8 mb-4">
-
-                                        <canvas id="barChart" height="100"></canvas>
-
-                                    </div>
-                                    <!--Grid column-->
-
-                                    <!--Grid column-->
                                     <div class="col-md-4 mb-1 mb-md-0">
 
                                         <h5 class="text-center font-weight-bold mb-4">E-commerce data</h5>
@@ -371,14 +361,14 @@
 
                                     </div>
                                     <!--Grid column-->
+                                    <div class="col-md-8 mb-4">
+
+                                        <canvas id="barChart" height="100"></canvas>
+
+                                    </div>
 
                                 </div>
-                                <!--Grid row-->
-
-                                <!--Grid row-->
                                 <div class="row text-center">
-
-                                    <!--Grid column-->
                                     <div class="col-md-4 mb-4 mb-md-0">
 
                                         <p class="text-success mb-1"><i class="fas fa-caret-up mr-2"></i>17%</p>
