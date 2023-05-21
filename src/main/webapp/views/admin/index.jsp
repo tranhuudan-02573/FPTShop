@@ -276,25 +276,6 @@
                             </a>
                         </div>
                         <%}%>
-                        <%if (user.get("RESTORE") != null) {%>
-                        <div class="pl-0 col-3 my-3">
-                            <a href="">
-                                <div class="card">
-                                    <div class="view overlay">
-                                        <img class="card-img-top"
-                                             src="https://mdbootstrap.com/img/Mockups/Lightbox/Thumbnail/img%20(67).webp"
-                                             alt="Card image cap">
-                                        <a href="/admin/system/store/phone-store">
-                                            <div class="mask rgba-white-slight"></div>
-                                        </a>
-                                    </div>
-                                    <div class="card-body">
-                                        <h6 class="card-title  text-uppercase">Khôi phục điện thoại</h6>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                        <%}%>
                         <%if (user.get("INFO") != null) {%>
                         <div class="pl-0 col-3 my-3">
                             <a href="">

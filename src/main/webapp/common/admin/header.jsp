@@ -195,16 +195,13 @@
                     </li>
 
                     <%}%>
-                    <%
-                        if (user.get("SYSTEM") != null || user.get("RESTORE") != null) {
-                    %>
+                    <%if (user.get("SYSTEM") != null) {%>
                     <li>
                         <a class="collapsible-header waves-effect arrow-r"><i
                                 class=" sv-slim-icon fa-brands fa-ubuntu"></i>Hệ thống<i
                                 class="fas fa-angle-down rotate-icon"></i></a>
                         <div class="collapsible-body">
                             <ul>
-                                <%if (user.get("RESTORE") != null) {%>
                                 <li>
                                     <a href="/admin/system/store/phone-store" class="waves-effect">
                                         <span class="sv-slim"> DSKP </span>
@@ -217,8 +214,7 @@
                                         <span class="sv-normal">Khôi phục user</span>
                                     </a>
                                 </li>
-                                <%}%>
-                                <%if (user.get("SYSTEM") != null) {%>
+
                                 <li>
                                     <a href="/admin/system/log" class="waves-effect">
                                         <span class="sv-slim"> L </span>
@@ -243,11 +239,9 @@
                                         <span class="sv-normal">Lịch sử đăng nhập admin</span>
                                     </a>
                                 </li>
-                                <%}%>
                             </ul>
                         </div>
                     </li>
-
                     <%}%>
                     <li><a id="toggle" class="waves-effect"><i class="sv-slim-icon fas fa-angle-double-left"></i>Minimize
                         menu</a>

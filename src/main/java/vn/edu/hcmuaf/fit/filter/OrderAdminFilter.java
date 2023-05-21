@@ -2,6 +2,7 @@ package vn.edu.hcmuaf.fit.filter;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.model.common.Breadcrumb;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.*;
@@ -9,6 +10,8 @@ import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 @WebFilter(urlPatterns = {"/admin/manage/order/*"})
 public class OrderAdminFilter implements Filter {
@@ -24,7 +27,27 @@ public class OrderAdminFilter implements Filter {
         HttpServletResponse response1 = (HttpServletResponse) response;
         User user = (User) SessionUntil.get(request1, Variable.Global.ADMIN.toString());
         if (user != null) {
-            if (user.get("ORDER") != null&& user.get("ORDER").isLicensed()) {
+            if (user.get("ORDER") != null && user.get("ORDER").isLicensed()) {
+
+                HttpServletRequest httpRequest = (HttpServletRequest) request;
+                String requestUrl = httpRequest.getServletPath();
+
+                List<Breadcrumb> bread = new ArrayList<>();
+                bread.add(new Breadcrumb("Home", "/admin/home"));
+
+                switch (requestUrl) {
+
+                    case "/admin/manage/order":
+                        bread.add(new Breadcrumb("Quản lý đơn hàng", null));
+                        request.setAttribute("breadcrumb2", bread);
+                        break;
+                    case "/admin/manage/order/transport":
+                        bread.add(new Breadcrumb("Quản lý vận chuển", null));
+                        request.setAttribute("breadcrumb2", bread);
+                        break;
+
+                }
+
 
                 chain.doFilter(request, response);
             } else {
