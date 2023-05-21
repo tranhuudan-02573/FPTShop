@@ -89,12 +89,10 @@
                                                         lại mật khẩu mới</label>
                                                 </div>
                                             </div>
-
-
                                         </div>
                                         <!-- Grid row -->
                                         <div class="text-center mt-4">
-                                            <input type="submit" class="btn btn-default "> save
+                                            <input type="submit" class="btn btn-default ">
                                         </div>
                                     </form>
                                 </div>

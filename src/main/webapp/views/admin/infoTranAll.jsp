@@ -44,13 +44,16 @@
                                 %>
                                 <div class="col-4 p-4">
                                     <div class="custom-control custom-switch">
-                                        <input type="checkbox" name="active" data-value-type="number" value="1"
-                                               data-unchecked-value="0" <%=tran.getActive()?"checked":""%>
-                                               class="custom-control-input validate m-0"
-                                               id="customSwitches-<%=tran.getId()%>">
-                                        <label data-error="error" data-success="right" class="custom-control-label"
-                                               for="customSwitches-<%=tran.getId()%>"><%=tran.getEmail()%>
-                                        </label>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" value="1"
+                                                   data-unchecked-value="0" class="form-check-input"
+                                                   id="customSwitches-<%=tran.getId()%>"
+                                                   name="gender" value="true" <%=tran.getActive()?"checked":""%>
+                                                   data-value-type="number">
+                                            <label class="form-check-label"
+                                                   for="customSwitches-<%=tran.getId()%>"><%=tran.getEmail()%>
+                                            </label>
+                                        </div>
                                     </div>
                                 </div>
                                 <%}%>
