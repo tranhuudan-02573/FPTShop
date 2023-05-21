@@ -57,6 +57,10 @@ public class TranportUntil {
         return type + " " + accessToken;
     }
 
+    public static String getAccessToken() throws IOException {
+        return getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12123");
+    }
+
     public static boolean check(int tinh, int huyen, String xa) throws IOException, URISyntaxException {
         for (Map.Entry<Integer, String> entry : getDistrictsByProvinceID(tinh).entrySet()) {
             Integer key = entry.getKey();
@@ -78,7 +82,7 @@ public class TranportUntil {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/registerTransport");
-        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpPost.setHeader("Authorization", getAccessToken());
 
         StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
 
@@ -103,7 +107,7 @@ public class TranportUntil {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/auth/change_pass");
-        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpPost.setHeader("Authorization", getAccessToken());
         JSONObject requestBody = new JSONObject();
         requestBody.put("old_password", old_pass);
         requestBody.put("new_password", new_pass);
@@ -128,7 +132,7 @@ public class TranportUntil {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/leadTime");
-        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpPost.setHeader("Authorization", getAccessToken());
 
         StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
 
@@ -153,7 +157,7 @@ public class TranportUntil {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/calculateFee");
-        httpPost.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpPost.setHeader("Authorization", getAccessToken());
 
         StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
 
@@ -178,7 +182,7 @@ public class TranportUntil {
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/province");
 
-        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpGet.addHeader("Authorization", getAccessToken());
         httpGet.addHeader("Content-Type", "application/json");
 
         CloseableHttpResponse response = client.execute(httpGet);
@@ -208,7 +212,7 @@ public class TranportUntil {
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/district?provinceID=" + provinceID);
 
-        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpGet.addHeader("Authorization", getAccessToken());
         httpGet.addHeader("Content-Type", "application/json");
 
         CloseableHttpResponse response = client.execute(httpGet);
@@ -296,7 +300,7 @@ public class TranportUntil {
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/ward?districtID=" + districID);
 
-        httpGet.addHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpGet.addHeader("Authorization", getAccessToken());
         httpGet.addHeader("Content-Type", "application/json");
 
         CloseableHttpResponse response = client.execute(httpGet);
@@ -325,7 +329,7 @@ public class TranportUntil {
         CloseableHttpClient client = HttpClients.createDefault();
 
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/allTransports");
-        httpGet.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpGet.setHeader("Authorization", getAccessToken());
         httpGet.addHeader("Content-Type", "application/json");
 
         CloseableHttpResponse response = client.execute(httpGet);
@@ -345,7 +349,7 @@ public class TranportUntil {
         CloseableHttpClient client = HttpClients.createDefault();
 
         HttpPost httpGet = new HttpPost("http://140.238.54.136/api/auth/me");
-        httpGet.setHeader("Authorization", getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc123123"));
+        httpGet.setHeader("Authorization", getAccessToken());
 
         CloseableHttpResponse response = client.execute(httpGet);
 
@@ -362,7 +366,7 @@ public class TranportUntil {
     }
 
     public static void main(String[] args) throws IOException {
-        System.out.println(changePass("@Bc123456", "@Bc1231236", "@Bc123123"));
+        System.out.println(getInfoTranport());
     }
 
 

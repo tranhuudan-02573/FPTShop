@@ -68,6 +68,7 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
         return new PhoneDAO().get(" and id=" + this.phoneId, Phone.class, null).get();
     }
 
+
     public Color _color() {
         return new ColorDAO().get(" and id=" + this.colorId, Color.class, null).get();
     }

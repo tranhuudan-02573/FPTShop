@@ -97,7 +97,7 @@ public class Login extends HttpServlet {
             if (name != null) SessionUntil.delItem(request, "username");
             if (re != null) SessionUntil.delItem(request, "remem");
             Agency agency = new AgencyDAO().getMin(user.getProvinceID(), user.getDistrictID(), user.getWardCode());
-
+            System.out.println("dan2");
             CookieUntil.add("tinh", agency.getProvinceID() + "", 3, response);
             CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);
             CookieUntil.add("xa", agency.getWardCode(), 3, response);

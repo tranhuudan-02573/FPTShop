@@ -413,7 +413,6 @@
                                             <label data-error="wrong" data-success="right" for="email">Email</label>
                                         </div>
                                         <div class="md-form m-0 mb-4">
-
                                             <i class="fa-solid prefix fa-phone text-danger"></i>
                                             <input type="text" id="phone" class="form-control"
                                                    pattern="^0\d{9}$"
@@ -959,41 +958,6 @@
             });
         }
 
-        $('.huy').on('click', function () {
-            const data1 = {
-                "orderId": $(this).attr('val')
-            }
-            Swal.fire({
-                title: 'Are you sure cancel?',
-                text: "You won't be able to revert this!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, cancel it!'
-            }).then((result) => {
-                if (result.value === true) {
-                    $("div.loading").show();
-                    $.ajax({
-                        type: 'PUT', url: "/payment",
-                        dataType: 'json',
-                        contentType: 'application/json;charset=utf-8',
-                        data: JSON.stringify(data1),
-
-                    }).done(function (responseText) {
-                        alert('Hủy thành công', 'success');
-                        window.location.reload();
-                    }).fail(function (jqXHR, status, error) {
-                        if (jqXHR.status !== 500) {
-                            warningAlert(jqXHR.responseText);
-                        } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
-                    }).always(function () {
-                        $("div.loading").hide();
-                    });
-
-                }
-            })
-        });
 
         function getHuyen(huyen) {
             getAccessToken().then(function (token) {
@@ -1081,9 +1045,45 @@
             getXa(id);
 
         })
+        $('.huy').on('click', function () {
+            const data1 = {
+                "orderId": $(this).attr('val')
+            }
+            Swal.fire({
+                title: 'Are you sure cancel?',
+                text: "You won't be able to revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, cancel it!'
+            }).then((result) => {
+                if (result.value === true) {
+                    $("div.loading").show();
+                    $.ajax({
+                        type: 'PUT', url: "/payment",
+                        dataType: 'json',
+                        contentType: 'application/json;charset=utf-8',
+                        data: JSON.stringify(data1),
+
+                    }).done(function (responseText) {
+                        alert('Hủy thành công', 'success');
+                        window.location.reload();
+                    }).fail(function (jqXHR, status, error) {
+                        if (jqXHR.status !== 500) {
+                            warningAlert(jqXHR.responseText);
+                        } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                    }).always(function () {
+                        $("div.loading").hide();
+                    });
+
+                }
+            })
+        });
         let tabId = '';
         let table;
         let table2;
+
         $(document).ready(function () {
             // $('.mdb-select').materialSelect();
 

@@ -202,9 +202,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     code
                                 </th>
@@ -236,8 +233,6 @@
                                     <label class="form-check-label" for="check-<%=i%>" class="label-table"></label>
                                 </th>
                                 <td><%=i%>
-                                </td>
-                                <td><%=actions.get(i).getId()%>
                                 </td>
                                 <td><%=actions.get(i).getCode()%>
                                 </td>

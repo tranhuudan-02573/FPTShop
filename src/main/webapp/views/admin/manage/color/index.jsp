@@ -192,9 +192,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     name
                                 </th>
@@ -228,8 +225,6 @@
                                            class="label-table"></label>
                                 </th>
                                 <td><%=i%>
-                                </td>
-                                <td><%=colors.get(i).getId()%>
                                 </td>
                                 <td><%=colors.get(i).getName()%>
                                 </td>

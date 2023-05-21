@@ -17,6 +17,8 @@ import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction;
 import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
+import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccount;
+import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccountDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.until.RequestUtil;
@@ -52,16 +54,13 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     private Integer provinceID;
     private Integer districtID;
     private String wardCode;
+    private Timestamp deleted_at;
+    private Integer deleted_by;
 
 
-//    public User _deleteBy() {
-//        return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
-//    }
-
-
-//    public void setUserState(String state) {
-//        this.user_stateId = new StateDAO().get(" and name='" + state + "'", State.class, null).get().getId();
-//    }
+    public User _deleteBy() {
+        return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
+    }
 
 
     public PermissionAction get(String v) {
@@ -72,6 +71,10 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
         }
         return null;
 
+    }
+
+    public SocialAccount _socialAccount() {
+        return new SocialAccountDAO().get(" and userId =" + this.id, SocialAccount.class, null).orElse(null);
     }
 
 //    public State _userState() {

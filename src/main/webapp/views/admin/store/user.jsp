@@ -3,7 +3,6 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
@@ -24,7 +23,7 @@
 <%
     List<User> users = (List<User>) request.getAttribute("users");
 
-    User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+    User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 %>
 
 <!-- Central Modal Medium Success -->
@@ -177,9 +176,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     name
                                 </th>
@@ -215,8 +211,6 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=users.get(i).getId()%>
-                                </td>
                                 <td><%=users.get(i).getName()%>
                                 </td>
                                 <td><%=users.get(i).getPhone()%>
@@ -232,7 +226,7 @@
                                     <%if (users.get(i)._deleteBy() != null && users.get(i)._deleteBy().getId() == user.getId()) { %>
                                     <a><i val="<%=users.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
-                                    <a><i  val="<%=users.get(i).getId()%>"
+                                    <a><i val="<%=users.get(i).getId()%>"
                                           class="fa-solid fa-rotate-right"></i></a>
                                     <%}%>
 

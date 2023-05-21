@@ -20,7 +20,6 @@ public class Log extends Base<Log> implements Serializable {
     private String ip;
     private Integer userId;
 
-
     public User _user() {
         return new UserDAO().get(" and id=" + this.userId, User.class, null).get();
     }

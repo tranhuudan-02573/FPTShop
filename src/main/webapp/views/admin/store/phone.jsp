@@ -2,8 +2,6 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -25,7 +23,7 @@
 <%
     List<Phone> phones = (List<Phone>) request.getAttribute("phones");
 
-    User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+    User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
 %>
 
@@ -123,10 +121,6 @@
                         <td class="font-weight-normal align-left-10 detail-delete_by"></td>
                     </tr>
                     <tr>
-                        <th>phoneStateID</th>
-                        <td class="font-weight-normal align-left-10 detail-phoneStateId"></td>
-                    </tr>
-                    <tr>
                         <th>isnew</th>
                         <td class="font-weight-normal align-left-10 detail-isnew"></td>
                     </tr>
@@ -180,7 +174,7 @@
                     <a href="" class="white-text mx-3 text-uppercase ">danh sách điện thoại</a>
 
                     <div>
-                        <button type="button" onclick="location.reload();"
+                        <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
@@ -208,9 +202,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     img
                                 </th>
@@ -218,7 +209,7 @@
                                     name
                                 </th>
                                 <th class="th-lg">
-                                    author
+                                    authorF
                                 </th>
                                 <th class="th-lg">
                                     updated_at
@@ -241,8 +232,6 @@
                                     <label class="form-check-label" for="checkbox1" class="label-table"></label>
                                 </th>
                                 <th><%=i%>
-                                </th>
-                                <th><%=phones.get(i).getId()%>
                                 </th>
                                 <td><img
                                         src="<%=phones.get(i).getThumbnail()%>"

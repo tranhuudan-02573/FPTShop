@@ -29,8 +29,8 @@ public class UserDAO extends AbstractDAO<User> {
     public void deleteSoftUser(User phone) {
         Boolean b = new UserDAO().get(" and id=" + phone.getId(), User.class, null).get().getIsDelete();
         if (b == null || !b) {
-//            phone.setDeleted_at(new Timestamp(System.currentTimeMillis()));
-            update("update users set  isDelete=true,deleted_at =:t.deleted_at,deleted_by=:t.deleted_by where id = :t.id ", phone);
+            phone.setDeleted_at(new Timestamp(System.currentTimeMillis()));
+            update("update users set  isDelete is true,deleted_at =:t.deleted_at,deleted_by=:t.deleted_by where id = :t.id ", phone);
         }
     }
 
@@ -49,15 +49,13 @@ public class UserDAO extends AbstractDAO<User> {
         u.setCreated_at(new Timestamp(System.currentTimeMillis()));
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         u.setPassword(BCrypt.hashpw(u.getPassword(), BCrypt.gensalt(10)));
-        return insertWithId(" insert into users(enable,phone,password,`name`,address,gender,email,created_at,updated_at,active,permission,isDelete,method_pass)" +
-                " values(1,:t.phone,:t.password,:t.name,:t.address,:t.gender,:t.email,:t.created_at,:t.updated_at,0,'USER',0,:t.method_pass)  ", u);
+        return insertWithId(" insert into users(enable,phone,password,`name`,address,gender,email,created_at,updated_at,active,permission,isDelete,method_pass)" + " values(1,:t.phone,:t.password,:t.name,:t.address,:t.gender,:t.email,:t.created_at,:t.updated_at,0,'USER',0,:t.method_pass)  ", u);
     }
 
     public int save2(User u) {
         u.setCreated_at(new Timestamp(System.currentTimeMillis()));
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId(" insert into users(avatar,enable,`name`,gender,email,created_at,updated_at,active,permission,method_pass,isDelete)" +
-                " values(:t.avatar,enable,:t.name,:t.gender,:t.email,:t.created_at,:t.updated_at,:t.active,:t.permission,:t.method_pass,:t.isDelete)  ", u);
+        return insertWithId(" insert into users(avatar,enable,`name`,gender,email,created_at,updated_at,active,permission,method_pass,isDelete,ProvinceID,DistrictID,WardCode)" + " values(:t.avatar,enable,:t.name,:t.gender,:t.email,:t.created_at,:t.updated_at,:t.active,:t.permission,:t.method_pass,:t.isDelete.:t.provinceID,:t.districtID,:t.wardCode)  ", u);
     }
 
 

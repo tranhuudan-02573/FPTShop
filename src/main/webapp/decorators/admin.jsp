@@ -34,7 +34,7 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <div class="loading">
-    <img src="../js/loading2.gif" alt="Loading...">
+    <img src="../js/loading5.gif" alt="Loading...">
 </div>
 
 <div class="loader">
@@ -48,8 +48,40 @@
 
 
 <%@include file="/common/admin/js.jsp" %>
+<% List<String> errors = (List<String>) request.getAttribute("errors");
 
+
+    String requestURI = request.getRequestURI();
+    String queryString = request.getQueryString();
+
+    if (queryString != null) {
+        requestURI += "?" + queryString;
+    }
+%>
 <script type="text/javascript">
+
+    $(window).on('load', function () {
+        var d = $(location).attr('href');
+        if (d.endsWith("#show") == true) $('#modal_show').modal();
+
+        <% if (errors != null && !errors.isEmpty()) { %>
+        window.history.replaceState("", "", "#show");
+        $('#modal_show').modal();
+        <% } %>
+        login2();
+    });
+
+    function login2() {
+
+        $('#modal_show').on('hide.bs.modal', function () {
+            window.history.replaceState("", "", "<%=requestURI%>");
+        });
+        $("#btn_show").click(function () {
+            window.history.replaceState("", "", "<%=requestURI%>#show");
+            $('#modal_show').modal();
+        });
+    }
+
     $(document).ready(function () {
 
 

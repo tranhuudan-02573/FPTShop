@@ -38,7 +38,6 @@
                             <h4 class="mt-2"> đăng ký tài khoản</h4>
                         </div>
                         <%
-
                             if (errors != null && !errors.isEmpty()) { %>
                         <div class="alert alert-warning alert-dismissible fade show" role="alert">
                             <% for (String error : errors) { %> <strong><%= error %>
@@ -49,7 +48,6 @@
                         </div>
                         <%
                             }
-
                         %>
                         <div class="card-body">
                             <div class="md-form mb-5">

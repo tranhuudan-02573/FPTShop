@@ -58,6 +58,9 @@ public class RegisterHandle extends HttpServlet {
             user.setEmail(email);
             user.setPassword(pass);
             user.setMethod_pass(true);
+            user.setProvinceID(261);
+            user.setDistrictID(3302);
+            user.setWardCode("450708");
             int userID = new UserDAO().save(user);
             String code = UUID.randomUUID().toString();
             ConfirmationToken code1 = new ConfirmationToken();

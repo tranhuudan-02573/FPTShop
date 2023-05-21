@@ -186,10 +186,6 @@
                                         <td class="font-weight-normal align-left-10 detail-value"></td>
                                     </tr>
                                     <tr>
-                                        <th>unit</th>
-                                        <td class="font-weight-normal align-left-10 detail-unit"></td>
-                                    </tr>
-                                    <tr>
                                         <th>img</th>
                                         <td class="font-weight-normal align-left-10 detail-img"></td>
                                     </tr>
@@ -244,9 +240,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     name
                                 </th>
@@ -282,14 +275,12 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=listSale.get(i).getId()%>
-                                </td>
                                 <td><%=listSale.get(i).getName()%>
                                 </td>
                                 <td><%=listSale.get(i).getDesc()%>
                                 </td>
                                 <td><img style="height: 50px;" src="<%=listSale.get(i).getImg()%>"></td>
-                                <td><%=listSale.get(i).getValue()%>
+                                <td><%=listSale.get(i).getValue()%> %
                                 </td>
                                 <td>
                                     <a><i val="<%=listSale.get(i).getId()%>"
@@ -363,7 +354,6 @@
                     $('#viewDetail .detail-img').text(responseText.img);
                     $('#viewDetail .detail-desc').text(responseText.desc);
                     $('#viewDetail .detail-value').text(responseText.value);
-                    $('#viewDetail .detail-unit').text(responseText.unit);
                     $('#viewDetail .detail-created').text(responseText.created_at);
                     $('#viewDetail .detail-updated').text(responseText.updated_at);
                     $('#viewDetail .detail-end').text(responseText.end_at);
