@@ -165,9 +165,7 @@
                         <%if (user.get(Variable.Global.ORDER.toString()) != null) {%>
                         <div class="pl-0 col-3 my-3 ">
                             <a href="">
-                                <!-- Card -->
                                 <div class="card">
-                                    <!-- Card image -->
                                     <div class="view overlay">
                                         <img class="card-img-top"
                                              src="https://mdbootstrap.com/img/Mockups/Lightbox/Thumbnail/img%20(67).webp"
@@ -176,11 +174,7 @@
                                             <div class="mask rgba-white-slight"></div>
                                         </a>
                                     </div>
-
-                                    <!-- Card content -->
                                     <div class="card-body">
-
-                                        <!-- Title -->
                                         <h6 class="card-title  text-uppercase">Quản lí đơn hàng</h6>
 
                                     </div>
@@ -202,22 +196,14 @@
                                         <img class="card-img-top"
                                              src="https://mdbootstrap.com/img/Mockups/Lightbox/Thumbnail/img%20(67).webp"
                                              alt="Card image cap">
-                                        <a href="/src/views/admin/manareview/index.html">
+                                        <a href="/admin/manage/review">
                                             <div class="mask rgba-white-slight"></div>
                                         </a>
                                     </div>
-
-                                    <!-- Card content -->
                                     <div class="card-body">
-
-                                        <!-- Title -->
                                         <h6 class="card-title  text-uppercase">Quản lí đánh giá</h6>
-
                                     </div>
-
                                 </div>
-
-                                <!-- Card -->
                             </a>
 
                         </div>
@@ -252,35 +238,80 @@
 
                         </div>
                         <%}%>
-                        <%if (user.get(Variable.Global.USER.toString()) != null) {%>
+                        <%if (user.get("PEOPLE") != null) {%>
                         <div class="pl-0 col-3 my-3">
                             <a href="">
-                                <!-- Card -->
                                 <div class="card">
-
-                                    <!-- Card image -->
                                     <div class="view overlay">
                                         <img class="card-img-top"
                                              src="https://mdbootstrap.com/img/Mockups/Lightbox/Thumbnail/img%20(67).webp"
                                              alt="Card image cap">
-                                        <a href="/admin/manage/user">
+                                        <a href="/admin/manage/people/user">
                                             <div class="mask rgba-white-slight"></div>
                                         </a>
                                     </div>
-
-                                    <!-- Card content -->
                                     <div class="card-body">
-
-                                        <!-- Title -->
-                                        <h6 class="card-title  text-uppercase">Quản lí user</h6>
-
+                                        <h6 class="card-title  text-uppercase">Quản lí User</h6>
                                     </div>
-
                                 </div>
-
-                                <!-- Card -->
                             </a>
-
+                        </div>
+                        <%}%>
+                        <%if (user.get("SYSTEM") != null) {%>
+                        <div class="pl-0 col-3 my-3">
+                            <a href="">
+                                <div class="card">
+                                    <div class="view overlay">
+                                        <img class="card-img-top"
+                                             src="https://mdbootstrap.com/img/Mockups/Lightbox/Thumbnail/img%20(67).webp"
+                                             alt="Card image cap">
+                                        <a href="/admin/system/log">
+                                            <div class="mask rgba-white-slight"></div>
+                                        </a>
+                                    </div>
+                                    <div class="card-body">
+                                        <h6 class="card-title  text-uppercase">Log</h6>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <%}%>
+                        <%if (user.get("RESTORE") != null) {%>
+                        <div class="pl-0 col-3 my-3">
+                            <a href="">
+                                <div class="card">
+                                    <div class="view overlay">
+                                        <img class="card-img-top"
+                                             src="https://mdbootstrap.com/img/Mockups/Lightbox/Thumbnail/img%20(67).webp"
+                                             alt="Card image cap">
+                                        <a href="/admin/system/store/phone-store">
+                                            <div class="mask rgba-white-slight"></div>
+                                        </a>
+                                    </div>
+                                    <div class="card-body">
+                                        <h6 class="card-title  text-uppercase">Khôi phục điện thoại</h6>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <%}%>
+                        <%if (user.get("INFO") != null) {%>
+                        <div class="pl-0 col-3 my-3">
+                            <a href="">
+                                <div class="card">
+                                    <div class="view overlay">
+                                        <img class="card-img-top"
+                                             src="https://mdbootstrap.com/img/Mockups/Lightbox/Thumbnail/img%20(67).webp"
+                                             alt="Card image cap">
+                                        <a href="/admin/info">
+                                            <div class="mask rgba-white-slight"></div>
+                                        </a>
+                                    </div>
+                                    <div class="card-body">
+                                        <h6 class="card-title  text-uppercase">Thông tin</h6>
+                                    </div>
+                                </div>
+                            </a>
                         </div>
                         <%}%>
                     </div>

@@ -341,8 +341,6 @@
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
                 })
             }
-
-
             $('table#detail').DataTable({
                 "scrollY": "100vh",
                 "scrollCollapse": true,
@@ -350,9 +348,6 @@
                 "pagingType": "full_numbers"
             });
             $('.dataTables_length').addClass('bs-select');
-            // SideNav Initialization
-
-
         })
     </script>
 </content>
