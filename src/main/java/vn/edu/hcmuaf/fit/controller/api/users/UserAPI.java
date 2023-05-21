@@ -11,7 +11,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.net.URISyntaxException;
 
 @WebServlet(urlPatterns = {"/api/user"})
 public class UserAPI extends HttpServlet {
@@ -40,13 +39,9 @@ public class UserAPI extends HttpServlet {
         if (users._socialAccount() != null) {
             jsonObject.put("social_account", new JSONObject(users._socialAccount()));
         }
-        try {
-            jsonObject.put("tinh", TranportUntil.getNameTinh(request, users.getProvinceID()));
-            jsonObject.put("xa", TranportUntil.getNameHuyen(request, users.getProvinceID(), users.getDistrictID()));
-            jsonObject.put("huyen", TranportUntil.getNameXa(request, users.getProvinceID(), users.getDistrictID(), users.getWardCode()));
-        } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
-        }
+        jsonObject.put("tinh", TranportUntil.getNameTinh( users.getProvinceID()));
+        jsonObject.put("xa", TranportUntil.getNameHuyen( users.getProvinceID(), users.getDistrictID()));
+        jsonObject.put("huyen", TranportUntil.getNameXa( users.getProvinceID(), users.getDistrictID(), users.getWardCode()));
 
         response.getWriter().write(jsonObject.toString());
     }

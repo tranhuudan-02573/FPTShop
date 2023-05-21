@@ -14,7 +14,7 @@ import java.util.Properties;
 
 public class MailReceipt {
 
-    public static void send(HttpServletRequest request, String to, int order, String token) {
+    public static void send( String to, int order, String token) {
         String fromEmail = "20130218@st.hcmuaf.edu.vn";
         String password = "mymeslmspxoogvoo";
 
@@ -47,7 +47,7 @@ public class MailReceipt {
 
             mess.setSubject("Hóa đơn mua hàng");
             multipart.addBodyPart((BodyPart) textPart);
-            textPart.setContent(receiptEmail(request, order, token), "text/html; charset=utf-8");
+            textPart.setContent(receiptEmail( order, token), "text/html; charset=utf-8");
             mess.setContent(multipart);
             Transport.send(mess);
 
@@ -102,7 +102,7 @@ public class MailReceipt {
         }
     }
 
-    private static String receiptEmail(HttpServletRequest request, int id, String token) throws IOException, URISyntaxException {
+    private static String receiptEmail( int id, String token) throws IOException, URISyntaxException {
         Order order = new OrderDAO().get(" and id = " + id, Order.class, null).get();
         String name = order.getUserId() != null ? order._user().getName() : order._customer().getName();
         String address = order.getUserId() != null ? order._user().getAddress() : order._customer().getAddress();
@@ -208,11 +208,11 @@ public class MailReceipt {
                 .append(FormatMoney.format(order.getTotal()))
                 .append("</h3>\n")
                 .append("<h3>nơi giao: tỉnh: ")
-                .append(TranportUntil.getNameTinh(request, order.getProvinceID()))
+                .append(TranportUntil.getNameTinh( order.getProvinceID()))
                 .append(" huyện: ")
-                .append(TranportUntil.getNameHuyen(request, order.getProvinceID(), order.getDistrictID()))
+                .append(TranportUntil.getNameHuyen( order.getProvinceID(), order.getDistrictID()))
                 .append(" xã: \n")
-                .append(TranportUntil.getNameXa(request, order.getProvinceID(), order.getDistrictID(), order.getWardCode()))
+                .append(TranportUntil.getNameXa( order.getProvinceID(), order.getDistrictID(), order.getWardCode()))
                 .append("</h3>\n")
                 .append("<h3>tổng khối lượng:\n")
                 .append(order.getWeight())

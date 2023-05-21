@@ -185,7 +185,7 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/tranport" class="waves-effect">
+                                    <a href="/admin/manage/order/transport" class="waves-effect">
                                         <span class="sv-slim"> DSDH </span>
                                         <span class="sv-normal">Danh sách vận chuyển</span>
                                     </a>

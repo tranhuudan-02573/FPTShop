@@ -10,7 +10,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.util.List;
 
 @WebServlet(name = "AgencyController", value = "/AgencyController/tinh")
@@ -28,11 +27,7 @@ public class AgencyController extends HttpServlet {
         ) {
             JSONObject jsonObject2 = new JSONObject();
             jsonObject2.put("ProvinceID", agency.getProvinceID());
-            try {
-                jsonObject2.put("ProvinceName", TranportUntil.getNameTinh(request, agency.getProvinceID()));
-            } catch (URISyntaxException e) {
-                throw new RuntimeException(e);
-            }
+            jsonObject2.put("ProvinceName", TranportUntil.getNameTinh( agency.getProvinceID()));
             jsonArray.put(jsonObject2);
 
         }
