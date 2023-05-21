@@ -1,4 +1,4 @@
-package vn.edu.hcmuaf.fit.controller.etc.api;
+package vn.edu.hcmuaf.fit.controller.api.store;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;

@@ -2,7 +2,6 @@ package vn.edu.hcmuaf.fit.dao;
 
 import org.jdbi.v3.core.statement.Query;
 import org.jdbi.v3.core.statement.Update;
-import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.db.JDBiConnector;
 
@@ -60,6 +59,7 @@ public class AbstractDAO<T> {
             if (gl.equals(Variable.Global.JOIN_ORDER)) {
             }
             if (gl.equals(Variable.Global.JOIN_USER)) {
+                j = " LEFT JOIN users on users.id = history_login.userId ";
             }
         }
 

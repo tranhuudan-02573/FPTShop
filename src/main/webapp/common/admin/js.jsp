@@ -31,8 +31,7 @@
     //     js.src = "https://connect.facebook.net/en_US/sdk.js";
     //     fjs.parentNode.insertBefore(js, fjs);
     // }(document, 'script', 'facebook-jssdk'));
-
-    function dele(data, url) {
+    function dele(table, current, data, url) {
         Swal.fire({
             title: 'Are you sure?',
             text: "You won't be able to revert this!",
@@ -43,24 +42,28 @@
             confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
             if (result.value === true) {
+                $("div.loading").show();
+                var row = table.row(current.parents('tr'));
                 $.ajax({
                     type: 'DELETE', url: url,
                     dataType: 'json',
-                    contentType: 'application/json',
+                    contentType: 'application/json;charset=utf-8',
                     data: JSON.stringify(data)
                 }).done(function (responseText) {
-                    alert('Xóa Thành Công');
                     row.remove().draw();
+                    alert('Xóa Thành Công', 'success');
                 }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
                     if (jqXHR.status !== 500) {
                         warningAlert(jqXHR.responseText);
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
-                })
-
+                }).always(function () {
+                    $("div.loading").hide();
+                });
             }
         })
-
     }
+
 
     function restore(data, url) {
         Swal.fire({
@@ -101,8 +104,6 @@
     }
 
 
-
-
     function update(data, url) {
         $.ajax({
             type: 'PUT', url: url,
@@ -111,8 +112,8 @@
             data: JSON.stringify(data)
         }).done(function (responseText) {
             data = JSON.parse(responseText);
-            if(data.type === 'success'){
-                if(data.url !=null)
+            if (data.type === 'success') {
+                if (data.url != null)
                     window.location.href = '/admin/manager';
                 alert2
             }
@@ -149,7 +150,7 @@
             contentType: 'application/json',
             data: JSON.stringify(data)
         }).done(function (responseText) {
-            alert('thanh cong')
+            alert('thêm thành công')
 
         }).fail(function (jqXHR, status, error) {
             if (jqXHR.status !== 500) {

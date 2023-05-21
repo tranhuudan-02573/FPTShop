@@ -203,9 +203,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     name
                                 </th>
@@ -236,8 +233,6 @@
                                     <label class="form-check-label" for="checkbox1" class="label-table"></label>
                                 </th>
                                 <td><%= i%>
-                                </td>
-                                <td><%= listBrand.get(i).getId()%>
                                 </td>
                                 <td><%= listBrand.get(i).getName()%>
                                 </td>

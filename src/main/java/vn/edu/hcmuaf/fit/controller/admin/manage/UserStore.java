@@ -1,4 +1,7 @@
-package vn.edu.hcmuaf.fit.controller.etc.store;
+package vn.edu.hcmuaf.fit.controller.admin.manage;
+
+import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -7,12 +10,12 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet(urlPatterns = {"/admin/store"})
-public class Store extends HttpServlet {
+@WebServlet(value = "/admin/system/store/user-store")
+public class UserStore extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
-        request.getRequestDispatcher("/views/admin/store/index.jsp").forward(request, response);
+        request.setAttribute("users", new UserDAO().list(" and isDelete=true", User.class, null, null, null, null));
+        request.getRequestDispatcher("/views/admin/store/user.jsp").forward(request, response);
 
     }
 

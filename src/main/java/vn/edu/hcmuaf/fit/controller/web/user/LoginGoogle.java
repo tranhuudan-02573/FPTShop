@@ -46,6 +46,9 @@ public class LoginGoogle extends HttpServlet {
                 socialAccount.setAccess_token(accessToken);
                 socialAccount.setProviderId(googlePojo.getId());
                 User user1 = googlePojo.toUser();
+                user1.setProvinceID(261);
+                user1.setDistrictID(3302);
+                user1.setWardCode("450708");
                 int id = new UserDAO().save2(user1);
                 socialAccount.setUserId(id);
                 socialAccount.setActive(false);
@@ -71,9 +74,9 @@ public class LoginGoogle extends HttpServlet {
                     if (sa.getActive()) {
                         SessionUntil.set(request, Variable.Global.USER.toString(), user);
 
-                        Agency agency = new AgencyDAO().getMin(user.getProvinceID(), user.getDistrictID() ,  user.getWardCode());
+                        Agency agency = new AgencyDAO().getMin(user.getProvinceID(), user.getDistrictID(), user.getWardCode());
 
-                        CookieUntil.add("tinh", agency.getProvinceID()+"", 3, response);
+                        CookieUntil.add("tinh", agency.getProvinceID() + "", 3, response);
                         CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);
                         CookieUntil.add("xa", agency.getWardCode(), 3, response);
                         SessionUntil.set(request, "type", "success");

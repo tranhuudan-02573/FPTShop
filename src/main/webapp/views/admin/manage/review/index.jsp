@@ -148,9 +148,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     user name
                                 </th>
@@ -184,15 +181,11 @@
                                 %>
                                 <td><%=i%>
                                 </td>
-                                <td><%=reviews.get(i).getId()%>
+                                <td><%=(reviews.get(i).getUserId() != null) ? reviews.get(i)._user().getName() : reviews.get(i)._reviewer().getName()%>
                                 </td>
-                                <td><%=(reviews.get(i).getUserId() != null) ? reviews.get(i)._user().getName() : reviews.get(i)._customer().getName()%>
-                                </td>
-                                <td><%=reviews.get(i)._phone().getName() + " " + reviews.get(i)._phone()._cap().getCap() + " " + reviews.get(i)._phone()._cap().getUnit()%>
+                                <td><%=reviews.get(i)._phone().getName()%>
                                 </td>
                                 <td><%=reviews.get(i).getStar()%>
-                                </td>
-                                <td><%=reviews.get(i).getStatus()%>
                                 </td>
                                 <td><%=reviews.get(i).getUpdated_at()%>
                                 </td>

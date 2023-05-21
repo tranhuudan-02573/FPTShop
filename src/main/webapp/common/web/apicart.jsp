@@ -34,7 +34,6 @@
             colorId: parseInt($(this).attr('val2')),
             capId: parseInt($(this).attr('val1')),
             isSave: true
-
         }
 
         deleteCartFromTable(table, $(this), data, "/api/cart", 'wish');

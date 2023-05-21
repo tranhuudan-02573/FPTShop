@@ -164,10 +164,6 @@
                                         <td class="font-weight-normal align-left-10 detail-name"></td>
                                     </tr>
                                     <tr>
-                                        <th>key</th>
-                                        <td class="font-weight-normal align-left-10 detail-key"></td>
-                                    </tr>
-                                    <tr>
                                         <th>spec type</th>
                                         <td class="font-weight-normal align-left-10 detail-specT"></td>
                                     </tr>
@@ -213,14 +209,8 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     name
-                                </th>
-                                <th class="th-lg">
-                                    Key
                                 </th>
                                 <th class="th-lg">
                                     spec type
@@ -251,11 +241,7 @@
                                 </th>
                                 <td><%= i%>
                                 </td>
-                                <td><%=listSpec.get(i).getId()%>
-                                </td>
                                 <td><%=listSpec.get(i).getName()%>
-                                </td>
-                                <td><%=listSpec.get(i).getKey()%>
                                 </td>
                                 <td><%=listSpec.get(i).getSpec_typeId()%>
                                 </td>
@@ -331,7 +317,6 @@
                     $('#viewDetail').modal();
                     $('#viewDetail .detail-id').text(responseText.id);
                     $('#viewDetail .detail-name').text(responseText.name);
-                    $('#viewDetail .detail-key').text(responseText.key);
                     $('#viewDetail .detail-specT').text(responseText.spec_typeId);
                     $('#viewDetail .detail-created').text(responseText.created_at);
                     $('#viewDetail .detail-updated').text(responseText.updated_at);

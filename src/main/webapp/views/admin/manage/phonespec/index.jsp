@@ -113,7 +113,8 @@
                         <tr>
                             <th>specId</th>
                             <td>
-                                <select data-value-type="number" searchable="Search and add here..." type="text" class="mdb-select md-form" name="specId">
+                                <select data-value-type="number" searchable="Search and add here..." type="text"
+                                        class="mdb-select md-form" name="specId">
                                     <%
                                         for (Spec pc : specs
                                         ) {

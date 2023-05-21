@@ -148,9 +148,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     user name
                                 </th>
@@ -181,13 +178,11 @@
                                 %>
                                 <td><%=i%>
                                 </td>
-                                <td><%=orders.get(i).getId()%>
-                                </td>
                                 <td><%=(orders.get(i).getUserId() != null) ? orders.get(i)._user().getName() : orders.get(i)._customer().getName()%>
                                 </td>
                                 <td><%=orders.get(i).getTotal()%>
                                 </td>
-                                <td><%=(orders.get(i).getOrder_stateId() != null) ? orders.get(i)._orderState().getName() : ""%>
+                                <td><%=orders.get(i).getStatus()%>
                                 </td>
                                 <td><%=orders.get(i).getUpdated_at()%>
                                 </td>

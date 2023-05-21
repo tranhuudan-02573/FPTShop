@@ -62,10 +62,17 @@ public class Phone extends Base<Phone> implements Serializable {
     private Integer updated_by;
     private Boolean isNew;
     private Boolean isDelete;
-    private Integer restored_by;
-    private Timestamp restored_at;
+
     private Boolean enable;
     private Boolean installment;
+    private Integer deleted_by;
+    private Timestamp deleted_at;
+    private Integer restored_by;
+    private Timestamp restored_at;
+
+    public User _deleteBy() {
+        return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
+    }
 
 
     public Integer getQuantity(HttpServletRequest request) {
@@ -122,7 +129,7 @@ public class Phone extends Base<Phone> implements Serializable {
 
 
     public List<Review> _reviews() {
-        return new ReviewDAO().list(" and star is not null and phoneId =" + this.id, Review.class, null, null, null, null);
+        return new ReviewDAO().list("  and phoneId =" + this.id, Review.class, null, null, null, null);
     }
 
 

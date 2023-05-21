@@ -52,11 +52,10 @@ public class Order extends Base<Order> implements Serializable {
     private Double length;
     private Double width;
 
+
     public Agency _agency() {
         return new AgencyDAO().get(" and id = " + agencyId, Agency.class, null).get();
     }
-
-
 
 
 //    public void setState(String s) {
@@ -71,7 +70,6 @@ public class Order extends Base<Order> implements Serializable {
     public List<OrderDetail> _orderDetails() {
         return new AbstractDAO<OrderDetail>("order_detail").list(" and orderId =" + this.id, OrderDetail.class, null, null, null, null);
     }
-
 
 
 //    public Code _code() {

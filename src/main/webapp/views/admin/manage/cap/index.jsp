@@ -44,7 +44,7 @@
 
                         <tr>
                             <th>cap</th>
-                            <td><input id="cap"  type="number" data-value-type="number" name="cap" class="form-control">
+                            <td><input id="cap" type="number" data-value-type="number" name="cap" class="form-control">
                                 <label for="cap"></label></td>
                         </tr>
                         <tr>
@@ -192,9 +192,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     cap
                                 </th>
@@ -226,8 +223,6 @@
                                     <label class="form-check-label" for="checkbox1" class="label-table"></label>
                                 </th>
                                 <td><%= i%>
-                                </td>
-                                <td><%= listCap.get(i).getId()%>
                                 </td>
                                 <td><%= listCap.get(i).getCap()%>
                                 </td>
