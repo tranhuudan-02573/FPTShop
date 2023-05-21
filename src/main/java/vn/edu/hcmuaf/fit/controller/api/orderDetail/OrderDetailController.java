@@ -11,7 +11,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.sql.Timestamp;
 
 @WebServlet(name = "OrderDetailController", value = "/OrderDetailController")
@@ -39,11 +38,7 @@ public class OrderDetailController extends HttpServlet {
         jsonObject.put("time-ship", FormatTime.format(od._order().getTimeTran(), false));
         jsonObject.put("phone", od._order().getPhone());
         jsonObject.put("address", od._order().getUserId() != null ? od._order()._user().getAddress() : od._order()._customer().getAddress());
-        try {
-            jsonObject.put("address2", "tỉnh:" + TranportUntil.getNameTinh(request, od._order().getProvinceID()) + " huyện: " + TranportUntil.getNameHuyen(request, od._order().getProvinceID(), od._order().getDistrictID()) + " xã: " + TranportUntil.getNameXa(request, od._order().getProvinceID(), od._order().getDistrictID(), od._order().getWardCode()));
-        } catch (URISyntaxException e) {
-            throw new RuntimeException(e);
-        }
+        jsonObject.put("address2", "tỉnh:" + TranportUntil.getNameTinh(od._order().getProvinceID()) + " huyện: " + TranportUntil.getNameHuyen(od._order().getProvinceID(), od._order().getDistrictID()) + " xã: " + TranportUntil.getNameXa(od._order().getProvinceID(), od._order().getDistrictID(), od._order().getWardCode()));
         jsonObject.put("discount", FormatMoney.format(od._order().getDiscount()));
         jsonObject.put("totalmount", od._order().getTotalMount());
         jsonObject.put("length", od._order().getLength() + " cm");

@@ -196,10 +196,7 @@
                                     name
                                 </th>
                                 <th class="th-lg">
-                                    created_at
-                                </th>
-                                <th class="th-lg">
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -229,8 +226,8 @@
                                 <td><%=colors.get(i).getName()%>
                                 </td>
                                 <td><%=colors.get(i).getCreated_at()%>
-                                </td>
-                                <td><%=colors.get(i).getUpdated_at()%>
+                                    </br>
+                                    <%=colors.get(i).getUpdated_at()%>
                                 </td>
 
                                 <td>

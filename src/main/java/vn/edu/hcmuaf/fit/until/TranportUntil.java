@@ -31,6 +31,8 @@ import java.util.*;
 
 public class TranportUntil {
 
+    private static String access_token = null;
+    private static Timestamp expiration_time = null;
 
     public static String getAccessToken(String email, String password) throws IOException {
         // Tạo HTTP client
@@ -51,14 +53,37 @@ public class TranportUntil {
         JSONObject loginJson = new JSONObject(loginResult);
         String accessToken = loginJson.getString("access_token");
         String type = loginJson.getString("token_type");
-        // Đóng HTTP client
         httpclient.close();
-
+        expiration_time = new Timestamp(System.currentTimeMillis() + loginJson.getInt("expires_in"));
         return type + " " + accessToken;
     }
 
+    public static int getTinh(int dic) {
+        try {
+            for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
+                Integer key = entry.getKey();
+                String value = entry.getValue();
+                for (Map.Entry<Integer, String> entry2 : getDistrictsByProvinceID(key).entrySet()) {
+                    Integer key2 = entry2.getKey();
+                    String value2 = entry2.getValue();
+
+                    if (key2 == dic) {
+                        return key;
+                    }
+                }
+            }
+        } catch (IOException | URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+
+        return 0;
+    }
+
     public static String getAccessToken() throws IOException {
-        return getAccessToken("20130218@st.hcmuaf.edu.vn", "@Bc12123");
+        if (access_token == null || expiration_time.before(new Timestamp(System.currentTimeMillis()))) {
+            access_token = getAccessToken("danlathangcho@gmail.com", "@Bc123123");
+        }
+        return access_token;
     }
 
     public static boolean check(int tinh, int huyen, String xa) throws IOException, URISyntaxException {
@@ -77,8 +102,7 @@ public class TranportUntil {
         return false;
     }
 
-    public static Integer registerTran(int from_district_id, String from_ward_id, int to_district_id, String
-            to_ward_id, double height, double length, double width, double weight) throws IOException {
+    public static Integer registerTran(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/registerTransport");
@@ -127,8 +151,7 @@ public class TranportUntil {
     }
 
 
-    public static Timestamp getLeadTime(int from_district_id, String from_ward_id, int to_district_id, String
-            to_ward_id, double height, double length, double width, double weight) throws IOException {
+    public static Timestamp getLeadTime(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/leadTime");
@@ -152,8 +175,7 @@ public class TranportUntil {
         return new Timestamp(timestamp * 1000L);
     }
 
-    public static Integer getCalculateFee(int from_district_id, String from_ward_id, int to_district_id, String
-            to_ward_id, double height, double length, double width, double weight) throws IOException {
+    public static Integer getCalculateFee(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/calculateFee");
@@ -206,8 +228,7 @@ public class TranportUntil {
         return provinceMap;
     }
 
-    public static Map<Integer, String> getDistrictsByProvinceID(int provinceID) throws
-            IOException, URISyntaxException {
+    public static Map<Integer, String> getDistrictsByProvinceID(int provinceID) throws IOException, URISyntaxException {
 
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/district?provinceID=" + provinceID);
@@ -235,61 +256,77 @@ public class TranportUntil {
         return provinceMap;
     }
 
-    public static String getNameTinhCurrent(HttpServletRequest request) throws IOException, URISyntaxException {
+    public static String getNameTinhCurrent(HttpServletRequest request) {
         Integer tinhID = Integer.parseInt(Objects.requireNonNull(CookieUntil.get("tinh", request)));
         String rs = "";
-        for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
-            Integer key = entry.getKey();
-            String value = entry.getValue();
-            if (Objects.equals(key, tinhID)) {
-                rs = value;
-                break;
+        try {
+            for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
+                Integer key = entry.getKey();
+                String value = entry.getValue();
+                if (Objects.equals(key, tinhID)) {
+                    rs = value;
+                    break;
+                }
             }
+        } catch (IOException | URISyntaxException e) {
+            throw new RuntimeException(e);
         }
         return rs;
     }
 
-    public static String getNameTinh(HttpServletRequest request, int tinh) throws IOException, URISyntaxException {
+    public static String getNameTinh(int tinh) {
         String rs = "";
-        for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
-            Integer key = entry.getKey();
-            String value = entry.getValue();
-            if (key == tinh) {
-                rs = value;
-                break;
+        try {
+            for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
+                Integer key = entry.getKey();
+                String value = entry.getValue();
+                if (key == tinh) {
+                    rs = value;
+                    break;
+                }
             }
+        } catch (IOException | URISyntaxException e) {
+            throw new RuntimeException(e);
         }
         return rs;
     }
 
-    public static String getNameHuyen(HttpServletRequest request, int tinh, int huyen) throws IOException, URISyntaxException {
+    public static String getNameHuyen(int tinh, int huyen) {
         String rs = "";
-        for (Map.Entry<Integer, String> entry : getDistrictsByProvinceID(tinh).entrySet()) {
-            Integer key = entry.getKey();
-            String value = entry.getValue();
-            if (key == huyen) {
-                rs = value;
-                break;
+        try {
+            for (Map.Entry<Integer, String> entry : getDistrictsByProvinceID(tinh).entrySet()) {
+                Integer key = entry.getKey();
+                String value = entry.getValue();
+                if (key == huyen) {
+                    rs = value;
+                    break;
+                }
             }
+        } catch (IOException | URISyntaxException e) {
+            throw new RuntimeException(e);
         }
         return rs;
     }
 
-    public static String getNameXa(HttpServletRequest request, int tinh, int huyen, String xa) throws IOException, URISyntaxException {
+    public static String getNameXa(int tinh, int huyen, String xa) {
         String rs = "";
-        for (Map.Entry<Integer, String> entry : getDistrictsByProvinceID(tinh).entrySet()) {
-            Integer key = entry.getKey();
-            String value = entry.getValue();
-            if (key == huyen) {
-                for (Map.Entry<String, String> entry2 : getWardsByDistricID(huyen).entrySet()) {
-                    String key2 = entry2.getKey();
-                    String value2 = entry2.getValue();
-                    if (key2.equals(xa)) {
-                        rs = value2;
-                        break;
+        try {
+            for (Map.Entry<Integer, String> entry : getDistrictsByProvinceID(tinh).entrySet()) {
+                Integer key = entry.getKey();
+                String value = entry.getValue();
+                if (key == huyen) {
+                    for (Map.Entry<String, String> entry2 : getWardsByDistricID(huyen).entrySet()) {
+                        String key2 = entry2.getKey();
+                        String value2 = entry2.getValue();
+                        if (key2.equals(xa)) {
+                            rs = value2;
+                            break;
+                        }
                     }
                 }
             }
+        } catch (IOException | URISyntaxException e) {
+            throw new RuntimeException(e);
         }
         return rs;
     }
@@ -339,6 +376,7 @@ public class TranportUntil {
 //        Transport[] transportList = HttpUtil.of(request.getReader()).listModel(Transport[].class);
         List<Transport> transportList = objectMapper.readValue(responseString, new TypeReference<List<Transport>>() {
         });
+        System.out.println(transportList);
 
         return transportList;
     }
@@ -365,9 +403,54 @@ public class TranportUntil {
         return transportList;
     }
 
-    public static void main(String[] args) throws IOException {
-        System.out.println(getInfoTranport());
+
+    public static String getNameHuyen2(int parseInt) {
+
+        try {
+            for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
+                Integer key = entry.getKey();
+                String value = entry.getValue();
+                try {
+                    for (Map.Entry<Integer, String> entry2 : getDistrictsByProvinceID(key).entrySet()) {
+                        Integer key2 = entry2.getKey();
+                        String value2 = entry2.getValue();
+
+                        if (key2 == parseInt) {
+                            System.out.println(value2);
+                            return value2;
+                        }
+
+                    }
+                } catch (IOException | URISyntaxException e) {
+                    throw new RuntimeException(e);
+                }
+            }
+        } catch (IOException | URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+        return null;
     }
 
+    public static String getNameXa2(int parseInt, String xa) {
 
+        try {
+            for (Map.Entry<String, String> entry3 : getWardsByDistricID(parseInt).entrySet()) {
+                String key3 = entry3.getKey();
+                String value3 = entry3.getValue();
+                if (key3.equals(xa)) {
+                    System.out.println(value3);
+                    return value3;
+                }
+            }
+        } catch (IOException | URISyntaxException e) {
+            throw new RuntimeException(e);
+        }
+
+        return null;
+    }
+
+    public static void main(String[] args) throws IOException {
+        System.out.println(getAllTranport());
+        System.out.println(getNameXa2(260, "390103"));
+    }
 }

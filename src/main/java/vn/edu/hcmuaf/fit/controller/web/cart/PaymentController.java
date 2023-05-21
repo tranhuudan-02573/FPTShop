@@ -146,7 +146,7 @@ public class PaymentController extends HttpServlet {
 
         new ConfirmationTokenDAO().save2(token);
 
-        MailReceipt.send(request, cusEmail, id, token.getToken());
+        MailReceipt.send( cusEmail, id, token.getToken());
         carts.clear();
         SessionUntil.set(request, "type", "success");
         SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
