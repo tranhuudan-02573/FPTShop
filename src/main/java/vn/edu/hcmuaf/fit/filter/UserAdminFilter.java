@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebFilter(urlPatterns = {"/admin/manage/user/*"})
+@WebFilter(urlPatterns = {"/admin/manage/people/*"})
 public class UserAdminFilter implements Filter {
     public void init(FilterConfig config) throws ServletException {
     }
@@ -27,24 +27,32 @@ public class UserAdminFilter implements Filter {
         HttpServletResponse response1 = (HttpServletResponse) response;
         User user = (User) SessionUntil.get(request1, Variable.Global.ADMIN.toString());
         if (user != null) {
-            if (user.get("USER") != null && user.get("USER").isLicensed()) {
+            if (user.get("PEOPLE") != null && user.get("PEOPLE").isLicensed()) {
                 HttpServletRequest httpRequest = (HttpServletRequest) request;
                 String requestUrl = httpRequest.getServletPath();
 
                 List<Breadcrumb> bread = new ArrayList<>();
-                bread.add(new Breadcrumb("Home", "/"));
+                bread.add(new Breadcrumb("Home", "/admin/home"));
 
                 switch (requestUrl) {
 
-                    case "/admin/manage/user":
-                        bread.add(new Breadcrumb("User List", "/"));
-                        String id = request.getParameter("id");
-                        if (id != null) {
-                            bread.add(new Breadcrumb("User", "/admin/manage/user"));
-                            request.setAttribute("breadcrumb2", bread);
-                            break;
+                    case "/admin/manage/people/user":
+                        bread.add(new Breadcrumb("Quản lý người dùng", null));
+                        request.setAttribute("breadcrumb2", bread);
+                        break;
+                    case "/admin/manage/people/reviewer":
+                        bread.add(new Breadcrumb("Quản lý người bình luận", null));
+                        request.setAttribute("breadcrumb2", bread);
+                        break;
+                    case "/admin/manage/people/customer":
+                        bread.add(new Breadcrumb("Quản lý người mua hàng", null));
+                        request.setAttribute("breadcrumb2", bread);
+                        break;
+                    case "/admin/manage/people/admin":
+                        bread.add(new Breadcrumb("Quản lý người quản trị", null));
+                        request.setAttribute("breadcrumb2", bread);
+                        break;
 
-                        }
                 }
                 chain.doFilter(request, response);
             } else {

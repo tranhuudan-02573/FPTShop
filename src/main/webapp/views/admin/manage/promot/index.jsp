@@ -196,9 +196,6 @@
                                     name
                                 </th>
                                 <th class="th-lg">
-                                    key
-                                </th>
-                                <th class="th-lg">
 
                                     create
                                 </th>

@@ -30,7 +30,7 @@ public class AdminFilter implements Filter {
             String requestUrl = httpRequest.getServletPath();
 
             List<Breadcrumb> bread = new ArrayList<>();
-            bread.add(new Breadcrumb("Home", "/"));
+            bread.add(new Breadcrumb("Home", "/admin/home"));
 
             switch (requestUrl) {
 
