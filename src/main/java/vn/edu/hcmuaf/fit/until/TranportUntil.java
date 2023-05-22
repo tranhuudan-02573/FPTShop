@@ -128,6 +128,30 @@ public class TranportUntil {
         return ja.getInt("id");
     }
 
+    public static Boolean registerAccount(String name, String email, String pass, String repass) throws IOException {
+        HttpClient httpClient = HttpClients.createDefault();
+
+        HttpPost httpPost = new HttpPost("http://140.238.54.136/api/auth/register");
+        JSONObject requestBody = new JSONObject();
+        requestBody.put("name", name);
+        requestBody.put("email", email);
+        requestBody.put("password", pass);
+        requestBody.put("password_confirmation", repass);
+
+        StringEntity requestEntity = new StringEntity(requestBody.toString(), ContentType.APPLICATION_JSON);
+
+        httpPost.setEntity(requestEntity);
+
+        HttpResponse httpResponse = httpClient.execute(httpPost);
+
+        HttpEntity responseEntity = httpResponse.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+        JSONObject loginJson = new JSONObject(responseString);
+        String message = loginJson.getString("message");
+        return !message.equals("Validation Error");
+    }
+
+
     public static Boolean changePass(String old_pass, String new_pass, String new_pass_conf) throws IOException {
         HttpClient httpClient = HttpClients.createDefault();
 
@@ -452,7 +476,4 @@ public class TranportUntil {
         return null;
     }
 
-    public static void main(String[] args) throws IOException {
-        System.out.println(new TransportDAO().get(" and active is true", TransportModel.class, null).get());
-    }
 }
