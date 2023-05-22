@@ -42,7 +42,7 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách review</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách chi nhánh</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
