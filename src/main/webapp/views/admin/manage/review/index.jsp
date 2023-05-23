@@ -17,7 +17,12 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Review> reviews = new ReviewDAO().list("", Review.class, null, null, null, null);
+    String sql = "";
+    String id = request.getParameter("id");
+    if (id != null) {
+        sql = "and reviewerId=" + id;
+    }
+    List<Review> reviews = new ReviewDAO().list(sql, Review.class, null, null, null, null);
 
 %>
 <!--Double navigation-->

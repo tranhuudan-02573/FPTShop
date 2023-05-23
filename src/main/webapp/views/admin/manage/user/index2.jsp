@@ -38,7 +38,114 @@
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
 %>
+<div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <!--Header-->
+            <div class="modal-header">
+                <h4 class="modal-title" id="myModalLabel">thông tin chi tiết</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">×</span>
+                </button>
+            </div>
+            <!--Body-->
+            <div class="modal-body">
 
+                <table class="table table-hover border">
+                    <thead>
+
+                    </thead>
+                    <tbody>
+
+                    <tr>
+                        <th>id</th>
+                        <td class="font-weight-normal align-left-10 detail-id"></td>
+                    </tr>
+                    <tr>
+                        <th>Name</th>
+                        <td class="font-weight-normal align-left-10 detail-name"></td>
+                    </tr>
+                    <tr>
+                        <th>Phone</th>
+                        <td class="font-weight-normal align-left-10 detail-phone"></td>
+                    </tr>
+                    <tr>
+                        <th>Address</th>
+                        <td class="font-weight-normal align-left-10 detail-addess"></td>
+                    </tr>
+                    <tr>
+                        <th>Gender</th>
+                        <td class="font-weight-normal align-left-10 detail-gender"></td>
+                    </tr>
+                    <tr>
+                        <th>email</th>
+                        <td class="font-weight-normal align-left-10 detail-email"></td>
+                    </tr>
+                    <tr>
+                        <th>Avatar</th>
+                        <td class="font-weight-normal align-left-10 detail-avatar"></td>
+                    </tr>
+                    <tr>
+                        <th>Created_at</th>
+                        <td class="font-weight-normal align-left-10 detail-created"></td>
+                    </tr>
+                    <tr>
+                        <th>Updated_at</th>
+                        <td class="font-weight-normal align-left-10 detail-updated"></td>
+                    </tr>
+                    <tr>
+                        <th>Active</th>
+                        <td class="font-weight-normal align-left-10 detail-active"></td>
+                    </tr>
+                    <tr>
+                        <th>enable</th>
+                        <td class="font-weight-normal align-left-10 detail-enable"></td>
+                    </tr>
+                    <tr>
+                        <th>Permission</th>
+                        <td class="font-weight-normal align-left-10 detail-permission"></td>
+                    </tr>
+                    <tr>
+                        <th>Method</th>
+                        <td class="font-weight-normal align-left-10 detail-permission"></td>
+                    </tr>
+                    <tr>
+                        <th>Tỉnh</th>
+                        <td class="font-weight-normal align-left-10 detail-tinh"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Xã</th>
+                        <td class="font-weight-normal align-left-10 detail-xa"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Huyện</th>
+                        <td class="font-weight-normal align-left-10 detail-huyen"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Ngày sinh</th>
+                        <td class="font-weight-normal align-left-10 detail-bday"></td>
+                    </tr>
+
+                    </tbody>
+                </table>
+
+            </div>
+            <!--Footer-->
+            <div class="modal-footer">
+                <button type="button" val="" class="btn btn-outline-default text-uppercase"
+                        id="delete">xóa
+                </button>
+                <a href="" id="edit" class="btn btn-default text-uppercase">chỉnh
+                    sửa</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Modal: modalCart -->
 <div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
@@ -365,6 +472,43 @@
                 dele(data, "/api/user");
             });
 
+
+
+            $(' tbody').on('click', 'i.fa-eye', function () {
+                view($(this).attr('val'));
+            });
+
+
+            function view(id) {
+                $.ajax({
+                    type: 'GET', url: "/api/user/admin" + "?id=" + id
+
+                }).done(function (responseText) {
+                    $('#viewDetail').modal();
+                    $('#viewDetail .detail-id').text(responseText.user.id);
+                    $('#viewDetail .detail-name').text(responseText.user.name);
+                    $('#viewDetail .detail-phone').text(responseText.user.phone);
+                    $('#viewDetail .detail-address').text(responseText.user.address);
+                    $('#viewDetail .detail-gender').html(responseText.user.gender ? '<i class="fa-solid fa-venus"></i>' : '<i class="fa-solid fa-mars"></i>');
+                    $('#viewDetail .detail-email').text(responseText.user.email);
+                    $('#viewDetail .detail-created').text(responseText.user.created_at);
+                    $('#viewDetail .detail-updated').text(responseText.user.updated_at);
+                    $('#viewDetail .detail-active').text(responseText.user.active ? 'Đang hoạt động' : 'Ngừng hoạt động');
+                    $('#viewDetail .detail-enable').text(responseText.user.enable ? 'Kích hoạt' : 'Không kích hoạt');
+                    $('#viewDetail .detail-permission').text(responseText.user.permission);
+                    $('#viewDetail .detail-tinh').text(responseText.tinh);
+                    $('#viewDetail .detail-xa').text(responseText.xa);
+                    $('#viewDetail .detail-huyen').text(responseText.huyen);
+                    $('#viewDetail .detail-bday').text(responseText.user.birthD);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/user/edit?id=' + responseText.user.id);
+                    $('#viewDetail #delete').attr('val', responseText.user.id);
+
+                }).fail(function (jqXHR, status, error) {
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                })
+            }
 
             var data5 = $('table#detail').DataTable({
                 "scrollY": "100vh",

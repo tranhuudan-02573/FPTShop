@@ -29,7 +29,7 @@
 <!--Double navigation-->
 <%
     String ids = request.getParameter("id");
-    List<Customer> users = new CustomerDAO().get(" and id = " + ids, Cap.class, null).get();
+    List<Customer> users = new CustomerDAO().list(" and id = " + ids, Customer.class,null,null,null,null);
 
 
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
