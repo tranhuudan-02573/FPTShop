@@ -29,7 +29,12 @@
 <!--Double navigation-->
 <%
     String ids = request.getParameter("id");
-    List<Customer> users = new CustomerDAO().list(" and id = " + ids, Customer.class,null,null,null,null);
+    String sql = "";
+    if (ids != null) {
+        sql = " and id = " + ids;
+    }
+
+    List<Customer> users = new CustomerDAO().list(sql, Customer.class,null,null,null,null);
 
 
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
@@ -328,6 +333,10 @@
                                             class="far fa-edit"></i></a>
                                     <a><i val="<%=users.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
+                                    <a href="/admin/manage/order?id=<%=users.get(i).getId()%>">
+                                        <i class="fa-solid fa-up-right-from-square mr-1">
+                                        </i>
+                                    </a>
                                 </td>
                             </tr>
                             <%}%>

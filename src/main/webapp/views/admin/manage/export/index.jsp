@@ -141,12 +141,28 @@
                                         <td class="font-weight-normal align-left-10 detail-id"></td>
                                     </tr>
                                     <tr>
-                                        <th>Name</th>
-                                        <td class="font-weight-normal align-left-10 detail-name"></td>
+                                        <th>Tên người xuất</th>
+                                        <td class="font-weight-normal align-left-10 detail-user-name"></td>
                                     </tr>
                                     <tr>
-                                        <th>key</th>
-                                        <td class="font-weight-normal align-left-10 detail-key"></td>
+                                        <th>Email người xuất</th>
+                                        <td class="font-weight-normal align-left-10 detail-user-email"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Địa chỉ chi nhánh</th>
+                                        <td class="font-weight-normal align-left-10 detail-agency-address"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tên chi nhánh</th>
+                                        <td class="font-weight-normal align-left-10 detail-agency-name"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tổng số lượng xuất</th>
+                                        <td class="font-weight-normal align-left-10 detail-exportInvoice-total"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tổng tiền</th>
+                                        <td class="font-weight-normal align-left-10 detail-exportInvoice-price"></td>
                                     </tr>
                                     <tr>
 
@@ -315,14 +331,18 @@
 
             function view(id) {
                 $.ajax({
-                    type: 'GET', url: "/api/color" + "?id=" + id
+                    type: 'GET', url: "/api/export-invoice" + "?id=" + id
 
 
                 }).done(function (responseText) {
                     $('#viewDetail').modal();
-                    $('#viewDetail .detail-id').text(responseText.id);
-                    $('#viewDetail .detail-name').text(responseText.name);
-                    $('#viewDetail .detail-key').text(responseText.key);
+                    $('#viewDetail .detail-id').text(responseText.exportInvoice.id);
+                    $('#viewDetail .detail-user-name').text(responseText.user.name);
+                    $('#viewDetail .detail-user-email').text(responseText.user.email);
+                    $('#viewDetail .detail-agency-address').text(responseText.agency.address);
+                    $('#viewDetail .detail-agency-name').text(responseText.agency.name);
+                    $('#viewDetail .detail-exportInvoice-total').text(responseText.exportInvoice.total);
+                    $('#viewDetail .detail-exportInvoice-price').text(responseText.exportInvoice.price);
                     $('#viewDetail .detail-created').text(responseText.created_at);
                     $('#viewDetail .detail-updated').text(responseText.updated_at);
                     $('#viewDetail #edit').attr('href', '/admin/manage/color/edit?id=' + responseText.id);
