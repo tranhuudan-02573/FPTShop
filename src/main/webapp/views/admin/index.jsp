@@ -35,6 +35,7 @@
         User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
         Map<String, Integer> map = (Map<String, Integer>) request.getAttribute("map");
+        Map<String, Integer> map3 = (Map<String, Integer>) request.getAttribute("map3");
         Map<String, List<String>> map2 = (Map<String, List<String>>) request.getAttribute("map2");
         int numberOrder = (int) request.getAttribute("numberOrder");
         int numberUser = (int) request.getAttribute("numberUser");
@@ -1075,13 +1076,22 @@
             }
         });
         //polar
+        var label5 = [];
+        var data5 = [];
+
+        <%
+
+        for (Map.Entry<String, Integer> entry : map3.entrySet()) { %>
+        label5.push(" <%= entry.getKey() %> ");
+        data5.push(<%= entry.getValue() %>);
+        <% } %>
         var ctxPA = document.getElementById("polarChart").getContext('2d');
         var myPolarChart = new Chart(ctxPA, {
             type: 'polarArea',
             data: {
-                labels: ["Red", "Green", "Yellow", "Grey", "Dark Grey"],
+                labels: label5,
                 datasets: [{
-                    data: [300, 50, 100, 40, 120],
+                    data: data5,
                     backgroundColor: ["rgba(219, 0, 0, 0.1)", "rgba(0, 165, 2, 0.1)", "rgba(255, 195, 15, 0.2)",
                         "rgba(55, 59, 66, 0.1)", "rgba(0, 0, 0, 0.3)"
                     ],

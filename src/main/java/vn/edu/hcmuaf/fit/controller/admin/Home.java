@@ -2,11 +2,14 @@ package vn.edu.hcmuaf.fit.controller.admin;
 
 import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
 import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
+import vn.edu.hcmuaf.fit.controller.api.colors.Color;
+import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
 import vn.edu.hcmuaf.fit.controller.api.customer.Customer;
 import vn.edu.hcmuaf.fit.controller.api.customer.CustomerDAO;
 import vn.edu.hcmuaf.fit.controller.api.endows.Endow;
 import vn.edu.hcmuaf.fit.controller.api.endows.EndowDAO;
 import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
+import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO;
 import vn.edu.hcmuaf.fit.controller.api.orders.Order;
 import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.controller.api.promots.Promot;
@@ -37,12 +40,13 @@ public class Home extends HttpServlet {
         List<Order> orders = new OrderDAO().list(" and status = 'đã vận chuyển'     ", Order.class, null, null, null, null);
         Map<String, Integer> map = new HashMap<>();
         Map<String, List<String>> map2 = new HashMap<>();
-        int numberOrder = new OrderDAO().list("", Order.class, null,    null, null, null).size();
+        Map<String, Integer> map3 = new HashMap<>();
+        int numberOrder = new OrderDAO().list("", Order.class, null, null, null, null).size();
         int numberUser = new UserDAO().list("", User.class, null, null, null, null).size();
         int numberAgency = new AgencyDAO().list("", Agency.class, null, null, null, null).size();
         int numberCustomer = new CustomerDAO().list("", Customer.class, null, null, null, null).size();
         int numberSale = new SaleDAO().list("", Sale.class, null, null, null, null).size();
-        int numberVendor = new VendorDAO().list("", Vendor.class , null, null, null, null).size();
+        int numberVendor = new VendorDAO().list("", Vendor.class, null, null, null, null).size();
         int numberPromote = new PromotDAO().list("", Promot.class, null, null, null, null).size();
         int numberEndow = new EndowDAO().list("", Endow.class, null, null, null, null).size();
         for (Order order : orders
@@ -57,6 +61,12 @@ public class Home extends HttpServlet {
 
         }
 
+        List<String> colorId = new OrderDAO().listCustom2(" order_detail.colorId ", " and orders.status = 'đã vận chuyển' group by order_detail.colorId limit 5 ", " left join order_detail on order_detail.orderId = orders.id ");
+
+        for (String sttt : colorId) {
+            map3.put(new ColorDAO().get(" and id=" + sttt, Color.class, null).get().getName(), Integer.parseInt(new OrderDetailDAO().getCustom2("sum(order_detail.quantity)", " and orders.status = 'đã vận chuyển' and order_detail.colorId=" + sttt + " group by order_detail.colorId"," left join orders on orders.id = order_detail.orderId ")));
+        }
+
         List<String> month = new OrderDAO().listCustom(" MONTH(updated_at) ", "and status = 'đã vận chuyển' and updated_at >=DATE_SUB(CURRENT_TIMESTAMP(),INTERVAL 9 MONTH) group by MONTH(updated_at) order by MONTH(updated_at)");
 
         for (String st : month) {
@@ -67,6 +77,7 @@ public class Home extends HttpServlet {
         }
 
         request.setAttribute("map", map);
+        request.setAttribute("map3", map3);
         request.setAttribute("map2", map2);
         request.setAttribute("numberOrder", numberOrder);
         request.setAttribute("numberUser", numberUser);
@@ -79,7 +90,9 @@ public class Home extends HttpServlet {
         request.getRequestDispatcher("/views/admin/index.jsp").forward(request, response);
     }
 
-
+    public static void main(String[] args) {
+        System.out.println(Integer.parseInt(new OrderDetailDAO().getCustom2("sum(order_detail.quantity)", " and orders.status = 'đã vận chuyển' and order_detail.colorId=4 group by order_detail.colorId"," left join orders on orders.id = order_detail.orderId ")));
+    }
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
