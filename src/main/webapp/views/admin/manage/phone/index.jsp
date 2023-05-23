@@ -7,6 +7,11 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -21,16 +26,20 @@
 </head>
 <body class="fixed-sn mdb-skin">
 
-<!--Double navigation-->
-<!--/.Double navigation-->
-
 <%
-    List<Phone> phones = (List<Phone>) request.getAttribute("phones");
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
-    List<Brand> brands = (List<Brand>) request.getAttribute("brands");
-    List<Sale> sales = (List<Sale>) request.getAttribute("sales");
-    List<Cap> caps = (List<Cap>) request.getAttribute("caps");
-    List<Model> models = (List<Model>) request.getAttribute("models");
+
+    String saleId = request.getParameter("saleId");
+    String sql = " and isDelete = 0 or isDelete is null ";
+    if (saleId != null) {
+        sql += " and saleId = " + saleId;
+    }
+
+    List<Phone> phones = new PhoneDAO().list(sql, Phone.class, null, null, null, null);
+    List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
+    List<Model> models = new ModelDAO().list("", Model.class, null, null, null, null);
+    List<Cap> caps = new CapDAO().list("", Cap.class, null, null, null, null);
+    List<Sale> sales = new SaleDAO().list("", Sale.class, null, null, null, null);
 
 %>
 

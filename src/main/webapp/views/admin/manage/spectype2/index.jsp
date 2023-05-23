@@ -2,6 +2,13 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecTypeDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO" %>
+<%@ page import="static vn.edu.hcmuaf.fit.constant.Variable.Global.SPEC_TYPE" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,9 +23,12 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Spec> listSpec = (List<Spec>) request.getAttribute("specs");
+
+    String id = (String) request.getParameter("id");
+    List<Spec> listSpec = new SpecDAO().list(" and spec_typeId = " + id, Spec.class, null, null, null, null);
+    List<Spec> actions = new SpecDAO().list(" and specs.spec_typeId is null", Spec.class, null, null, null, SPEC_TYPE);
     List<Spec> listSpec2 = (List<Spec>) request.getAttribute("specs2");
-    SpecType specType = (SpecType) request.getAttribute("spectype");
+    SpecType specType = new SpecTypeDAO().get(" and id = " + id, SpecType.class, null).get();
 %>
 <!--Double navigation-->
 <div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -204,9 +214,6 @@
                                     name
                                 </th>
                                 <th class="th-lg">
-                                    Key
-                                </th>
-                                <th class="th-lg">
                                     spec type
                                 </th>
                                 <th class="th-lg">
@@ -238,8 +245,6 @@
                                 <td><%=listSpec.get(i).getId()%>
                                 </td>
                                 <td><%=listSpec.get(i).getName()%>
-                                </td>
-                                <td><%=listSpec.get(i).getKey()%>
                                 </td>
                                 <td><%=listSpec.get(i).getSpec_typeId()%>
                                 </td>

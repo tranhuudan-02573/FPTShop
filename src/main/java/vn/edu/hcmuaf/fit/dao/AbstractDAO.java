@@ -61,6 +61,15 @@ public class AbstractDAO<T> {
             if (gl.equals(Variable.Global.JOIN_USER)) {
                 j = " LEFT JOIN users on users.id = history_login.userId ";
             }
+            if (gl.equals(Variable.Global.PERMISSION_ACTION)) {
+                j = " LEFT JOIN permission_action on permission_action.actionId = actions.id ";
+            }
+            if (gl.equals(Variable.Global.USER_PERMISSION)) {
+                j = " LEFT JOIN permission_action on users.id = permission_action.userId ";
+            }
+            if (gl.equals(Variable.Global.SPEC_TYPE)) {
+                j = " LEFT JOIN spec_type on spec_type.id = specs.spec_typeId ";
+            }
         }
 
 

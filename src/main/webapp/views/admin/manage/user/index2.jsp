@@ -9,6 +9,9 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.reviewers.Reviewer" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
+<%@ page import="static vn.edu.hcmuaf.fit.constant.Variable.Global.PERMISSION_ACTION" %>
+<%@ page import="static vn.edu.hcmuaf.fit.constant.Variable.Global.USER_PERMISSION" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -25,8 +28,13 @@
 
 <!--Double navigation-->
 <%
-    List<User> users = (List<User>) request.getAttribute("users");
 
+    String action = request.getParameter("actionId");
+    String sql = " and users.permission = 'ADMIN' and (users.isDelete = 0 or users.isDelete is null)";
+    if (action != null) {
+        sql += " and permission_action.actionId = " + action;
+    }
+    List<User> users = new UserDAO().list(sql, User.class, null, null, null, USER_PERMISSION);
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
 %>

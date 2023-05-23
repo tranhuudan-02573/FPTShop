@@ -2,6 +2,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecTypeDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,7 +17,8 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<SpecType> specTypes = (List<SpecType>) request.getAttribute("specTs");
+    List<SpecType> specTypes = new SpecTypeDAO().list("", SpecType.class, null, null, null, null);
+
 %>
 <!--Double navigation-->
 <div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -233,7 +235,7 @@
 
                                     <a><i val="<%=specTypes.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
-                                    <a href="/admin/manage/phone/spectype?id=<%=specTypes.get(i).getId()%>">
+                                    <a href="/admin/manage/phone/spec?type=<%=specTypes.get(i).getId()%>">
                                         <i class="fa-solid fa-up-right-from-square mr-1"></i></a>
                                 </td>
 

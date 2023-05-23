@@ -287,9 +287,12 @@
                                           class="fa-regular fa-eye"></i></a>
                                     <a href="/admin/manage/sale/edit?id=<%=listSale.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
-
                                     <a><i val="<%=listSale.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
+                                    <a href="/admin/manage/phone?saleId=<%=listSale.get(i).getId()%>">
+                                        <i class="fa-solid fa-up-right-from-square mr-1">
+                                        </i>
+                                    </a>
                                 </td>
 
                             </tr>

@@ -4,8 +4,6 @@
          xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_2_5.xsd"
          id="WebApp_ID" version="2.5">
     <display-name>Archetype Created Web Application</display-name>
-    <!-- Jersey Servlet configurations -->
-    <!-- Jersey Servlet configurations -->
     <welcome-file-list>
         <welcome-file>main.jsp</welcome-file>
     </welcome-file-list>

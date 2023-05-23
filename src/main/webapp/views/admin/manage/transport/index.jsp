@@ -225,9 +225,9 @@
                             <tbody>
                             <%
 
-                                List<Transport> colors = (List<Transport>) request.getAttribute("transports");
-
-                                for (int i = 0; i < colors.size(); i++) {
+                                List<Transport> colors = TranportUntil.getAllTranport();
+                                if (colors != null && !colors.isEmpty()) {
+                                    for (int i = 0; i < colors.size(); i++) {
                             %>
                             <tr>
                                 <th scope="row">
@@ -271,7 +271,10 @@
                                 </td>
 
                             </tr>
-                            <%}%>
+                            <%
+                                    }
+                                }
+                            %>
                             </tbody>
                             <!--Table body-->
                         </table>
@@ -341,6 +344,7 @@
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
                 })
             }
+
             $('table#detail').DataTable({
                 "scrollY": "100vh",
                 "scrollCollapse": true,

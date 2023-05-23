@@ -7,8 +7,8 @@ import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
 import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.controller.etc.impl.VendorDAO;
-import vn.edu.hcmuaf.fit.model.Vendor;
+import vn.edu.hcmuaf.fit.controller.api.vendor.VendorDAO;
+import vn.edu.hcmuaf.fit.controller.api.vendor.Vendor;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;

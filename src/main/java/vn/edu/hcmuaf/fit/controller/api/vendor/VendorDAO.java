@@ -1,7 +1,6 @@
-package vn.edu.hcmuaf.fit.controller.etc.impl;
+package vn.edu.hcmuaf.fit.controller.api.vendor;
 
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.model.Vendor;
 
 import java.sql.Timestamp;
 

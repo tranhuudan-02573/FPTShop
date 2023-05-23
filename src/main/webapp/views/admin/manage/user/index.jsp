@@ -6,6 +6,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -22,7 +23,7 @@
 
 <!--Double navigation-->
 <%
-    List<User> users = (List<User>) request.getAttribute("users");
+    List<User> users = new UserDAO().list(" and isDelete = 0 or isDelete is null and permission ='USER'", User.class, null, null, null, null);
 
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 

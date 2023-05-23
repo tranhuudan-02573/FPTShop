@@ -3,6 +3,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -17,7 +18,8 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Agency> reviews = (List<Agency>) request.getAttribute("agencys");
+    List<Agency> reviews = new AgencyDAO().list("", Agency.class, null, null, null, null);
+
 %>
 <!--Double navigation-->
 
