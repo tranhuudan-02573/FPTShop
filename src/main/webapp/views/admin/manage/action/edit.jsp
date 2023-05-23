@@ -71,12 +71,16 @@
                                 <tr>
                                     <th>code</th>
                                     <td><!-- Material outline counter input -->
-                                        <input id="code" type="text" name="code" value="<%=(action.getCode()!=null)?action.getCode():""%>" class="form-control">
+                                        <input id="code" type="text" name="code"
+                                               value="<%=(action.getCode()!=null)?action.getCode():""%>"
+                                               class="form-control">
                                         <label for="code"></label>
                                 </tr>
                                 <tr>
                                     <th>group</th>
-                                    <td><input id="group" type="text" value="<%=(action.getGroup()!=null)?action.getGroup():""%>" name="group" class="form-control">
+                                    <td><input id="group" type="text"
+                                               value="<%=(action.getGroup()!=null)?action.getGroup():""%>" name="group"
+                                               class="form-control">
                                         <label for="group"></label></td>
                                 </tr>
 

@@ -1,8 +1,6 @@
-package vn.edu.hcmuaf.fit.controller.etc.api;
+package vn.edu.hcmuaf.fit.controller.api.vendor;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import vn.edu.hcmuaf.fit.controller.etc.impl.VendorDAO;
-import vn.edu.hcmuaf.fit.model.Vendor;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.*;

@@ -1,4 +1,4 @@
-package vn.edu.hcmuaf.fit.model;
+package vn.edu.hcmuaf.fit.controller.api.vendor;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

@@ -229,9 +229,10 @@
                                     <a><i val="<%=users.get(i).getId()%>"
                                           class="fa-solid fa-rotate-right"></i></a>
                                     <%}%>
-
-                                    <a href="/admin/manage/user?id=<%=users.get(i).getId()%>"> <i
+                                    <%if (users.get(i).getPermission().equals("ADMIN")) {%>
+                                    <a href="/admin/manage/people/admin?id=<%=users.get(i).getId()%>"> <i
                                             class="fa-solid fa-up-right-from-square mr-1"></i></a>
+                                    <%}%>
                                 </td>
 
                             </tr>

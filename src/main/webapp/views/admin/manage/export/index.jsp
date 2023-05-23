@@ -4,6 +4,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoice" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ExportInvoice" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ExportInvoiceDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <c:url var="APIurl" value="/api/color"/>
@@ -216,8 +217,13 @@
                             <!--Table body-->
                             <tbody>
                             <%
+                                String id = request.getParameter("id");
+                                String sql = "";
+                                if (id != null) {
+                                    sql = " and agencyId = " + id;
+                                }
 
-                                List<ExportInvoice> colors = (List<ExportInvoice>) request.getAttribute("exports");
+                                List<ExportInvoice> colors = new ExportInvoiceDAO().list(sql, ExportInvoice.class, null, null, null, null);
 
                                 for (int i = 0; i < colors.size(); i++) {
                             %>

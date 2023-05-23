@@ -400,10 +400,8 @@ public class TranportUntil {
 
         HttpEntity responseEntity = response.getEntity();
         String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
-//        Transport[] transportList = HttpUtil.of(request.getReader()).listModel(Transport[].class);
         List<Transport> transportList = objectMapper.readValue(responseString, new TypeReference<List<Transport>>() {
         });
-        System.out.println(transportList);
 
         return transportList;
     }

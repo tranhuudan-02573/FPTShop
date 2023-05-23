@@ -3,6 +3,11 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
 <%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO" %>
+<%@ page import="static vn.edu.hcmuaf.fit.constant.Variable.Global.PERMISSION_ACTION" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -18,8 +23,12 @@
 <body class="fixed-sn mdb-skin">
 <!-- Central Modal Medium Success -->
 <%
-    List<PermissionAction> permissionActionList = (List<PermissionAction>) request.getAttribute("actions");
-    List<Action> actions = (List<Action>) request.getAttribute("actions1");
+
+    String id = request.getParameter("id");
+    User user = (User) SessionUntil.get(request, "ADMIN");
+    User user1 = new UserDAO().get(" and id = " + id, User.class, null).get();
+    List<PermissionAction> permissionActionList = new PermissionActionDAO().list(" and userId = " + id, PermissionAction.class, null, null, null, null);
+    List<Action> actions = new ActionDAO().list(" and permission_action.actionId is null", Action.class, null, null, null, PERMISSION_ACTION);
 %>
 <div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
@@ -45,13 +54,14 @@
 
                         <select type="text" class="mdb-select md-form" name="actionId">
                             <%
-
-                                for (Action pc : actions
-                                ) {
+                                if (actions != null && !actions.isEmpty()) {
+                                    for (Action pc : actions
+                                    ) {
                             %>
                             <option value="<%=pc.getId()%>"><%=pc.getGroup()%>
                             </option>
                             <%
+                                    }
                                 }
                             %>
                         </select>
@@ -142,11 +152,11 @@
                     </div>
 
                     <a href="" class="white-text mx-3 text-uppercase ">danh sách
-                        quyen <%=permissionActionList.get(0)._user().getName()%>
+                        quyen <%=user1.getName()%>
                     </a>
 
                     <div>
-                        <button type="button" onclick="location.reload()"
+                        <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
@@ -294,7 +304,8 @@
                             <!--Table body-->
                             <tbody>
                             <%
-                                for (int i = 0; i < permissionActionList.size(); i++) {
+                                if (permissionActionList != null && !permissionActionList.isEmpty()) {
+                                    for (int i = 0; i < permissionActionList.size(); i++) {
 
 
                             %>
@@ -319,7 +330,10 @@
                                 </td>
                                 <td><%=permissionActionList.get(i)._action().getGroup()%>
                                 </td>
-                                <td><%=permissionActionList.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=permissionActionList.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=permissionActionList.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
                                     <a><i val="<%=permissionActionList.get(i).getUserId()%>"
@@ -333,7 +347,10 @@
                                 </td>
 
                             </tr>
-                            <%}%>
+                            <%
+                                    }
+                                }
+                            %>
                             </tbody>
                             <!--Table body-->
                         </table>
@@ -359,7 +376,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['userId'] = <%=permissionActionList.get(0).getUserId()%>;
+                j['userId'] = <%=user.getId()%>;
                 add(j, "/api/permission-action");
             });
             $(' tbody').on('click', 'i.fa-trash-alt', function () {

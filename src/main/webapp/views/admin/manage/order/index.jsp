@@ -4,6 +4,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -18,7 +19,7 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Order> orders = (List<Order>) request.getAttribute("orders");
+    List<Order> orders = new OrderDAO().list("", Order.class, null, null, null, null);
 %>
 <!--Double navigation-->
 

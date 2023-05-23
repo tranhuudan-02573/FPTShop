@@ -155,6 +155,12 @@
                                     </a>
                                 </li>
                                 <li>
+                                    <a href="/admin/manage/vendor" class="waves-effect">
+                                        <span class="sv-slim"> DSNCC </span>
+                                        <span class="sv-normal">Danh sách nhà cung cấp</span>
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="/admin/manage/agency/import" class="waves-effect">
                                         <span class="sv-slim"> DSRV </span>
                                         <span class="sv-normal">Danh sách nhập</span>
