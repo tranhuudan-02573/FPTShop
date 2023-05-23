@@ -11,8 +11,11 @@ import java.io.IOException;
 public class IndexHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.getRequestDispatcher("/views/admin/manage/import/index.jsp").forward(request, response);
-
+        String id = request.getParameter("id");
+        if(id != null)
+            request.getRequestDispatcher("/views/admin/manage/import/import_detail.jsp").forward(request, response);
+        else
+            request.getRequestDispatcher("/views/admin/manage/import/index.jsp").forward(request, response);
     }
 
     @Override

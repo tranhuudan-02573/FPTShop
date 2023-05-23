@@ -170,7 +170,6 @@
                             <!--Table head-->
 
                             <!--Table body-->
-                            <tbody>
                             <% String id = request.getParameter("id");
                                 System.out.println(id);
                                 List<OrderDetail> ods = new OrderDetailDAO().list(" and  orderId =" + id, OrderDetail.class, null, null, null, null);
