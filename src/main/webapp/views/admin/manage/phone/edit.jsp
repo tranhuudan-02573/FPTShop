@@ -1,14 +1,17 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -24,13 +27,15 @@
 <body class="fixed-sn mdb-skin">
 
 <%
-    Phone phone = (Phone) request.getAttribute("phone");
-    User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
-    List<Brand> brands = (List<Brand>) request.getAttribute("brands");
-    List<Sale> sales = (List<Sale>) request.getAttribute("sales");
-    List<Cap> caps = (List<Cap>) request.getAttribute("caps");
-    List<Model> models = (List<Model>) request.getAttribute("models");
-    List<State> phoneStates = (List<State>) request.getAttribute("state");
+    String ids = request.getParameter("id");
+    Phone phone = new PhoneDAO().get(" and id = " + ids, Phone.class, null).get();
+    List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
+    List<Model> models = new ModelDAO().list("", Model.class, null, null, null, null);
+
+    List<Cap> caps = new CapDAO().list("", Cap.class, null, null, null, null);
+    List<Sale> sales = new SaleDAO().list("", Sale.class, null, null, null, null);
+
+    User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 %>
 
 <!--Double navigation-->
@@ -222,43 +227,6 @@
                                         </select>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <th>cap</th>
-                                    <td>
-                                        <select data-value-type="number" class="mdb-select md-form" name="capId">
-                                            <%
-
-                                                for (Cap pc : caps
-                                                ) {
-                                            %>
-                                            <option <%=pc.getId() == phone.getCapId() ? "selected" : ""%>
-                                                    value="<%=pc.getId()%>"><%=pc.getCap() + " " + pc.getUnit()%>
-                                            </option>
-                                            <%
-                                                }
-                                            %>
-                                        </select>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>state</th>
-                                    <td>
-                                        <select data-value-type="number" name="phone_stateId" class="mdb-select md-form"
-                                        >
-                                            <%
-
-                                                for (State pc : phoneStates
-                                                ) {
-                                            %>
-                                            <option <%=pc.getId() == phone.getPhone_stateId() ? "selected" : ""%>
-                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
-                                            </option>
-                                            <%
-                                                }
-                                            %>
-                                        </select>
-                                    </td>
-                                </tr>
 
                                 </tbody>
                             </table>
@@ -275,8 +243,12 @@
     </div>
 </main>
 <content tag="local_script">
+    <script src="/lib/ckeditor/ckeditor.js"></script>
+    <script src="/lib/ckfinder/ckfinder.js"></script>
     <script>
         $(document).ready(function () {
+            const ckeditor = CKEDITOR.replace('editor');
+            CKFinder.setupCKEditor(ckeditor, 'lib/ckfinder/')
             $('.mdb-select').materialSelect();
             $('form#form').submit(function (event) {
                 event.preventDefault();

@@ -2,6 +2,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.ReviewDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,7 +17,8 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Review> reviews = (List<Review>) request.getAttribute("reviews");
+    List<Review> reviews = new ReviewDAO().list("", Review.class, null, null, null, null);
+
 %>
 <!--Double navigation-->
 

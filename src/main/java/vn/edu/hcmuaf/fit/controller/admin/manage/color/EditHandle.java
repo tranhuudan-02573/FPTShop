@@ -1,8 +1,5 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.color;
 
-import vn.edu.hcmuaf.fit.controller.api.colors.Color;
-import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -15,15 +12,6 @@ public class EditHandle extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String id = request.getParameter("id");
-        int ids = 0;
-        if (id != null) {
-            ids = Integer.parseInt(id.trim());
-            if (ids != 0) {
-                Color u = new ColorDAO().get(" and id = " + ids, Color.class, null).get();
-                request.setAttribute("color", u);
-            }
-        }
 
         request.getRequestDispatcher("/views/admin/manage/color/edit.jsp").forward(request, response);
     }

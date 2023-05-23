@@ -1,4 +1,5 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -20,8 +21,9 @@
 <main class="mt-1">
     <div class="container-fluid panel-scroll">
         <%
+            String ids = request.getParameter("id");
 
-            Color color = (Color) request.getAttribute("color");
+            Color color = new ColorDAO().get(" and id = " + ids, Color.class, null).get();
         %>
         <div id="container">
             <!-- Table with panel -->
@@ -72,12 +74,6 @@
                                     <input id="name" type="text" name="name" class="form-control"
                                            value="<%=(color.getName()!=null)?color.getName():""%>">
                                     <label for="name"></label>
-                            </tr>
-                            <tr>
-                                <th>key</th>
-                                <td><input id="key" type="text" name="key" class="form-control"
-                                           value="<%=(color.getKey()!=null)?color.getKey():""%>">
-                                    <label for="key"></label></td>
                             </tr>
 
 

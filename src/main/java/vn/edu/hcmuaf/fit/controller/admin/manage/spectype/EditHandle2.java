@@ -1,8 +1,5 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.spectype;
 
-import vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO;
-import vn.edu.hcmuaf.fit.controller.api.specs.Spec;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -14,15 +11,6 @@ import java.io.IOException;
 public class EditHandle2 extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String id = request.getParameter("id");
-        int ids = 0;
-        if (id != null) {
-            ids = Integer.parseInt(id.trim());
-            if (ids != 0) {
-                Spec u = new SpecDAO().get(" and id = " + ids, Spec.class, null).get();
-                request.setAttribute("specT", u);
-            }
-        }
         request.getRequestDispatcher("/views/admin/manage/spectype2/edit.jsp").forward(request, response);
 
     }

@@ -1,5 +1,6 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -15,7 +16,8 @@
 <body class="fixed-sn mdb-skin">
 
 <%
-    Promot promot = (Promot) request.getAttribute("promot");
+    String ids = request.getParameter("id");
+    Promot promot = new PromotDAO().get(" and id = " + ids, Promot.class, null).get();
 %>
 
 <!--Double navigation-->

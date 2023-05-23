@@ -9,6 +9,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.reviewers.Reviewer" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviewers.ReviewerDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -25,7 +26,8 @@
 
 <!--Double navigation-->
 <%
-    List<Reviewer> users = (List<Reviewer>) request.getAttribute("reviewers");
+    List<Reviewer> users = new ReviewerDAO().list("", Reviewer.class, null, null, null, null);
+
 
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
