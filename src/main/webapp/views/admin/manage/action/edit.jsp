@@ -1,4 +1,5 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,7 +17,9 @@
 <!--Double navigation-->
 <!--/.Double navigation-->
 <%
-    Action action = (Action) request.getAttribute("action");
+    String id = request.getParameter("id");
+
+    Action action = new ActionDAO().get(" and id = " + id, Action.class, null).get();
 %>
 <!--Main Layout-->
 <main class="mt-1">

@@ -10,6 +10,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.reviewers.Reviewer" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.customer.Customer" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.customer.CustomerDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -26,7 +28,9 @@
 
 <!--Double navigation-->
 <%
-    List<Customer> users = (List<Customer>) request.getAttribute("customers");
+    String ids = request.getParameter("id");
+    List<Customer> users = new CustomerDAO().get(" and id = " + ids, Cap.class, null).get();
+
 
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 

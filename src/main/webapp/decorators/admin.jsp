@@ -95,12 +95,11 @@
 
     function active() {
         var currentURL = window.location.pathname;
-
-        // var collapsibleHeads = document.querySelectorAll(".collapsible-accordion > li");
+        var path = currentURL.replace("/edit", "");
         var aa = document.querySelectorAll(".waves-effect");
 
         aa.forEach(function (link) {
-            if (link.getAttribute("href") === currentURL) {
+            if (path === link.getAttribute("href")) {
                 link.classList.toggle("active", true);
                 var parentElement = link.closest('.collapsible-body');
 

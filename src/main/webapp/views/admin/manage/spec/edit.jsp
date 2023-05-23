@@ -2,6 +2,8 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecTypeDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,8 +18,11 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    Spec spec = (Spec) request.getAttribute("spec");
-    List<SpecType> specTypes = (List<SpecType>) request.getAttribute("specTs");
+    String ids = request.getParameter("id");
+    Spec spec = new SpecDAO().get(" and id = " + ids, Spec.class, null).get();
+
+    List<SpecType> specTypes = new SpecTypeDAO().list("", SpecType.class, null, null, null, null);
+
 %>
 <!--Double navigation-->
 <!--/.Double navigation-->

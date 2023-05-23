@@ -2,6 +2,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,13 +17,9 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    Spec spec = (Spec) request.getAttribute("specT");
-
+    String ids = request.getParameter("id");
+    Spec spec = new SpecDAO().get(" and id = " + ids, Spec.class, null).get();
 %>
-<!--Double navigation-->
-<!--/.Double navigation-->
-
-<!--Main Layout-->
 <main class="mt-1">
     <div class="container-fluid panel-scroll">
 
@@ -50,7 +47,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-repeat"></i>
                         </button>
-                        <button type="button" onclick="document.getElementById('form').submit()"
+                        <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-regular fa-floppy-disk"></i>
                         </button>
@@ -77,12 +74,6 @@
                                         <input id="name" type="text" name="name" class="form-control"
                                                value="<%=(spec.getName()!=null)?spec.getName():""%>">
                                         <label for="name"></label>
-                                </tr>
-                                <tr>
-                                    <th>key</th>
-                                    <td><input id="key" type="text" name="key" class="form-control"
-                                               value="<%=(spec.getKey()!=null)?spec.getKey():""%>">
-                                        <label for="key"></label></td>
                                 </tr>
 
                                 </tbody>

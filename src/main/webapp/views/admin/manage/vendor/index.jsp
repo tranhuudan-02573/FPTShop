@@ -197,6 +197,8 @@
                                     <%=reviews.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
+                                    <a href="/admin/manage/vendor/edit?id=<%=reviews.get(i).getId()%>"><i
+                                            class="far fa-edit"></i></a>
                                     <a><i val="<%=reviews.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
                                 </td>

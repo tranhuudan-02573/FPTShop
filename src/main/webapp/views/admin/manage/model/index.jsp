@@ -1,6 +1,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -15,7 +17,8 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Model> listModel = (List<Model>) request.getAttribute("models");
+    List<Model> listModel = new ModelDAO().list("", Model.class, null, null, null, null);
+
 %>
 <!--Double navigation-->
 
@@ -58,7 +61,8 @@
                             <th>brandId</th>
                             <td>
                                 <%
-                                    List<Brand> brands = (List<Brand>) request.getAttribute("brands");
+                                    List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
+
                                 %>
                                 <select data-value-type="number" class="mdb-select md-form" name="brandId">
                                     <%
@@ -266,7 +270,7 @@
                                     <%=listModel.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
-                                    <a href="/admin/manage/model/edit?id=<%=listModel.get(i).getId()%>"><i
+                                    <a href="/admin/manage/phone/model/edit?id=<%=listModel.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=listModel.get(i).getId()%>"

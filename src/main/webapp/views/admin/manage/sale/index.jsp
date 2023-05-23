@@ -1,5 +1,6 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -14,7 +15,7 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Sale> listSale = (List<Sale>) request.getAttribute("sales");
+    List<Sale> listSale = new SaleDAO().list("", Sale.class, null, null, null, null);
 %>
 <!--Double navigation-->
 
@@ -285,7 +286,7 @@
                                 <td>
                                     <a><i val="<%=listSale.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/sale/edit?id=<%=listSale.get(i).getId()%>"><i
+                                    <a href="/admin/manage/phone/sale/edit?id=<%=listSale.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
                                     <a><i val="<%=listSale.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>

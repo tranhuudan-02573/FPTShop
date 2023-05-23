@@ -36,24 +36,29 @@
                         <div class="collapsible-body">
                             <ul>
                                 <li>
-                                    <a href="/admin/manage/people/user" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/people/user"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSND </span>
                                         <span class="sv-normal">Danh sách người dùng</span>
                                     </a>
                                 </li>
-                                <li><a href="/admin/manage/action" class="waves-effect">
+                                <li><a href="${pageContext.request.contextPath}/admin/manage/action"
+                                       class="waves-effect">
                                     <span class="sv-slim"> DSQ </span>
                                     <span class="sv-normal">Danh sách quyền</span></a>
                                 </li>
-                                <li><a href="/admin/manage/people/reviewer" class="waves-effect">
+                                <li><a href="${pageContext.request.contextPath}/admin/manage/people/reviewer"
+                                       class="waves-effect">
                                     <span class="sv-slim"> DSQ </span>
                                     <span class="sv-normal">Danh sách reviewer</span></a>
                                 </li>
-                                <li><a href="/admin/manage/people/customer" class="waves-effect">
+                                <li><a href="${pageContext.request.contextPath}/admin/manage/people/customer"
+                                       class="waves-effect">
                                     <span class="sv-slim"> DSQ </span>
                                     <span class="sv-normal">Danh sách customer</span></a>
                                 </li>
-                                <li><a href="/admin/manage/people/admin" class="waves-effect">
+                                <li><a href="${pageContext.request.contextPath}/admin/manage/people/admin"
+                                       class="waves-effect">
                                     <span class="sv-slim"> DSQ </span>
                                     <span class="sv-normal">Danh sách admin</span></a>
                                 </li>
@@ -69,55 +74,64 @@
                         <div class="collapsible-body">
                             <ul>
                                 <li>
-                                    <a href="/admin/manage/phone" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSDT </span>
                                         <span class="sv-normal"> Danh sách điện thoại</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/phone/color" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone/color"
+                                       class="waves-effect">
                                         <span class="sv-slim"> CL </span>
                                         <span class="sv-normal">Color</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/phone/spec" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone/spec"
+                                       class="waves-effect">
                                         <span class="sv-slim"> SP </span>
                                         <span class="sv-normal">Spec</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/phone/spectype" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone/spectype"
+                                       class="waves-effect">
                                         <span class="sv-slim"> SPT </span>
                                         <span class="sv-normal">Spec Type</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/phone/cap" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone/cap"
+                                       class="waves-effect">
                                         <span class="sv-slim"> C </span>
                                         <span class="sv-normal">Cap</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/phone/sale" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone/sale"
+                                       class="waves-effect">
                                         <span class="sv-slim"> S </span>
                                         <span class="sv-normal">Sale</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/phone/model" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone/model"
+                                       class="waves-effect">
                                         <span class="sv-slim"> M </span>
                                         <span class="sv-normal">Model</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/phone/brand" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone/brand"
+                                       class="waves-effect">
                                         <span class="sv-slim"> B</span>
                                         <span class="sv-normal">Brand</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/phone/endow" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone/endow"
+                                       class="waves-effect">
                                         <span class="sv-slim">E</span>
                                         <span class="sv-normal">Endow</span>
                                     </a>
@@ -134,7 +148,8 @@
                         <div class="collapsible-body">
                             <ul>
                                 <li>
-                                    <a href="/admin/manage/review" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/review"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSRV </span>
                                         <span class="sv-normal">Danh sách Review</span>
                                     </a>
@@ -149,25 +164,29 @@
                         <div class="collapsible-body">
                             <ul>
                                 <li>
-                                    <a href="/admin/manage/agency" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/agency"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSRV </span>
                                         <span class="sv-normal">Danh sách Chi nhánh</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/vendor" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/vendor"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSNCC </span>
                                         <span class="sv-normal">Danh sách nhà cung cấp</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/agency/import" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/agency/import"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSRV </span>
                                         <span class="sv-normal">Danh sách nhập</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/agency/export" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/agency/export"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSRV </span>
                                         <span class="sv-normal">Danh sách xuất</span>
                                     </a>
@@ -185,13 +204,15 @@
                         <div class="collapsible-body">
                             <ul>
                                 <li>
-                                    <a href="/admin/manage/order" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/order"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSDH </span>
                                         <span class="sv-normal">Danh sách đơn hàng</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/manage/order/transport" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/manage/order/transport"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSDH </span>
                                         <span class="sv-normal">Danh sách vận chuyển</span>
                                     </a>
@@ -209,38 +230,43 @@
                         <div class="collapsible-body">
                             <ul>
                                 <li>
-                                    <a href="/admin/system/store/phone-store" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/system/store/phone-store"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSKP </span>
                                         <span class="sv-normal">Khôi phục điện thoại</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/system/store/user-store" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/system/store/user-store"
+                                       class="waves-effect">
                                         <span class="sv-slim"> DSKU </span>
                                         <span class="sv-normal">Khôi phục user</span>
                                     </a>
                                 </li>
 
                                 <li>
-                                    <a href="/admin/system/log" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/system/log" class="waves-effect">
                                         <span class="sv-slim"> L </span>
                                         <span class="sv-normal">Log</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/system/token" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/system/token"
+                                       class="waves-effect">
                                         <span class="sv-slim"> T </span>
                                         <span class="sv-normal">Token</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/system/history/user" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/system/history/user"
+                                       class="waves-effect">
                                         <span class="sv-slim"> LSDNU </span>
                                         <span class="sv-normal">Lịch sử đăng nhập người dùng</span>
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="/admin/system/history/admin" class="waves-effect">
+                                    <a href="${pageContext.request.contextPath}/admin/system/history/admin"
+                                       class="waves-effect">
                                         <span class="sv-slim"> LSDNA </span>
                                         <span class="sv-normal">Lịch sử đăng nhập admin</span>
                                     </a>
