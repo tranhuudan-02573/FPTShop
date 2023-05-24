@@ -179,12 +179,27 @@ public class AbstractDAO<T> {
         });
     }
 
+    public String getCustom2(String custom, String sql, String join) {
+        String q = "select " + custom + " from <TABLE> " + join + "where 0=0 " + sql;
+        return JDBiConnector.get().withHandle(handle -> {
+            return handle.createQuery(q).define("TABLE", this.table).mapTo(String.class).one();
+        });
+    }
+
     public List<String> listCustom(String custom, String sql) {
         String q = "select " + custom + " from <TABLE> " + "where 0=0 " + sql;
         return JDBiConnector.get().withHandle(handle -> {
             return handle.createQuery(q).define("TABLE", this.table).mapTo(String.class).list();
         });
     }
+
+    public List<String> listCustom2(String custom, String sql, String join) {
+        String q = "select " + custom + " from <TABLE> " + join + "where 0=0 " + sql;
+        return JDBiConnector.get().withHandle(handle -> {
+            return handle.createQuery(q).define("TABLE", this.table).mapTo(String.class).list();
+        });
+    }
+
 
     // đếm số dòng dữ liệu của 1 câu query trong bảng đó thay vì trả ra list và .size
     public int count(String count, String sql) {
