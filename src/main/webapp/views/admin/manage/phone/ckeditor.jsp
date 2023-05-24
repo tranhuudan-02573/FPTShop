@@ -66,8 +66,10 @@
                 </div>
             </div>
         </div>
-        <script src="/js/ckeditor/build/ckeditor.js"></script>
+        <content tag="local_script">
+        <script src="${pageContext.request.contextPath}/js/ckeditor/build/ckeditor.js"></script>
         <script>
+
             let data;
             let new_editor;
             const watchdog = new CKSource.EditorWatchdog();
@@ -113,5 +115,6 @@
 
 
         </script>
+        </content>
     </body>
 </html>

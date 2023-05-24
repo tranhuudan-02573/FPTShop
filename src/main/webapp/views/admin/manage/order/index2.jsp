@@ -200,9 +200,7 @@
                                     <%=ods.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=ods.get(i).getPhoneId()%>"
-                                          val2="<%=ods.get(i).getColorId()%>"
-                                          val3="<%=ods.get(i).getOrderId()%>"
+                                    <a><i val="<%=ods.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
                                 </td>
 
@@ -234,13 +232,13 @@
 
 
             $(' tbody').on('click', 'i.fa-eye', function () {
-                view($(this).attr('val'), $(this).attr('val2'), $(this).attr('val3'));
+                view($(this).attr('val'));
             });
 
 
             function view(id, colorId, orderId) {
                 $.ajax({
-                    type: 'GET', url: "/api/order-detail?phoneId=" + id + "&colorId=" + colorId + "&orderId=" + orderId
+                    type: 'GET', url: "/api/order-detail?id=" + id ,
 
 
                 }).done(function (responseText) {

@@ -5,8 +5,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ExportInvoiceDetailDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ExportInvoiceDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietxuat.ExportInvoiceDetailDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietxuat.ExportInvoiceDetail" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -190,15 +190,15 @@
                                 </td>
                                 <td><%=ods.get(i).getTotal()%>
                                 </td>
-                                <td><%=ods.get(i).getPrice()%></td>
+                                <td><%=ods.get(i).getPrice()%>
+                                </td>
                                 <td>
                                     <%=ods.get(i).getCreated_at()%>
                                     </br>
                                     <%=ods.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=ods.get(i).getPhoneId()%>"
-                                          val2="<%=ods.get(i).getColorId()%>"
+                                    <a><i val="<%=ods.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
                                 </td>
 
@@ -230,13 +230,13 @@
 
 
             $(' tbody').on('click', 'i.fa-eye', function () {
-                view($(this).attr('val'), $(this).attr('val2'), $(this).attr('val3'));
+                view($(this).attr('val'));
             });
 
 
             function view(id, colorId, orderId) {
                 $.ajax({
-                    type: 'GET', url: "/api/order-detail?phoneId=" + id + "&colorId=" + colorId + "&orderId=" + orderId
+                    type: 'GET', url: "/api/import-invoice-detail?id=" + id
 
 
                 }).done(function (responseText) {

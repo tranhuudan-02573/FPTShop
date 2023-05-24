@@ -1,17 +1,31 @@
-package vn.edu.hcmuaf.fit.controller.api.nhapxuat;
+package vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietnhap;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.json.JSONObject;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
-import javax.servlet.*;
-import javax.servlet.http.*;
-import javax.servlet.annotation.*;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet(name = "ImportInvoiceDetailAPI", value = "/api-import-invoice-detail")
+@WebServlet(name = "ImportInvoiceDetailAPI", value = "/api/import-invoice-detail")
 public class ImportInvoiceDetailAPI extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json");
+        String id = request.getParameter("id");
+        ImportInvoiceDetail exportInvoiceDetail = new ImportInvoiceDetailDAO().get(" and id = " + id, ImportInvoiceDetail.class, null).get();
+
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("item", new JSONObject(exportInvoiceDetail));
+        jsonObject.put("phone", new JSONObject(exportInvoiceDetail._phone()));
+        jsonObject.put("cap", new JSONObject(exportInvoiceDetail._cap()));
+        response.getWriter().write(jsonObject.toString());
+
 
     }
 

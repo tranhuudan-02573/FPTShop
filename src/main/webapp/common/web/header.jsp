@@ -11,6 +11,10 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header id="header">
     <%
+        CookieUntil.addIfAbsent("tinh", "260", 3, response, request);
+        CookieUntil.addIfAbsent("huyen", "1663", 3, response, request);
+        CookieUntil.addIfAbsent("xa", "390103", 3, response, request);
+
         String username = CookieUntil.get("username", request);
         String password = CookieUntil.get("password", request);
         String username2 = (String) SessionUntil.get(request, "username");
@@ -173,7 +177,7 @@
                             xem giá
                             tại
                             <div id="name_tinh">
-                                <%=TranportUntil.getNameTinhCurrent(request)%>
+                                <%=TranportUntil.getNameTinhCurrent(CookieUntil.get("tinh", request))%>
                             </div>
                         </a>
                     </div>

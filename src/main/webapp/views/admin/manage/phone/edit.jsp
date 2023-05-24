@@ -1,3 +1,4 @@
+<%@ taglib prefix="ckeditor" uri="http://ckeditor.com" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
@@ -235,7 +236,6 @@
                     </div>
 
                 </div>
-
             </div>
             <!-- Table with panel -->
         </div>
@@ -243,12 +243,15 @@
     </div>
 </main>
 <content tag="local_script">
-    <script src="/lib/ckeditor/ckeditor.js"></script>
     <script src="/lib/ckfinder/ckfinder.js"></script>
+    <script src="/lib/ckeditor/ckeditor.js"></script>
     <script>
+       const ck= CKEDITOR.replace( 'editor');
+CKFinder.setupFCKeditor( ck, '/ckfinder/' );
+
         $(document).ready(function () {
-            const ckeditor = CKEDITOR.replace('editor');
-            CKFinder.setupCKEditor(ckeditor, 'lib/ckfinder/')
+
+
             $('.mdb-select').materialSelect();
             $('form#form').submit(function (event) {
                 event.preventDefault();

@@ -14,7 +14,7 @@ public class LocationFilter implements Filter {
     }
 
     public void destroy() {
-        
+
     }
 
     @Override

@@ -9,6 +9,7 @@
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/brand/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/brand" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/color/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/color" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/model/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/model" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/phone/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/phone" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/sale/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/sale" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/transport/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/transport" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/user/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/user" />

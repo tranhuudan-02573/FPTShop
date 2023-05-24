@@ -352,7 +352,7 @@
                     $('#viewDetail .detail-price').text(responseText.importInvoice.price);
                     $('#viewDetail .detail-created').text(responseText.importInvoice.created_at);
                     $('#viewDetail .detail-updated').text(responseText.importInvoice.updated_at);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/color/edit?id=' + responseText.id);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/agency/import/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {

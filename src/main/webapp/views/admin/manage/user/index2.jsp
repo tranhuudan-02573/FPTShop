@@ -500,7 +500,7 @@
                     $('#viewDetail .detail-xa').text(responseText.xa);
                     $('#viewDetail .detail-huyen').text(responseText.huyen);
                     $('#viewDetail .detail-bday').text(responseText.user.birthD);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/user/edit?id=' + responseText.user.id);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/people/amdin/edit?id=' + responseText.user.id);
                     $('#viewDetail #delete').attr('val', responseText.user.id);
 
                 }).fail(function (jqXHR, status, error) {

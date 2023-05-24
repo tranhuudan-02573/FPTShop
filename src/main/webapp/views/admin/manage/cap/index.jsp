@@ -292,7 +292,7 @@
                     $('#viewDetail .detail-unit').text(responseText.unit);
                     $('#viewDetail .detail-created').text(responseText.created_at);
                     $('#viewDetail .detail-updated').text(responseText.updated_at);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/cap/edit?id=' + responseText.id);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/phone/cap/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {
