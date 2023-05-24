@@ -24,7 +24,6 @@ import vn.edu.hcmuaf.fit.common.UTransport;
 import vn.edu.hcmuaf.fit.controller.api.transport.TransportDAO;
 import vn.edu.hcmuaf.fit.controller.api.transport.TransportModel;
 
-import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
@@ -281,19 +280,20 @@ public class TranportUntil {
         return provinceMap;
     }
 
-    public static String getNameTinhCurrent(HttpServletRequest request) {
-        Integer tinhID = Integer.parseInt(Objects.requireNonNull(CookieUntil.get("tinh", request)));
+    public static String getNameTinhCurrent(String tinhID) {
+        System.out.println(tinhID);
         String rs = "";
         try {
             for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
                 Integer key = entry.getKey();
                 String value = entry.getValue();
-                if (Objects.equals(key, tinhID)) {
+                if (Objects.equals(key, Integer.parseInt(tinhID))) {
                     rs = value;
                     break;
                 }
             }
         } catch (IOException | URISyntaxException e) {
+            System.out.println(e.getMessage());
             throw new RuntimeException(e);
         }
         System.out.println(rs);

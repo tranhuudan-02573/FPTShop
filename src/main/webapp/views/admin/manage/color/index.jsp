@@ -300,7 +300,7 @@
                     $('#viewDetail .detail-key').text(responseText.key);
                     $('#viewDetail .detail-created').text(responseText.created_at);
                     $('#viewDetail .detail-updated').text(responseText.updated_at);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/color/edit?id=' + responseText.id);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/phone/color/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {

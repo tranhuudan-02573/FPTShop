@@ -1,4 +1,4 @@
-package vn.edu.hcmuaf.fit.controller.api.nhapxuat;
+package vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietnhap;
 
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 

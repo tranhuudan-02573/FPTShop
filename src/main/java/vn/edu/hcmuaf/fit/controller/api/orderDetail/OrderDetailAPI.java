@@ -17,11 +17,9 @@ public class OrderDetailAPI extends HttpServlet {
         ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
-        String phoneId = request.getParameter("phoneId");
-        String colorId = request.getParameter("colorId");
-        String orderId = request.getParameter("orderId");
-        if (phoneId != null && colorId != null && orderId != null) {
-            OrderDetail users = new OrderDetailDAO().get(" and orderId= " + orderId + " and phoneId=" + phoneId + " and colorId=" + colorId, OrderDetail.class, null).get();
+        String phoneId = request.getParameter("id");
+        if (phoneId != null) {
+            OrderDetail users = new OrderDetailDAO().get(" and id= " + phoneId, OrderDetail.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");

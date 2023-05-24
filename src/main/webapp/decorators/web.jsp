@@ -98,7 +98,6 @@
         requestURI += "?" + queryString;
         currentUrl.append("?").append(queryString);
     }
-
 %>
 <%@include file="/common/web/header.jsp" %>
 
