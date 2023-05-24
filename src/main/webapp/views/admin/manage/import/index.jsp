@@ -17,7 +17,9 @@
     <title>Document</title>
 </head>
 <body class="fixed-sn mdb-skin">
+<%
 
+%>
 <!--Double navigation-->
 <div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
@@ -140,12 +142,28 @@
                                         <td class="font-weight-normal align-left-10 detail-id"></td>
                                     </tr>
                                     <tr>
-                                        <th>Name</th>
+                                        <th>Tên người nhập</th>
                                         <td class="font-weight-normal align-left-10 detail-name"></td>
                                     </tr>
                                     <tr>
-                                        <th>key</th>
-                                        <td class="font-weight-normal align-left-10 detail-key"></td>
+                                        <th>Tên chi nhánh</th>
+                                        <td class="font-weight-normal align-left-10 detail-agency-name"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Địa chỉ chi nhánh</th>
+                                        <td class="font-weight-normal align-left-10 detail-agency-address"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tên nhà cung cấp</th>
+                                        <td class="font-weight-normal align-left-10 detail-vendor-name"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tổng số lượng</th>
+                                        <td class="font-weight-normal align-left-10 detail-total"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tổng số tiền</th>
+                                        <td class="font-weight-normal align-left-10 detail-price"></td>
                                     </tr>
                                     <tr>
 
@@ -156,7 +174,7 @@
                                         <th> updated_at</th>
                                         <td class="font-weight-normal align-left-10 detail-updated"></td>
                                     </tr>
-                                    <tr>
+
                                     </tbody>
                                 </table>
 
@@ -320,16 +338,20 @@
 
             function view(id) {
                 $.ajax({
-                    type: 'GET', url: "/api/color" + "?id=" + id
+                    type: 'GET', url: "/api/import-invoice" + "?id=" + id
 
 
                 }).done(function (responseText) {
                     $('#viewDetail').modal();
-                    $('#viewDetail .detail-id').text(responseText.id);
-                    $('#viewDetail .detail-name').text(responseText.name);
-                    $('#viewDetail .detail-key').text(responseText.key);
-                    $('#viewDetail .detail-created').text(responseText.created_at);
-                    $('#viewDetail .detail-updated').text(responseText.updated_at);
+                    $('#viewDetail .detail-id').text(responseText.importInvoice.id);
+                    $('#viewDetail .detail-name').text(responseText.user.name);
+                    $('#viewDetail .detail-agency-name').text(responseText.agency.name);
+                    $('#viewDetail .detail-agency-address').text(responseText.agency.address);
+                    $('#viewDetail .detail-vendor-name').text(responseText.vendor.name);
+                    $('#viewDetail .detail-total').text(responseText.importInvoice.total);
+                    $('#viewDetail .detail-price').text(responseText.importInvoice.price);
+                    $('#viewDetail .detail-created').text(responseText.importInvoice.created_at);
+                    $('#viewDetail .detail-updated').text(responseText.importInvoice.updated_at);
                     $('#viewDetail #edit').attr('href', '/admin/manage/color/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);
                 }).fail(function (jqXHR, status, error) {

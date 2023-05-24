@@ -21,9 +21,6 @@ public class ExportInvoice extends Base<ExportInvoice> implements Serializable {
     private Integer price;
 
 
-    public User getUser() {
-        return _user();
-    }
 
     public Agency _agency() {
         return new AgencyDAO().get(" and id =" + this.agencyId, Agency.class, null).get();

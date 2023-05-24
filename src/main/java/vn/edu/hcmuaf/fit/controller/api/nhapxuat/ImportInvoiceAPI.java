@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.api.nhapxuat;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.json.JSONObject;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.*;
@@ -12,7 +13,16 @@ import java.io.IOException;
 public class ImportInvoiceAPI extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json");
+        String id = request.getParameter("id");
+        ImportInvoice importInvoice = new ImportInvoiceDAO().get(" and id = " + id, ImportInvoice.class, null).get();
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("importInvoice", new JSONObject(importInvoice));
+        jsonObject.put("vendor", new JSONObject(importInvoice._vendor()));
+        jsonObject.put("agency", new JSONObject(importInvoice._agency()));
+        jsonObject.put("user", new JSONObject(importInvoice._user()));
+        response.getWriter().write(jsonObject.toString());
     }
 
     @Override

@@ -19,7 +19,14 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Order> orders = new OrderDAO().list("", Order.class, null, null, null, null);
+
+    String sql = "";
+    String id  = request.getParameter("id");
+    if(id != null){
+        sql = "and userId = "+id;
+    }
+
+    List<Order> orders = new OrderDAO().list(   sql, Order.class, null, null, null, null);
 %>
 <!--Double navigation-->
 
