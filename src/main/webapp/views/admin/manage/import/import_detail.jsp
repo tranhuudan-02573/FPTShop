@@ -88,24 +88,24 @@
                                     <tbody>
 
                                     <tr>
-                                        <th>quantity</th>
+                                        <th>Tên điện thoại</th>
+                                        <td class="font-weight-normal align-left-10 detail-name"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Số lượng</th>
                                         <td class="font-weight-normal align-left-10 detail-quantity"></td>
                                     </tr>
                                     <tr>
-                                        <th>price</th>
+                                        <th>Bộ nhớ</th>
+                                        <td class="font-weight-normal align-left-10 detail-cap"></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Tổng tiền</th>
                                         <td class="font-weight-normal align-left-10 detail-price"></td>
-                                    </tr>
+
                                     <tr>
-                                        <th>phoneId</th>
-                                        <td class="font-weight-normal align-left-10 detail-phoneId"></td>
-                                    </tr>
-                                    <tr>
-                                        <th>capId</th>
-                                        <td class="font-weight-normal align-left-10 detail-capId"></td>
-                                    </tr>
-                                    <tr>
-                                        <th>colorId</th>
-                                        <td class="font-weight-normal align-left-10 detail-colorId"></td>
+                                        <th>Hình ảnh</th>
+                                        <td class="font-weight-normal align-left-10 detail-thumbnail" ><img width="70px" height="70px" src=""></td>
                                     </tr>
                                     <tr>
 
@@ -235,19 +235,18 @@
 
             function view(id, colorId) {
                 $.ajax({
-                    type: 'GET', url: "/api/export-invoice-detail?id=" + id
+                    type: 'GET', url: "/api/import-invoice-detail?id=" + id
 
 
                 }).done(function (responseText) {
                     $('#viewDetail').modal();
-                    $('#viewDetail .detail-quantity').text(responseText.quantity);
-                    $('#viewDetail .detail-price').text(responseText.price);
-                    $('#viewDetail .detail-discount').text(responseText.discount);
-                    $('#viewDetail .detail-phoneId').text(responseText.phoneId);
-                    $('#viewDetail .detail-orderId').text(responseText.orderId);
-                    $('#viewDetail .detail-colorId').text(responseText.colorId);
-                    $('#viewDetail .detail-created').text(responseText.created_at);
-                    $('#viewDetail .detail-updated').text(responseText.updated_at);
+                    $('#viewDetail .detail-name').text(responseText.phone.name);
+                    $('#viewDetail .detail-quantity').text(responseText.item.total);
+                    $('#viewDetail .detail-cap').text(responseText.cap.cap+" "+responseText.cap.unit);
+                    $('#viewDetail .detail-price').text(responseText.item.price);
+                    $('#viewDetail .detail-thumbnail img').attr('src', responseText.phone.thumbnail);
+                    $('#viewDetail .detail-created').text(responseText.item.created_at);
+                    $('#viewDetail .detail-updated').text(responseText.item.updated_at);
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');

@@ -12,10 +12,14 @@ import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
 import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO;
 import vn.edu.hcmuaf.fit.controller.api.orders.Order;
 import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.controller.api.promots.Promot;
 import vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO;
 import vn.edu.hcmuaf.fit.controller.api.sales.Sale;
 import vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO;
+import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccount;
+import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccountDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.controller.api.vendor.VendorDAO;
@@ -41,6 +45,7 @@ public class Home extends HttpServlet {
         Map<String, Integer> map = new HashMap<>();
         Map<String, List<String>> map2 = new HashMap<>();
         Map<String, Integer> map3 = new HashMap<>();
+        Map<String, Integer> map4 = new HashMap<>();
         int numberOrder = new OrderDAO().list("", Order.class, null, null, null, null).size();
         int numberUser = new UserDAO().list("", User.class, null, null, null, null).size();
         int numberAgency = new AgencyDAO().list("", Agency.class, null, null, null, null).size();
@@ -64,9 +69,16 @@ public class Home extends HttpServlet {
         List<String> colorId = new OrderDAO().listCustom2(" order_detail.colorId ", " and orders.status = 'đã vận chuyển' group by order_detail.colorId limit 5 ", " left join order_detail on order_detail.orderId = orders.id ");
 
         for (String sttt : colorId) {
-            map3.put(new ColorDAO().get(" and id=" + sttt, Color.class, null).get().getName(), Integer.parseInt(new OrderDetailDAO().getCustom2("sum(order_detail.quantity)", " and orders.status = 'đã vận chuyển' and order_detail.colorId=" + sttt + " group by order_detail.colorId"," left join orders on orders.id = order_detail.orderId ")));
+            map3.put(new ColorDAO().get(" and id=" + sttt, Color.class, null).get().getName(), Integer.parseInt(new OrderDetailDAO().getCustom2("sum(order_detail.quantity)", " and orders.status = 'đã vận chuyển' and order_detail.colorId=" + sttt + " group by order_detail.colorId", " left join orders on orders.id = order_detail.orderId ")));
+        }
+        List<String> brand = new OrderDAO().listCustom2(" order_detail.phoneId ", " and orders.status = 'đã vận chuyển' group by order_detail.phoneId limit 5 ", " left join order_detail on order_detail.orderId = orders.id ");
+
+        for (String sttt : brand) {
+            map4.put(new PhoneDAO().get(" and id=" + sttt, Phone.class, null).get()._brand().getName(), Integer.parseInt(new OrderDetailDAO().getCustom2("count(order_detail.phoneId)", " and orders.status = 'đã vận chuyển' and order_detail.phoneId=" + sttt + " group by order_detail.phoneId", " left join orders on orders.id = order_detail.orderId ")));
         }
 
+        Integer google = new SocialAccountDAO().list("", SocialAccount.class, null, null, null, null).size();
+        Integer pass = new UserDAO().list(" and method_pass is true", User.class, null, null, null, null).size();
         List<String> month = new OrderDAO().listCustom(" MONTH(updated_at) ", "and status = 'đã vận chuyển' and updated_at >=DATE_SUB(CURRENT_TIMESTAMP(),INTERVAL 9 MONTH) group by MONTH(updated_at) order by MONTH(updated_at)");
 
         for (String st : month) {
@@ -75,8 +87,10 @@ public class Home extends HttpServlet {
             list.add(new OrderDAO().getCustom(" sum(totalMount) ", " and MONTH(updated_at) =" + st + " and status = 'đã vận chuyển' and updated_at >=DATE_SUB(CURRENT_TIMESTAMP(),INTERVAL 9 MONTH) group by MONTH(updated_at) order by MONTH(updated_at)"));
             map2.put(st, list);
         }
-
+        request.setAttribute("google", google);
+        request.setAttribute("pass", pass);
         request.setAttribute("map", map);
+        request.setAttribute("map4", map4);
         request.setAttribute("map3", map3);
         request.setAttribute("map2", map2);
         request.setAttribute("numberOrder", numberOrder);
@@ -91,8 +105,9 @@ public class Home extends HttpServlet {
     }
 
     public static void main(String[] args) {
-        System.out.println(Integer.parseInt(new OrderDetailDAO().getCustom2("sum(order_detail.quantity)", " and orders.status = 'đã vận chuyển' and order_detail.colorId=4 group by order_detail.colorId"," left join orders on orders.id = order_detail.orderId ")));
+        System.out.println(Integer.parseInt(new OrderDetailDAO().getCustom2("sum(order_detail.quantity)", " and orders.status = 'đã vận chuyển' and order_detail.colorId=4 group by order_detail.colorId", " left join orders on orders.id = order_detail.orderId ")));
     }
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 

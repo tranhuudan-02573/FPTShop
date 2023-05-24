@@ -36,6 +36,7 @@
 
         Map<String, Integer> map = (Map<String, Integer>) request.getAttribute("map");
         Map<String, Integer> map3 = (Map<String, Integer>) request.getAttribute("map3");
+        Map<String, Integer> map4 = (Map<String, Integer>) request.getAttribute("map4");
         Map<String, List<String>> map2 = (Map<String, List<String>>) request.getAttribute("map2");
         int numberOrder = (int) request.getAttribute("numberOrder");
         int numberUser = (int) request.getAttribute("numberUser");
@@ -45,6 +46,10 @@
         int numberVendor = (int) request.getAttribute("numberVendor");
         int numberPromote = (int) request.getAttribute("numberPromote");
         int numberEndow = (int) request.getAttribute("numberEndow");
+
+        Integer pass = (Integer) request.getAttribute("pass");
+        Integer google = (Integer) request.getAttribute("google");
+
     %>
     <div class="container-fluid panel-scroll">
 
@@ -809,14 +814,15 @@
 
                                             <!-- Facebook -->
                                             <a class="p-2 m-2 fa-lg fb-ic"><i
-                                                    class="fab fa-facebook-f fa-2x blue-text"> </i></a>
+                                                    class="fab fa-facebook-f fa-2x red-text"> </i></a>
 
                                         </div>
 
                                         <div class="col-md-9 col-9 text-right pr-5">
 
-                                            <p class="font-small grey-text mb-1">Facebook Users</p>
-                                            <h5 class="ml-4 mb-2 font-weight-bold">4,567 </h5>
+                                            <p class="font-small grey-text mb-1">password Users</p>
+                                            <h5 class="ml-4 mb-2 font-weight-bold"><%=pass%>
+                                            </h5>
 
                                         </div>
                                     </div>
@@ -842,7 +848,8 @@
                                         <div class="col-md-9 col-9 text-right pr-5">
 
                                             <p class="font-small grey-text mb-1">Google+ Users</p>
-                                            <h5 class="ml-4 mb-2 font-weight-bold">2,669 </h5>
+                                            <h5 class="ml-4 mb-2 font-weight-bold"><%=google%>
+                                            </h5>
 
                                         </div>
                                     </div>
@@ -992,13 +999,23 @@
             }
         });
         //pie
+        var label6 = [];
+        var data6 = [];
+
+        <%
+
+        for (Map.Entry<String, Integer> entry : map4.entrySet()) { %>
+        label6.push(" <%= entry.getKey() %> ");
+        data6.push(<%= entry.getValue() %>);
+        <% } %>
+
         var ctxP = document.getElementById("pieChart").getContext('2d');
         var myPieChart = new Chart(ctxP, {
             type: 'pie',
             data: {
-                labels: ["Red", "Green", "Yellow", "Grey", "Dark Grey"],
+                labels: label6,
                 datasets: [{
-                    data: [300, 50, 100, 40, 120],
+                    data: data6,
                     backgroundColor: ["#F7464A", "#46BFBD", "#FDB45C", "#949FB1", "#4D5360"],
                     hoverBackgroundColor: ["#FF5A5E", "#5AD3D1", "#FFC870", "#A8B3C5", "#616774"]
                 }]
