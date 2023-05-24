@@ -21,20 +21,9 @@ public class UserAPI extends HttpServlet {
         response.setContentType("application/json");
         String id = request.getParameter("id");
 
-        User users = new UserDAO().get(" and id= " + id, User.class, null).get();
+        User users = new UserDAO().get(" and permission ='USER' and id= " + id, User.class, null).get();
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("user", new JSONObject(users));
-//        JSONArray jsonArray = new JSONArray();
-//        for (PermissionAction per : users._actions()
-//        ) {
-//
-//            JSONObject jsonObject1 = new JSONObject();
-//            jsonObject1.put("permission", new JSONObject(per));
-//            jsonObject1.put("action", new JSONObject(per._action()));
-//            jsonArray.put(jsonObject1);
-//
-//        }
-//        jsonObject.put("permission_action", jsonArray);
 
         if (users._socialAccount() != null) {
             jsonObject.put("social_account", new JSONObject(users._socialAccount()));

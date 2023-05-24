@@ -325,6 +325,10 @@
                                             class="far fa-edit"></i></a>
                                     <a><i val="<%=users.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
+                                    <a href="/admin/manage/review?id=<%=users.get(i).getId()%>">
+                                        <i class="fa-solid fa-up-right-from-square mr-1">
+                                        </i>
+                                    </a>
                                 </td>
                             </tr>
                             <%}%>

@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.api.reviewers;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.json.JSONObject;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.ServletException;
@@ -14,7 +15,13 @@ import java.io.IOException;
 public class ReviewerAPI extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
+        request.setCharacterEncoding("UTF-8");
+        response.setContentType("application/json");
+        String id = request.getParameter("id");
+        Reviewer reviewers = new ReviewerDAO().get(" and id= " + id, Reviewer.class, null).get();
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("reviewer", new JSONObject(reviewers));
+        response.getWriter().write(jsonObject.toString());
     }
 
     @Override

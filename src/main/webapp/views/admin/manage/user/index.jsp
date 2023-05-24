@@ -23,7 +23,7 @@
 
 <!--Double navigation-->
 <%
-    List<User> users = new UserDAO().list(" and isDelete = 0 or isDelete is null and permission ='USER'", User.class, null, null, null, null);
+    List<User> users = new UserDAO().list(" and (isDelete = 0 or isDelete is null) and permission ='USER'", User.class, null, null, null, null);
 
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
@@ -516,7 +516,7 @@
                     $('#viewDetail .detail-name').text(responseText.user.name);
                     $('#viewDetail .detail-phone').text(responseText.user.phone);
                     $('#viewDetail .detail-address').text(responseText.user.address);
-                    $('#viewDetail .detail-gender').text(responseText.user.gender ? 'Nam' : 'Nữ');
+                    $('#viewDetail .detail-gender').html(responseText.user.gender ? '<i class="fa-solid fa-venus"></i>' : '<i class="fa-solid fa-mars"></i>');
                     $('#viewDetail .detail-email').text(responseText.user.email);
                     $('#viewDetail .detail-created').text(responseText.user.created_at);
                     $('#viewDetail .detail-updated').text(responseText.user.updated_at);
@@ -534,6 +534,11 @@
                         $('#viewDetail .detail-provider-id').text(responseText.social_account.providerId);
                         $('#viewDetail .detail-social-created').text(responseText.social_account.created_at);
                         $('#viewDetail .detail-social-updated').text(responseText.social_account.updated_at);
+                    }else {
+                        $('#viewDetail .detail-provider').text("");
+                        $('#viewDetail .detail-provider-id').text("");
+                        $('#viewDetail .detail-social-created').text("");
+                        $('#viewDetail .detail-social-updated').text("");
                     }
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {
