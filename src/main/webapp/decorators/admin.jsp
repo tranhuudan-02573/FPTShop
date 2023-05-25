@@ -98,7 +98,13 @@
 
     function active() {
         var currentURL = window.location.pathname;
-        var path = currentURL.replace("/edit", "");
+        var path = currentURL.replace("/edit", "")
+            .replace("/phonespec", "")
+            .replace("/phonecap", "")
+            .replace("/phonecolor", "")
+            .replace("/phoneimage", "")
+            .replace("/phonepromot", "")
+            .replace("/phoneendow", "");
         var aa = document.querySelectorAll(".waves-effect");
 
         aa.forEach(function (link) {

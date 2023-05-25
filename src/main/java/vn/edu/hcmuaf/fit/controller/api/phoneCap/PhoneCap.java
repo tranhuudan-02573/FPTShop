@@ -3,6 +3,8 @@ package vn.edu.hcmuaf.fit.controller.api.phoneCap;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
+import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
 import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
 import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
@@ -25,6 +27,10 @@ public class PhoneCap extends Base<PhoneCap> implements Serializable {
     private Integer quantity;
     private Integer agencyId;
     private String status;
+
+    public Agency _agency() {
+        return new AgencyDAO().get(" and id = " + this.agencyId, Agency.class, null).get();
+    }
 
 
 //    public Cap getCap() {

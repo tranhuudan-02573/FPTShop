@@ -1,8 +1,13 @@
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.Spec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpecDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -17,9 +22,18 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<PhoneSpec> phoneSpecs = (List<PhoneSpec>) request.getAttribute("pspec");
-    Phone phone = (Phone) request.getAttribute("phone");
+    String id = request.getParameter("id");
+
+    Map<String, List<Object>> map = new HashMap<>();
+    List<Object> obs = new ArrayList<>(new PhoneSpecDAO().listValue(" specId ", " and phoneId=" + id, Integer.class));
+    map.put("id", obs);
+    List<Spec> actions1 = new SpecDAO().list(" and id not in (<id>)", Spec.class, null, null, map, null);
+    request.setAttribute("specs", actions1);
+
+    List<PhoneSpec> phoneSpecs = new PhoneSpecDAO().list(" and phoneId =" + id, PhoneSpec.class, null, null, null, null);
+    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
     List<Spec> specs = (List<Spec>) request.getAttribute("specs");
+
 
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -164,7 +178,8 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3">DANH SÁCH THÔNG SỐ</a>
+                    <a href="" class="white-text mx-3">DANH SÁCH THÔNG SỐ <%=phone.getName()%>
+                    </a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -205,7 +220,7 @@
                                     Updated_at
                                 </th>
                                 <th class="th-lg">
-                                    spec type name
+                                    spec type
                                 </th>
                                 <th class="th-lg">
                                     Action
@@ -230,17 +245,16 @@
                                 </td>
                                 <td><%=phoneSpecs.get(i)._spec().getName()%>
                                 </td>
-                                <td><%=phoneSpecs.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=phoneSpecs.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=phoneSpecs.get(i).getUpdated_at()%>
                                 </td>
-                                <td><%=phoneSpecs.get(i)._spec().getName()%>
+                                <td><%=phoneSpecs.get(i)._spec()._specType().getName()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=phoneSpecs.get(i).getPhoneId()%>"
-                                          val2="<%=phoneSpecs.get(i).getSpecId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/phonespec/edit?phoneId=<%=phoneSpecs.get(i).getPhoneId()%>&specId=<%=phoneSpecs.get(i).getSpecId()%>"><i
+                                    <a href="/admin/manage/phone/phonespec/edit?phoneId=<%=phoneSpecs.get(i).getPhoneId()%>&specId=<%=phoneSpecs.get(i).getSpecId()%>"><i
                                             class="far fa-edit"></i></a>
-
                                     <a><i val="<%=phoneSpecs.get(i).getPhoneId()%>"
                                           val2="<%=phoneSpecs.get(i).getSpecId()%>"
                                           class="far fa-trash-alt"></i></a>

@@ -233,7 +233,7 @@
             });
 
 
-            function view(id, colorId) {
+            function view(id) {
                 $.ajax({
                     type: 'GET', url: "/api/import-invoice-detail?id=" + id
 

@@ -20,7 +20,7 @@ import java.io.Serializable;
 public class Image extends Base<Image> implements Serializable {
     private Integer phoneId;
     private String link;
-
+    private String name;
 
 
     public Phone _phone() {

@@ -1,4 +1,4 @@
-package vn.edu.hcmuaf.fit.controller.admin.manage.phoneimage;
+package vn.edu.hcmuaf.fit.controller.admin.manage.phone.phoneimage;
 
 import vn.edu.hcmuaf.fit.controller.api.images.ImageDAO;
 import vn.edu.hcmuaf.fit.controller.api.images.Image;
@@ -10,7 +10,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet(urlPatterns = {"/admin/manage/phoneimage/edit"})
+@WebServlet(urlPatterns = {"/admin/manage/phone/phoneimage/edit"})
 public class EditHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

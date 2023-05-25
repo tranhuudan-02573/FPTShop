@@ -15,6 +15,7 @@ import java.io.Serializable;
 public class ImageColor extends Base<ImageColor> implements Serializable {
     private Integer phone_colorId;
     private String link;
+    private String name;
 
 
     public PhoneColor _phoneColor() {
