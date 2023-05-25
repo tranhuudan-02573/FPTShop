@@ -3,6 +3,12 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColorDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -16,10 +22,16 @@
 </head>
 <body class="fixed-sn mdb-skin">
 
-<%
-    List<PhoneColor> phoneColors = (List<PhoneColor>) request.getAttribute("pcolor");
-    Phone phone = (Phone) request.getAttribute("phone");
-    List<Color> colors = (List<Color>) request.getAttribute("colors");
+<% String id = request.getParameter("id");
+
+
+    Map<String, List<Object>> map = new HashMap<>();
+    List<Object> obs = new ArrayList<>(new PhoneColorDAO().listValue(" colorId ", " and phoneId=" + id, Integer.class));
+    map.put("id", obs);
+    List<PhoneColor> phoneColors = new PhoneColorDAO().list(" and phoneId =" + id, PhoneColor.class, null, null, null, null);
+    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
+    List<Color> colors = new ColorDAO().list(" and id not in (<id>)", Color.class, null, null, map, null);
+
 
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -174,7 +186,8 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3">DANH SÁCH MÀU</a>
+                    <a href="" class="white-text mx-3">DANH SÁCH MÀU <%=phone.getName()%>
+                    </a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -215,9 +228,6 @@
                                 <th class="th-sm">
                                     img
                                 </th>
-                                <th class="th-sm">
-                                    total
-                                </th>
                                 <th class="th-lg">
                                     name
                                 </th>
@@ -248,25 +258,26 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=phoneColors.get(i).getImg()%>
-                                </td>
-                                <td><%=phoneColors.get(i).getTotal()%>
+                                <td><img src="<%=phoneColors.get(i).getImg()%>" alt="" width="50px" height="50px">
                                 </td>
                                 <td><%=phoneColors.get(i)._color().getName()%>
                                 </td>
-                                <td><%=phoneColors.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=phoneColors.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=phoneColors.get(i).getUpdated_at()%>
                                 </td>
 
                                 <td>
-                                    <a><i val="<%=phoneColors.get(i).getPhoneId()%>"
-                                          val2="<%=phoneColors.get(i).getColorId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/phonecolor/edit?phoneId=<%=phoneColors.get(i).getPhoneId()%>&colorId=<%=phoneColors.get(i).getColorId()%>"><i
+                                    <a href="/admin/manage/phone/phonecolor/edit?phoneId=<%=phoneColors.get(i).getPhoneId()%>&colorId=<%=phoneColors.get(i).getColorId()%>"><i
                                             class="far fa-edit"></i></a>
-
                                     <a><i val="<%=phoneColors.get(i).getPhoneId()%>"
                                           val2="<%=phoneColors.get(i).getColorId()%>"
                                           class="far fa-trash-alt"></i></a>
+                                    <a href="/admin/manage/phone/phonecolor/image?id=<%=phoneColors.get(i).getId()%>">
+                                        <i class="fa-solid fa-up-right-from-square mr-1">
+                                        </i>
+                                    </a>
                                 </td>
 
                             </tr>

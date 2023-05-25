@@ -1,4 +1,4 @@
-package vn.edu.hcmuaf.fit.controller.admin.manage.phonepromot;
+package vn.edu.hcmuaf.fit.controller.admin.manage.phone.phonepromot;
 
 import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromotDAO;
@@ -18,24 +18,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@WebServlet(urlPatterns = {"/admin/manage/phonepromot"})
+@WebServlet(urlPatterns = {"/admin/manage/phone/phonepromot"})
 public class IndexHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String id = request.getParameter("id");
-        List<PhonePromot> phoneCaps = new ArrayList<>();
-        if (id != null) {
-
-            phoneCaps = new PhonePromotDAO().list(" and phoneId =" + id, PhonePromot.class, null, null, null, null);
-            Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
-            request.setAttribute("phone", phone);
-            Map<String, List<Object>> map = new HashMap<>();
-            List<Object> obs = new ArrayList<>(new PhonePromotDAO().listValue(" promotId ", " and phoneId=" + phone.getId(), Integer.class));
-            map.put("id", obs);
-            List<Promot> actions1 = new PromotDAO().list(" and id not in (<id>)", Promot.class, null, null, map, null);
-            request.setAttribute("promots", actions1);
-        }
-        request.setAttribute("ppromot", phoneCaps);
         request.getRequestDispatcher("/views/admin/manage/phonepromot/index.jsp").forward(request, response);
     }
 

@@ -1,4 +1,4 @@
-package vn.edu.hcmuaf.fit.controller.admin.manage.phonepromot;
+package vn.edu.hcmuaf.fit.controller.admin.manage.phone.phonepromot;
 
 import vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot;
 import vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromotDAO;
@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@WebServlet(urlPatterns = {"/admin/manage/phonepromot/edit"})
+@WebServlet(urlPatterns = {"/admin/manage/phone/phonepromot/edit"})
 public class EditHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

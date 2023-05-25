@@ -1,8 +1,15 @@
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -16,10 +23,21 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<PhoneCap> phoneCaps = (List<PhoneCap>) request.getAttribute("pcap");
-    Phone phone = (Phone) request.getAttribute("phone");
-    List<Cap> caps = (List<Cap>) request.getAttribute("caps");
-    List<Phone> phones = (List<Phone>) request.getAttribute("phones");
+
+    String id = request.getParameter("id");
+    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
+
+    Map<String, List<Object>> map = new HashMap<>();
+    List<Object> obs = new ArrayList<>(new PhoneCapDAO().listValue(" capId ", " and phoneId=" + id, Integer.class));
+    map.put("id", obs);
+
+    Map<String, List<Object>> map2 = new HashMap<>();
+    List<Object> obs2 = new ArrayList<>(new PhoneCapDAO().listValue(" capId ", " and phoneId=" + id, Integer.class));
+    map.put("id2", obs2);
+
+    List<PhoneCap> phoneCaps = new PhoneCapDAO().list(" and phoneId =" + id, PhoneCap.class, null, null, null, null);
+    List<Cap> caps = new CapDAO().list(" and id not in (<id>)", Cap.class, null, null, map, null);
+    List<Phone> phones = new PhoneDAO().list(" and id not in (<id2>)", Phone.class, null, null, map, null);
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
      aria-hidden="true">
@@ -106,7 +124,8 @@
                         <tr>
                             <th>capId</th>
                             <td>
-                                <select data-value-type="number" searchable="Search and add here..." class="mdb-select md-form" name="capId">
+                                <select data-value-type="number" searchable="Search and add here..."
+                                        class="mdb-select md-form" name="capId">
                                     <%
                                         for (Cap pc : caps
                                         ) {
@@ -122,13 +141,14 @@
                         <tr>
                             <th>phone cap Id</th>
                             <td>
-                                <select data-value-type="number" searchable="Search and add here..." class="mdb-select md-form" name="phone_capId">
+                                <select data-value-type="number" searchable="Search and add here..."
+                                        class="mdb-select md-form" name="phone_capId">
                                     <%
                                         for (Phone pc : phones
                                         ) {
                                     %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName() + " " + pc._cap().getCap() + " " + pc._cap().getUnit()%>
-                                    </option>
+                                    <%--                                    <option value="<%=pc.getId()%>"><%=pc.getName() + " " + pc._cap().getCap() + " " + pc._cap().getUnit()%>--%>
+                                    <%--                                    </option>--%>
                                     <%
                                         }
                                     %>
@@ -172,7 +192,8 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3">DANH SÁCH BỘ NHỚ</a>
+                    <a href="" class="white-text mx-3">DANH SÁCH BỘ NHỚ <%=phone.getName()%>
+                    </a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -205,13 +226,22 @@
                                     #
                                 </th>
                                 <th class="th-sm">
-                                    cap name
+                                    cap
                                 </th>
                                 <th class="th-lg">
-                                    phone cap name
+                                    price
                                 </th>
                                 <th class="th-lg">
-                                    Updated_at
+                                    sl
+                                </th>
+                                <th class="th-lg">
+                                    status
+                                </th>
+                                <th class="th-lg">
+                                    agency
+                                </th>
+                                <th class="th-lg">
+                                    date
                                 </th>
                                 <th class="th-lg">
                                     Action
@@ -233,19 +263,29 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=phoneCaps.get(i)._cap().getCap() + " " + phoneCaps.get(i)._cap().getUnit()%>
+                                <td><%=phoneCaps.get(i).buildName()%>
                                 </td>
-                                <td><%=phoneCaps.get(i)._phone().getName() + " " + phoneCaps.get(i)._phone()._cap().getCap() + " " + phoneCaps.get(i)._phone()._cap().getUnit()%>
-                                </td>
-                                <td><%=phoneCaps.get(i).getUpdated_at()%>
+                                <td><%=phoneCaps.get(i).getPriceOr()%>
+                                    </br>
+                                    <%=phoneCaps.get(i).getPriceSale()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=phoneCaps.get(i).getPhoneId()%>"
-                                          val2="<%=phoneCaps.get(i).getCapId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/phonecap/edit?phoneId=<%=phoneCaps.get(i).getPhoneId()%>&capId=<%=phoneCaps.get(i).getCapId()%>"><i
+                                    <%=phoneCaps.get(i).getQuantity()%>
+                                </td>
+                                <td>
+                                    <%=phoneCaps.get(i).getStatus()%>
+                                </td>
+                                <td>
+                                    <%=phoneCaps.get(i)._agency().getName()%>
+                                </td>
+                                <td>
+                                    <%=phoneCaps.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=phoneCaps.get(i).getUpdated_at()%>
+                                </td>
+                                <td>
+                                    <a href="/admin/manage/phone/phonecap/edit?phoneId=<%=phoneCaps.get(i).getPhoneId()%>&capId=<%=phoneCaps.get(i).getCapId()%>"><i
                                             class="far fa-edit"></i></a>
-
                                     <a><i val="<%=phoneCaps.get(i).getPhoneId()%>"
                                           val2="<%=phoneCaps.get(i).getCapId()%>"
                                           class="far fa-trash-alt"></i></a>

@@ -40,7 +40,8 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">chi tiết điện thoại</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">chi tiết điện thoại <%=phone.getName()%>
+                    </a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -55,99 +56,94 @@
                     </div>
 
                 </div>
+                <style>
+                    .size-text {
+                        font-size: 24px;
+                        font-weight: bold;
+                    }
+
+                    .stars {
+                        font-size: 16px;
+                    }
+
+                    .number-evaluate {
+                        font-size: 14px;
+                        position: absolute;
+                        top: 50%;
+                        right: 15px;
+                        transform: translateY(-50%);
+                    }
+
+                </style>
                 <!--/Card image-->
-
-                <div class="px-4">
-
-                    <a href="/admin/manage/phonecolor?id=<%=phone.getId()%>"> color </a>
-                    <br/>
-                    <a href="/admin/manage/phonecap?id=<%=phone.getId()%>"> cap </a>
-                    <br/>
-                    <a href="/admin/manage/phonepromot?id=<%=phone.getId()%>"> promot </a>
-                    <br/>
-                    <a href="/admin/manage/phonespec?id=<%=phone.getId()%>"> spec </a>
-                    <br/>
-                    <a href="/admin/manage/phoneimage?id=<%=phone.getId()%>"> images </a>
-
-                    <div class="row w-100 mx-auto">
-                        <div class="col-xl-3">
+                <div class="d-flex justify-content-between">
+                    <div class="px-4">
+                        <a class="btn btn-link"
+                           href="/admin/manage/phone/phonecolor?id=<%=phone.getId()%>">Color</a><br/>
+                        <a class="btn btn-link" href="/admin/manage/phone/phonecap?id=<%=phone.getId()%>">Cap</a><br/>
+                        <a class="btn btn-link"
+                           href="/admin/manage/phone/phonepromot?id=<%=phone.getId()%>">Promot</a><br/>
+                        <a class="btn btn-link"
+                           href="/admin/manage/phone/phoneendow?id=<%=phone.getId()%>">Endow</a><br/>
+                        <a class="btn btn-link" href="/admin/manage/phone/phonespec?id=<%=phone.getId()%>">Spec</a><br/>
+                        <a class="btn btn-link"
+                           href="/admin/manage/phone/phoneimage?id=<%=phone.getId()%>">Images</a><br/>
+                        <a class="btn btn-link" href="/admin/manage/review?phoneId=<%=phone.getId()%>">Review</a>
+                        <div class="">
                             <div class="card text-center border-0 rounded-0">
-                                <div class="card-body mt-4">
-                                    <p class="card-text mb-0 size-text"><%=phone.avg()%>
+                                <div class="">
+                                    <p class="card-text mb-0 size-text"><%=phone.getAvgstar()%>
                                     </p>
                                     <ul class="nav justify-content-center">
-
-                                        <%
-
-                                            for (int i = 1; i <= phone.avg(); i++) {
-
-                                        %>
-
+                                        <% for (int i = 1; i <= phone.getAvgstar(); i++) { %>
                                         <li class="nav-item">
-                                            <i class="fa-solid fa-star" aria-hidden="true"></i>
+                                            <i class="fas fa-star"></i>
                                         </li>
-                                        <%
-                                            }
-                                            if (phone.avg() % 2 != 0 || phone.avg() % 2 != 1) {
-                                        %>
+                                        <% }
+                                            if (phone.getAvgstar() % 2 != 0 || phone.getAvgstar() % 2 != 1) { %>
                                         <li class="nav-item">
-                                            <i class="fa-solid fa-star-half-stroke"
-                                               style="color: #ff7500;"></i>
+                                            <i class="fas fa-star-half-alt" style="color: #ff7500;"></i>
                                         </li>
-                                        <%}%>
-
+                                        <% } %>
                                     </ul>
-                                    <p class="card-text"><small
-                                            class="text-muted"><%=phone.count()%>
-                                        đánh
-                                        giá
-                                        và nhận xét</small></p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xl-5">
-                            <div class="card border-0 rounded-0">
-                                <div class="card-body">
-                                    <ul class="nav flex-column">
-
-                                        <%
-                                            for (int i = 5; i >= 1; i--) {
-                                        %>
-                                        <li class="nav-item mt-4 position-relative">
-                                            <span class="stars font-text"><%=i%> sao</span>
-                                            <div class="progress">
-                                                <div class="progress-bar <%=(i==1)?"bg-danger":""%><%=(i==2)?"bg-warning":""%> <%=(i==3)?"bg-info":""%> <%=(i==4)?"bg-primary":""%> <%=(i==5)?"bg-success":""%> "
-                                                     style="width: <%=(int)(phone.avg(i)*100)%>%"
-                                                     aria-valuenow="<%= (int)(phone.avg(i)*100)%>"
-                                                     aria-valuemin="0" aria-valuemax="100">
-                                                </div>
-                                            </div>
-                                            <span class="number-evaluate font-text"><%=phone.count(i)%></span>
-                                        </li>
-
-                                        <%}%>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-xl-4">
-                            <div class="card text-center border-0 rounded-0 mt-4">
-                                <div class="card-body">
-                                    <a href="/admin/manage/review?id=<%=phone.getId()%>"> review </a>
-                                    <br/>
-                                    <a href="/admin/manage/review?id=<%=phone.getId()%>">
-                                        <i class="fa-solid fa-up-right-from-square mr-1">
-                                        </i>
-                                    </a>
-
+                                    <p class="card-text"><small class="text-muted"><%=phone.count()%> đánh giá và nhận
+                                        xét</small></p>
                                 </div>
                             </div>
                         </div>
                     </div>
+                    <div class=" w-100 mx-auto">
+
+                        <div class="">
+                            <div class="card border-0 rounded-0">
+                                <div class="card-body">
+                                    <ul class="nav flex-column">
+                                        <% for (int i = 5; i >= 1; i--) { %>
+                                        <li class="nav-item mt-4 position-relative">
+                                            <span class="font-text"><%=i%> sao</span>
+                                            <div class="progress">
+                                                <div class="progress-bar
+                  <% if (i == 1) { %>bg-danger<% }
+                  else if (i == 2) { %>bg-warning<% }
+                  else if (i == 3) { %>bg-info<% }
+                  else if (i == 4) { %>bg-primary<% }
+                  else if (i == 5) { %>bg-success<% } %>"
+                                                     style="width: <%=(int)(phone.avg(i)*100)%>%"
+                                                     aria-valuenow="<%= (int)(phone.avg(i)*100)%>"
+                                                     aria-valuemin="0" aria-valuemax="100"></div>
+                                            </div>
+                                            <span class="font-text"><%=phone.count(i)%></span>
+                                        </li>
+                                        <% } %>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
 
 
                 </div>
-
             </div>
             <!-- Table with panel -->
         </div>

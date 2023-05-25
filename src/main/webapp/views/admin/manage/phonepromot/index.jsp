@@ -2,8 +2,13 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.PhonePromot.PhonePromot" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromotDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -18,9 +23,14 @@
 <body class="fixed-sn mdb-skin">
 
 <%
-    List<PhonePromot> phonePromots = (List<PhonePromot>) request.getAttribute("ppromot");
-    Phone phone = (Phone) request.getAttribute("phone");
-    List<Promot> promots = (List<Promot>) request.getAttribute("promots");
+    String id = request.getParameter("id");
+    Map<String, List<Object>> map = new HashMap<>();
+    List<Object> obs = new ArrayList<>(new PhonePromotDAO().listValue(" promotId ", " and phoneId=" + id, Integer.class));
+    map.put("id", obs);
+    List<PhonePromot> phonePromots = new PhonePromotDAO().list(" and phoneId =" + id, PhonePromot.class, null, null, null, null);
+    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
+    List<Promot> promots = new PromotDAO().list(" and id not in (<id>)", Promot.class, null, null, map, null);
+
 
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -183,7 +193,8 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3">DANH SÁCH KHUYẾN MÃI</a>
+                    <a href="" class="white-text mx-3">DANH SÁCH KHUYẾN MÃI <%=phone.getName()%>
+                    </a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -216,16 +227,13 @@
                                     #
                                 </th>
                                 <th class="th-sm">
-                                    end at
-                                </th>
-                                <th class="th-lg">
-                                    promot name
+                                    name
                                 </th>
                                 <th class="th-lg">
                                     Start-at
                                 </th>
                                 <th class="th-lg">
-                                    Updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
                                     Action
@@ -247,20 +255,19 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=phonePromots.get(i).getEnd_at()%>
-                                </td>
                                 <td><%=phonePromots.get(i)._promot().getName()%>
                                 </td>
-                                <td><%=phonePromots.get(i).getStart_at()%>
+                                <td><%=phonePromots.get(i)._promot().getStart_at()%>
+                                    </br>
+                                    <%=phonePromots.get(i)._promot().getEnd_at()%>
+                                </td>
+                                <td><%=phonePromots.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=phonePromots.get(i).getUpdated_at()%>
                                 </td>
 
-                                <td><%=phonePromots.get(i).getUpdated_at()%>
-                                </td>
                                 <td>
-                                    <a><i val="<%=phonePromots.get(i).getPhoneId()%>"
-                                          val2="<%=phonePromots.get(i).getPromotId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/phonepromot/edit?phoneId=<%=phonePromots.get(i).getPhoneId()%>&promotId=<%=phonePromots.get(i).getPromotId()%>"><i
+                                    <a href="/admin/manage/phone/phonepromot/edit?phoneId=<%=phonePromots.get(i).getPhoneId()%>&promotId=<%=phonePromots.get(i).getPromotId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=phonePromots.get(i).getPhoneId()%>"

@@ -48,15 +48,6 @@
 
         User user = (User) session.getAttribute(Variable.Global.USER.toString());
         Carts carts = (Carts) session.getAttribute(Variable.Global.CART.toString());
-        String name = (String) request.getAttribute("name");
-        String address = (String) request.getAttribute("address");
-        String email = (String) request.getAttribute("email");
-        String phone = (String) request.getAttribute("phone");
-        String birthD = (String) request.getAttribute("birthD");
-        String provinceId = (String) request.getAttribute("ProvinceID");
-        String wardCode = (String) request.getAttribute("WardCode");
-        String districId = (String) request.getAttribute("DistrictID");
-        Boolean gender = (Boolean) request.getAttribute("gender");
 
         String pass = (String) SessionUntil.get(request, "password");
         String log = (String) SessionUntil.get(request, "log");
@@ -362,14 +353,14 @@
                                                    style="text-transform: capitalize"
                                                    pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                                    title="tên phải 2 cụm trở lên"
-                                                   value="<%=(name!=null)?name:((user.getName()!=null)?user.getName():"")%>">
+                                                   value="<%=(user.getName()!=null)?user.getName():""%>">
                                             <label data-error="wrong" data-success="right" for="name">Tên đầy đủ</label>
                                         </div>
                                         <div class="row mb-4">
                                             <div class="col-6">
                                                 <div class="md-outline  input-with-post-icon datepicker">
                                                     <input placeholder="Select date"
-                                                           value="<%=(birthD!=null?birthD:(user.getBirthD()!=null?FormatTime.format(user.getBirthD(),false):""))%>"
+                                                           value="<%=user.getBirthD()!=null?FormatTime.format(user.getBirthD(),false):""%>"
                                                            required
                                                            name="birthD"
                                                            id="birthD"
@@ -381,14 +372,14 @@
                                                 <div class="form-check form-check-inline">
                                                     <input type="radio" class="form-check-input" id="nam"
                                                            name="gender" value="true"
-                                                           data-value-type="number" <%=(gender!=null?(gender?"checked":""):((user.isGender())?"checked":""))%>>
+                                                           data-value-type="number" <%=(user.isGender())?"checked":""%>>
                                                     <label class="form-check-label" for="nam">Nam </label>
                                                 </div>
                                                 <div class="form-check form-check-inline">
                                                     <input type="radio" class="form-check-input" id="nu"
                                                            data-value-type="number"
                                                            name="gender"
-                                                           value="false" <%=(gender!=null?(!gender?"checked":""):((!user.isGender())?"checked":""))%>>
+                                                           value="false" <%=(!user.isGender())?"checked":""%>>
                                                     <label class="form-check-label" for="nu">Nữ</label>
                                                 </div>
                                             </div>
@@ -397,7 +388,7 @@
                                             <i class="fa-solid  prefix fa-address-card text-danger "></i>
                                             <input type="text" name="address" id="address" class="form-control"
                                                    required
-                                                   value="<%=(address!=null?address:(user.getAddress()!=null?user.getAddress():""))%>">
+                                                   value="<%=(user.getAddress()!=null?user.getAddress():"")%>">
                                             <label data-error="wrong" data-success="right" for="address">địa chỉ</label>
                                         </div>
                                         <select class="mdb-select md-form" data-value-type="number" name="ProvinceID"
@@ -411,7 +402,7 @@
                                             <i class="fa-solid prefix fa-envelope text-danger"></i>
                                             <input type="email" name="email" id="email" class="form-control"
                                                    required
-                                                   value="<%=(email!=null?email:((user.getEmail()!=null)?user.getEmail():""))%>">
+                                                   value="<%=(user.getEmail()!=null)?user.getEmail():""%>">
                                             <label data-error="wrong" data-success="right" for="email">Email</label>
                                         </div>
                                         <div class="md-form m-0 mb-4">
@@ -420,7 +411,7 @@
                                                    pattern="^0\d{9}$"
                                                    title="số điện thoại phải bắt đầu là 0 và có 10 chữ số"
                                                    required
-                                                   value="<%=(phone!=null?phone:((user.getPhone()!=null)?user.getPhone():""))%>"
+                                                   value="<%=(user.getPhone()!=null)?user.getPhone():""%>"
                                                    name="phone">
                                             <label data-error="wrong" data-success="right" for="phone">Số điện
                                                 thoại</label>

@@ -1,4 +1,4 @@
-package vn.edu.hcmuaf.fit.controller.admin.manage.phonecap;
+package vn.edu.hcmuaf.fit.controller.admin.manage.phone.phonecap;
 
 import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
 import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
@@ -18,7 +18,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@WebServlet(urlPatterns = {"/admin/manage/phonecap/edit"})
+@WebServlet(urlPatterns = {"/admin/manage/phone/phonecap/edit"})
 public class EditHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {

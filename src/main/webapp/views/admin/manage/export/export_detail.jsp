@@ -230,7 +230,7 @@
             });
 
 
-            function view(id, colorId, orderId) {
+            function view(id) {
                 $.ajax({
                     type: 'GET', url: "/api/export-invoice-detail?id=" + id
 

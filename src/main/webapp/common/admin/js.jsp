@@ -173,17 +173,17 @@
             showCancelButton: false,
             // confirmButtonText: 'Yes!'
         })
-        location.reload();
     }
 
     $('i.fa-arrow-left-long').on('click', function () {
-        history.back()
+        window.history.back()
     })
     $('i.fa-rotate-left').on('click', function () {
-        location.reload()
+        window.location.reload()
     })
     $('i.fa-xmark').on('click', function () {
-        location.pathname = '/admin/home';
+        var ur = $(this).attr("val");
+        location.href = ur;
     })
 
     $('#exportcsv').on('click', function () {

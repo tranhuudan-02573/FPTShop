@@ -236,11 +236,9 @@
             });
 
 
-            function view(id, colorId, orderId) {
+            function view(id) {
                 $.ajax({
-                    type: 'GET', url: "/api/order-detail?id=" + id ,
-
-
+                    type: 'GET', url: "/api/order-detail?id=" + id,
                 }).done(function (responseText) {
                     $('#viewDetail').modal();
                     $('#viewDetail .detail-quantity').text(responseText.quantity);

@@ -39,28 +39,10 @@ public class ChangeProfile extends HttpServlet {
         List<String> errors = new ArrayList<>();
 
         if (new UserDAO().hasPhone2(phone, u.getId())) {
-            request.setAttribute("name", name);
-            request.setAttribute("address", address);
-            request.setAttribute("ProvinceID", provinceId);
-            request.setAttribute("WardCode", wardCode);
-            request.setAttribute("birtD", birtDay);
-            request.setAttribute("DistrictID", districId);
             errors.add("sdt đã tồn tại vui lòng nhập sdt khác");
         }
         if (new UserDAO().hasEmail2(email, u.getId())) {
-            request.setAttribute("name", name);
-            request.setAttribute("address", address);
-            request.setAttribute("ProvinceID", provinceId);
-            request.setAttribute("WardCode", wardCode);
-            request.setAttribute("birtD", birtDay);
-            request.setAttribute("DistrictID", districId);
             errors.add("email đã tồn tại vui lòng nhập email khác");
-        }
-        if (!new UserDAO().hasPhone2(phone, u.getId()) && new UserDAO().hasEmail2(email, u.getId())) {
-            request.setAttribute("phone", phone);
-        }
-        if (new UserDAO().hasPhone2(phone, u.getId()) && !new UserDAO().hasEmail2(email, u.getId())) {
-            request.setAttribute("email", email);
         }
         if (!new UserDAO().hasPhone2(phone, u.getId()) && !new UserDAO().hasEmail2(email, u.getId())) {
 

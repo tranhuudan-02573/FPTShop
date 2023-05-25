@@ -1,7 +1,8 @@
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.images.Image" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.images.ImageDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -16,8 +17,9 @@
 <body class="fixed-sn mdb-skin">
 
 <%
-    List<Image> iamges = (List<Image>) request.getAttribute("pimage");
-    Phone phone = (Phone) request.getAttribute("phone");
+    String id = request.getParameter("id");
+    List<Image> iamges = new ImageDAO().list(" and phoneId =" + id, Image.class, null, null, null, null);
+    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
 
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -167,7 +169,8 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3">DANH SÁCH MÀU</a>
+                    <a href="" class="white-text mx-3">DANH SÁCH hình ảnh <%=phone.getName()%>
+                    </a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -200,10 +203,7 @@
                                     #
                                 </th>
                                 <th class="th-sm">
-                                    id
-                                </th>
-                                <th class="th-sm">
-                                    desc
+                                    name
                                 </th>
                                 <th class="th-lg">
                                     link
@@ -235,19 +235,18 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=iamges.get(i).getId()%>
-                                </td>
-                                <td><%=iamges.get(i).getDesc()%>
+                                <td><%=iamges.get(i).getName()%>
                                 </td>
                                 <td><img width="50" height="50" src="<%=iamges.get(i).getLink()%>">
                                 </td>
-                                <td><%=iamges.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=iamges.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=iamges.get(i).getUpdated_at()%>
                                 </td>
 
                                 <td>
-                                    <a><i val="<%=iamges.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/phoneimage/edit?id=<%=iamges.get(i).getId()%>"><i
+                                    <a href="/admin/manage/phone/phoneimage/edit?id=<%=iamges.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=iamges.get(i).getId()%>"
@@ -286,7 +285,7 @@
                     contentType: false,
                     processData: false,
                 }).done(function (data) {
-                  alert('thanh cong')
+                    alert('thanh cong')
                 })
             });
 

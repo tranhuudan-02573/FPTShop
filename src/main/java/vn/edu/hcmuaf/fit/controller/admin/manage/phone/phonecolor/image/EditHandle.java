@@ -1,11 +1,11 @@
-package vn.edu.hcmuaf.fit.controller.admin.manage.phonecolor;
+package vn.edu.hcmuaf.fit.controller.admin.manage.phone.phonecolor.image;
 
-import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
-import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColorDAO;
-import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.controller.api.colors.Color;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
 import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor;
+import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColorDAO;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -18,30 +18,27 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@WebServlet(urlPatterns = {"/admin/manage/phonecolor"})
-public class IndexHandle extends HttpServlet {
-
-
+@WebServlet(urlPatterns = {"/admin/manage/phone/phonecolor/image/edit"})
+public class EditHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        String id = request.getParameter("id");
-        List<PhoneColor> phoneCaps = new ArrayList<>();
-        if (id != null) {
-
-            phoneCaps = new PhoneColorDAO().list(" and phoneId =" + id, PhoneColor.class, null, null, null, null);
-            Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
+        String phoneId = request.getParameter("phoneId");
+        String colorId = request.getParameter("colorId");
+        if (phoneId != null && colorId != null) {
+            PhoneColor phoneCap = new PhoneColorDAO().get(" and phoneId=" + phoneId + " and colorId=" + colorId, PhoneColor.class, null).get();
+            request.setAttribute("pcolor", phoneCap);
+            Phone phone = new PhoneDAO().get(" and id= " + phoneId, Phone.class, null).get();
             request.setAttribute("phone", phone);
-
             Map<String, List<Object>> map = new HashMap<>();
             List<Object> obs = new ArrayList<>(new PhoneColorDAO().listValue(" colorId ", " and phoneId=" + phone.getId(), Integer.class));
             map.put("id", obs);
             List<Color> actions1 = new ColorDAO().list(" and id not in (<id>)", Color.class, null, null, map, null);
+            actions1.add(phoneCap._color());
             request.setAttribute("colors", actions1);
-
         }
-        request.setAttribute("pcolor", phoneCaps);
-        request.getRequestDispatcher("/views/admin/manage/phonecolor/index.jsp").forward(request, response);
+
+        request.getRequestDispatcher("/views/admin/manage/phonecolor/edit.jsp").forward(request, response);
 
     }
 
@@ -49,5 +46,4 @@ public class IndexHandle extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
     }
-
 }

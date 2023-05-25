@@ -19,8 +19,12 @@
 <%
     String sql = "";
     String id = request.getParameter("id");
+    String phoneId = request.getParameter("phoneId");
     if (id != null) {
         sql = "and reviewerId=" + id;
+    }
+    if (phoneId != null) {
+        sql = "and phoneId=" + phoneId;
     }
     List<Review> reviews = new ReviewDAO().list(sql, Review.class, null, null, null, null);
 
