@@ -344,7 +344,7 @@
                                 }
 
                             %>
-                            <form action="/user-profile/change" method="post">
+                            <form action="/user-profile" method="post">
                                 <div class="row p-0">
                                     <div class="col-6 " style="padding-left: 0px !important;">
                                         <div class="md-form m-0 mb-4">
@@ -480,7 +480,7 @@
                                     <td style="width: 30%;">
                                         <a href="" style="width: 50px;" class="float-left">
                                             <img class="object-fit d-block w-100"
-                                                 src="<%=pc.getImg()%>"
+                                                 src="<%=pc.getImage()%>"
                                                  alt="">
                                         </a>
                                         <div style="margin-left: 60px;">
@@ -616,7 +616,7 @@
                         </div>
                     </div>
                 </div>
-
+                <%}%>
                 <div class="tab-pane fade  <%=(user==null)?"show active":""%>" id="panel23" role="panel23"
                      aria-labelledby="panel23-tab">
                     <div class="card">
@@ -685,13 +685,7 @@
                             <%
                                 if
                                 (
-                                        keys
-                                                .
-                                                size
-                                                        (
-                                                        )
-                                                !=
-                                                0
+                                        !keys.isEmpty()
                                 ) {
                             %>
 
@@ -753,7 +747,7 @@
                                     %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=phoneColor.getImg()%>"
+                                             src="<%=phoneColor.getImage()%>"
                                              alt=""></td>
                                     <td class="align-middle justify-content-center"><%=phoneColor
                                             .
@@ -860,14 +854,17 @@
 </main>
 
 <content tag="local_script">
-    <script src="/lib/mdb4/js/addons/datatables.min.js"></script>
+    <script src="${pageContext.request.contextPath}/lib/mdb4/js/addons/datatables.min.js"></script>
     <script>
+        let table;
+
         <%if(user!=null){
             int idTinh2 = user.getProvinceID();
             int idHuyen2 = user.getDistrictID();
             String idXa2 = user.getWardCode();
             String token = TranportUntil.getAccessToken();
             %>
+        let table2;
 
         function checkPasswordMatch2() {
             const password = $("#password");
@@ -884,10 +881,6 @@
             }
         }
 
-
-        const provinceId2 = <%=provinceId%>;
-        const districId2 = <%=districId%>;
-        const wardCode2 = <%=wardCode%>;
 
         const provinceId6 = <%=idTinh2%>;
         const districId6 = <%=idHuyen2%>;
@@ -907,7 +900,7 @@
                     let data = responseText.original.data;
                     let html = '';
                     for (let i = 0; i < data.length; i++) {
-                        html += '<option value="' + data[i].ProvinceID + '" ' + (provinceId2 !== null ? (provinceId2 === data[i].ProvinceID ? "selected" : "") : (provinceId6 === data[i].ProvinceID ? "selected" : "")) + ' >' + data[i].ProvinceName + '</option>';
+                        html += '<option value="' + data[i].ProvinceID + '" ' + (provinceId6 === data[i].ProvinceID ? "selected" : "") + ' >' + data[i].ProvinceName + '</option>';
                     }
                     $('#tinh').html("");
                     $('#tinh').html(html);
@@ -941,7 +934,7 @@
                     let data = responseText.original.data;
                     let html = '';
                     for (let i = 0; i < data.length; i++) {
-                        html += '<option value="' + data[i].DistrictID + '" ' + (districId2 !== null ? (districId2 === data[i].DistrictID ? "selected" : "") : (districId6 === data[i].DistrictID ? "selected" : "")) + '>' + data[i].DistrictName + '</option>';
+                        html += '<option value="' + data[i].DistrictID + '" ' + (districId6 === data[i].DistrictID ? "selected" : "") + '>' + data[i].DistrictName + '</option>';
                     }
                     $('#huyen').html("");
                     $('#huyen').html(html);
@@ -981,7 +974,7 @@
                     let data = responseText.original.data;
                     let html = '';
                     for (let i = 0; i < data.length; i++) {
-                        html += '<option value="' + data[i].WardCode + '" ' + (wardCode2 !== null ? (wardCode2 === data[i].WardCode ? "selected" : "") : (String(wardCode6) === data[i].WardCode ? "selected" : "")) + ' >' + data[i].WardName + '</option>';
+                        html += '<option value="' + data[i].WardCode + '" ' + (String(wardCode6) === data[i].WardCode ? "selected" : "") + ' >' + data[i].WardName + '</option>';
                     }
                     $('#xa').html("");
                     $('#xa').html(html);
@@ -1038,8 +1031,7 @@
             })
         });
         let tabId = '';
-        let table;
-        let table2;
+
 
         $(document).ready(function () {
             // $('.mdb-select').materialSelect();
@@ -1081,6 +1073,39 @@
                     }
                 })
             });
+
+            $('#delete-log-all').on('click', function () {
+                let current = $(this);
+                Swal.fire({
+                    title: 'Are you sure delete all?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete all it!'
+                }).then((result) => {
+                    if (result.value === true) {
+                        $("div.loading").show();
+                        $.ajax({
+                            type: 'DELETE', url: "/api/history-login",
+                            dataType: 'json',
+                            contentType: 'application/json',
+                            data: JSON.stringify({}),
+
+                        }).done(function (responseText) {
+                            alert('Xóa Tất Cả Thành Công', 'success');
+                            window.location.reload();
+                        }).fail(function (jqXHR, status, error) {
+                            if (jqXHR.status !== 500) {
+                                warningAlert(jqXHR.responseText);
+                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                        })
+
+                    }
+                })
+            });
+
             $('.xem-order').on('click', function (e) {
                 const id = $(this).attr('val');
                 console.log(id)
@@ -1125,38 +1150,6 @@
                 })
             })
 
-
-            $('#delete-log-all').on('click', function () {
-                let current = $(this);
-                Swal.fire({
-                    title: 'Are you sure delete all?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete all it!'
-                }).then((result) => {
-                    if (result.value === true) {
-                        $("div.loading").show();
-                        $.ajax({
-                            type: 'DELETE', url: "/api/history-login",
-                            dataType: 'json',
-                            contentType: 'application/json',
-                            data: JSON.stringify({}),
-
-                        }).done(function (responseText) {
-                            alert('Xóa Tất Cả Thành Công', 'success');
-                            window.location.reload();
-                        }).fail(function (jqXHR, status, error) {
-                            if (jqXHR.status !== 500) {
-                                warningAlert(jqXHR.responseText);
-                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
-                        })
-
-                    }
-                })
-            });
 
 
             $(window).on('load', function () {
@@ -1241,7 +1234,11 @@
             $('#dtMaterialDesignExample_wrapper .mdb-select').materialSelect();
             $('#dtMaterialDesignExample_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample_paginate .pagination').addClass('pg-red');
-            <%}%>
+
+
+        });
+        <%}%>
+        $(document).ready(function () {
             table = $('#dtMaterialDesignExample2').DataTable();
             $('#dtMaterialDesignExample2_wrapper').find('label').each(function () {
                 $(this).parent().append($(this).children());
@@ -1278,7 +1275,6 @@
             $('#dtMaterialDesignExample3_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample3_paginate .pagination').addClass('pg-red');
         });
-        <%}%>
     </script>
     <%@include file="/common/web/apicart.jsp" %>
 </content>
