@@ -1,10 +1,5 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.user;
 
-import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction;
-import vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -17,23 +12,13 @@ public class EditHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+//        String userId = request.getParameter("userId");
+//        String actionId = request.getParameter("actionId");
+//        PermissionAction permissionAction = new PermissionActionDAO().get(" and userId=" + userId + " and actionId=" + actionId, PermissionAction.class, null).get();
+//        request.setAttribute("p", permissionAction);
+//        page = "/views/admin/manage/permissionAction/edit.jsp";
 
-        String id = request.getParameter("id");
-        String page = "";
-
-        if (id != null) {
-            User u = new UserDAO().get(" and id = " + id, User.class, null).get();
-            request.setAttribute("u", u);
-            page = "/views/admin/manage/user/edit.jsp";
-        } else {
-            String userId = request.getParameter("userId");
-            String actionId = request.getParameter("actionId");
-            PermissionAction permissionAction = new PermissionActionDAO().get(" and userId=" + userId + " and actionId=" + actionId, PermissionAction.class, null).get();
-            request.setAttribute("p", permissionAction);
-            page = "/views/admin/manage/permissionAction/edit.jsp";
-
-        }
-        request.getRequestDispatcher(page).forward(request, response);
+        request.getRequestDispatcher("/views/admin/manage/user/edit.jsp").forward(request, response);
 
 
     }
