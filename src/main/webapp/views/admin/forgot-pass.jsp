@@ -5,11 +5,12 @@
 <html>
 <head>
     <title>Title</title>
-    <link rel="stylesheet"  type="text/css" href="<c:url value='/lib/mdb4/css/bootstrap.min.css'/>">
-    <link rel="stylesheet"  type="text/css" href="<c:url value='/css/custom.css'/>">
-    <link rel="stylesheet"  type="text/css" href="<c:url value='/lib/mdb4/css/mdb.min.css'/>">
-    <link rel="stylesheet"  type="text/css" href="<c:url value='/lib/fa6/fontawesome-free-6.2.0-web/css/fontawesome.min.css'/>">
-    <link rel="stylesheet"  type="text/css" href="<c:url value='/lib/fa6/fontawesome-free-6.2.0-web/css/all.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/lib/mdb4/css/bootstrap.min.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/custom.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/lib/mdb4/css/mdb.min.css'/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value='/lib/fa6/fontawesome-free-6.2.0-web/css/fontawesome.min.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/lib/fa6/fontawesome-free-6.2.0-web/css/all.css'/>">
 </head>
 <body>
 
@@ -98,9 +99,9 @@
                             %>
 
 
-                            <form action="/ResetPassHandle" method="post" onsubmit="return checkPasswordMatch()">
+                            <form action="/forgot-pass/admin" method="post" onsubmit="return checkPasswordMatch()">
                                 <div class="md-form">
-                                    <i class="fas fa-envelope prefix text-danger" style="right: 0px !important;" ></i>
+                                    <i class="fas fa-envelope prefix text-danger" style="right: 0px !important;"></i>
                                     <input type="email" name="email" id="email" class="form-control validate" required
                                            value="">
                                     <label for="email" data-error="wrong" data-success="right">Email</label>
