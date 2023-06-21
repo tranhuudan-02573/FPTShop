@@ -5,9 +5,9 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.controller.api.orders.Order;
 import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 
 import java.io.Serializable;
 import java.sql.Timestamp;
@@ -16,14 +16,13 @@ import java.sql.Timestamp;
 @NoArgsConstructor
 @Data
 public class ConfirmationToken implements Serializable {
-    private int id;
+    private Integer id;
     private String token;
     private Timestamp created_at;
     private Timestamp expired_at;
     private Timestamp confirmed_at;
     private Integer userId;
     private String method;
-
     private Integer orderId;
 
     public Order _order() {

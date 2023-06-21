@@ -50,16 +50,12 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách người dùng</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách người dùng đã bị xóa</a>
 
                     <div>
                         <button type="button" onclick="location.reload()"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
-                        </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
-                                class="btn btn-outline-white btn-rounded btn-sm px-2">
-                            <i class="fa-solid fa-plus"></i>
                         </button>
                         <button type="button" id="exportjson" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-file-arrow-down"></i>
@@ -254,6 +250,7 @@
 <content tag="local_script">
     <script src="/src/js/admin/form.js"></script>
     <script>
+        var table;
         $(document).ready(function () {
 
 
@@ -276,7 +273,7 @@
                     id: $(this).attr('val'),
                     restored_by: <%=user.getId()%>
                 }
-                restore(data, "/api/user-store")
+                restore(table, $(this), data, "/api/user-store")
             })
 
             $(' tbody').on('click', 'i.fa-eye', function () {
@@ -311,7 +308,7 @@
                 })
             }
 
-            $('table#detail').DataTable({
+            table = $('table#detail').DataTable({
                 "scrollY": "100vh",
                 "scrollCollapse": true,
                 "paging": true,
