@@ -42,28 +42,12 @@ public class EditAvatar extends HttpServlet {
             System.out.println("Submitted File Name: " + part.getSubmittedFileName());
 
 
-//            FileManage fileManage = new FileManage();
-//            String folder = request.getServletContext().getRealPath("/assets/images/user");
-//            String filename = null;
-//            if (part.getSize() != 0) {
-//                if (user.getAvatar() != null && !user.getAvatar().isEmpty()) {
-//
-//                    fileManage.delete(user.getAvatar().substring(user.getAvatar().indexOf("/assets/images/user/")), folder);
-//
-//                }
-//                filename = fileManage.upLoad(part, folder);
-//            }
-//            if (filename != null) {
-//                user.setAvatar("/assets/images/user/" + filename);
-//            }
-
             Map<String, String> map = new HashMap<>();
             map.put("acl", "public-read");
             map.put("author", user.getName());
             map.put("version", "1.0.0.0");
             map.put("name", part.getName());
             map.put("filename", part.getSubmittedFileName());
-            System.out.println(S3Uploader.getObjectKeyName(user.getAvatar()));
             S3Uploader.deleteObject(S3Uploader.getObjectKeyName(user.getAvatar()));
             String path = S3Uploader.uploadFile(part, "user/" + part.getSubmittedFileName(), part.getContentType(), map);
             user.setAvatar(path);
