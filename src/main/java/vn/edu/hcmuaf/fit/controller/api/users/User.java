@@ -20,7 +20,7 @@ import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
 import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccount;
 import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccountDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.model.common.Base;
+import vn.edu.hcmuaf.fit.helper.Statics;
 import vn.edu.hcmuaf.fit.until.RequestUtil;
 
 import javax.servlet.http.HttpServletRequest;
@@ -34,7 +34,10 @@ import java.util.Optional;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class User extends Base<User> implements Serializable, HttpSessionBindingListener {
+public class User implements Serializable, HttpSessionBindingListener {
+    private Integer id;
+    private Timestamp created_at;
+    private Timestamp updated_at;
     private String name;
     private String password;
     private Boolean isDelete;
@@ -48,7 +51,6 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     private boolean active;
     private String email;
     private Boolean method_pass;
-
     private String permission;
     private Timestamp birthD;
     private Integer provinceID;
@@ -73,10 +75,13 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
 
     }
 
-    public SocialAccount _socialAccount() {
-        return new SocialAccountDAO().get(" and userId =" + this.id, SocialAccount.class, null).orElse(null);
+    public List<SocialAccount> _socialAccount() {
+        return new SocialAccountDAO().list(" and userId =" + this.id, SocialAccount.class, null, null, null, null);
     }
 
+    public static void main(String[] args) {
+        System.out.println(new SocialAccountDAO().list(" and userId =72", SocialAccount.class, null, null, null, null));
+    }
 //    public State _userState() {
 //        return new StateDAO().get(" and id=" + this.user_stateId, State.class, null).get();
 //    }
@@ -141,14 +146,14 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     @Override
     public void valueBound(HttpSessionBindingEvent event) {
         String attributeName = event.getName();
+        User user = (User) event.getValue();
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
-            User user = (User) event.getValue();
-
             event.getSession().setAttribute(Variable.Global.CART.toString(), cart.merge(user._carts()));
-            System.out.println(cart);
-            HttpServletRequest request = RequestUtil.getRequest();
 
+        } else if (attributeName.equals("ADMIN")) {
+            Statics.adminO.add(((User) event.getValue()).getId());
+            HttpServletRequest request = RequestUtil.getRequest();
             if (request != null) {
                 String userAgentString = request.getHeader("User-Agent");
                 UserAgent userAgent = UserAgent.parseUserAgentString(userAgentString);
@@ -163,7 +168,7 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
                 historyLogin.setIp(clientIpAddress);
                 historyLogin.setDevice(os.getName());
                 historyLogin.setUserAgent(userAgentString);
-                new HistoryDAO().save(historyLogin);
+                int id = new HistoryDAO().save(historyLogin);
             }
         }
     }
@@ -171,13 +176,11 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
     @Override
     public void valueUnbound(HttpSessionBindingEvent event) {
         String attributeName = event.getName();
+        User user = (User) event.getValue();
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
-            User user = (User) event.getValue();
+
             List<CartItem> cartItems = cart.getCartItems();
-            HistoryLogin historyLogin = new HistoryDAO().get(" and userId=" + user.getId() + " and updated_at is null", HistoryLogin.class, null).orElse(null);
-            if (historyLogin != null)
-                new HistoryDAO().updateOut(historyLogin);
 
             new CartItemDAO().deleteAll(user);
 
@@ -187,6 +190,13 @@ public class User extends Base<User> implements Serializable, HttpSessionBinding
                 new CartItemDAO().save(c);
             }
             event.getSession().setAttribute(Variable.Global.CART.toString(), new Carts());
+        }
+        if (attributeName.equals("ADMIN")) {
+            Statics.adminO.remove(((User) event.getValue()).getId());
+            HistoryLogin historyLogin = new HistoryDAO().get(" and userId=" + user.getId() + " and updated_at is null", HistoryLogin.class, null).orElse(null);
+            if (historyLogin != null)
+                new HistoryDAO().updateOut(historyLogin);
+
         }
     }
 }
