@@ -14,6 +14,11 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColor" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneEndow.PhoneEndow" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <%@ page buffer="8192kb" %>
@@ -25,6 +30,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <content tag="local_style">
+
         <style>
             .my-custom-scrollbar {
                 position: relative;
@@ -180,9 +186,19 @@
     </content>
 </head>
 <body class="">
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous"
+        src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v17.0&appId=2075125719360556&autoLogAppEvents=1"
+        nonce="8lDBPxEI"></script>
 <%
+
+
     User user = (User) SessionUntil.get(request, "USER");
     Phone p = (Phone) request.getAttribute("phone");
+
+
+    List<ImageColor> ics = p._imageColors();
+    List<Image> images = p._images();
 
 %>
 <div class="homeContent  mb-5">
@@ -193,7 +209,7 @@
                     <div class="row w-100 mx-auto name-product  bg-white ">
                         <h3 class="mb-0 col-12 col-sm-8 pl-0">
                             <a href="#" title=""
-                               class="text-dark name-products mb-0"><%=p.getPhoneCap().buildName()%>
+                               class="text-dark name-products mb-0"><%=p.getPhoneCap2().buildName()%>
                                 <span class="note border-left-0"><%=p.getId()%></span>
                             </a>
                         </h3>
@@ -202,12 +218,14 @@
                             <ul class="nav mr-2">
                                 <%
                                     double avg = p.avg();
-                                    for (int i = 1; i <= 5; i++) {
+                                    if (avg != 0) {
+                                        for (int i = 1; i <= 5; i++) {
                                 %>
                                 <li class="nav-item">
                                     <i class="fa-solid fa-star font-text" aria-hidden="true"></i>
                                 </li>
                                 <%
+                                        }
                                     }
                                 %>
 
@@ -221,9 +239,9 @@
 										</span>
                                 <span>  <a>
 
-                                                <%if (p.getPhoneCap().getStatus().equalsIgnoreCase("còn hàng")) {%>số lượng còn lại:
-                                                <%=p.getQuantity(request)%>
-                                            <%} else {%><%=p.getPhoneCap().getStatus()%>
+                                                <%if (p.checkPhoneCap(CookieUntil.get("tinh", request)).getStatus().equalsIgnoreCase("còn hàng")) {%>số lượng còn lại:
+                                                <%=p.checkPhoneCap(CookieUntil.get("tinh", request)).getQuantity()%>
+                                            <%} else {%><%=p.getPhoneCap2().getStatus()%>
                                                 <%}%>
                                             </a></span>
                             </div>
@@ -242,12 +260,12 @@
                                         <i class="fa-regular fa-square-plus fa-sm mr-2"></i> so
                                         sánh
                                     </a>
-                                    <%if (!p.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
+                                    <%if (!p.checkPhoneCap(CookieUntil.get("tinh", request)).getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
                                     <a href="" id="add-wish"
                                        class="add-wish d-flex justify-content-center align-items-center  hvr-pulse-shrink"
                                        val="<%=p.getId()%>"
-                                       val1="<%=p.getPhoneCap().getCapId()%>"
-                                       val2="<%=p.getPhoneColor().getColorId()%>"
+                                       val1="<%=p.getPhoneCap2().getCapId()%>"
+                                       val2="<%=p.getPhoneColor2().getColorId()%>"
 
                                     >
                                         <i class="fa-regular fa-heart fa-sm mr-2"></i> yêu thích
@@ -259,24 +277,32 @@
                                     <div class="carousel-inner" id="carousel-inner1">
 
 
-                                        <% List<ImageColor> ics = p._imageColors();
-                                            List<Image> images = p._images();
-
-                                            for (int i = 0; i < images.size(); i++) {
+                                        <%
+                                            if (!images.isEmpty()) {
+                                                for (int i = 0; i < images.size(); i++) {
 
                                         %>
                                         <div class="carousel-item text-center <%=(ics.isEmpty()&&i==0)?"active":""%> ">
+                                            <a data-caption="<%=images.get(i).getName()%>" data-fancybox="gallery"
+                                               data-src="<%=images.get(i).getLink()%>">
                                             <img src="<%=images.get(i).getLink()%>" alt="" class="img-fluid"
                                                  style="width: 300px;height:300px;">
+                                            </a>
                                         </div>
-                                        <%}%>
+                                        <%
+                                                }
+                                            }
+                                        %>
                                         <%
                                             if (!ics.isEmpty()) {
                                                 for (int i = 0; i < ics.size(); i++) {
                                         %>
                                         <div class="carousel-item text-center imagecolor <%=(i==0)?"active":""%> ">
+                                            <a data-caption="<%=ics.get(i).getName()%>" data-fancybox="gallery"
+                                               data-src="<%=ics.get(i).getLink()%>">
                                             <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
                                                  style="width: 300px;height:300px;">
+                                            </a>
                                         </div>
                                         <%
                                                 }
@@ -297,19 +323,23 @@
                                         style="bottom: -100px !important;">
 
                                         <%
-
-                                            for (int i = 0; i < images.size(); i++) {%>
+                                            if (!images.isEmpty()) {
+                                                for (int i = 0; i < images.size(); i++) {%>
                                         <li data-target="#carouselSlideImg" data-slide-to="<%=i%>"
                                             class="w-100 h-100 text-center <%=(ics.isEmpty()&&i==0)?"active":""%> "
                                             style="background-color: transparent;">
                                             <div class="d-sm-block ">
                                                 <br>
-                                                <img class="object-fit border border-dark rounded"
-                                                     style="width: 55px;height: auto;"
-                                                     src="<%=images.get(i).getLink()%>">
+
+                                                    <img class="object-fit border border-dark rounded"
+                                                         style="width: 55px;height: auto;"
+                                                         src="<%=images.get(i).getLink()%>">
                                             </div>
                                         </li>
-                                        <%}%>
+                                        <%
+                                                }
+                                            }
+                                        %>
                                         <% if (!ics.isEmpty()) {
                                             int start = ics.size();
                                             for (int i = 0; i < ics.size(); i++) {%>
@@ -318,9 +348,9 @@
                                             style="background-color: transparent;">
                                             <div class="d-sm-block ">
                                                 <br>
-                                                <img class="object-fit border border-dark rounded"
-                                                     style="width: 55px;height: auto;"
-                                                     src="<%=ics.get(i).getLink()%>">
+                                                    <img class="object-fit border border-dark rounded"
+                                                         style="width: 55px;height: auto;"
+                                                         src="<%=ics.get(i).getLink()%>">
                                             </div>
                                         </li>
                                         <%
@@ -396,18 +426,18 @@
                                     }
                                 %>
                                 <div class="d-flex align-items-center mb-2">
-                                    <strong val="213213" id="price"
-                                            class="prices text-danger"><%=FormatMoney.format(p.getPhoneCap().getPriceSale())%>
+                                    <strong id="price"
+                                            class="prices text-danger"><%=FormatMoney.format(p.getPhoneCap2().getPriceSale())%>
                                     </strong>
                                     <strong class="pl-2"
-                                            style="text-decoration: line-through;"><%=FormatMoney.format(p.getPhoneCap().getPriceOr())%>
+                                            style="text-decoration: line-through;"><%=FormatMoney.format(p.getPhoneCap2().getPriceOr())%>
                                     </strong>
                                 </div>
 
                                 <div class="style-product mb-3 w-100 mx-auto row  ">
                                     <%
                                         List<PhoneCap> pcs = p._caps();
-                                        if (pcs.size() > 1) {
+                                        if (!pcs.isEmpty() && pcs.size() > 1) {
                                             for (int i = 0; i < pcs.size(); i++) {
                                     %>
                                     <div class="p-1  col-4 ">
@@ -415,7 +445,7 @@
                                             <input type="radio" class="form-check-input"
                                                    id="cap-<%=pcs.get(i).getCapId()%>"
                                                    value="<%=pcs.get(i).getCapId()%>"
-                                                   name="capId" <%=(Objects.equals(pcs.get(i).getCapId(), p.getPhoneCap().getCapId()))?"checked":((i==0)?"checked":"")%>
+                                                   name="capId" <%=(Objects.equals(pcs.get(i).getCapId(), p.getPhoneCap2().getCapId()))?"checked":((i==0)?"checked":"")%>
                                             >
                                             <label class="form-check-label  px-3 "
                                                    for="cap-<%=pcs.get(i).getCapId()%>"
@@ -441,7 +471,7 @@
                                 <div class="style-product mb-3 w-100 mx-auto row  ">
                                     <%
                                         List<PhoneColor> colors = p._colors();
-                                        if (colors.size() > 1) {
+                                        if (!colors.isEmpty() && colors.size() > 1) {
 
                                             for (PhoneColor phoneColor : colors) {
 
@@ -449,14 +479,14 @@
                                     <div class="p-1  col-4 ">
                                         <div class="form-check p-0 rounded">
                                             <input type="radio"
-                                                   class=" color_input form-check-input" <%=p.getPhoneCap().getStatus().equalsIgnoreCase("đã ngừng bán")?"disable":""%>
+                                                   class=" color_input form-check-input" <%=p.getPhoneCap2().getStatus().equalsIgnoreCase("đã ngừng bán")?"disable":""%>
                                                    id="color-<%=phoneColor.getColorId()%>"
-                                                   value="<%=phoneColor.getColorId()%>"
-                                                   name="colorId" <%=(Objects.equals(p.getPhoneColor().getColorId(), phoneColor.getColorId()))?"checked":""%>  >
+                                                   value="<%=phoneColor.getColorId()%>"<%System.out.println(p.getPhoneColor2().getColorId());%>
+                                                   name="colorId" <%=(Objects.equals(p.getPhoneColor2().getColorId(), phoneColor.getColorId()))?"checked":""%>  >
                                             <label class="form-check-label  px-1 " style=" height: 100%; "
                                                    for="color-<%=phoneColor.getColorId()%>">
                                                 <div class="d-flex justify-content-center align-items-center  ">
-                                                    <img src="<%=phoneColor.getImg()%>"
+                                                    <img src="<%=phoneColor.getImage()%>"
                                                          alt="" class="img-fluid" width="40px">
                                                     <div class="">
                                                         <div class="d-block text-start">
@@ -465,7 +495,7 @@
                                                             </strong>
                                                         </div>
                                                         <span class="font-weight-light"
-                                                              style="font-size: 12px;"><%=FormatMoney.format(p.getPhoneCap().getPriceSale())%></span>
+                                                              style="font-size: 12px;"><%=FormatMoney.format(p.getPhoneCap2().getPriceSale())%></span>
                                                     </div>
                                                 </div>
 
@@ -502,14 +532,14 @@
                                             <span class="font-text">Visa , Master card, JCB</span>
                                         </a>
                                     </li>
-                                    <%if (!p.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
+                                    <%if (!p.checkPhoneCap(CookieUntil.get("tinh", request)).getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
                                     <li class="nav-item bg-primary ml-auto  d-inline-block card-shop hvr-round-corners"
                                         style="width: 49%">
                                         <a
-                                                class=" <%=p.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%> nav-link text-white p-2  "
+                                                class=" <%=p.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%> nav-link text-white p-2  "
                                                 val="<%=p.getId()%>"
-                                                val1="<%=p.getPhoneCap().getCapId()%>"
-                                                val2="<%=p.getPhoneColor().getColorId()%>"
+                                                val1="<%=p.getPhoneCap2().getCapId()%>"
+                                                val2="<%=p.getPhoneColor2().getColorId()%>"
                                         >
                                             <h6>Thêm vào giỏ hàng</h6>
                                             <span class="font-text">Thanh toán sau</span>
@@ -536,8 +566,10 @@
                                         <ul class="nav flex-column">
 
                                             <%
-                                                for (PhonePromot pp : promotss
-                                                ) {
+
+                                                if (!promotss.isEmpty()) {
+                                                    for (PhonePromot pp : promotss
+                                                    ) {
 
                                             %>
 
@@ -549,7 +581,10 @@
 
 
                                             </li>
-                                            <%}%>
+                                            <%
+                                                    }
+                                                }
+                                            %>
 
                                         </ul>
                                     </div>
@@ -571,8 +606,9 @@
                                         <ul class="nav flex-column">
 
                                             <%
-                                                for (int i = 0; i < endows.size(); i++
-                                                ) {
+                                                if (!endows.isEmpty()) {
+                                                    for (int i = 0; i < endows.size(); i++
+                                                    ) {
 
                                             %>
 
@@ -592,7 +628,10 @@
 
                                             <!-- Group of material radios - option 2 -->
 
-                                            <%}%>
+                                            <%
+                                                    }
+                                                }
+                                            %>
 
                                         </ul>
                                     </div>
@@ -600,6 +639,78 @@
                                 </div>
                                 <%}%>
 
+                                <div class="mt-4">
+                                    <style>
+                                        .my-custom-scrollbar {
+                                            position: relative;
+                                            height: 200px;
+                                            overflow: auto;
+                                        }
+
+                                        .table-wrapper-scroll-y {
+                                            display: block;
+                                        }
+                                    </style>
+
+                                    <div class="d-flex justify-content-around ">
+                                        <!-- Material input -->
+                                        <div class="md-form">
+                                            <input type="text" disabled id="form1" class="form-control"
+                                                   style="margin: -2px"
+                                                   value="<%=TranportUntil.getNameTinhCurrent(CookieUntil.get("tinh",request))%>">
+                                        </div>
+
+                                        <select class="mdb-select md-form">
+                                            <%
+
+                                                List<Agency> agencies2 = new AgencyDAO().list(" and provinceID=" + CookieUntil.get("tinh", request), Agency.class, null, null, null, null);
+
+                                                if (!agencies2.isEmpty()) {
+                                                    for (int i = 0; i < agencies2.size(); i++
+                                                    ) {
+
+
+                                            %>
+                                            <option value="<%=agencies2.get(i).getDistrictID()%>"><%=TranportUntil.getNameHuyen(agencies2.get(i).getProvinceID(),agencies2.get(i).getDistrictID())%>
+                                            </option>
+                                            <% }
+                                            }%>
+                                        </select>
+                                    </div>
+
+                                    <div class="table-wrapper-scroll-y my-custom-scrollbar  ">
+
+                                        <table class="table table-bordered table-striped mb-0">
+                                            <thead>
+                                            <tr>
+                                                <th scope="col">phone</th>
+                                                <th scope="col">address</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <%
+                                                List<Agency> agencies = p.checkAgency(p.getPhoneCap2());
+
+                                                if (!agencies.isEmpty()) {
+                                                    for (Agency a : agencies
+                                                    ) {
+
+                                            %>
+                                            <tr>
+                                                <th scope="row"><%=a.getPhone()%>
+                                                </th>
+                                                <td><%=a.getAddress()%>
+                                                </td>
+                                            </tr>
+                                            <%
+                                                    }
+                                                }
+                                            %>
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
 
                             </div>
                             <!--end col-xl-3-->
@@ -610,30 +721,6 @@
             </div>
         </section>
         <!--end details-product-->
-        <%
-
-            List<Phone> list2 = new ArrayList<>();
-            List<Phone> list = new ArrayList<>(p._brand()._phones());
-            List<Phone> tempList = new ArrayList<>(list);
-            for (Phone phonep : list) {
-                if (phonep.getId() == p.getId()) tempList.remove(phonep);
-            }
-            list = tempList;
-
-            if (p.getModelId() != 0) {
-                list2.addAll(p._model()._phones());
-                List<Phone> temp2List = new ArrayList<>(list2);
-                for (Phone phonep : list2) {
-                    if (phonep.getId() == p.getId()) temp2List.remove(phonep);
-                }
-                list2 = temp2List;
-            }
-
-
-        %>
-        <!--products-->
-
-        <!--end introduce--products-->
         <section class="details-product ">
             <hr/>
             <div data-spy="scroll" data-target="#navbar-example3" data-offset="0">
@@ -642,491 +729,24 @@
                         <div class="card mb-4">
                             <div class="card-header red-text r text-center">
                                 <h5 class="font-weight-500 my-1">Đánh giá chi
-                                    tiết <%=p.getPhoneCap()
-                                            .buildName()%>
+                                    tiết <%=p
+                                            .
+                                            getPhoneCap2
+                                                    (
+                                                    )
+                                                    .
+                                            buildName
+                                                    (
+                                                    )%>
                                 </h5>
                             </div>
                             <div class="card-body">
                                 <div class="bg-white">
-                                    <h4 id="fat" class="bg-white"></h4>
-                                    <div class="bg-white">
-
-                                        <div class="evaluate-product">
-
-                                            <h3 class="text-center"></h3>
-                                            <div class="">
-                                                <h3 class="size-text p-0" style="padding: 25px;"><a href="#"
-                                                                                                    title=""
-                                                                                                    class="text-info size-text">iPhone
-                                                    Xs Max
-                                                    64GB</a>
-                                                    là chiếc iPhone có màn hình lớn nhất từ trước đến nay, mang
-                                                    đến
-                                                    những trải nghiệm tuyệt vời về màn hình và thời lượng pin.
-                                                </h3>
-                                            </div>
-                                            <div class="info-show mb-4">
-                                                <div class="information-seeMore">
-                                                    <a href="#" title=""><img src="/images/b0.jpg"
-                                                                              class="img-fluid"></a>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b1.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b2.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b3.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b4.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b5.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b6.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b7.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b8.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b9.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b10.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b11.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b12.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                    </div>
-                                                </div>
-                                                <div class="text-center mt-4 btn-hide knot">
-                                                    <button type="button" class="bg-white size">Rút gọn <i
-                                                            class="fa fa-caret-down"
-                                                            aria-hidden="true"></i></button>
-                                                </div>
-                                            </div>
-                                            <div class="info-hide mb-4">
-                                                <div class="background-seeMore"></div>
-                                                <div class="btn-show text-center mt-4 knot">
-                                                    <button type="button" class="bg-white size">Xem thêm <i
-                                                            class="fa fa-caret-up"
-                                                            aria-hidden="true"></i></button>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
+                                    <%=p
+                                            .
+                                            getContent
+                                                    (
+                                                    )%>
                                 </div>
                             </div>
                             <%--                            aaaaaa--%>
@@ -1136,8 +756,15 @@
                         <div class="card mb-4" id="review">
                             <div class="card-header text-danger text-center">
                                 <h5 class="font-weight-500 my-1">Đánh giá & Nhận
-                                    xét <%=p.getPhoneCap()
-                                            .buildName()%>
+                                    xét <%=p
+                                            .
+                                            getPhoneCap2
+                                                    (
+                                                    )
+                                                    .
+                                            buildName
+                                                    (
+                                                    )%>
                                 </h5>
                             </div>
                             <div class="card-body">
@@ -1153,7 +780,26 @@
                                                         <ul class="nav justify-content-center" id="star_avg">
 
                                                             <%
-                                                                for (int i = 1; i <= avg; i++) {
+                                                                if
+                                                                (
+                                                                        avg
+                                                                                !=
+                                                                                0
+                                                                ) {
+                                                                    for
+                                                                    (
+                                                                            int
+                                                                            i
+                                                                            =
+                                                                            1
+                                                                            ;
+                                                                            i
+                                                                                    <=
+                                                                                    avg
+                                                                            ;
+                                                                            i
+                                                                                    ++
+                                                                    ) {
 
                                                             %>
 
@@ -1161,8 +807,22 @@
                                                                 <i class="fa-solid fa-star" aria-hidden="true"></i>
                                                             </li>
                                                             <%
+                                                                    }
                                                                 }
-                                                                if (avg % 2 != 0 || avg % 2 != 1) {
+                                                                if
+                                                                (
+                                                                        avg
+                                                                                %
+                                                                                2
+                                                                                !=
+                                                                                0
+                                                                                ||
+                                                                                avg
+                                                                                        %
+                                                                                        2
+                                                                                        !=
+                                                                                        1
+                                                                ) {
                                                             %>
                                                             <li class="nav-item">
                                                                 <i class="fa-solid fa-star-half-stroke"
@@ -1172,7 +832,11 @@
 
                                                         </ul>
                                                         <p class="card-text"><small
-                                                                class="text-muted" id="count_review"><%=p.count()%>
+                                                                class="text-muted" id="count_review"><%=p
+                                                                .
+                                                                count
+                                                                        (
+                                                                        )%>
                                                             đánh
                                                             giá
                                                             và nhận xét</small></p>
@@ -1185,7 +849,20 @@
                                                         <ul class="nav flex-column">
 
                                                             <%
-                                                                for (int i = 5; i >= 1; i--) {
+                                                                for
+                                                                (
+                                                                        int
+                                                                        i
+                                                                        =
+                                                                        5
+                                                                        ;
+                                                                        i
+                                                                                >=
+                                                                                1
+                                                                        ;
+                                                                        i
+                                                                                --
+                                                                ) {
                                                             %>
                                                             <li class="nav-item mt-4 position-relative">
                                                                 <span class="stars font-text"><%=i%> sao</span>
@@ -1198,7 +875,12 @@
                                                                     </div>
                                                                 </div>
                                                                 <span class="number-evaluate font-text"
-                                                                      id="totalStar_<%=i%>"><%=p.count(i)%></span>
+                                                                      id="totalStar_<%=i%>"><%=p
+                                                                        .
+                                                                        count
+                                                                                (
+                                                                                        i
+                                                                                )%></span>
                                                             </li>
 
                                                             <%}%>
@@ -1239,7 +921,20 @@
                                                     sao</label>
                                             </div>
                                             <%
-                                                for (int i = 1; i <= 5; i++) {
+                                                for
+                                                (
+                                                        int
+                                                        i
+                                                        =
+                                                        1
+                                                        ;
+                                                        i
+                                                                <=
+                                                                5
+                                                        ;
+                                                        i
+                                                                ++
+                                                ) {
                                             %>
                                             <div class="form-check form-check-inline">
                                                 <input name="star" type="radio" class="form-check-input"
@@ -1278,12 +973,33 @@
                                                                      src="<%=p.getThumbnail()%>"
                                                                      alt="alt">
                                                                 <div class="mt-2">
-                                                                    <span class="font-weight-bold"><%=p.getPhoneCap().buildName()%></span>
+                                                                    <span class="font-weight-bold"><%=p
+                                                                            .
+                                                                            getPhoneCap2
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            buildName
+                                                                                    (
+                                                                                    )%></span>
                                                                 </div>
                                                                 <div class="group-star">
 
                                                                     <%
-                                                                        for (int i = 1; i <= 5; i++) {
+                                                                        for
+                                                                        (
+                                                                                int
+                                                                                i
+                                                                                =
+                                                                                1
+                                                                                ;
+                                                                                i
+                                                                                        <=
+                                                                                        5
+                                                                                ;
+                                                                                i
+                                                                                        ++
+                                                                        ) {
                                                                     %>
 
                                                                     <div class="form-check form-check-inline">
@@ -1300,7 +1016,7 @@
                                                                 </div>
                                                                 <hr>
                                                             </div>
-                                                            <div class="md-form  pink-textarea active-pink-textarea mb-0">
+                                                            <div class="md-form  pink-textarea active-pink-textarea mb-5">
                                             													<textarea id="form18"
                                                                                                           name="content"
                                                                                                           class="md-textarea form-control validate mb-0 pb-0"
@@ -1316,9 +1032,14 @@
                                                             <%
 
 
-                                                                if (user == null) {%>
+                                                                if
+                                                                (
+                                                                        user
+                                                                                ==
+                                                                                null
+                                                                ) {%>
                                                             <div class="pr-0">
-                                                                <div class="md-form col-12 pl-0 pr-0">
+                                                                <div class="md-form col-12 pl-0 pr-0 mb-5">
                                                                     <input id="name-horizontal" type="text" name="name"
                                                                            class="validate form-control m-0" required
 
@@ -1332,7 +1053,7 @@
                                                                 </div>
                                                             </div>
                                                             <div class=" pr-0">
-                                                                <div class="md-form col-12 pl-0 pr-0">
+                                                                <div class="md-form col-12 pl-0 pr-0 mb-5">
                                                                     <input id="phone-horizontal" type="text"
                                                                            name="phone"
                                                                            class="validate form-control m-0"
@@ -1345,16 +1066,18 @@
                                                                         điện thoại</label>
                                                                 </div>
                                                             </div>
-                                                            <div class="md-form mb-2 mt-2">
+                                                            <div class="md-form  mb-5">
                                                                 <input type="email" id="email-horizontal" name="email"
                                                                        class="form-control validate m-0" required>
                                                                 <label data-error="Vui lòng kiểm tra lại thông tin"
                                                                        data-success="right" for="email-horizontal">Nhập
                                                                     email</label>
                                                             </div>
-                                                            <%--                                                            <div class="g-recaptcha mx-auto text-center"--%>
-                                                            <%--                                                                 data-sitekey="6LeQZmskAAAAAIuJZWnku_qrQug47ka2h80Kbunl"></div>--%>
+
                                                             <%}%>
+                                                            <div class="g-recaptcha mx-auto text-center "
+                                                                 data-sitekey="6LeQZmskAAAAAIuJZWnku_qrQug47ka2h80Kbunl"></div>
+                                                            <span id="captcha" style="color:red"/>
                                                         </div>
 
 
@@ -1386,6 +1109,32 @@
 
 
                         </div>
+
+                        <div class="card mb-4">
+                            <div class="card-header text-danger text-center">
+                                <h5 class="font-weight-500 my-1">câu hỏi <%=p
+                                        .
+                                        getPhoneCap2
+                                                (
+                                                )
+                                                .
+                                        buildName
+                                                (
+                                                )%>
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="bg-white">
+                                    <div class="fb-comments"
+                                         data-href="/product.jsp?id=<%=p.getId()%>&capId=<%=p.getPhoneCap2().getCapId()%>"
+                                         data-lazy="true" data-width="800" data-numposts="5"></div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
                     </div>
                     <!--end col-xl-3-->
 
@@ -1404,17 +1153,54 @@
 
                                                 <tbody>
                                                 <%
-                                                    for (PhoneSpec ps : p._specs()
+                                                    if
+                                                    (
+                                                            !
+                                                                    p
+                                                                            .
+                                                                            _specs
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            isEmpty
+                                                                                    (
+                                                                                    )
                                                     ) {
+                                                        for
+                                                        (
+                                                                PhoneSpec
+                                                                        ps
+                                                                :
+                                                                p
+                                                                        .
+                                                                        _specs
+                                                                                (
+                                                                                )
+                                                        ) {
 
                                                 %>
                                                 <tr>
-                                                    <th scope="row"><%=ps._spec().getName()%>
+                                                    <th scope="row"><%=ps
+                                                            .
+                                                            _spec
+                                                                    (
+                                                                    )
+                                                                    .
+                                                            getName
+                                                                    (
+                                                                    )%>
                                                     </th>
-                                                    <td><%=ps.getValue()%>
+                                                    <td><%=ps
+                                                            .
+                                                            getValue
+                                                                    (
+                                                                    )%>
                                                     </td>
                                                 </tr>
-                                                <%}%>
+                                                <%
+                                                        }
+                                                    }
+                                                %>
                                                 </tbody>
                                             </table>
 
@@ -1448,12 +1234,41 @@
                                              data-ride="carousel">
                                             <div class="carousel-inner" id="carouselSlideImg_inner">
 
-                                                <%for (int i = 0; i < ics.size(); i++) {%>
+                                                <%
+                                                    if
+                                                    (
+                                                            !
+                                                                    ics
+                                                                            .
+                                                                            isEmpty
+                                                                                    (
+                                                                                    )
+                                                    ) {
+                                                        for
+                                                        (
+                                                                int
+                                                                i
+                                                                =
+                                                                0
+                                                                ;
+                                                                i
+                                                                        <
+                                                                        ics
+                                                                                .
+                                                                                size
+                                                                                        (
+                                                                                        )
+                                                                ;
+                                                                i
+                                                                        ++
+                                                        ) {
+                                                %>
                                                 <div class="carousel-item text-center <%=i==0?"active":""%> ">
                                                     <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
                                                          style="width: 300px;height:300px;">
                                                 </div>
                                                 <%
+                                                        }
                                                     }%>
 
                                             </div>
@@ -1470,9 +1285,45 @@
 
                                             <ol id="carouselSlideImg_indicator" class="carousel-indicators m-0   "
                                                 style="bottom: -100px !important;">
-                                                <%for (int i = 0; i < ics.size(); i++) {%>
+                                                <%
+                                                    if
+                                                    (
+                                                            !
+                                                                    ics
+                                                                            .
+                                                                            isEmpty
+                                                                                    (
+                                                                                    )
+                                                    ) {
+                                                        for
+                                                        (
+                                                                int
+                                                                i
+                                                                =
+                                                                0
+                                                                ;
+                                                                i
+                                                                        <
+                                                                        ics
+                                                                                .
+                                                                                size
+                                                                                        (
+                                                                                        )
+                                                                ;
+                                                                i
+                                                                        ++
+                                                        ) {
+                                                %>
                                                 <li data-target="#carouselSlideImg2" data-slide-to="<%=i%>"
-                                                    class="w-100 h-100 text-center"<%=(i == 0) ? "active" : ""%>
+                                                    class="w-100 h-100 text-center"<%=(
+                                                        i
+                                                                ==
+                                                                0
+                                                )
+                                                        ?
+                                                        "active"
+                                                        :
+                                                        ""%>
                                                     style="background-color: transparent;">
                                                     <div class="d-sm-block ">
                                                         <br>
@@ -1481,7 +1332,10 @@
                                                              src="<%=ics.get(i).getLink()%>">
                                                     </div>
                                                 </li>
-                                                <%}%>
+                                                <%
+                                                        }
+                                                    }
+                                                %>
 
 
                                             </ol>
@@ -1505,7 +1359,15 @@
                                                                         Thương hiệu:
                                                                     </div>
                                                                     <div class="col-sm-7"><span
-                                                                            style="color: #495057; font-weight:400"> <%=p._brand().getName()%></span>
+                                                                            style="color: #495057; font-weight:400"> <%=p
+                                                                            .
+                                                                            _brand
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            getName
+                                                                                    (
+                                                                                    )%></span>
                                                                     </div>
                                                                 </div>
                                                             </td>
@@ -1518,7 +1380,15 @@
                                                                         Xuất xứ:
                                                                     </div>
                                                                     <div class="col-sm-7"><span
-                                                                            style="color: #495057; font-weight:400"> <%=p._brand().getCountry()%></span>
+                                                                            style="color: #495057; font-weight:400"> <%=p
+                                                                            .
+                                                                            _brand
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            getCountry
+                                                                                    (
+                                                                                    )%></span>
                                                                     </div>
                                                                 </div>
                                                             </td>
@@ -1574,7 +1444,19 @@
                                                                         Kích thước:
                                                                     </div>
                                                                     <div class="col-sm-7"><span
-                                                                            style="color: #495057; font-weight:400"> <%=p.getLength()%>x<%=p.getHeight()%>x<%=p.getWidth()%>cm</span>
+                                                                            style="color: #495057; font-weight:400"> <%=p
+                                                                            .
+                                                                            getLength
+                                                                                    (
+                                                                                    )%>x<%=p
+                                                                            .
+                                                                            getHeight
+                                                                                    (
+                                                                                    )%>x<%=p
+                                                                            .
+                                                                            getWidth
+                                                                                    (
+                                                                                    )%>cm</span>
                                                                     </div>
                                                                 </div>
                                                             </td>
@@ -1587,7 +1469,11 @@
                                                                         Trọng lượng sản phẩm:
                                                                     </div>
                                                                     <div class="col-sm-7"><span
-                                                                            style="color: #495057; font-weight:400"><%=p.getWeight()%>g</span>
+                                                                            style="color: #495057; font-weight:400"><%=p
+                                                                            .
+                                                                            getWeight
+                                                                                    (
+                                                                                    )%>g</span>
                                                                     </div>
                                                                 </div>
                                                             </td>
@@ -1604,39 +1490,139 @@
                                                                         RAM:
                                                                     </div>
                                                                     <div class="col-sm-7"><span
-                                                                            style="color: #495057; font-weight:400"><%=p.getPhoneCap()._cap().getName()%></span>
+                                                                            style="color: #495057; font-weight:400"><%=p
+                                                                            .
+                                                                            getPhoneCap2
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            _cap
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            getName
+                                                                                    (
+                                                                                    )%></span>
                                                                     </div>
                                                                 </div>
                                                             </td>
                                                         </tr>
                                                         <%
-                                                            for (SpecType st : p._specTypes()
+                                                            if
+                                                            (
+                                                                    !
+                                                                            p
+                                                                                    .
+                                                                                    _specTypes
+                                                                                            (
+                                                                                            )
+                                                                                            .
+                                                                                    isEmpty
+                                                                                            (
+                                                                                            )
                                                             ) {
+                                                                for
+                                                                (
+                                                                        SpecType
+                                                                                st
+                                                                        :
+                                                                        p
+                                                                                .
+                                                                                _specTypes
+                                                                                        (
+                                                                                        )
+                                                                ) {
                                                         %>
                                                         <tr>
-                                                            <th class="p-2 bg-light"><%=st.getName() %>
+                                                            <th class="p-2 bg-light"><%=st
+                                                                    .
+                                                                    getName
+                                                                            (
+                                                                            ) %>
                                                             </th>
                                                         </tr>
-                                                        <% for (PhoneSpec sp : p._specs()
+                                                        <% if
+                                                        (
+                                                                !
+                                                                        p
+                                                                                .
+                                                                                _specs
+                                                                                        (
+                                                                                        )
+                                                                                        .
+                                                                                isEmpty
+                                                                                        (
+                                                                                        )
                                                         ) {
-                                                            if (sp._spec().getSpec_typeId() == st.getId()) {
+                                                            for
+                                                            (
+                                                                    PhoneSpec
+                                                                            sp
+                                                                    :
+                                                                    p
+                                                                            .
+                                                                            _specs
+                                                                                    (
+                                                                                    )
+                                                            ) {
+                                                                if
+                                                                (
+                                                                        Objects
+                                                                                .
+                                                                                equals
+                                                                                        (
+                                                                                                sp
+                                                                                                        .
+                                                                                                        _spec
+                                                                                                                (
+                                                                                                                )
+                                                                                                                .
+                                                                                                        getSpec_typeId
+                                                                                                                (
+                                                                                                                )
+                                                                                                ,
+                                                                                                st
+                                                                                                        .
+                                                                                                        getId
+                                                                                                                (
+                                                                                                                )
+                                                                                        )
+                                                                ) {
                                                         %>
                                                         <tr>
                                                             <td class="p-1">
                                                                 <div class="row ml-2 mr-2 pt-2 pb-2"
                                                                      style="border-bottom: 1px solid #edeeef;">
                                                                     <div class="col-sm-5 pl-1">
-                                                                        <%=sp._spec().getName()%>
+                                                                        <%=sp
+                                                                                .
+                                                                                _spec
+                                                                                        (
+                                                                                        )
+                                                                                        .
+                                                                                getName
+                                                                                        (
+                                                                                        )%>
                                                                     </div>
                                                                     <div class="col-sm-7"><span
-                                                                            style="color: #495057; font-weight:400"> <%=sp.getValue() %></span>
+                                                                            style="color: #495057; font-weight:400"> <%=sp
+                                                                            .
+                                                                            getValue
+                                                                                    (
+                                                                                    ) %></span>
                                                                     </div>
                                                                 </div>
                                                             </td>
                                                         </tr>
                                                         <%}%>
-                                                        <%}%>
-                                                        <%}%>
+                                                        <%
+                                                                }
+                                                            }
+                                                        %>
+                                                        <%
+                                                                }
+                                                            }
+                                                        %>
                                                         <tr>
                                                             <th class="p-2 bg-light">Phụ kiện trong hộp
                                                             </th>
@@ -1687,10 +1673,81 @@
                         </div>
 
                         <%
-                            Set<Brand> phoneBrandSet = (Set<Brand>) SessionUntil.get(request, Variable.Global.HISTORY_BRAND.toString());
-                            Set<Model> phoneModelSet = (Set<Model>) SessionUntil.get(request, Variable.Global.HISTORY_MODEL.toString());
-                            if (phoneBrandSet != null) {
-                                List<Brand> phoneBrands = new ArrayList<>(phoneBrandSet);
+                            Set
+                                    <
+                                            Brand
+                                            >
+                                    phoneBrandSet
+                                    =
+                                    (
+                                            Set
+                                                    <
+                                                            Brand
+                                                            >
+                                            )
+                                            SessionUntil
+                                                    .
+                                                    get
+                                                            (
+                                                                    request
+                                                                    ,
+                                                                    Variable
+                                                                            .
+                                                                            Global
+                                                                                    .
+                                                                            HISTORY_BRAND
+                                                                                    .
+                                                                            toString
+                                                                                    (
+                                                                                    )
+                                                            );
+                            Set
+                                    <
+                                            Model
+                                            >
+                                    phoneModelSet
+                                    =
+                                    (
+                                            Set
+                                                    <
+                                                            Model
+                                                            >
+                                            )
+                                            SessionUntil
+                                                    .
+                                                    get
+                                                            (
+                                                                    request
+                                                                    ,
+                                                                    Variable
+                                                                            .
+                                                                            Global
+                                                                                    .
+                                                                            HISTORY_MODEL
+                                                                                    .
+                                                                            toString
+                                                                                    (
+                                                                                    )
+                                                            );
+                            if
+                            (
+                                    phoneBrandSet
+                                            !=
+                                            null
+                            ) {
+                                List
+                                        <
+                                                Brand
+                                                >
+                                        phoneBrands
+                                        =
+                                        new
+                                                ArrayList
+                                                        <
+                                                                >
+                                                (
+                                                        phoneBrandSet
+                                                );
 
                         %>
                         <div class="mb-4">
@@ -1703,25 +1760,69 @@
                                 <div class="card-body ">
                                     <div class="mt-4">
                                         <%
-                                            for (Brand pe : phoneBrands
+                                            if
+                                            (
+                                                    !
+                                                            phoneBrands
+                                                                    .
+                                                                    isEmpty
+                                                                            (
+                                                                            )
                                             ) {
+                                                for
+                                                (
+                                                        Brand
+                                                                pe
+                                                        :
+                                                        phoneBrands
+                                                ) {
 
                                         %>
                                         <a href="/phone-filter?brandCheck=<%=pe.getId()%>">
                                             <div class="chip bg-danger  text-white">
-                                                <%=pe.getName()%>
+                                                <%=pe
+                                                        .
+                                                        getName
+                                                                (
+                                                                )%>
 
                                             </div>
                                         </a>
                                         <%}%>
-                                        <% if (phoneModelSet != null) {
-                                            List<Model> phoneModels = new ArrayList<>(phoneModelSet);
-                                            for (Model m : phoneModels
+                                        <% if
+                                        (
+                                                phoneModelSet
+                                                        !=
+                                                        null
+                                        ) {
+                                            List
+                                                    <
+                                                            Model
+                                                            >
+                                                    phoneModels
+                                                    =
+                                                    new
+                                                            ArrayList
+                                                                    <
+                                                                            >
+                                                            (
+                                                                    phoneModelSet
+                                                            );
+                                            for
+                                            (
+                                                    Model
+                                                            m
+                                                    :
+                                                    phoneModels
                                             ) {
                                         %>
                                         <a href="${pageContext.request.contextPath}/phone-filter?modelCheck=<%=m.getId()%>&brandCheck=<%=m._brand().getId()%>">
                                             <div class="chip bg-danger  text-white">
-                                                <%=m.getName()%>
+                                                <%=m
+                                                        .
+                                                        getName
+                                                                (
+                                                                )%>
                                             </div>
                                         </a>
                                         <%
@@ -1737,7 +1838,10 @@
                         </div>
 
                         <!--end phụ kiện-->
-                        <%}%>
+                        <%
+                                }
+                            }
+                        %>
                     </div>
                     <!--end col-xl-9-->
                     <%--    </div>--%>
@@ -1758,8 +1862,40 @@
                             <ul class="nav nav-tabs" id="myTabProduct" style="border:0;" role="tablist">
                                 <%
 
-                                    Set<Phone> phoneSet = (Set<Phone>) SessionUntil.get(request, Variable.Global.HISTORY_PHONE.toString());
-                                    if (phoneSet != null) {
+                                    Set
+                                            <
+                                                    Phone
+                                                    >
+                                            phoneSet
+                                            =
+                                            (
+                                                    Set
+                                                            <
+                                                                    Phone
+                                                                    >
+                                                    )
+                                                    SessionUntil
+                                                            .
+                                                            get
+                                                                    (
+                                                                            request
+                                                                            ,
+                                                                            Variable
+                                                                                    .
+                                                                                    Global
+                                                                                            .
+                                                                                    HISTORY_PHONE
+                                                                                            .
+                                                                                    toString
+                                                                                            (
+                                                                                            )
+                                                                    );
+                                    if
+                                    (
+                                            phoneSet
+                                                    !=
+                                                    null
+                                    ) {
 
                                 %>
                                 <!--end thông số kĩ thuật-->
@@ -1774,7 +1910,57 @@
                                 <%}%>
 
                                 <%
-                                    if (!list.isEmpty()) {
+                                    List
+                                            <
+                                                    Phone
+                                                    >
+                                            list
+                                            =
+                                            new
+                                                    PhoneDAO
+                                                    (
+                                                    )
+                                                    .
+                                                    list
+                                                            (
+                                                                    " and brandId = "
+                                                                            +
+                                                                            p
+                                                                                    .
+                                                                                    getBrandId
+                                                                                            (
+                                                                                            )
+                                                                            +
+                                                                            " and id <>  "
+                                                                            +
+                                                                            p
+                                                                                    .
+                                                                                    getId
+                                                                                            (
+                                                                                            )
+                                                                    ,
+                                                                    Phone
+                                                                            .
+                                                                            class
+                                                                    ,
+                                                                    null
+                                                                    ,
+                                                                    null
+                                                                    ,
+                                                                    null
+                                                                    ,
+                                                                    null
+                                                            );
+
+                                    if
+                                    (
+                                            !
+                                                    list
+                                                            .
+                                                            isEmpty
+                                                                    (
+                                                                    )
+                                    ) {
                                 %>
                                 <li class="nav-item ">
                                     <a class="nav-link  " style="font-size: 15px;"
@@ -1787,7 +1973,68 @@
                                 <%
                                     }%>
                                 <%
-                                    if (!list2.isEmpty()) {
+
+                                    if
+                                    (
+                                            p
+                                                    .
+                                                    getModelId
+                                                            (
+                                                            )
+                                                    !=
+                                                    null
+                                    ) {
+                                        List
+                                                <
+                                                        Phone
+                                                        >
+                                                phonemm
+                                                =
+                                                new
+                                                        PhoneDAO
+                                                        (
+                                                        )
+                                                        .
+                                                        list
+                                                                (
+                                                                        " and modelId = "
+                                                                                +
+                                                                                p
+                                                                                        .
+                                                                                        getModelId
+                                                                                                (
+                                                                                                )
+                                                                                +
+                                                                                " and id <>  "
+                                                                                +
+                                                                                p
+                                                                                        .
+                                                                                        getId
+                                                                                                (
+                                                                                                )
+                                                                        ,
+                                                                        Phone
+                                                                                .
+                                                                                class
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                );
+
+                                        if
+                                        (
+                                                !
+                                                        phonemm
+                                                                .
+                                                                isEmpty
+                                                                        (
+                                                                        )
+                                        ) {
                                 %>
                                 <li class="nav-item ">
                                     <a class="nav-link %>  " style="font-size: 15px;"
@@ -1798,6 +2045,7 @@
                                     </a>
                                 </li>
                                 <%
+                                        }
                                     }%>
 
                             </ul>
@@ -1806,15 +2054,37 @@
                         <div class="card-body bg-light bg-gradient ">
                             <div class="tab-content p-0" style="padding: 0 !important;" id="pills-tabContent">
                                 <%
-                                    if (phoneSet != null) {
-                                        List<Phone> phones = new ArrayList<>(phoneSet);
+                                    if
+                                    (
+                                            phoneSet
+                                                    !=
+                                                    null
+                                    ) {
+                                        List
+                                                <
+                                                        Phone
+                                                        >
+                                                phones
+                                                =
+                                                new
+                                                        ArrayList
+                                                                <
+                                                                        >
+                                                        (
+                                                                phoneSet
+                                                        );
                                 %>
                                 <div class="tab-pane fade show active" id="phone-recent" role="tabpanel"
                                      aria-labelledby="pills-home-tab">
                                     <div class="owl-carousel owl-theme ">
 
                                         <%
-                                            for (Phone phone : phones
+                                            for
+                                            (
+                                                    Phone
+                                                            phone
+                                                    :
+                                                    phones
                                             ) {
 
                                         %>
@@ -1829,24 +2099,24 @@
                                                         <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                         <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                         <jsp:param name="phoneName"
-                                                                   value="<%=phone.getPhoneCap().buildName() %>"/>
+                                                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                         <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                         <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                         <jsp:param name="priceOrigin"
-                                                                   value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                         <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                         <jsp:param name="priceSale"
-                                                                   value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                                         <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                         <jsp:param name="count" value="<%=phone.count() %>"/>
                                                         <jsp:param name="phoneColor"
                                                                    value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                         <jsp:param name="phoneCap"
-                                                                   value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                                         <jsp:param name="addcart"
-                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                                         <jsp:param name="addwish"
-                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                                     </jsp:include>
                                                 </div>
                                             </div>
@@ -1857,7 +2127,15 @@
                                 </div>
                                 <%}%>
                                 <%
-                                    if (!list.isEmpty()) {
+                                    if
+                                    (
+                                            !
+                                                    list
+                                                            .
+                                                            isEmpty
+                                                                    (
+                                                                    )
+                                    ) {
                                 %>
 
                                 <div class="tab-pane fade "
@@ -1866,7 +2144,12 @@
                                     <div class="owl-carousel owl-theme ">
 
                                         <%
-                                            for (Phone phone : list
+                                            for
+                                            (
+                                                    Phone
+                                                            phone
+                                                    :
+                                                    list
                                             ) {
 
                                         %>
@@ -1881,24 +2164,24 @@
                                                         <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                         <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                         <jsp:param name="phoneName"
-                                                                   value="<%=phone.getPhoneCap().buildName() %>"/>
+                                                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                         <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                         <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                         <jsp:param name="priceOrigin"
-                                                                   value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                         <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                         <jsp:param name="priceSale"
-                                                                   value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                                         <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                         <jsp:param name="count" value="<%=phone.count() %>"/>
                                                         <jsp:param name="phoneColor"
                                                                    value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                         <jsp:param name="phoneCap"
-                                                                   value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                                         <jsp:param name="addcart"
-                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                                         <jsp:param name="addwish"
-                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                                     </jsp:include>
                                                 </div>
                                             </div>
@@ -1917,7 +2200,66 @@
                                 <%
                                     }%>
                                 <%
-                                    if (!list2.isEmpty()) {
+                                    if
+                                    (
+                                            p
+                                                    .
+                                                    getModelId
+                                                            (
+                                                            )
+                                                    !=
+                                                    null
+                                    ) {
+                                        List
+                                                <
+                                                        Phone
+                                                        >
+                                                list2
+                                                =
+                                                new
+                                                        PhoneDAO
+                                                        (
+                                                        )
+                                                        .
+                                                        list
+                                                                (
+                                                                        " and modelId = "
+                                                                                +
+                                                                                p
+                                                                                        .
+                                                                                        getModelId
+                                                                                                (
+                                                                                                )
+                                                                                +
+                                                                                " and id <>  "
+                                                                                +
+                                                                                p
+                                                                                        .
+                                                                                        getId
+                                                                                                (
+                                                                                                )
+                                                                        ,
+                                                                        Phone
+                                                                                .
+                                                                                class
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                );
+                                        if
+                                        (
+                                                !
+                                                        list2
+                                                                .
+                                                                isEmpty
+                                                                        (
+                                                                        )
+                                        ) {
                                 %>
                                 <div class="tab-pane fade %>"
                                      id="phone-model" style="" role="tabpanel"
@@ -1925,7 +2267,12 @@
                                     <div class="owl-carousel owl-theme ">
 
                                         <%
-                                            for (Phone phone : list2
+                                            for
+                                            (
+                                                    Phone
+                                                            phone
+                                                    :
+                                                    list2
                                             ) {
 
                                         %>
@@ -1940,24 +2287,24 @@
                                                         <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                         <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                         <jsp:param name="phoneName"
-                                                                   value="<%=phone.getPhoneCap().buildName() %>"/>
+                                                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                         <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                         <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                         <jsp:param name="priceOrigin"
-                                                                   value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                         <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                         <jsp:param name="priceSale"
-                                                                   value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                                         <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                         <jsp:param name="count" value="<%=phone.count() %>"/>
                                                         <jsp:param name="phoneColor"
                                                                    value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                         <jsp:param name="phoneCap"
-                                                                   value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                                         <jsp:param name="addcart"
-                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                                         <jsp:param name="addwish"
-                                                                   value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                                     </jsp:include>
                                                 </div>
                                             </div>
@@ -1973,6 +2320,7 @@
                                     </div>
                                 </div>
                                 <%
+                                        }
                                     }
                                 %>
 
@@ -1996,11 +2344,14 @@
 </div>
 <!--homeContent-->
 <content tag="local_script">
-    <%--    <script src="https://www.google.com/recaptcha/api.js" async defer></script>--%>
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+
     <script crossorigin="anonymous" type="text/javascript">
+
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
-            // color_input
+
 
             buildColorChange($('input[name="colorId"]:checked').val());
 
@@ -2137,33 +2488,40 @@
 
             $('form#form-rating').on('submit', function (e) {
                 e.preventDefault();
-                var form = $(this);
-                var data = {};
-                data = form.serializeJSON();
-                data['phoneId'] =  <%=p.getId()%>;
-                data['userId'] = <%=user!=null?user.getId():null%>;
-                $("div.loading").show();
-                $.ajax({
-                    type: 'POST', url: "/api/review",
-                    dataType: 'json',
-                    contentType: 'application/json',
-                    data: JSON.stringify(data)
-                }).done(function (responseText) {
-                    repairStar(responseText.star)
-                    repairReview(1)
-                    $('#form-rating').hide();
-                    $('.modal-backdrop').remove();
-                    $('form#form-rating').trigger('reset');
+                var v = grecaptcha.getResponse();
+                if (v.length == 0) {
+                    document.getElementById('captcha').innerHTML = "You can't leave Captcha Code empty";
+                }
+                if (v.length != 0) {
+                    var form = $(this);
+                    var data = {};
+                    data = form.serializeJSON();
+                    data['phoneId'] =  <%=p.getId()%>;
+                    data['userId'] = <%=user!=null?user.getId():null%>;
+                    $("div.loading").show();
+                    $.ajax({
+                        type: 'POST', url: "/api/review",
+                        dataType: 'json',
+                        contentType: 'application/json',
+                        data: JSON.stringify(data)
+                    }).done(function (responseText) {
+                        repairStar(responseText.star)
+                        repairReview(1)
+                        $('#form-rating').hide();
+                        $('.modal-backdrop').remove();
+                        $('form#form-rating').trigger('reset');
 
-                    alert("thành công", 'success');
-                }).fail(function (jqXHR, status, error) {
-                    alert('thất bại', 'warning')
-                    if (jqXHR.status !== 500) {
-                        warningAlert('Lỗi liệu lỗi');
-                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                }).always(function () {
-                    $("div.loading").hide();
-                });
+                        alert("thành công", 'success');
+                    }).fail(function (jqXHR, status, error) {
+                        alert('thất bại', 'warning')
+                        if (jqXHR.status !== 500) {
+                            warningAlert('Lỗi liệu lỗi');
+                        } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                    }).always(function () {
+                        $("div.loading").hide();
+                    });
+                }
+
             })
 
             function renderPagination(total, paginationnum) {
@@ -2229,7 +2587,6 @@
                 // Your code here
                 repairReview(parseInt($(this).attr('val')))
             })
-
 
         });
     </script>
