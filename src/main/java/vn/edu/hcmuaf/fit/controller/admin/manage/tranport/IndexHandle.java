@@ -1,7 +1,5 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.tranport;
 
-import vn.edu.hcmuaf.fit.until.TranportUntil;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -18,9 +16,6 @@ public class IndexHandle extends HttpServlet {
 
     }
 
-    public static void main(String[] args) throws IOException {
-        System.out.println(TranportUntil.getAllTranport());
-    }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
