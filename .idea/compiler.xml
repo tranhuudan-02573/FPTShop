@@ -8,6 +8,7 @@
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <module name="Web_ThayLong2" />
+        <module name="web3" />
         <module name="project_web" />
       </profile>
     </annotationProcessing>
