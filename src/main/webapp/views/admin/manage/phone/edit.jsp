@@ -13,6 +13,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -30,13 +32,28 @@
 <%
     String ids = request.getParameter("id");
     Phone phone = new PhoneDAO().get(" and id = " + ids, Phone.class, null).get();
+
+
     List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
     List<Model> models = new ModelDAO().list("", Model.class, null, null, null, null);
-
-    List<Cap> caps = new CapDAO().list("", Cap.class, null, null, null, null);
     List<Sale> sales = new SaleDAO().list("", Sale.class, null, null, null, null);
-
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
+
+    String desc = (String) request.getAttribute("desc");
+    String content = (String) request.getAttribute("content");
+    String weight = (String) request.getAttribute("weight");
+    String length = (String) request.getAttribute("length");
+    String height = (String) request.getAttribute("height");
+    String width = (String) request.getAttribute("width");
+    String brandId = (String) request.getAttribute("brandId");
+    String modelId = (String) request.getAttribute("modelId");
+    String installment = (String) request.getAttribute("installment");
+    String enable = (String) request.getAttribute("enable");
+    String saleId = (String) request.getAttribute("saleId");
+    String isnew = (String) request.getAttribute("isnew");
+    List<String> errors2 = (List<String>) request.getAttribute("errors2");
+
+
 %>
 
 <!--Double navigation-->
@@ -62,7 +79,8 @@
                             <i class="fa-solid fa-xmark"></i>
                         </button>
                     </div>
-                    <a href="" class="white-text mx-3 text-uppercase ">sửa thông tin người dùng</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">Chỉnh sửa điện thoại <%=phone.getName()%>
+                    </a>
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
@@ -70,7 +88,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-repeat"></i>
                         </button>
-                        <button type="button" onclick="$('form#form').submit()"
+                        <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-regular fa-floppy-disk"></i>
                         </button>
@@ -83,55 +101,112 @@
 
                     <div class="table-wrapper">
                         <!--Table-->
-                        <form id="form">
-                            <input hidden name="updated_by" value="<%=user.getId()%>">
-                            <input hidden name="id" value="<%=phone.getId()%>">
+                        <%
+
+                            if (errors2 != null && !errors2.isEmpty()) { %>
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <% for (String error : errors2) { %> <strong><%= error %>
+                        </strong> <br> <% } %>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <%
+                            }
+
+                        %>
+                        <form id="form" method="POST" action="/admin/manage/phone/edit"
+                              enctype="multipart/form-data">
                             <table class="table table-hover border">
                                 <thead>
 
                                 </thead>
                                 <tbody>
 
+                                <input hidden value="<%=ids%>" name="id"/>
 
                                 <tr>
-                                    <th>name</th>
-                                    <td><input id="name" type="text" value="<%=phone.getName()%>" name="name"
-                                               class="form-control"/>
-                                        <label for="name"></label></td>
+                                    <th><label data-error="error" data-success="right" for="name">
+                                        name</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input name="name" id="name" type="text"
+                                                   required value="<%=phone.getName()%>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+
                                 </tr>
                                 <tr>
-                                    <th>price</th>
-                                    <td><input id="price" type="text" value="" name="price"
-                                               class="form-control"/>
-                                        <label for="price"></label></td>
-                                </tr>
-                                <tr>
-                                    <th>desc</th>
-                                    <td><input id="desc" type="text" name="desc" value="<%=phone.getDesc()%>"
-                                               class="form-control"/>
-                                        <label for="desc"></label></td>
+                                    <th><label data-error="error" data-success="right" for="desc"> desc</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input name="desc" id="desc" type="text"
+                                                   required value="<%=desc !=null ? desc :phone.getDesc()%>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+                                    </td>
                                 </tr>
 
 
                                 <tr>
-                                    <th>content</th>
+                                    <th><label data-error="error" data-success="right" for="editor"> content</label>
+                                    </th>
                                     <td>
                                         <div class="hidden mb-6">
-                                                                        <textarea rows="" cols="" id="editor"
-                                                                                  name="content"
+                                                                        <textarea name="content" rows="" cols=""
+                                                                                  id="editor"
+                                                                                  required
                                                                         >
-
-                                                                            <%=phone.getContent()%>
+                                                                            <%=content != null ? content : phone.getContent()%>
                                                                         </textarea>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>total</th>
-                                    <td><input id="total" value="" data-value-type="number"
-                                               type="number" name="total"
-                                               class="form-control"/>
-                                        <label for="total"></label></td>
+                                    <th><label data-error="error" data-success="right" for="weight"> weight</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input name="weight" step="0.01" id="weight" min="0" type="number"
+                                                   required value="<%=weight !=null ? weight :phone.getWeight()%>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th><label data-error="error" data-success="right" for="height"> height</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input id="height" step="0.01" min="0" type="number" name="height"
+                                                   required value="<%=height !=null ? height :phone.getHeight()%>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th><label data-error="error" data-success="right" for="weight"> length</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input name="length" step="0.01" id="length" min="0" type="number"
+                                                   required value="<%=length !=null ? length :phone.getLength()%>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th><label data-error="error" data-success="right" for="width"> width</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input name="width" step="0.01" id="width" min="0" type="number"
+                                                   required value="<%=width !=null ? width :phone.getWidth()%>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+                                    </td>
                                 </tr>
 
 
@@ -139,11 +214,37 @@
                                     <th>is new</th>
                                     <td>
                                         <div class="custom-control custom-switch">
-                                            <input type="checkbox" name="isNew" class="custom-control-input"
-                                                   value="1"                                                <%=phone.getNew()?"checked":""%>
-                                                   id="licensed"
-                                            >
-                                            <label class="custom-control-label" for="licensed"></label>
+                                            <input name="isnew" type="checkbox"
+                                                   value="true" <%=isnew !=null ? "checked" :phone.getIsNew()?"checked":""%>
+                                                   required
+                                                   class="custom-control-input validate m-0" id="isnew">
+                                            <label data-error="error" data-success="right" class="custom-control-label"
+                                                   for="isnew"></label>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>enable</th>
+                                    <td>
+                                        <div class="custom-control custom-switch">
+                                            <input name="enable" type="checkbox" value="true"
+                                                   class="custom-control-input validate m-0" id="enable">
+                                            <label data-error="error" data-success="right" class="custom-control-label"
+                                                   for="enable"></label>
+
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>installment</th>
+                                    <td>
+                                        <div class="custom-control custom-switch">
+                                            <input name="installment" type="checkbox"
+                                                   value="true"  <%=installment !=null ? "checked" :phone.getInstallment()?"checked":""%>
+                                                   required
+                                                   class="custom-control-input validate m-0" id="installment">
+                                            <label data-error="error" data-success="right" class="custom-control-label"
+                                                   for="installment"></label>
                                         </div>
                                     </td>
                                 </tr>
@@ -153,23 +254,10 @@
                                     <td>
                                         <img width="50" height="50" id="image" src="<%=phone.getThumbnail()%>"
                                              class="w-full h-full align-middle"/>
-                                        <div class="absolute top-5 right-2">
-                                            <div class="p-1 bg-white shadow-sm rounded-full border-solid border-2 border-white cursor-pointer">
-                                                <label for="image-upload" class="cursor-pointer">
-                                                    <svg class="w-6 h-6" fill="none" stroke="currentColor"
-                                                         viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                                              stroke-width="2"
-                                                              d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path>
-                                                    </svg>
-                                                </label>
-                                            </div>
-                                        </div>
 
-                                        <input type='file' multiple
-                                               value="<%=(phone.getThumbnail()!=null)?phone.getThumbnail():""%>"
+                                        <input name="thumbnail" type="file" value=""
                                                id="image-upload" accept=".png, .jpg, .jpeg"
-                                               name="thumbnail"/>
+                                        />
 
                                     </td>
                                 </tr>
@@ -183,7 +271,7 @@
                                                 for (Brand pc : brands
                                                 ) {
                                             %>
-                                            <option <%=pc.getId() == phone.getBrandId() ? "selected" : ""%>
+                                            <option   <%=brandId != null ? Integer.parseInt(brandId) == pc.getId() ? "selected" : "" : phone.getBrandId() == pc.getId() ? "selected" : ""%>
                                                     value="<%=pc.getId()%>"><%=pc.getName()%>
                                             </option>
                                             <%
@@ -196,12 +284,16 @@
                                     <th>model</th>
                                     <td>
                                         <select data-value-type="number" class="mdb-select md-form" name="modelId">
+                                            <option
+                                                    value="0">
+                                                choose model
+                                            </option>
                                             <%
 
                                                 for (Model pc : models
                                                 ) {
                                             %>
-                                            <option <%=pc.getId() == phone.getModelId() ? "selected" : ""%>
+                                            <option  <%=modelId != null ? Integer.parseInt(modelId) == pc.getId() ? "selected" : "" : phone.getModelId() == pc.getId() ? "selected" : ""%>
                                                     value="<%=pc.getId()%>"><%=pc.getName()%>
                                             </option>
                                             <%
@@ -214,12 +306,16 @@
                                     <th>sale</th>
                                     <td>
                                         <select data-value-type="number" class="mdb-select md-form" name="saleId">
+                                            <option
+                                                    value="0">
+                                                choose model
+                                            </option>
                                             <%
 
                                                 for (Sale pc : sales
                                                 ) {
                                             %>
-                                            <option <%=pc.getId() == phone.getSaleId() ? "selected" : ""%>
+                                            <option <%=saleId != null ? Integer.parseInt(saleId) == pc.getId() ? "selected" : "" : phone.getSaleId() == pc.getId() ? "selected" : ""%>
                                                     value="<%=pc.getId()%>"><%=pc.getName()%>
                                             </option>
                                             <%
@@ -231,6 +327,7 @@
 
                                 </tbody>
                             </table>
+                            <button type="submit">submit</button>
                         </form>
                         <!--Table-->
                     </div>
@@ -242,32 +339,30 @@
 
     </div>
 </main>
+<%@ page import="com.ckeditor.CKEditorConfig" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO" %>
+<%
+    CKEditorConfig settings = new CKEditorConfig();
+    settings.addConfigValue("filebrowserBrowseUrl", "/lib/ckfinder/ckfinder.html");
+    settings.addConfigValue("filebrowserImageBrowseUrl", "/lib/ckfinder/ckfinder.html?type=Images");
+    settings.addConfigValue("filebrowserFlashBrowseUrl", "/lib/ckfinder/ckfinder.html?type=Flash");
+    settings.addConfigValue("filebrowserUploadUrl", "/lib/ckfinder/core/connector/java/connector.java?command=QuickUpload&type=Files");
+    settings.addConfigValue("filebrowserImageUploadUrl", "/lib/ckfinder/core/connector/java/connector.java?command=QuickUpload&type=Images");
+    settings.addConfigValue("filebrowserFlashUploadUrl", "/lib/ckfinder/core/connector/java/connector.java?command=QuickUpload&type=Flash");
+%>
+
+<ckeditor:replace replace="editor" basePath="/lib/ckeditor/" config="<%=settings %>"/>
 <content tag="local_script">
     <script src="/lib/ckfinder/ckfinder.js"></script>
     <script src="/lib/ckeditor/ckeditor.js"></script>
     <script>
-       const ck= CKEDITOR.replace( 'editor');
-CKFinder.setupFCKeditor( ck, '/ckfinder/' );
+        // const ck = CKEDITOR.replace('editor');
+        // CKFinder.setupFCKeditor(ck, '/lib/ckfinder/');
 
         $(document).ready(function () {
-
-
             $('.mdb-select').materialSelect();
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                console.log(Object.fromEntries(new FormData(document.getElementById("form")).entries()))
-                $.ajax({
-                    method: "PUT",
-                    url: "/api/phone",
-                    miniType: "multipart/form-data",
-                    data: new FormData(document.getElementById("form")),
-                    cache: false,
-                    contentType: false,
-                    processData: false,
-                }).done(function (data) {
-                    alert('thanh cong')
-                })
-            });
+
             // SideNav Initialization
             $(".button-collapse").sideNav({
                 slim: true
@@ -277,7 +372,6 @@ CKFinder.setupFCKeditor( ck, '/ckfinder/' );
             $('#dtBasicExample').DataTable();
             $('.dataTables_length').addClass('bs-select');
 
-            var currenAvatar = $("#image").attr("src")
             var file;
             $("#image-upload").on('change', function (e) {
                 if (file) {
@@ -286,7 +380,15 @@ CKFinder.setupFCKeditor( ck, '/ckfinder/' );
                 file = e.target.files[0];
                 file.preview = URL.createObjectURL(file);
                 $("#image").attr("src", file.preview);
-                $("#buttonHandleAvatarContainer").removeClass("hidden")
+            })
+            var file2;
+            $("#image-upload2").on('change', function (e) {
+                if (file2) {
+                    URL.revokeObjectURL(file2.preview);
+                }
+                file2 = e.target.files[0];
+                file2.preview = URL.createObjectURL(file2);
+                $("#image2").attr("src", file2.preview);
             })
         })
     </script>
