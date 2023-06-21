@@ -41,9 +41,10 @@ public class AdminFilter implements Filter {
             }
             chain.doFilter(request, response);
         } else {
-            SessionUntil.set((HttpServletRequest) request, Variable.Global.TYPE.toString(), "error");
-            SessionUntil.set((HttpServletRequest) request, Variable.Global.MESSAGE.toString(), "Bạn không có quyền truy cập vào trang này");
-            response1.sendRedirect("/home");
+            response1.sendError(HttpServletResponse.SC_NOT_FOUND);
+//            SessionUntil.set((HttpServletRequest) request, Variable.Global.TYPE.toString(), "error");
+//            SessionUntil.set((HttpServletRequest) request, Variable.Global.MESSAGE.toString(), "Bạn không có quyền truy cập vào trang này");
+//            response1.sendRedirect("/home");
         }
     }
 }

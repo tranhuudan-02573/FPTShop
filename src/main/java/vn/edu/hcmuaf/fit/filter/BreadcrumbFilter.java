@@ -1,14 +1,8 @@
 package vn.edu.hcmuaf.fit.filter;
 
-import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
-import vn.edu.hcmuaf.fit.controller.api.models.ModelDAO;
-import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.model.common.Breadcrumb;
-import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
-import vn.edu.hcmuaf.fit.controller.api.models.Model;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
-import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
 import vn.edu.hcmuaf.fit.until.BreadCrumbUntil;
 
 import javax.servlet.*;
@@ -63,15 +57,12 @@ public class BreadcrumbFilter implements Filter {
                 String id = request.getParameter("id");
                 String capId = request.getParameter("capId");
                 Phone p = new PhoneDAO().get("and id = " + id, Phone.class, null).orElse(null);
+                p.setCapId(capId);
                 bread.add(new Breadcrumb("Điên thoại", "/phone-filter"));
-                assert p != null;
                 bread.add(new Breadcrumb(p._brand().getName(), "/phone-filter?brandCheck=" + p.getBrandId()));
                 if (p.getModelId() != null)
                     bread.add(new Breadcrumb(p._model().getName(), "/phone-filter?modelCheck=" + p.getModelId()));
-                if (capId != null) {
-                    p.setPhoneCap(new PhoneCapDAO().get("and capId = " + capId + " and phoneId = " + id, PhoneCap.class, null).get());
-                }
-                bread.add(new Breadcrumb(p.getPhoneCap().buildName(), null));
+                bread.add(new Breadcrumb(p.getPhoneCap2().buildName(), null));
                 request.setAttribute("breadcrumb", bread);
                 break;
             case "/user-profile":
