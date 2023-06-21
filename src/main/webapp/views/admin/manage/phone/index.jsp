@@ -30,191 +30,15 @@
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
     String saleId = request.getParameter("saleId");
-    String sql = " and isDelete = 0 or isDelete is null ";
+    String sql = " and (isDelete = 0 or isDelete is null) ";
     if (saleId != null) {
         sql += " and saleId = " + saleId;
     }
 
     List<Phone> phones = new PhoneDAO().list(sql, Phone.class, null, null, null, null);
-    List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
-    List<Model> models = new ModelDAO().list("", Model.class, null, null, null, null);
-    List<Cap> caps = new CapDAO().list("", Cap.class, null, null, null, null);
-    List<Sale> sales = new SaleDAO().list("", Sale.class, null, null, null, null);
 
 %>
 
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-     aria-hidden="true">
-    <div class="modal-dialog modal-notify modal-warning" role="document">
-        <!--Content-->
-        <div class="modal-content">
-            <!--Header-->
-            <div class="modal-header">
-                <p class="heading lead text-uppercase">thêm </p>
-
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true" class="white-text">&times;</span>
-                </button>
-            </div>
-
-            <!--Body-->
-            <div class="modal-body">
-                <form id="form">
-                    <input hidden name="created_by" value="<%=user.getId()%>">
-                    <table class="table table-hover border">
-                        <thead>
-
-                        </thead>
-                        <tbody>
-
-
-                        <tr>
-                            <th>name</th>
-                            <td><input id="name" type="text" name="name" class="form-control"/>
-                                <label for="name"></label></td>
-                        </tr>
-                        <tr>
-                            <th>price</th>
-                            <td><input id="price" type="text" name="price" class="form-control"/>
-                                <label for="price"></label></td>
-                        </tr>
-                        <tr>
-                            <th>desc</th>
-                            <td><input id="desc" type="text" name="desc" class="form-control"/>
-                                <label for="desc"></label></td>
-                        </tr>
-
-
-                        <tr>
-                            <th>content</th>
-                            <td>
-                                <div class="hidden mb-6">
-                                                                        <textarea rows="" cols="" id="editor"
-                                                                                  name="content"
-                                                                        ></textarea>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>enable</th>
-                            <td>
-                                <div class="custom-control custom-switch">
-                                    <input type="checkbox" name="enable" data-value-type="number" value="1"
-                                           data-unchecked-value="0" checked
-                                           class="custom-control-input" id="customSwitches2">
-                                    <label class="custom-control-label" for="customSwitches2"></label>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>total</th>
-                            <td><input id="total" data-value-type="number" type="number" name="total"
-                                       class="form-control"/>
-                                <label for="total"></label></td>
-                        </tr>
-
-
-                        <tr>
-                            <th>is new</th>
-                            <td>
-                                <div class="custom-control custom-switch">
-                                    <input type="checkbox" name="isNew" class="custom-control-input"
-                                           data-value-type="number" value="1" id="licensed" data-unchecked-value="0">
-                                    <label class="custom-control-label" for="licensed"></label>
-                                </div>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <th>thumbnail</th>
-                            <td><input id="thumbnail" multiple type="file" name="thumbnail" class="form-control">
-                                <label for="thumbnail"></label></td>
-                        </tr>
-
-                        <tr>
-                            <th>brandId</th>
-                            <td>
-                                <select data-value-type="number" class="mdb-select md-form" name="brandId">
-                                    <%
-
-                                        for (Brand pc : brands
-                                        ) {
-                                    %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
-                                    </option>
-                                    <%
-                                        }
-                                    %>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>model</th>
-                            <td>
-                                <select data-value-type="number" class="mdb-select md-form" name="modelId">
-                                    <%
-
-                                        for (Model pc : models
-                                        ) {
-                                    %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
-                                    </option>
-                                    <%
-                                        }
-                                    %>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>sale</th>
-                            <td>
-                                <select data-value-type="number" class="mdb-select md-form" name="saleId">
-                                    <%
-
-                                        for (Sale pc : sales
-                                        ) {
-                                    %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
-                                    </option>
-                                    <%
-                                        }
-                                    %>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>cap</th>
-                            <td>
-                                <select data-value-type="number" class="mdb-select md-form" name="capId">
-                                    <%
-
-                                        for (Cap pc : caps
-                                        ) {
-                                    %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getCap() + " " + pc.getUnit()%>
-                                    </option>
-                                    <%
-                                        }
-                                    %>
-                                </select>
-                            </td>
-                        </tr>
-
-                        </tbody>
-                    </table>
-                </form>
-            </div>
-
-            <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
-        </div>
-        <!--/.Content-->
-    </div>
-</div>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
      aria-hidden="true">
     <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
@@ -367,11 +191,11 @@
                     <a href="" class="white-text mx-3 text-uppercase ">danh sách điện thoại</a>
 
                     <div>
-                        <button type="button" onclick="location.reload();"
+                        <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <a data-toggle="modal" data-target="#add"
+                        <a href="/admin/manage/phone/create"
                            class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </a>
@@ -429,7 +253,7 @@
                                 <td><img
                                         src="<%=phones.get(i).getThumbnail()%>"
                                         width="70px" height="70px" class="img-fluid " alt=""></td>
-                                <td><%=phones.get(i).getPhoneCap().buildName()%>
+                                <td><%=phones.get(i).getPhoneCap2().buildName()%>
                                 </td>
                                 <td><%=phones.get(i)._createdBy().getEmail()%>
                                 </td>
@@ -477,13 +301,6 @@
 
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
-            // ClassicEditor
-            //     .create(document.querySelector('#editor'))
-            //     .catch(error => {
-            //         console.error(error);
-            //     });
-            // var content = CKEDITOR.replace('editor');
-
 
             $('form#form').submit(function (event) {
                 event.preventDefault();
