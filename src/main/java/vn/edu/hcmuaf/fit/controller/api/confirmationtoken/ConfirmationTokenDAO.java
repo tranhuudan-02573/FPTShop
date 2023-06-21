@@ -25,5 +25,11 @@ public class ConfirmationTokenDAO extends AbstractDAO<ConfirmationToken> {
         update(" update confirmationtoken set confirmed_at = CURRENT_TIMESTAMP,method='" + action + "'  where token ='" + key + "'", null);
     }
 
+    public void deleteLog(int id) {
+        delete("DELETE FROM confirmationtoken  WHERE id=" + id, null);
+    }
 
+    public void deleteAll() {
+        delete("DELETE FROM confirmationtoken", null);
+    }
 }

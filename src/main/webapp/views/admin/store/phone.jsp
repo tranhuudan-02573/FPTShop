@@ -171,17 +171,13 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách điện thoại</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách điện thoại đã bị xóa</a>
 
                     <div>
                         <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <a data-toggle="modal" data-target="#add"
-                           class="btn btn-outline-white btn-rounded btn-sm px-2">
-                            <i class="fa-solid fa-plus"></i>
-                        </a>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-file-arrow-down"></i>
                         </button>
