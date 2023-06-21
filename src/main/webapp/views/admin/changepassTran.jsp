@@ -48,7 +48,7 @@
                                         </button>
                                     </div>
                                     <%}%>
-                                    <form action="/admin/info/transport/change-pass/handle" method="post"
+                                    <form action="/admin/info/transport/change-pass" method="post"
                                           onsubmit="return checkPasswordMatch()">
                                         <!-- Grid row -->
                                         <div class="form-row">
