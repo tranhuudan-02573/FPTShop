@@ -77,12 +77,7 @@ public class ModelAPI extends HttpServlet {
 
     @Override
     protected void doPut(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ObjectMapper mapper = new ObjectMapper();
-        request.setCharacterEncoding("UTF-8");
-        response.setContentType("application/json");
-        Model model = HttpUtil.of(request.getReader()).toModel(Model.class);
-        new ModelDAO().updateModel(model);
-        mapper.writeValue(response.getOutputStream(), model);
+
     }
 
     @Override

@@ -53,10 +53,6 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-repeat"></i>
                         </button>
-                        <button onclick="$('form#form').submit()" type="button"
-                                class="btn btn-outline-white btn-rounded btn-sm px-2">
-                            <i class="fa-regular fa-floppy-disk"></i>
-                        </button>
                     </div>
 
                 </div>
@@ -64,13 +60,13 @@
 
                 <div class="px-4">
 
-                    <form id="form">
+                    <form id="form" method="post" action="/admin/api/model2" enctype="multipart/form-data">
                         <table class="table table-hover border">
                             <thead>
 
                             </thead>
                             <tbody>
-
+                            <input name="id" type="hidden" value="<%=model.getId()%>">
                             <tr>
                                 <th>name</th>
                                 <td><!-- Material outline counter input -->
@@ -80,9 +76,14 @@
                             </tr>
                             <tr>
                                 <th>img</th>
-                                <td><input id="img" type="file" name="img" class="form-control"
-                                           value="<%=(model.getImg()!=null)?model.getImg():""%>">
-                                    <label for="img"></label></td>
+                                <td>
+
+                                <img width="50" height="50" id="image"src="<%= (model.getImg()!=null)?model.getImg():"" %>"
+                                     class="w-full h-full align-middle"/>
+
+                                <input name="avatar" type="file" required
+                                       value="<%=(model.getImg()!=null)?model.getImg():""%>"    id="image-upload" accept=".png, .jpg, .jpeg"
+                                />
                             </tr>
 
                             <tr>
@@ -102,7 +103,7 @@
                                     </select>
                                 </td>
                             </tr>
-
+                            <button type="submit"> edit</button>
                             </tbody>
                         </table>
                     </form>
@@ -118,14 +119,6 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['id'] = <%=model.getId()%>;
-                update(j, "/api/model");
-            });
             // SideNav Initialization
             $(".button-collapse").sideNav({
                 slim: true
@@ -136,6 +129,15 @@
             $('.dataTables_length').addClass('bs-select');
 
 
+        })
+        var file;
+        $("#image-upload").on('change', function (e) {
+            if (file) {
+                URL.revokeObjectURL(file.preview);
+            }
+            file = e.target.files[0];
+            file.preview = URL.createObjectURL(file);
+            $("#image").attr("src", file.preview);
         })
     </script>
 </content>
