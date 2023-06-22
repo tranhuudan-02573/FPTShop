@@ -83,7 +83,7 @@ public class ModelAPI extends HttpServlet {
             String brandId = request.getParameter("brandId");
             String name = request.getParameter("name");
             if (!name.equals(model.getName()) && new ModelDAO().get(" and name='" + name + "'", Model.class, null).orElse(null) != null) {
-                request.getRequestDispatcher("/views/admin/manage/model/index.jsp").forward(request, response);
+                request.getRequestDispatcher("/views/admin/manage/model/edit.jsp").forward(request, response);
             } else {
                 Part pa = request.getPart("avatar");
                 if (pa != null) {

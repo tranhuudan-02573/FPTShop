@@ -86,7 +86,7 @@ public class BrandAPI extends HttpServlet {
                 List<String> errors = new ArrayList<>();
                 errors.add("Tên thương hiệu đã tồn tại");
                 request.setAttribute("errors", errors);
-                request.getRequestDispatcher("/views/admin/manage/brand/index.jsp").forward(request, response);
+                request.getRequestDispatcher("/views/admin/manage/brand/edit.jsp").forward(request, response);
             } else {
                 Part pa = request.getPart("avatar");
                 if (pa != null) {
@@ -105,7 +105,7 @@ public class BrandAPI extends HttpServlet {
                 model.setCountry(country);
 
                 new BrandDAO().updateBrand(model);
-                SessionUntil.set(request, "message", "Thêm thành công");
+                SessionUntil.set(request, "message", "Chỉnh sửa thành công");
                 SessionUntil.set(request, "type", "success");
                 response.sendRedirect("/admin/manage/phone/brand");
             }
