@@ -115,7 +115,7 @@ public class Carts {
             for (CartItem ci : cartItems) {
                 PhoneCap pc = ci._phoneCap();
                 PhoneColor pColor = ci._phoneColor();
-                Cart2 cart2 = new Cart2(pc.buildName(), ci.getQuantity(), pColor.getImage(), FormatMoney.format(ci.totalOr()), FormatMoney.format(ci.totalSale()), pColor._color().getName(), ci.getPhoneId(), ci.getColorId(), ci.getCapId());
+                Cart2 cart2 = new Cart2(pc.buildName(), ci.getQuantity(), pColor.getImg(), FormatMoney.format(ci.totalOr()), FormatMoney.format(ci.totalSale()), pColor._color().getName(), ci.getPhoneId(), ci.getColorId(), ci.getCapId());
                 cartView.add(cart2);
             }
         }

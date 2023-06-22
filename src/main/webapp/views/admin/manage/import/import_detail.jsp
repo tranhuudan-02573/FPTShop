@@ -11,6 +11,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietnhap.ImportInvoiceDetailDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -57,9 +58,9 @@
                             <th>
                                 phoneId
                             </th>
-                            <td>  <select  name="phoneId" id="phone" required data-value-type="number"
-                                           searchable="Search and add here..."
-                                           class="mdb-select md-form m-0">
+                            <td><select name="phoneId" id="phone" required data-value-type="number"
+                                        searchable="Search and add here..."
+                                        class="mdb-select md-form m-0">
 
                                 <%for (Phone p : phones) {%>
 
@@ -74,7 +75,7 @@
                                 capId
                             </th>
                             <td>
-                                <select id="cap" name="capId"  required data-value-type="number"
+                                <select id="cap" name="capId" required data-value-type="number"
                                         searchable="Search and add here..."
                                         class="mdb-select md-form m-0">
 
@@ -292,7 +293,7 @@
                                 <td><%=ods.get(i).getTotal()%>
                                 </td>
                                 <td>
-                                    <%=ods.get(i).getPrice()%>
+                                    <%=FormatTime.format(ods.get(i).getPrice() + "")%>
                                 </td>
                                 <td>
                                     <%=ods.get(i).getCreated_at()%>
@@ -359,7 +360,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['import_invoiceId']=<%=id%>;
+                j['import_invoiceId'] =<%=id%>;
                 console.log(j)
                 add(j, "/api/import-invoice-detail");
             });

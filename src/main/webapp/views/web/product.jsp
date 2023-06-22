@@ -486,7 +486,7 @@
                                             <label class="form-check-label  px-1 " style=" height: 100%; "
                                                    for="color-<%=phoneColor.getColorId()%>">
                                                 <div class="d-flex justify-content-center align-items-center  ">
-                                                    <img src="<%=phoneColor.getImage()%>"
+                                                    <img src="<%=phoneColor.getImg()%>"
                                                          alt="" class="img-fluid" width="40px">
                                                     <div class="">
                                                         <div class="d-block text-start">

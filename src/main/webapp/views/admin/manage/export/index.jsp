@@ -290,7 +290,6 @@
                                     <a href="/admin/manage/agency/export/edit?id=<%=colors.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
-                                    <a><i val="<%=colors.get(i).getId()%>" class="far fa-trash-alt"></i></a>
                                     <a href="/admin/manage/agency/export?id=<%=colors.get(i).getId()%>">
                                         <i class="fa-solid fa-up-right-from-square mr-1">
                                         </i>
@@ -329,20 +328,6 @@
                 add(j, "/api/export-invoice");
             });
 
-            $(' tbody').on('click', 'i.fa-trash-alt', function () {
-                data = {
-
-                    id: $(this).attr('val')
-                }
-                dele(data, "/api/color");
-            });
-            $('#delete').on('click', function () {
-                data = {
-
-                    id: $(this).attr('val')
-                }
-                dele(data, "/api/color");
-            })
 
 
             $(' tbody').on('click', 'i.fa-eye', function () {
