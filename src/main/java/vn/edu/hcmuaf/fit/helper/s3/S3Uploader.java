@@ -64,7 +64,6 @@ public class S3Uploader {
 
 
     public static String generateUniqueFileName(String objectKey) {
-        String extension = objectKey.substring(objectKey.lastIndexOf('.'));
         String timestamp = String.valueOf(System.currentTimeMillis());
         String uniqueId = UUID.randomUUID().toString();
         String fileName = objectKey.substring(objectKey.lastIndexOf('/') + 1);
@@ -76,6 +75,11 @@ public class S3Uploader {
     public static String getObjectKeyName(String url) {
         String[] strings = url.split("/user/");
         return "user/" + strings[1];
+    }
+
+    public static String getObjectKeyName2(String url) {
+        String[] strings = url.split("/phone/thumbnail/");
+        return "phone/thumbnail/" + strings[1];
     }
 
 }

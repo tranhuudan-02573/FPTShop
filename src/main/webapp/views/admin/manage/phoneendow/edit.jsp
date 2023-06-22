@@ -3,6 +3,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
 <%@ page import="java.util.List" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneEndow.PhoneEndow" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.endows.Endow" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -18,9 +20,9 @@
 
 <!--/.Double navigation-->
 <%
-    PhonePromot phonePromot = (PhonePromot) request.getAttribute("ppromot");
+    PhoneEndow phonePromot = (PhoneEndow) request.getAttribute("ppromot");
     Phone phone = (Phone) request.getAttribute("phone");
-    List<Promot> promots = (List<Promot>) request.getAttribute("promots");
+    List<Endow> promots = (List<Endow>) request.getAttribute("promots");
 %>
 <!--Main Layout-->
 <main class="mt-1">
@@ -71,46 +73,25 @@
 
                                 </thead>
                                 <tbody>
-                                <tr>
-                                    <th>PromotId</th>
-                                    <td>
-                                        <select data-value-type="number" class="  mdb-select mdb-select2 md-form"
-                                                name="promotId"
-                                                searchable="Search and add here..." data-stop-refresh="false">
-                                            <%
-                                                for (Promot p : promots
-                                                ) {
+                                <%--                                <tr>--%>
+                                <%--                                    <th>PromotId</th>--%>
+                                <%--                                    <td>--%>
+                                <%--                                        <select data-value-type="number" class="  mdb-select mdb-select2 md-form"--%>
+                                <%--                                                name="promotId"--%>
+                                <%--                                                searchable="Search and add here..." data-stop-refresh="false">--%>
+                                <%--                                            <%--%>
+                                <%--                                                for (Promot p : promots--%>
+                                <%--                                                ) {--%>
 
-                                            %>
-                                            <option <%=(phonePromot.getPromotId() != null && phonePromot.getPromotId() == p.getId()) ? "selected" : ""%>
-                                                    value="<%=p.getId()%>"><%=p.getName()%>
-                                            </option>
-                                            <%}%>
-                                        </select>
-                                    </td>
-                                </tr>
+                                <%--                                            %>--%>
+                                <%--                                            <option <%=(phonePromot.getPromotId() != null && phonePromot.getPromotId() == p.getId()) ? "selected" : ""%>--%>
+                                <%--                                                    value="<%=p.getId()%>"><%=p.getName()%>--%>
+                                <%--                                            </option>--%>
+                                <%--                                            <%}%>--%>
+                                <%--                                        </select>--%>
+                                <%--                                    </td>--%>
+                                <%--                                </tr>--%>
 
-                                <tr>
-                                    <th>Start_at</th>
-                                    <td>
-                                        <input
-                                                id="start"
-                                                type="datetime-local"
-                                                name="start_at"
-                                                value="<%=(phonePromot.getStart_at()!=null)?phonePromot.getStart_at():""%>"/>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>End_at</th>
-                                    <td>
-                                        <input
-                                                id="end"
-                                                type="datetime-local"
-                                                name="end_at"
-                                                value="<%=(phonePromot.getEnd_at()!=null)?phonePromot.getEnd_at():""%>"/>
-
-                                    </td>
-                                </tr>
                                 </tbody>
                             </table>
                             <!--Table-->
@@ -136,8 +117,8 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>;
-                update(j, "/api/phone-promot");
+                j['id'] = <%=phonePromot.getId()%>;
+                update(j, "/api/phone-endow");
             });
         })
     </script>

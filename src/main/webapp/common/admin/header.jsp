@@ -137,6 +137,13 @@
                                         <span class="sv-normal">Endow</span>
                                     </a>
                                 </li>
+                                <li>
+                                    <a href="${pageContext.request.contextPath}/admin/manage/phone/promot"
+                                       class="waves-effect">
+                                        <span class="sv-slim">P</span>
+                                        <span class="sv-normal">Promot</span>
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </li>
@@ -316,7 +323,7 @@
                     <a class="dropdown-item" href="/">Trang bán hàng</a>
                     <a class="dropdown-item" href="/admin/home">Trang quản lý</a>
                     <div class="dropdown-divider"></div>
-                    <a class="dropdown-item" href="#">Thoát</a>
+                    <a class="dropdown-item" href="/logout/admin">Thoát</a>
                 </div>
             </li>
 

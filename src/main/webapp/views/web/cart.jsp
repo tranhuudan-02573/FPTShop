@@ -177,7 +177,7 @@
                                         <%=phoneCap.buildName()  %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=phoneColor.getImg()%>"
+                                             src="<%=phoneColor.getImage()%>"
                                              alt=""></td>
                                     <td class="align-middle justify-content-center">
                                         <select class="colorIdU" val="<%=cartItems.get(i).getPhoneId()%>"
@@ -213,7 +213,7 @@
                                             <label for="mount_<%=i%>">Số lượng</label>
                                         </div>
                                     </td>
-                                    <td class="align-middle justify-content-center"><%=phone.getPhoneCap().getStatus()%>
+                                    <td class="align-middle justify-content-center"><%=phone.getPhoneCap2().getStatus()%>
                                     </td>
                                     <td class="justify-content-center align-middle group-selectBTN">
                                         <a val="<%=cartItems.get(i).getPhoneId()%>"

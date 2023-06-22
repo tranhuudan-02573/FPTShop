@@ -2,6 +2,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8"
          pageEncoding="UTF-8" %>
+
 <%@ include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
 <html>
@@ -62,7 +63,60 @@
     }
 %>
 <script type="text/javascript">
+    var isLoading = false;
 
+    $(window).on('beforeunload', function () {
+        isLoading = true;
+        // Hiển thị biểu tượng tải
+        $('.loader').show();
+    });
+
+
+    $(document).ready(function () {
+        // Ẩn biểu tượng tải sau khi trang web đã tải hoàn tất
+
+        isLoading = false;
+        $('.loader').fadeOut('slow')
+    });
+
+    $(window).on('unload', function () {
+        if (isLoading) {
+            $('.loader').fadeOut('slow')
+        }
+    });
+
+    $(window).on('load', function () {
+        // clearTimeout(loaderTimeout);
+
+        isLoading = false;
+        $('.loader').fadeOut('slow')
+
+    });
+    Fancybox.bind('[data-fancybox="gallery"]', {
+        Slideshow: {
+            progressParentEl: (slideshow) => {
+                return slideshow.instance.container;
+            }
+        },
+        Toolbar: {
+            display: {
+                left: ["infobar"],
+                middle: [
+                    "zoomIn",
+                    "zoomOut",
+                    "toggle1to1",
+                    "rotateCCW",
+                    "rotateCW",
+                    "flipX",
+                    "flipY",
+                ],
+                right: ["slideshow", "thumbs", "close"],
+            },
+        },
+        Thumbs: {
+            type: "classic",
+        }, Hash: false,
+    });
     $(window).on('load', function () {
         var d = $(location).attr('href');
         if (d.endsWith("#show") == true) $('#modal_show').modal();
@@ -98,7 +152,7 @@
 
     function active() {
         var currentURL = window.location.pathname;
-        var path = currentURL.replace("/edit", "")
+        var path = currentURL.replace("/edit", "").replace("/create", "")
             .replace("/phonespec", "")
             .replace("/phonecap", "")
             .replace("/phonecolor", "")
@@ -127,36 +181,6 @@
     active();
 
 
-    var isLoading = false;
-
-    $(window).on('beforeunload', function () {
-        isLoading = true;
-        // Hiển thị biểu tượng tải
-        $('.loader').show();
-    });
-
-
-    $(document).ready(function () {
-        // Ẩn biểu tượng tải sau khi trang web đã tải hoàn tất
-
-        isLoading = false;
-        $('.loader').fadeOut('slow')
-    });
-
-    $(window).on('unload', function () {
-        if (isLoading) {
-            $('.loader').fadeOut('slow')
-        }
-    });
-
-    $(window).on('load', function () {
-        // clearTimeout(loaderTimeout);
-
-        isLoading = false;
-        $('.loader').fadeOut('slow')
-
-    });
-
     $(document).ready(function () {
 
 
@@ -180,18 +204,7 @@
         }
     }
 
-    const Toast = Swal.mixin({
-        toast: true,
-        position: 'top-end',
-        showConfirmButton: false,
-        // timer: 7000,
-        timerProgressBar: true,
-        showCloseButton: true,
-        didOpen: (toast) => {
-            toast.addEventListener('mouseenter', Swal.stopTimer)
-            toast.addEventListener('mouseleave', Swal.resumeTimer)
-        }
-    })
+
     <%if (SessionUntil.get(request, "message") != null) { %>
 
 

@@ -1,6 +1,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -19,7 +20,8 @@
 <!--/.Double navigation-->
 
 <%
-    User user = (User) request.getAttribute("u");
+    String id = request.getParameter("id");
+    User user = new UserDAO().get(" and id = " + id, User.class, null).get();
 %>
 
 <!--Main Layout-->

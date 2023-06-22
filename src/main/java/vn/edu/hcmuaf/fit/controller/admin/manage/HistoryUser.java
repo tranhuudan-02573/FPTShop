@@ -3,11 +3,9 @@ package vn.edu.hcmuaf.fit.controller.admin.manage;
 import vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryDAO;
 import vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin;
 
-import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
-import javax.servlet.http.HttpServlet;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import javax.servlet.*;
+import javax.servlet.http.*;
+import javax.servlet.annotation.*;
 import java.io.IOException;
 import java.util.List;
 

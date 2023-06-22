@@ -17,7 +17,7 @@ public class AgencyController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        List<Agency> agencies = new AgencyDAO().list(" GROUP BY ProvinceID", Agency.class, null, null, null, null);
+        List<Agency> agencies = new AgencyDAO().list(" and `enable` is true  GROUP BY ProvinceID", Agency.class, null, null, null, null);
 
 
         JSONObject jsonObject = new JSONObject();
@@ -27,7 +27,7 @@ public class AgencyController extends HttpServlet {
         ) {
             JSONObject jsonObject2 = new JSONObject();
             jsonObject2.put("ProvinceID", agency.getProvinceID());
-            jsonObject2.put("ProvinceName", TranportUntil.getNameTinh( agency.getProvinceID()));
+            jsonObject2.put("ProvinceName", TranportUntil.getNameTinh(agency.getProvinceID()));
             jsonArray.put(jsonObject2);
 
         }
@@ -41,8 +41,11 @@ public class AgencyController extends HttpServlet {
 
     }
 
+    public static void main(String[] args) {
+        System.out.println(new AgencyDAO().list(" and `enable` is true  GROUP BY ProvinceID", Agency.class, null, null, null, null));
+    }
+
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
     }
 }

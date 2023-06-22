@@ -16,9 +16,9 @@ import vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO;
 import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
 import vn.edu.hcmuaf.fit.controller.api.specs.Spec;
 import vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO;
-import vn.edu.hcmuaf.fit.controller.web.Home;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.db.JDBiConnector;
+import vn.edu.hcmuaf.fit.helper.Statics;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -34,14 +34,19 @@ public class PhoneFilterController extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        new LogDAO().saveLogInfo(request, "Vào trang Filter", PhoneFilterController.class);
         int size = 0;
         String search = request.getParameter("search");
-
         String pagination = request.getParameter("page");
+        String re = "";
+        String re2 = "";
+        boolean ch = false;
+
         int paginationnum = 0;
         if (pagination != null) {
             paginationnum = Integer.parseInt(pagination) - 1;
+        } else {
+            ch = true;
+            re2 = "page=1";
         }
         List<Review> productPopular = JDBiConnector.get().withHandle(handle -> {
             return handle.createQuery("select count(s.phoneId) as sl,s.* from (SELECT * FROM `reviews` where star >=4 )as s group by phoneId order by sl asc limit 10 ")
@@ -57,7 +62,7 @@ public class PhoneFilterController extends HttpServlet {
         request.setAttribute("productPopular", phones3);
 
         Brand f = null;
-        String sql = " and phones.isDelete is false and phones.enable is true ";
+        String sql = " and (phones.isDelete is false or phones.isDelete is null) and phones.enable is true ";
         Map<String, List<Object>> map = new HashMap<>();
         List<Cap> capList = new AbstractDAO<Cap>("caps").list("", Cap.class, null, null, null, null);
         List<Promot> promotList = new AbstractDAO<Promot>("promots").list("", Promot.class, null, null, null, null);
@@ -74,8 +79,8 @@ public class PhoneFilterController extends HttpServlet {
         priceList.put("between 4000000 and 10000000", new String[]{"4-10", "từ 4 triệu đến 10 triệu",});
         sortList.put("phones.`name` asc ", new String[]{"A-Z", "sắp xếp theo A - Z"});
         sortList.put(" phones.`name` desc ", new String[]{"Z-A", "sắp xếp theo Z - A"});
-        sortList.put("phones.priceOr desc ", new String[]{"gia-giam", "sắp xếp theo giá giảm"});
-        sortList.put("  phones.priceOr asc ", new String[]{"gia-tang", "sắp xếp theo giá tăng"});
+        sortList.put("phone_cap.priceOr desc ", new String[]{"gia-giam", "sắp xếp theo giá giảm"});
+        sortList.put("  phone_cap.priceOr asc ", new String[]{"gia-tang", "sắp xếp theo giá tăng"});
         List<String> keys3 = new ArrayList<>(differentList.keySet());
         List<String> keys2 = new ArrayList<>(sortList.keySet());
         List<String> keys = new ArrayList<>(priceList.keySet());
@@ -173,11 +178,11 @@ public class PhoneFilterController extends HttpServlet {
             ) {
                 for (int i = 0; i < priceCheck.length; i++) {
                     if (priceList.get(s)[0].equals(priceCheck[i])) {
-                        os.addAll(new AbstractDAO<Object>("phones").listValue("priceOr", " and priceOr " + s, String.class));
+                        os.addAll(new AbstractDAO<Object>("phone_cap").listValue("priceOr", " and priceOr " + s, String.class));
                     }
                 }
             }
-            sql += " and phones.priceOr in (<priceCheck>)";
+            sql += " and phone_cap.priceOr in (<priceCheck>)";
             priceCheck2 = checkString(priceList, priceCheck);
             map.put("priceCheck", os);
         }
@@ -199,14 +204,6 @@ public class PhoneFilterController extends HttpServlet {
             }
             differentCheck2 = checkString(differentList, differentCheck);
         }
-        if (search != null && "".equals(search.trim())) {
-            String key = "%" + search + "%";
-            sql += " and phones.`name` like " + key + " or phones.`desc` like " +
-                    key + " or brands.`name` like " +
-                    key + " or models.`name` like " + key + " or phone_cap.`name` like " + key
-                    + " or phone_color like " + key + " or phone_spec like " + key
-                    + " or phone_promot like " + key + " or types.`name` like " + key;
-        }
 
 
         String orderby = "";
@@ -220,6 +217,8 @@ public class PhoneFilterController extends HttpServlet {
                 }
             }
         } else {
+            ch = true;
+            re = "sort=gia-giam";
             sort = sortList.get(new ArrayList<>(sortList.keySet()).get(0))[0];
             orderby = keys2.get(0);
         }
@@ -228,35 +227,60 @@ public class PhoneFilterController extends HttpServlet {
         List<Phone> phones = new AbstractDAO<Phone>("phones").list0(sql, Phone.class, null, map, Variable.Global.JOIN_PHONE, orderby, 8, paginationnum * 8);
         List<Phone> phones2 = new AbstractDAO<Phone>("phones").list0(sql, Phone.class, null, map, Variable.Global.JOIN_PHONE, orderby, null, null);
         double s = phones2.size();
-        double total = s / 8;
+        double total = 0;
+        if (s != 0) total = s / 8;
 
         if (Math.floor(total) != Math.ceil(total)) total = Math.ceil(total);
         boolean[] finalBrandCheck = priceCheck2;
-        request.setAttribute("priceCheck0", IntStream.range(0, priceCheck2.length)
-                .mapToObj(idx -> finalBrandCheck[idx]).noneMatch(num -> num.equals(Boolean.TRUE)));
-        request.setAttribute("total", total);
-        request.setAttribute("sortList", sortList);
-        request.setAttribute("capList", capList);
-        request.setAttribute("phoneAll", phones2);
-        request.setAttribute("paginationnum", paginationnum + 1);
-        request.setAttribute("sort", sort);
-        request.setAttribute("promotCheck", promotCheck2);
-        request.setAttribute("ramCheck", ramCheck2);
-        request.setAttribute("differentList", differentList);
-        request.setAttribute("differentCheck", differentCheck2);
-        request.setAttribute("capCheck", capCheck2);
-        request.setAttribute("search", search);
-        request.setAttribute("brandList", brandList);
-        request.setAttribute("priceList", priceList);
-        request.setAttribute("promotList", promotList);
-        request.setAttribute("ramList", specRamList);
-        request.setAttribute("priceCheck", priceCheck2);
-        request.setAttribute("phones", phones);
-        request.setAttribute("modelCheck", modelCheck2);
-        request.setAttribute("modelList", modelList);
-        request.setAttribute("brandCheck", brandCheck2);
-        request.setAttribute("starCheck", starCheck3);
-        request.getRequestDispatcher("/views/web/productlist.jsp").forward(request, response);
+
+
+        if (ch)
+            response.sendRedirect("/phone-filter?" + (request.getQueryString() != null ? request.getQueryString() : "") + (!re.equals("") ? "&" + re : "") + (!re2.equals("") ? "&" + re2 : ""));
+        else {
+            if (search != null && !"".equals(search.trim())) {
+                String key = "%" + search + "%";
+                sql += " and phones.`name` like '" + key + "' or phones.`desc` like '" +
+                        key + "' or brands.`name` like '" +
+                        key + "' or models.`name` like '" + key + "' or caps.`cap` like '" + key
+                        + "' or colors.name like '" + key + "' or phone_spec.value like '" + key
+                        + "' or promots.name like '" + key + "' or endows.`name` like '" + key + "' or sales.name like '" + key + "'";
+
+                if (Statics.keyWords.size() >= 5) {
+                    Statics.keyWords.remove();
+                }
+                Statics.keyWords.add(search);
+
+
+            }
+            new LogDAO().saveLogInfo(request, "Vào trang Filter", PhoneFilterController.class);
+            Statics.visits.putIfAbsent("Trang lọc", Statics.visits.getOrDefault("Trang lọc", 0) + 1);
+            request.setAttribute("priceCheck0", IntStream.range(0, priceCheck2.length)
+                    .mapToObj(idx -> finalBrandCheck[idx]).noneMatch(num -> num.equals(Boolean.TRUE)));
+            request.setAttribute("total", total);
+            request.setAttribute("sortList", sortList);
+            request.setAttribute("capList", capList);
+            request.setAttribute("phoneAll", phones2);
+            request.setAttribute("paginationnum", paginationnum + 1);
+            request.setAttribute("sort", sort);
+            request.setAttribute("promotCheck", promotCheck2);
+            request.setAttribute("ramCheck", ramCheck2);
+            request.setAttribute("differentList", differentList);
+            request.setAttribute("differentCheck", differentCheck2);
+            request.setAttribute("capCheck", capCheck2);
+            request.setAttribute("search", search);
+            request.setAttribute("brandList", brandList);
+            request.setAttribute("priceList", priceList);
+            request.setAttribute("promotList", promotList);
+            request.setAttribute("ramList", specRamList);
+            request.setAttribute("priceCheck", priceCheck2);
+            request.setAttribute("phones", phones);
+            request.setAttribute("modelCheck", modelCheck2);
+            request.setAttribute("modelList", modelList);
+            request.setAttribute("brandCheck", brandCheck2);
+            request.setAttribute("starCheck", starCheck3);
+            request.getRequestDispatcher("/views/web/productlist.jsp").forward(request, response);
+        }
+
     }
 
     private boolean[] checkStar(String[] starCheck) {
@@ -272,11 +296,6 @@ public class PhoneFilterController extends HttpServlet {
         return rs;
 
 
-    }
-
-    public static void main(String[] args) {
-        boolean[] rs = new boolean[6];
-        System.out.println(rs.length);
     }
 
     private boolean[] checkString2(List<PhoneSpec> specRamList, String[] ramCheckList) {

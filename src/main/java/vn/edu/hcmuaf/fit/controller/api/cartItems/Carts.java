@@ -6,7 +6,6 @@ import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
 import vn.edu.hcmuaf.fit.controller.api.colors.Color;
 import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
 import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.helper.FormatMoney;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
@@ -112,12 +111,13 @@ public class Carts {
     public CartView toCartView() {
         CartView cartView = new CartView();
         List<CartItem> cartItems = getAll(false);
-        for (CartItem ci : cartItems) {
-            Phone phone = ci._phone();
-            PhoneCap pc = ci._phoneCap();
-            PhoneColor pColor = ci._phoneColor();
-            Cart2 cart2 = new Cart2(pc.buildName(), ci.getQuantity(), pColor.getImg(), FormatMoney.format(ci.totalOr()), FormatMoney.format(ci.totalSale()), pColor._color().getName(), ci.getPhoneId(), ci.getColorId(), ci.getCapId());
-            cartView.add(cart2);
+        if (!cartItems.isEmpty()) {
+            for (CartItem ci : cartItems) {
+                PhoneCap pc = ci._phoneCap();
+                PhoneColor pColor = ci._phoneColor();
+                Cart2 cart2 = new Cart2(pc.buildName(), ci.getQuantity(), pColor.getImage(), FormatMoney.format(ci.totalOr()), FormatMoney.format(ci.totalSale()), pColor._color().getName(), ci.getPhoneId(), ci.getColorId(), ci.getCapId());
+                cartView.add(cart2);
+            }
         }
         cartView.setTotal(total());
         cartView.setTotalPriceOr(this.totalOr());
@@ -159,8 +159,10 @@ public class Carts {
     public int totalOr() {
         int rs = 0;
         List<CartItem> cartItems = getAll(false);
-        for (CartItem c : cartItems) {
-            rs += c.totalOr();
+        if (!cartItems.isEmpty()) {
+            for (CartItem c : cartItems) {
+                rs += c.totalOr();
+            }
         }
         return rs;
     }
@@ -168,8 +170,10 @@ public class Carts {
     public int totalSale() {
         int rs = 0;
         List<CartItem> cartItems = getAll(false);
-        for (CartItem c : cartItems) {
-            rs += c.totalSale();
+        if (!cartItems.isEmpty()) {
+            for (CartItem c : cartItems) {
+                rs += c.totalSale();
+            }
         }
         return rs;
     }
@@ -177,9 +181,11 @@ public class Carts {
 
     public List<CartItem> getAll(boolean save) {
         List<CartItem> rs = new ArrayList<>();
-        for (CartItem c : cartItems) {
-            if (c.getIsSave() == save) {
-                rs.add(c);
+        if (!cartItems.isEmpty()) {
+            for (CartItem c : cartItems) {
+                if (c.getIsSave() == save) {
+                    rs.add(c);
+                }
             }
         }
         return rs;
@@ -189,18 +195,22 @@ public class Carts {
     public List<CartItem> get0(CartItem cartItem) {
         List<CartItem> rs = new ArrayList<>();
         List<CartItem> cartItems = getAll(false);
-        for (CartItem ci : cartItems) {
-            if (Objects.equals(ci.getPhoneId(), cartItem.getPhoneId()) && Objects.equals(ci.getCapId(), cartItem.getCapId()))
-                rs.add(ci);
+        if (!cartItems.isEmpty()) {
+            for (CartItem ci : cartItems) {
+                if (Objects.equals(ci.getPhoneId(), cartItem.getPhoneId()) && Objects.equals(ci.getCapId(), cartItem.getCapId()))
+                    rs.add(ci);
+            }
         }
         return rs;
     }
 
     CartItem getCartItem(CartItem cartItem) {
         List<CartItem> cartItems = getAll(false);
-        for (CartItem ci : cartItems) {
-            if (ci.getIsSave() == cartItem.getIsSave() && Objects.equals(ci.getPhoneId(), cartItem.getPhoneId()) && Objects.equals(ci.getColorId(), cartItem.getColorId()) && Objects.equals(ci.getCapId(), cartItem.getCapId())) {
-                return ci;
+        if (!cartItems.isEmpty()) {
+            for (CartItem ci : cartItems) {
+                if (ci.getIsSave() == cartItem.getIsSave() && Objects.equals(ci.getPhoneId(), cartItem.getPhoneId()) && Objects.equals(ci.getColorId(), cartItem.getColorId()) && Objects.equals(ci.getCapId(), cartItem.getCapId())) {
+                    return ci;
+                }
             }
         }
         return null;
@@ -228,10 +238,11 @@ public class Carts {
 
 
     public void clear() {
-
-        for (int i = 0; i < cartItems.size(); i++) {
-            if (!cartItems.get(i).getIsSave()) {
-                cartItems.remove(i);
+        if (!cartItems.isEmpty()) {
+            for (int i = 0; i < cartItems.size(); i++) {
+                if (!cartItems.get(i).getIsSave()) {
+                    cartItems.remove(i);
+                }
             }
         }
 

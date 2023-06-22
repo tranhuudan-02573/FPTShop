@@ -20,8 +20,8 @@ public class PhoneDAO extends AbstractDAO<Phone> {
     public int savePhone(Phone phone) {
         phone.setCreated_at(new Timestamp(System.currentTimeMillis()));
         phone.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into phones (enable,`name`,typeId,price,content,created_at,updated_at,total,thumbnail,`desc`,brandId,modelId,saleId,capId,created_by,updated_by,isNew) " +
-                "values (:t.enable,:t.name,:t.typeId,:t.price,:t.content,:t.created_at,:t.updated_at,:t.total,:t.thumbnail,:t.desc,:t.brandId,:t.modelId,:t.saleId,:t.capId,:t.created_by,:t.updated_by,:t.isNew)", phone);
+        return insertWithId("insert into phones (isDelete,avgstar,`enable`,`name`,content,created_at,updated_at,thumbnail,`desc`,brandId,modelId,saleId,created_by,isNew,weight,height,length,width,installment) " +
+                "values (:t.isDelete,:t.avgstar,:t.enable,:t.name,:t.content,:t.created_at,:t.updated_at,:t.thumbnail,:t.desc,:t.brandId,:t.modelId,:t.saleId,:t.created_by,:t.isNew,:t.weight,:t.height,:t.length,:t.width,:t.installment)", phone);
     }
 
     public void deletePhone(Phone phone) {
@@ -30,18 +30,7 @@ public class PhoneDAO extends AbstractDAO<Phone> {
 
     public void updatePhone(Phone phone) {
         phone.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        update("update phones set enable=:t.enable, `name` = :t.name," +
-                "typeId=:t.typeId," +
-                "price=:t.price," +
-                "content=:t.content,isNew=:t.new," +
-                "updated_at=:t.updated_at," +
-                "total=:t.total," +
-                "thumbnail=:t.thumbnail," +
-                "`desc`=:t.desc," +
-                "brandId=:t.brandId," +
-                "modelId=:t.modelId," +
-                "saleId=:t.saleId , capId=:t.capId, updated_by=:t.updated_by,isNew=:t.isNew" +
-                "  where id = :t.id", phone);
+        update("update phones set `enable` = :t.enable, `name` = :t.name, content = :t.content, updated_at = :t.updated_at, thumbnail = :t.thumbnail, `desc` = :t.desc, brandId = :t.brandId, modelId = :t.modelId, saleId = :t.saleId,  isNew = :t.isNew, weight = :t.weight, height = :t.height, length = :t.length, width = :t.width, installment = :t.installment where id = :t.id", phone);
     }
 
 

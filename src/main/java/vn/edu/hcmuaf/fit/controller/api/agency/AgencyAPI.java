@@ -1,9 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.api.agency;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.json.JSONObject;
 import vn.edu.hcmuaf.fit.controller.api.actions.Action;
 import vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
+import vn.edu.hcmuaf.fit.until.TranportUntil;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -17,26 +19,22 @@ public class AgencyAPI extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ObjectMapper mapper = new ObjectMapper();
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         String id = request.getParameter("id");
-
-        if (id != null) {
-            Action users = new ActionDAO().get(" and id= " + id, Action.class, null).get();
-            mapper.writeValue(response.getOutputStream(), users);
-        } else
-            mapper.writeValue(response.getOutputStream(), "{}");
+        Agency agency = new AgencyDAO().get(" and id= " + id, Agency.class, null).get();
+        JSONObject jsonObject = new JSONObject();
+        jsonObject.put("agency", new JSONObject(agency));
+        jsonObject.put("tinh", TranportUntil.getNameTinh(agency.getProvinceID()));
+        jsonObject.put("huyen", TranportUntil.getNameHuyen(agency.getProvinceID(),agency.getDistrictID()));
+        jsonObject.put("xa", TranportUntil.getNameXa2(agency.getDistrictID(), agency.getWardCode()));
+        jsonObject.put("email", agency._users().getEmail());
+        response.getWriter().write(jsonObject.toString());
     }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ObjectMapper mapper = new ObjectMapper();
-        request.setCharacterEncoding("UTF-8");
-        response.setContentType("application/json");
-        Action action = HttpUtil.of(request.getReader()).toModel(Action.class);
-        new ActionDAO().save(action);
-        mapper.writeValue(response.getOutputStream(), action);
+
 
     }
 

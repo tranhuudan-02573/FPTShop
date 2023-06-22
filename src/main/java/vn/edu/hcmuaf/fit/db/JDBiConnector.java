@@ -25,11 +25,11 @@ public class JDBiConnector {
 
             BasicDataSource ds = new BasicDataSource();
             ds.setDriverClassName("com.mysql.cj.jdbc.Driver");
-            ds.setPassword("admin123");
-            ds.setUsername("admin");
+            ds.setPassword("");
+            ds.setUsername("root");
             ds.setMaxIdle(2);
             ds.setMinIdle(2);
-            ds.setUrl("jdbc:mysql://shopphone.cfow9vvqdsuh.ap-southeast-1.rds.amazonaws.com:3306/shop_phone");
+            ds.setUrl("jdbc:mysql://localhost:3306/shop_phone");
             Connection cn = ds.getConnection();
             jdbi = Jdbi.create(cn);
         } catch (SQLException e) {

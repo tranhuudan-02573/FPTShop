@@ -2,11 +2,21 @@ package vn.edu.hcmuaf.fit.controller.api.endows;
 
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 
+import java.sql.Timestamp;
+
 public class EndowDAO extends AbstractDAO<Endow> {
 
     public EndowDAO() {
         super("endows");
 
+    }
+
+
+    public void save(Endow c) {
+        c.setCreated_at(new Timestamp(System.currentTimeMillis()));
+        c.setUpdated_at(new Timestamp(System.currentTimeMillis()));
+
+        insert(" insert into endows (name,updated_at,created_at) values (:t.name,:t.created_at,:t.updated_at)", c);
     }
 
 

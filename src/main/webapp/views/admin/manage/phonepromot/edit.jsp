@@ -90,27 +90,6 @@
                                     </td>
                                 </tr>
 
-                                <tr>
-                                    <th>Start_at</th>
-                                    <td>
-                                        <input
-                                                id="start"
-                                                type="datetime-local"
-                                                name="start_at"
-                                                value="<%=(phonePromot.getStart_at()!=null)?phonePromot.getStart_at():""%>"/>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>End_at</th>
-                                    <td>
-                                        <input
-                                                id="end"
-                                                type="datetime-local"
-                                                name="end_at"
-                                                value="<%=(phonePromot.getEnd_at()!=null)?phonePromot.getEnd_at():""%>"/>
-
-                                    </td>
-                                </tr>
                                 </tbody>
                             </table>
                             <!--Table-->
@@ -136,7 +115,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>;
+                j['id'] = <%=phonePromot.getId()%>;
                 update(j, "/api/phone-promot");
             });
         })

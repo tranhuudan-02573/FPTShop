@@ -15,6 +15,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <!DOCTYPE html>
 <html lang="en">
@@ -88,6 +89,7 @@
     <div class="container">
 
         <%
+
 
             List<Phone> productPopular = (List<Phone>) request.getAttribute("productPopular");
 
@@ -542,7 +544,7 @@
 
 
                             %>
-                            <div class="cart-body p-4">
+                            <div class="cart-body pt-4">
                                 <div class="owl-carousel owl-theme my-owl-carousel">
 
                                     <%
@@ -735,9 +737,11 @@
 
                             </div>
                             <div>
-                                <a class="btn blue darken-3 btn-sm"><i class="fas fa-th mr-2" aria-hidden="true"></i><strong> Grid</strong></a>
+                                <a class="btn blue darken-3 btn-sm"><i class="fas fa-th mr-2"
+                                                                       aria-hidden="true"></i><strong> Grid</strong></a>
 
-                                <a class="btn blue darken-3 btn-sm"><i class="fas fa-th-list mr-2" aria-hidden="true"></i><strong>
+                                <a class="btn blue darken-3 btn-sm"><i class="fas fa-th-list mr-2"
+                                                                       aria-hidden="true"></i><strong>
 
                                     List</strong></a>
                             </div>
@@ -766,13 +770,14 @@
                                                                     (
                                                                             "phones"
                                                                     );
-                                    for
-                                    (
-                                            Phone
-                                                    phone
-                                            :
-                                            phones1
-                                    ) {
+                                    if (!phones1.isEmpty()) {
+                                        for
+                                        (
+                                                Phone
+                                                        phone
+                                                :
+                                                phones1
+                                        ) {
                                 %>
                                 <div class="col-6 col-sm-3 p-0">
                                     <div class="card border rounded-0" style="box-shadow: unset;">
@@ -780,36 +785,34 @@
 
 
                                             <jsp:include page="../../common/web/card.jsp">
-                                                <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
+                                                <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                 <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                 <jsp:param name="phoneName"
-                                                           value="<%=phone.getPhoneCap().buildName() %>"/>
+                                                           value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                 <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                 <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                 <jsp:param name="priceOrigin"
-                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                 <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                 <jsp:param name="priceSale"
-                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
+                                                           value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                                 <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                 <jsp:param name="count" value="<%=phone.count() %>"/>
                                                 <jsp:param name="phoneColor"
                                                            value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                 <jsp:param name="phoneCap"
-                                                           value="<%=phone.getPhoneCap().getCapId() %>"/>
-                                                <jsp:param name="specList" value=""/>
-                                                <jsp:param name="screen" value='<%=phone.getSpecValue("màn hình")  %>'/>
-                                                <jsp:param name="pin" value='<%=phone.getSpecValue("pin") %>'/>
-                                                <jsp:param name="cap" value='<%=phone.getSpecValue("bộ nhớ") %>'/> <jsp:param name="addcart"
-                                                                                                                              value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                           value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                <jsp:param name="addcart"
+                                                           value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                                 <jsp:param name="addwish"
-                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                                                           value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                             </jsp:include>
                                         </div>
                                     </div>
                                 </div>
-                                <% }%>
+                                <% }
+                                }%>
                             </div>
                         </div>
                         <div class="d-flex justify-content-center align-items-center mt-3">
@@ -875,7 +878,6 @@
                             <%
                                 for (Phone phone : productPopular
                                 ) {
-
                             %>
                             <div class="item">
 
@@ -886,23 +888,24 @@
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                             <jsp:param name="phoneName"
-                                                       value="<%=phone.getPhoneCap().buildName() %>"/>
+                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
-                                                       value="<%=phone.getPhoneCap().getCapId() %>"/> <jsp:param name="addcart"
-                                                                                                                 value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                            <jsp:param name="addcart"
+                                                       value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                             <jsp:param name="addwish"
-                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                                                       value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                         </jsp:include>
                                     </div>
                                 </div>
@@ -931,210 +934,35 @@
                     <%
 
 
-                        for (Phone pp : phs
+                        for (Phone phone : phs
                         ) {
 
 
                     %>
-                    <div class="col-6 col-sm-2 p-0">
-                        <div class="card border rounded-0" style="box-shadow: unset;">
-                            <div class="card-body" style="padding: 0.75rem;">
-                                <div class=" d-block overflow-hidden   ">
-                                    <style>
-                                        p {
-                                            margin: 0;
-
-                                        }
-
-                                        .quote::before {
-                                            content: '●';
-                                            margin-right: 2px;
-                                            left: 0;
-                                            top: 0;
-                                            color: #333;
-                                            font-size: 10px;
-                                        }
-
-                                    </style>
-                                    <div class="d-flex flex-column h-100 w-100  ">
-
-                                        <div class=" align-self-start" style="height:18px;">
-                                            <% for
-                                            (
-                                                    PhonePromot
-                                                            promot
-                                                    :
-                                                    pp
-                                                            .
-                                                            _promots
-                                                                    (
-                                                                    )
-                                            ) {
-                                                if
-                                                (
-                                                        Variable.Global.TG0.toString()
-                                                                        .
-                                                                equalsIgnoreCase
-                                                                        (
-                                                                                promot
-                                                                                        .
-                                                                                        _promot
-                                                                                                (
-                                                                                                )
-                                                                                                .
-                                                                                        getName
-                                                                                                (
-                                                                                                )
-                                                                        )
-                                                ) {
-                                            %>
-
-
-                                            <span class="badge badge-danger mr-1"><%=promot
-                                                    .
-                                                    _promot
-                                                            (
-                                                            )
-                                                            .
-                                                    getName
-                                                            (
-                                                            )%></span>
-                                            <%
-                                                    }
-                                                }
-                                            %>
-                                        </div>
-                                        <a href="${pageContext.request.contextPath}phone-detail?id=<%=pp.getId()%>&page=1&page2=1 "
-                                           class="text-dark">
-                                            <div class="align-items-start cart-content  h-100">
-                                                <div class="my-2 d-block overflow-hidden item hvr-float "><img
-                                                        class="object-cover mw-100 "
-                                                        src="<%=pp.getThumbnail()%>"
-                                                        alt=""/></div>
-                                                <h3 class="text-ellipsis product-title overflow-hidden  mb-1 fw-normal  text-break "
-                                                    style="display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;font-size: 14px;">
-                                                    <%=pp.getName()%>
-                                                </h3>
-                                                <div class="mb-1">
-                                                    <%
-                                                        for
-                                                        (
-                                                                PhoneSpec
-                                                                        spec
-                                                                :
-                                                                pp
-                                                                        .
-                                                                        _specs
-                                                                                (
-                                                                                )
-                                                        ) {
-                                                            if
-                                                            (
-                                                                    "LR"
-                                                                            .
-                                                                            equalsIgnoreCase
-                                                                                    (
-                                                                                            spec
-                                                                                                    .
-                                                                                                    _spec
-                                                                                                            (
-                                                                                                            )
-                                                                                                            .
-                                                                                                    getName
-                                                                                                            (
-                                                                                                            )
-
-                                                                                    )
-                                                            ) {
-
-                                                    %>
-
-                                                    <span class="mr-2 badge badge-light mb-1">
-																				<%=spec
-                                                                                        .
-                                                                                        _spec
-                                                                                                (
-                                                                                                )
-                                                                                                .
-                                                                                        getName
-                                                                                                (
-                                                                                                )%>
-																			</span>
-
-
-                                                    <%
-                                                            }
-                                                        }
-                                                    %>
-
-                                                    <span class="mr-2 badge badge-light"><%=pp._caps().get(0)._cap().getName() + " " + pp._caps().get(0)._cap().getUnit()%></span>
-
-                                                </div>
-
-                                                <div class="mb-1">
-                                                    <i class=" d-inline-block text-decoration-line-through price-old"
-                                                       style="text-decoration: line-through">
-                                                        40.000.000đ</i>
-                                                    <b class="d-inline-block price-new ">-25%</b>
-                                                </div>
-                                                <strong
-                                                        class="fw-bold d-block mb-1 text-danger">
-                                                    đ</strong>
-
-                                                <div class=" mb-1 d-flex flex-end">
-                                                    <p class=" text-warning "
-                                                       style="font-size: 12px;">
-                                                        <%
-                                                            double avg = pp.getAvgstar();
-                                                            for (int i = 1; i <= 5; i++) {
-                                                                if (i <= avg) {
-                                                        %>
-                                                        <i class=" fa-solid fa-star "></i>
-                                                        <%
-                                                        } else if (Math.ceil(avg) != Math.floor(avg)) {
-                                                            avg = Math.ceil(avg);
-                                                        %>
-                                                        <i class="fa-solid fa-star-half-stroke "></i>
-                                                        <%
-                                                        } else {
-                                                        %>
-                                                        <i class=" fa-regular fa-star"></i>
-                                                        <%
-                                                                }
-                                                            }
-                                                        %>
-                                                    </p>
-                                                    <p class="ms-1 fw-light d-inline-block align-middle "
-                                                       style="font-size: 12px;"><%=pp.count()%>
-                                                    </p>
-                                                </div>
-
-                                            </div>
-                                        </a>
-                                        <div class="mt-2  d-flex justify-content-between align-items-end">
-                                            <a href="${pageContext.request.contextPath}/add-carts?name=home&action=wishes&phoneId=<%=pp.getId()%>"
-                                               class=" d-block  align-middle"
-                                               style="font-size:14px ;">
-                                                <i class="fa-regular fa-square-plus fa-sm"></i>
-                                                cart
-                                            </a>
-
-                                            <a href="${pageContext.request.contextPath}/add-carts?action=wishes&phoneId=<%=pp.getId()%>"
-                                               class="d-block  align-middle"
-                                               style="font-size:14px ;">
-                                                <i class="fa-regular fa-heart fa-sm"></i> yêu
-                                                thích
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-
-                    </div>
+                    <jsp:include page="../../common/web/card.jsp">
+                        <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
+                        <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
+                        <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
+                        <jsp:param name="phoneName"
+                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
+                        <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
+                        <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
+                        <jsp:param name="priceOrigin"
+                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                        <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
+                        <jsp:param name="priceSale"
+                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                        <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
+                        <jsp:param name="count" value="<%=phone.count() %>"/>
+                        <jsp:param name="phoneColor"
+                                   value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                        <jsp:param name="phoneCap"
+                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                        <jsp:param name="addcart"
+                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                        <jsp:param name="addwish"
+                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                    </jsp:include>
                     <%
                         }%>
                 </div>

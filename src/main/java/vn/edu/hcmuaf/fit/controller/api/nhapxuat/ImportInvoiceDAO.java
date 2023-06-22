@@ -12,9 +12,9 @@ public class ImportInvoiceDAO extends AbstractDAO<ImportInvoice> {
     public int save(ImportInvoice i) {
         i.setCreated_at(new Timestamp(System.currentTimeMillis()));
         i.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into import_invoice(agencyId, created_at, updated_at, `total`, userId, `price`, vendorId) " +
-                "values (:t.agencyId, :t.created_at, :t.updated_at, :t.total, :t.userId, :t.price, :t.vendorId)", i);
-    }
+        return insertWithId("insert into import_invoice(agencyId, created_at, updated_at, `total`, userId,vendorId, `price`,started_at)" +
+                        "values (:t.agencyId, :t.created_at, :t.updated_at, 0, :t.userId,:t.vendorId,0,:t.started_at)"
+                , i);   }
 
     public boolean update(ImportInvoice i) {
         i.setUpdated_at(new Timestamp(System.currentTimeMillis()));

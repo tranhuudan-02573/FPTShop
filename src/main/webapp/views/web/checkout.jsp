@@ -48,7 +48,7 @@
                         </div>
                         <div class="card-body">
                             <form id="checkout-form" action="/payment" method="post">
-                                <div class="mb-2">
+                                <div class="mb-2 d-flex justify-content-around "  >
                                     <div class="my-2">
                                         <div class="form-check form-check-inline ">
                                             <input type="radio" class="form-check-input validate"
@@ -64,6 +64,23 @@
                                                    name="gender"<%=(user!=null)?(user.isGender()?"checked":""):""%>>
                                             <label class="form-check-label"
                                                    for="nu">Nữ</label>
+                                        </div>
+                                    </div>
+                                    <div class="my-2">
+                                        <div class="form-check form-check-inline ">
+                                            <input type="radio" class="form-check-input validate"
+                                                   id="pay1" value="true" required
+                                                   name="pay" checked>
+                                            <label class="form-check-label"
+                                                   for="pay1">Thanh toán trực tuyến</label>
+                                            <!-- Material inline 2 -->
+                                        </div>
+                                        <div class="form-check form-check-inline ">
+                                            <input type="radio" class="form-check-input validate"
+                                                   id="pay2" value="false" required
+                                                   name="pay">
+                                            <label class="form-check-label"
+                                                   for="pay2">Thanh toán khi nhận hàng</label>
                                         </div>
                                     </div>
                                 </div>
@@ -172,7 +189,7 @@
                             %>
                             <dl class="row">
                                 <dd class="col-sm-2">
-                                    <img src="<%=phoneColor.getImg()%>" width="50px" height="50px"/>
+                                    <img src="<%=phoneColor.getImage()%>" width="50px" height="50px"/>
                                 </dd>
                                 <dd class="col-sm-3">
                                     <%=phoneCap.buildName()%>
@@ -277,7 +294,6 @@
     <script>
         <%    String token = TranportUntil.getAccessToken();
         %>
-
 
 
         function getMin(tinh, huyen, xa) {
@@ -498,7 +514,7 @@
                         $('#time-ship').html("")
                         $('#time-ship').html(formattedDate)
                     }
-                }) .fail(function (jqXHR, status, error) {
+                }).fail(function (jqXHR, status, error) {
                     alert('that bai', 'warning')
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
@@ -563,6 +579,20 @@
 
         }
 
+    </script>
+
+    <script>
+        function pay() {
+            window.location.href = "/pay/vnpay_index";
+        }
+
+        function querydr() {
+            window.location.href = "/pay/vnpay_querydr";
+        }
+
+        function refund() {
+            window.location.href = "/pay/vnpay_refund";
+        }
     </script>
 </content>
 </body>

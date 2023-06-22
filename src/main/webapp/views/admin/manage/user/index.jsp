@@ -7,6 +7,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccount" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -191,7 +192,7 @@
                 </div>
                 <div class="modal-footer justify-content-center">
                     <button type="submit"
-                            class="btn btn-warning text-uppercase  ">tạo
+                            class="btn btn-warning text-uppercase">tạo
                     </button>
                     <button type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
                             data-dismiss="modal">Hủy
@@ -434,7 +435,19 @@
                                 </td>
                                 <td><%=users.get(i).getMethod_pass() ? "PASS" : ""%>
                                     </br>
-                                    <%=users.get(i)._socialAccount() != null ? users.get(i)._socialAccount().getProvider() : ""%>
+                                    <%
+                                        List<SocialAccount> scs = users.get(i)._socialAccount();
+                                        if (!scs.isEmpty()) {
+                                            for (SocialAccount sc : scs
+                                            ) {
+
+                                    %>
+                                    <%=sc.getProvider()%>
+                                    </br>
+                                    <%
+                                            }
+                                        }
+                                    %>
                                 </td>
                                 <td><%=users.get(i).getUpdated_at()%>
                                 </td>
@@ -487,18 +500,11 @@
 
             $(' tbody').on('click', 'i.fa-trash-alt ', function () {
                 data = {
-                    id: $(this).attr('val'),
-                    deleted_by:<%=user.getId()%>
-                }
-                dele(data, "/api/user");
-            });
-            $('#delete').on('click', function () {
-                data = {
-                    id: $(this).attr('val'),
+                    id: parseInt($(this).attr('val')),
                     deleted_by:<%=user.getId()%>
                 }
                 dele(data5, $(this), data, "/api/user");
-            })
+            });
 
 
             $(' tbody').on('click', 'i.fa-eye', function () {
@@ -534,7 +540,7 @@
                         $('#viewDetail .detail-provider-id').text(responseText.social_account.providerId);
                         $('#viewDetail .detail-social-created').text(responseText.social_account.created_at);
                         $('#viewDetail .detail-social-updated').text(responseText.social_account.updated_at);
-                    }else {
+                    } else {
                         $('#viewDetail .detail-provider').text("");
                         $('#viewDetail .detail-provider-id').text("");
                         $('#viewDetail .detail-social-created').text("");

@@ -22,13 +22,12 @@ public class Sale extends Base<Sale> implements Serializable {
     private String desc;
     private String img;
     private Integer value;
-    private String unit;
     private Timestamp end_at;
     private Timestamp start_at;
 
     public List<Phone> _phones() {
 
-        return new AbstractDAO<Phone>("phones").list(" and saleId = " + this.id, Phone.class, null, null, null, null);
+        return new AbstractDAO<Phone>("phones").list(" and  enable is true  and saleId = " + this.id, Phone.class, null, null, null, null);
     }
 
 

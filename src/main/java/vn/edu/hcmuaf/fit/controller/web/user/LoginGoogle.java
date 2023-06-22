@@ -65,11 +65,11 @@ public class LoginGoogle extends HttpServlet {
                     socialAccount.setUserId(user.getId());
                     if (!user.getMethod_pass()) {
                         socialAccount.setActive(false);
-                        int id3 = new SocialAccountDAO().save(socialAccount);
-                        request.setAttribute("id", id3);
-                        request.getRequestDispatcher("/signup-google").forward(request, response);
-                    }
 
+                    }
+                    int id3 = new SocialAccountDAO().save(socialAccount);
+                    request.setAttribute("id", id3);
+                    request.getRequestDispatcher("/signup-google").forward(request, response);
                 } else {
                     if (sa.getActive()) {
                         SessionUntil.set(request, Variable.Global.USER.toString(), user);
@@ -81,7 +81,7 @@ public class LoginGoogle extends HttpServlet {
                         CookieUntil.add("xa", agency.getWardCode(), 3, response);
                         SessionUntil.set(request, "type", "success");
                         SessionUntil.set(request, "message", "Đăng nhập thành công");
-                        if (user.getPermission().equals("USER")) response.sendRedirect("user-profile#panel21");
+                        response.sendRedirect("/user-profile#panel21");
 
                     } else {
                         request.setAttribute("id", sa.getId() + "");

@@ -1,11 +1,8 @@
 package vn.edu.hcmuaf.fit.common;
 
-import org.jdbi.v3.core.statement.Update;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.db.JDBiConnector;
-import vn.edu.hcmuaf.fit.model.common.Log;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.until.RequestUtil;
+import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.model.common.Log;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.http.HttpServletRequest;
@@ -62,4 +59,13 @@ public class LogDAO extends AbstractDAO<Log> {
     }
 
 
+    public void deleteLog(int id) {
+
+        delete("delete from logs where id = " + id, null);
+
+    }
+
+    public void deleteAll() {
+        delete("delete from logs", null);
+    }
 }

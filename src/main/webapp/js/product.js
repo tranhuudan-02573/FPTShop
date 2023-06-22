@@ -129,23 +129,4 @@ $(function () {
 
 });
 
-// function updateTimeSale() {
-//     const cH = $('.box-time li .hourse');
-//     const cM = $('.box-time li .minutes');
-//     const cS = $('.box-time li .second');
-//     const h = Number.parseInt(cH.text());
-//     const m = Number.parseInt(cM.text());
-//     const s = Number.parseInt(cS.text());
-//     if (s > 0) {
-//         cS.text(s - 1);
-//     }
-//     if (m > 0 && s <= 0) {
-//         cM.text(m - 1);
-//         cS.text(60)
-//     }
-//     if (h > 0 && m <= 0) {
-//         cH.text(h - 1);
-//         cM.text(60);
-//     }
-// }
 

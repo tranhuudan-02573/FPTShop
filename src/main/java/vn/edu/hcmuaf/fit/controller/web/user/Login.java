@@ -37,7 +37,8 @@ public class Login extends HttpServlet {
         String userPass = request.getParameter("fPass");
         String remember = request.getParameter("remember");
         List<String> errors = new ArrayList<>();
-        User user = new UserDAO().get(" and email='" + userName + "' and permission ='USER' ", User.class, null, null).orElse(null);
+        User user = new UserDAO().get(" and email='" + userName +"'", User.class, null, null).orElse(null);
+
         if (user != null) {
             if (user.getMethod_pass()) {
                 // check pass
@@ -97,7 +98,6 @@ public class Login extends HttpServlet {
             if (name != null) SessionUntil.delItem(request, "username");
             if (re != null) SessionUntil.delItem(request, "remem");
             Agency agency = new AgencyDAO().getMin(user.getProvinceID(), user.getDistrictID(), user.getWardCode());
-            System.out.println("dan2");
             CookieUntil.add("tinh", agency.getProvinceID() + "", 3, response);
             CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);
             CookieUntil.add("xa", agency.getWardCode(), 3, response);
@@ -107,6 +107,10 @@ public class Login extends HttpServlet {
         response.sendRedirect(path);
 
 
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new UserDAO().get(" and email='danlathangcho@gmail.com'", User.class, null, null).orElse(null));
     }
 
 

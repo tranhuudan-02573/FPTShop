@@ -4,6 +4,10 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.List" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.Statics" %>
+<%@ page import="java.util.Queue" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -33,7 +37,7 @@
 <main class="mt-1">
     <%
         User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
-
+        Map<CartItem, Integer> cartItems = (Map<CartItem, Integer>) request.getAttribute("cartItems");
         Map<String, Integer> map = (Map<String, Integer>) request.getAttribute("map");
         Map<String, Integer> map3 = (Map<String, Integer>) request.getAttribute("map3");
         Map<String, Integer> map4 = (Map<String, Integer>) request.getAttribute("map4");
@@ -46,9 +50,15 @@
         int numberVendor = (int) request.getAttribute("numberVendor");
         int numberPromote = (int) request.getAttribute("numberPromote");
         int numberEndow = (int) request.getAttribute("numberEndow");
+        Queue<String> keyw = Statics.keyWords;
+
+        int adminOn = Statics.adminO.size();
+        Map<String, Integer> vis = Statics.visits;
 
         Integer pass = (Integer) request.getAttribute("pass");
+        Integer facebook = (Integer) request.getAttribute("facebook");
         Integer google = (Integer) request.getAttribute("google");
+
 
     %>
     <div class="container-fluid panel-scroll">
@@ -698,34 +708,23 @@
 
                                                 <tr>
                                                     <th class="font-weight-bold"><strong>Keywords</strong></th>
-                                                    <th class="font-weight-bold"><strong>Visits</strong></th>
-                                                    <th class="font-weight-bold"><strong>Pages</strong></th>
                                                 </tr>
 
                                                 </thead>
 
                                                 <tbody>
+                                                <%
+                                                    if (!keyw.isEmpty()) {
+                                                        for (String ss3 : keyw
+                                                        ) {
 
+                                                %>
                                                 <tr>
-                                                    <td>Design</td>
-                                                    <td>15</td>
-                                                    <td>307</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Bootstrap</td>
-                                                    <td>32</td>
-                                                    <td>504</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>MDBootstrap</td>
-                                                    <td>41</td>
-                                                    <td>613</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Frontend</td>
-                                                    <td>14</td>
-                                                    <td>208</td>
-                                                </tr>
+                                                    <td><%=ss3%>
+                                                    </td>
+                                                </tr
+                                                <% }
+                                                }%>
                                                 </tbody>
                                             </table>
                                         </div>
@@ -752,34 +751,32 @@
 
                                             <thead>
                                             <tr>
-                                                <th class="font-weight-bold"><strong>Browser</strong></th>
-                                                <th class="font-weight-bold"><strong>Visits</strong></th>
-                                                <th class="font-weight-bold"><strong>Pages</strong></th>
+                                                <th class="font-weight-bold"><strong>phone name</strong></th>
+                                                <th class="font-weight-bold"><strong>color</strong></th>
+                                                <th class="font-weight-bold"><strong>count</strong></th>
                                             </tr>
                                             </thead>
 
                                             <tbody>
-                                            <tr>
-                                                <td>Google Chrome</td>
-                                                <td>15</td>
-                                                <td>307</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Mozilla Firefox</td>
-                                                <td>32</td>
-                                                <td>504</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Safari</td>
-                                                <td>41</td>
-                                                <td>613</td>
-                                            </tr>
-                                            <tr>
-                                                <td>Opera</td>
-                                                <td>14</td>
-                                                <td>208</td>
-                                            </tr>
+                                            <%
+                                                if (!cartItems.isEmpty()) {
+                                                    List<CartItem> key = new ArrayList<>(cartItems.keySet());
+                                                    for (CartItem cc : key
+                                                    ) {
 
+                                            %>
+                                            <tr>
+                                                <td><%=cc._phoneCap().buildName()%>
+                                                </td>
+                                                <td><%=cc._phoneColor()._color().getName()%>
+                                                </td>
+                                                <td><%=cartItems.get(cc)%>
+                                                </td>
+                                            </tr>
+                                            <%
+                                                    }
+                                                }
+                                            %>
                                             </tbody>
                                         </table>
 
@@ -820,8 +817,8 @@
 
                                         <div class="col-md-9 col-9 text-right pr-5">
 
-                                            <p class="font-small grey-text mb-1">password Users</p>
-                                            <h5 class="ml-4 mb-2 font-weight-bold"><%=pass%>
+                                            <p class="font-small grey-text mb-1">facebook Users</p>
+                                            <h5 class="ml-4 mb-2 font-weight-bold"><%=facebook%>
                                             </h5>
 
                                         </div>
@@ -856,7 +853,30 @@
                                     <!-- Card Data -->
 
                                 </div>
-                                <!-- Card -->
+                                <div class="card mt-4">
+
+                                    <!-- Card Data -->
+                                    <div class="row mt-4 mb-3">
+
+                                        <div class="col-md-3 col-3 text-left pl-4">
+
+                                            <!-- Facebook -->
+                                            <a class="p-2 m-2 fa-lg fb-ic"> <i class="fa-solid fa-key fa-2x red-text"></i></a>
+
+                                        </div>
+
+                                        <div class="col-md-9 col-9 text-right pr-5">
+
+                                            <p class="font-small grey-text mb-1">Password Users</p>
+                                            <h5 class="ml-4 mb-2 font-weight-bold"><%=pass%>
+                                            </h5>
+
+                                        </div>
+                                    </div>
+                                    <!-- Card Data -->
+
+                                </div>
+
 
                                 <!-- Card -->
                                 <!-- Card -->
@@ -878,29 +898,32 @@
 
                                                 <thead>
                                                 <tr>
-                                                    <th class="font-weight-bold"><strong>Month</strong></th>
+                                                    <th class="font-weight-bold"><strong>Page</strong></th>
                                                     <th class="font-weight-bold"><strong>Visits</strong></th>
-                                                    <th class="font-weight-bold"><strong>Sales</strong></th>
                                                 </tr>
                                                 </thead>
 
                                                 <tbody>
-                                                <tr>
-                                                    <td>January</td>
-                                                    <td>15</td>
-                                                    <td>307</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>Febuary</td>
-                                                    <td>32</td>
-                                                    <td>504</td>
-                                                </tr>
-                                                <tr>
-                                                    <td>March</td>
-                                                    <td>41</td>
-                                                    <td>613</td>
-                                                </tr>
 
+                                                <%
+                                                    List<String> keys = new ArrayList<>(vis.keySet());
+                                                    if (!keys.isEmpty()) {
+                                                        for (String ss : keys
+                                                        ) {
+
+
+                                                %>
+
+                                                <tr>
+                                                    <td><%=ss%>
+                                                    </td>
+                                                    <td><%=vis.get(ss)%>
+                                                    </td>
+                                                </tr>
+                                                <%
+                                                        }
+                                                    }
+                                                %>
                                                 </tbody>
 
                                             </table>
@@ -917,7 +940,32 @@
 
                                 </div>
                                 <!-- Card -->
+                                <div class="card mt-4">
 
+                                    <!-- Card Data -->
+                                    <div class="row mt-4 mb-3">
+
+                                        <div class="col-md-3 col-3 text-left pl-4">
+
+                                            <!-- Facebook -->
+                                            <a class="p-2 m-2 fa-lg fb-ic">
+
+                                                <i class="fa-solid fa-user-gear  fa-2x red-text"></i></a>
+
+                                        </div>
+
+                                        <div class="col-md-9 col-9 text-right pr-5">
+
+                                            <p class="font-small grey-text mb-1">admin</p>
+                                            <h5 class="ml-4 mb-2 font-weight-bold"><%=adminOn%>
+                                            </h5>
+
+                                        </div>
+                                    </div>
+                                    <!-- Card Data -->
+
+                                </div>
+                                <!-- Card -->
                             </div>
                         </div>
                     </section>

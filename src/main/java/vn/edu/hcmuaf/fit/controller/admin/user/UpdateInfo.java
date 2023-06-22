@@ -33,7 +33,6 @@ public class UpdateInfo extends HttpServlet {
         String birtDay = request.getParameter("birthD");
         String en = request.getParameter("enable");
 
-        System.out.println(birtDay);
         List<String> errors = new ArrayList<>();
 
         if (new UserDAO().hasPhone2(phone, u.getId())) {
@@ -50,7 +49,6 @@ public class UpdateInfo extends HttpServlet {
             u.setEmail(email);
             u.setPhone(phone);
             u.setAddress(address);
-            System.out.println(u.getBirthD());
             if (en != null) u.setEnable(true);
             else u.setEnable(false);
 

@@ -4,6 +4,12 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoice" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoiceDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.vendor.Vendor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.vendor.VendorDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <c:url var="APIurl" value="/api/color"/>
@@ -18,10 +24,12 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-
+    List<Agency> agencies = new AgencyDAO().list("",Agency.class,null,null,null,null);
+    List<Vendor> vendors = new VendorDAO().list("", Vendor.class, null, null, null, null);
+    User u = (User) SessionUntil.get(request,"ADMIN");
 %>
 <!--Double navigation-->
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -46,27 +54,44 @@
 
 
                         <tr>
-                            <th>name</th>
-                            <td><input id="name" type="text" name="name" class="form-control">
-                                <label for="name"></label></td>
+                            <select name="agencyId" required data-value-type="number" searchable="Search and add here..."
+                                    class="mdb-select md-form">
+
+                                <%for (Agency a:agencies){%>
+
+                                <option value="<%=a.getId()%>" > <%=a.getAddress()%> </option>
+                                <%}%>
+                            </select>
                         </tr>
                         <tr>
-                            <th>key</th>
-                            <td><input id="key" type="text" name="key" class="form-control">
-                                <label for="key"></label></td>
+                            <select  name="vendorId" required data-value-type="number" searchable="Search and add here..."
+                                     class="mdb-select md-form">
+
+                                <%for (Vendor v:vendors){%>
+
+                                <option value="<%=v.getId()%>" > <%=v.getAddress()%> </option>
+                                <%}%>
+                            </select>
                         </tr>
+                        <th>start</th>
+                        <td><input
+                                id="end"
+                                type="datetime-local"
+                                name="started_at"
+                        /></td>
 
                         </tbody>
                     </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit"  class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
                 </form>
             </div>
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -97,7 +122,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -306,13 +331,14 @@
 
     <script>
         $(document).ready(function () {
-
+            $('.mdb-select').materialSelect({});
             $('form#form').submit(function (event) {
                 event.preventDefault();
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                add(j, "/api/color");
+                j['userId']=<%=u.getId()%>;
+                add(j, "/api/import-invoice");
             });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {

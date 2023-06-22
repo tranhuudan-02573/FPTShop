@@ -4,9 +4,11 @@
 <%@ page import="vn.edu.hcmuaf.fit.common.Transport" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.common.UTransport" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="java.sql.Timestamp" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
-<c:url var="APIurl" value="/api/color"/>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -19,60 +21,6 @@
 <body class="fixed-sn mdb-skin">
 
 <!--Double navigation-->
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-     aria-hidden="true">
-    <div class="modal-dialog modal-notify modal-warning" role="document">
-        <!--Content-->
-        <div class="modal-content">
-            <!--Header-->
-            <div class="modal-header">
-                <p class="heading lead text-uppercase">thêm </p>
-
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true" class="white-text">&times;</span>
-                </button>
-            </div>
-
-            <!--Body-->
-            <div class="modal-body">
-                <form id="form">
-                    <table class="table table-hover border">
-                        <thead>
-
-                        </thead>
-                        <tbody>
-
-
-                        <tr>
-                            <th>name</th>
-                            <td><input id="name" type="text" name="name" class="form-control">
-                                <label for="name"></label></td>
-                        </tr>
-                        <tr>
-                            <th>key</th>
-                            <td><input id="key" type="text" name="key" class="form-control">
-                                <label for="key"></label></td>
-                        </tr>
-
-                        </tbody>
-                    </table>
-                </form>
-            </div>
-
-            <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
-        </div>
-        <!--/.Content-->
-    </div>
-</div>
-
-<!-- Central Modal Medium Success -->
-<!-- Central Modal Medium Success -->
-<!-- Central Modal Medium Success-->
 <!--Main Layout-->
 <main class="mt-1">
     <div class="container-fluid panel-scroll">
@@ -99,10 +47,6 @@
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
-                        </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
-                                class="btn btn-outline-white btn-rounded btn-sm px-2">
-                            <i class="fa-solid fa-plus"></i>
                         </button>
                         <button type="button" id="exportjson" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-file-arrow-down"></i>
@@ -224,7 +168,6 @@
                             <!--Table body-->
                             <tbody>
                             <%
-
                                 List<Transport> colors = TranportUntil.getAllTranport();
                                 if (colors != null && !colors.isEmpty()) {
                                     for (int i = 0; i < colors.size(); i++) {
@@ -241,19 +184,15 @@
                                 <td><%=colors.get(i).getEmail()%>
                                 </td>
                                 <td>
-                                    <%=colors.get(i).getNameFromDistrict()%>
-                                    </br>
-                                    <%=colors.get(i).getNameToDistrict()%>
+                                    <%=colors.get(i).getFromWardId()%>
 
                                 </td>
                                 <td>
-                                    <%=colors.get(i).getNameToDistrict()%>
-                                    </br>
                                     <%=colors.get(i).getNameToWard()%>
                                 </td>
-                                <td><%=colors.get(i).getFee()%>
+                                <td><%=FormatMoney.format(colors.get(i).getFee())%>
                                 </td>
-                                <td><%=colors.get(i).getLeadTime()%>
+                                <td><%=FormatTime.format(colors.get(i).getLeadTime())%>
                                 </td>
                                 <td><%=colors.get(i).getCreated_at()%>
                                     </br>

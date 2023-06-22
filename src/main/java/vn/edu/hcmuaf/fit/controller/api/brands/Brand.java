@@ -41,7 +41,7 @@ public class Brand extends Base<Brand> implements Serializable {
 
 
     public List<Phone> _phones() {
-        return new PhoneDAO().list(" and brandId=" + this.id, Phone.class, null, null, null, null);
+        return new PhoneDAO().list(" and enable is true and (isDelete is false or isDelete is not null) and brandId=" + this.id, Phone.class, null, null, null, null);
     }
 
 

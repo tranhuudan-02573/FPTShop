@@ -1,5 +1,8 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -14,27 +17,42 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Cap> listCap = (List<Cap>) request.getAttribute("caps");
+    List<Cap> listCap = new CapDAO().list("", Cap.class, null, null, null, null);
+    List<String> errors = (List<String>) request.getAttribute("errors");
 %>
 <!--Double navigation-->
 
 
 <!-- Central Modal Medium Success -->
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
         <div class="modal-content">
             <!--Header-->
             <div class="modal-header">
-                <p class="heading lead text-uppercase">thêm cap</p>
+                <p class="heading lead text-uppercase">thêm bộ nhớ</p>
 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="white-text">&times;</span>
                 </button>
             </div>
-            <form id="form">            <!--Body-->
-                <div class="modal-body">
+            <!--Body-->
+            <div class="modal-body">
+                <%
+
+                    if (errors != null && !errors.isEmpty()) { %>
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <% for (String error : errors) { %> <strong><%= error %>
+                </strong> <br> <% } %>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <%
+                    }
+                %>
+                <form id="form" action="/admin/manage/phone/cap" method="post" >
                     <table class="table table-hover border">
                         <thead>
 
@@ -43,28 +61,45 @@
 
 
                         <tr>
-                            <th>cap</th>
-                            <td><input id="cap" type="number" data-value-type="number" name="cap" class="form-control">
-                                <label for="cap"></label></td>
+                            <th>
+                                <label data-error="error" data-success="right" for="input-char-counter1"> cap</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0">
+                                    <input id="input-char-counter1" type="number" name="cap"
+                                           required
+                                           class="form-control validate m-0 ">
+                                </div>
+                            </td>
                         </tr>
                         <tr>
                             <th>unit</th>
-                            <td><input id="unit" type="text" name="unit" class="form-control">
-                                <label for="unit"></label></td>
+                            <td>
+                                <select class="mdb-select md-form" required name="unit">
+                                    <option selected
+                                            value="GB">GB
+                                    </option>
+                                    <option
+                                            value="TB">TB
+                                    </option>
+                                </select>
+                            </td>
                         </tr>
-
                         </tbody>
                     </table>
-                </div>
-            </form>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit"
+                                class="btn btn-warning text-uppercase  ">tạo
+                        </button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
+                </form>
+            </div>
+
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('form#form').submit()"
-                   class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -98,7 +133,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -251,13 +286,6 @@
 
     <script>
         $(document).ready(function () {
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                add(j, "/api/cap");
-            });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
