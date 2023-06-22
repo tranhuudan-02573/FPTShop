@@ -20,6 +20,7 @@ import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.helper.MailReceipt;
+import vn.edu.hcmuaf.fit.helper.Statics;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
@@ -44,7 +45,11 @@ public class PaymentController extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+        String pay = request.getParameter("pay");
         String page = "";
+        Statics.visits.putIfAbsent("Trang thanh toán", Statics.visits.getOrDefault("Trang thanh toán", 0) + 1);
+
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
         List<CartItem> cartItems = carts.getAll(false);
         User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
@@ -57,7 +62,6 @@ public class PaymentController extends HttpServlet {
         String DistrictID = request.getParameter("DistrictID");
         String WardID = request.getParameter("WardCode");
         Agency agency = new AgencyDAO().getMin(Integer.parseInt(ProvinceID), Integer.parseInt(DistrictID), WardID);
-
         Order order = new Order();
         order.setDiscount(carts.totalOr() - carts.totalSale());
         order.setPriceOr(carts.totalOr());
@@ -87,10 +91,9 @@ public class PaymentController extends HttpServlet {
             throw new RuntimeException(e);
         }
         order.setBillerId(agency.getUserId());
-
         order.setTotalMount(cartItems.size());
         order.setAgencyId(agency.getId());
-
+        order.setMethod(Boolean.parseBoolean(pay) ? "Thanh toán trực tuyến" : "Thanh toán khi nhận hàng");
         order.setTotal(carts.totalSale() + carts.totalFee(request, agency, Integer.parseInt(DistrictID), WardID));
         order.setStatus("Chờ xác nhận");
         if (user != null) {
@@ -129,7 +132,6 @@ public class PaymentController extends HttpServlet {
             oderDetail.setPriceUnitOr(item._phoneCap().getPriceOr());
             oderDetail.setPriceUnitSale(item._phoneCap().getPriceSale());
 
-            int quantity = new PhoneCapDAO().getQuantity(request, item.getPhoneId(), item.getCapId());
 
             new PhoneCapDAO().updateSL(item.getPhoneId(), item.getCapId(), item.getQuantity());
 
@@ -139,19 +141,22 @@ public class PaymentController extends HttpServlet {
 
         }
 
+        if (Boolean.parseBoolean(pay)) {
+            request.setAttribute("id", id);
+            request.getRequestDispatcher("/views/web/vnpay/vnpay_pay.jsp").include(request, response);
+        } else {
+            ConfirmationToken token = new ConfirmationToken();
+            token.setToken(UUID.randomUUID().toString());
+            token.setOrderId(id);
 
-        ConfirmationToken token = new ConfirmationToken();
-        token.setToken(UUID.randomUUID().toString());
-        token.setOrderId(id);
+            new ConfirmationTokenDAO().save2(token);
 
-        new ConfirmationTokenDAO().save2(token);
-
-        MailReceipt.send( cusEmail, id, token.getToken());
-        carts.clear();
-        SessionUntil.set(request, "type", "success");
-        SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
-
-        response.sendRedirect(page);
+            MailReceipt.send(cusEmail, id, token.getToken());
+            carts.clear();
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
+            response.sendRedirect(page);
+        }
     }
 
     @Override

@@ -3,7 +3,7 @@ package vn.edu.hcmuaf.fit.controller.web.cart;
 import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.Carts;
-import vn.edu.hcmuaf.fit.controller.web.phone.PhoneDetailController;
+import vn.edu.hcmuaf.fit.helper.Statics;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -27,7 +27,7 @@ public class CheckoutController extends HttpServlet {
 
         } else {
             new LogDAO().saveLogInfo(request, " Vào trang carts", CheckoutController.class);
-
+            Statics.visits.putIfAbsent("Trang đặt hàng", Statics.visits.getOrDefault("Trang đặt hàng", 0) + 1);
             request.getRequestDispatcher("/views/web/checkout.jsp").forward(request, response);
         }
 
