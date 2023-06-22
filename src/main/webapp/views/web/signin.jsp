@@ -29,7 +29,7 @@
             <div class="col-xl-6 p-4 ">
 
                 <div class="card" id="form-register">
-                    <form action="/signup-google-handle" method="post">
+                    <form action="/signup-google" method="post">
                         <input hidden name="id" value="<%=id%>"/>
                         <div class="card-header text-white text-center bg-danger text-uppercase font-weight-bold ">
                             <h4 class="mt-2"> Xin chào bạn

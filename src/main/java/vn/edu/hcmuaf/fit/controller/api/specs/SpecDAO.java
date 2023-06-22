@@ -13,8 +13,8 @@ public class SpecDAO extends AbstractDAO<Spec> {
 
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pp.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into specs (`name`,`key`,created_at,updated_at, spec_typeId)" +
-                        " values(:t.name,:t.key,:t.created_at,:t.updated_at,:t.spec_typeId)",
+        return insertWithId("insert into specs (`name`,created_at,updated_at, spec_typeId)" +
+                        " values(:t.name,:t.created_at,:t.updated_at,:t.spec_typeId)",
                 pp);
     }
 

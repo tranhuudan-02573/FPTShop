@@ -1,8 +1,12 @@
 package vn.edu.hcmuaf.fit.controller.api.images;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.helper.FileManage;
+import vn.edu.hcmuaf.fit.helper.s3.S3Uploader;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
@@ -11,12 +15,15 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.Part;
-import java.io.File;
 import java.io.IOException;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @WebServlet(value = "/api/image")
-@MultipartConfig
+@MultipartConfig(fileSizeThreshold = 1024 * 1024 * 2, // 2MB
+        maxFileSize = 1024 * 1024 * 10,      // 10MB
+        maxRequestSize = 1024 * 1024 * 50)
 public class ImageAPI extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -35,22 +42,33 @@ public class ImageAPI extends HttpServlet {
     @Override
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ObjectMapper mapper = new ObjectMapper();
-        request.setCharacterEncoding("UTF-8");
-        response.setContentType("application/json");
+
+        User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
         String phoneId = request.getParameter("phoneId");
-        String des = request.getParameter("desc");
-        FileManage fileManage = new FileManage();
-        List<String> listFiles = fileManage.uploadFiles("assets" + File.separator + "images" + File.separator + "phone", request);
-        for (String file : listFiles) {
-            Image image = new Image();
-            image.setLink("/assets/images/phone/" + file.toString());
-//            image.setDesc(des);
-            image.setPhoneId(Integer.parseInt(phoneId));
-            new ImageDAO().insertImage(image);
+        String name = request.getParameter("name");
+        List<Part> images = (List<Part>) request.getParts();
+        for (Part pa : images
+        ) {
+            if (pa.getSubmittedFileName() != null) {
+                Image image = new Image();
+                image.setPhoneId(Integer.parseInt(phoneId));
+                image.setName(name);
+                Map<String, String> map = new HashMap<>();
+                map.put("acl", "public-read");
+                map.put("author", user.getName());
+                map.put("version", "1.0.0.0");
+                map.put("name", pa.getName());
+                map.put("filename", pa.getSubmittedFileName());
+                String path = S3Uploader.uploadFile(pa, "phone/images/" + pa.getSubmittedFileName(), pa.getContentType(), map);
+                image.setLink(path);
+                new ImageDAO().insertImage(image);
+            }
         }
-        mapper.writeValue(response.getOutputStream(), "");
+
+
+        request.setCharacterEncoding("UTF-8");
+        response.getWriter().write("success");
     }
 
     @Override

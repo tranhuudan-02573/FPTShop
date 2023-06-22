@@ -7,6 +7,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
 <%@ page import="org.joda.time.Period" %>
 <%@ page import="org.joda.time.DateTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -67,11 +69,20 @@
                                 List<Phone> phones3 = (List<Phone>) request.getAttribute("phones3");
 
                             %>
-                            <% for (int i = 0; i < sales.size(); i++) { %>
+                            <%
+                                if (!sales.isEmpty()) {
+                                    for (int i = 0; i < sales.size(); i++) { %>
                             <div class="carousel-item <%=(i==0)?"active":""%> ">
-                                <img src="<%= sales.get(i).getImg() %>" alt="" class="img-fluid w-100">
+                                <a data-caption="<%=sales.get(i).getName()%>" data-fancybox="gallery"
+                                   data-src="<%=sales.get(i).getImg()%>">
+                                    <img style="max-height: 315px" src="<%= sales.get(i).getImg() %>" alt=""
+                                         class="img-fluid w-100">
+                                </a>
                             </div>
-                            <%}%>
+                            <%
+                                    }
+                                }
+                            %>
                         </div>
                         <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button"
                            data-slide="prev">
@@ -85,7 +96,9 @@
                         </a>
                         <ol class="carousel-indicators m-0">
 
-                            <% for (int i = 0; i < sales.size(); i++) { %>
+                            <%
+                                if (!sales.isEmpty()) {
+                                    for (int i = 0; i < sales.size(); i++) { %>
                             <li data-target="#carouselExampleIndicators" data-slide-to="<%=i%>"
                                 class=" w-100  text-center <%=(i==0)?"active":""%>" style="height: 0;">
                                 <div class="d-block d-sm-block">
@@ -94,7 +107,8 @@
                                     <hr class="m-0">
                                 </div>
                             </li>
-                            <% }%>
+                            <% }
+                            }%>
                         </ol>
                     </div>
                 </div>
@@ -137,7 +151,8 @@
             </div>
         </section>
         <div class="homeads">
-            <a href=""><img src="/assets/images/Vui tuu truong.png" class="img-fluid w-100" style="height: 150px;"></a>
+            <a href=""><img src="https://dt9ll72pcjxgj.cloudfront.net/common/Vui tuu truong.png" class="img-fluid w-100"
+                            style="height: 150px;"></a>
         </div>
         <section class="my-5 bg-light  ">
             <div class="card-header white-text danger-color text-center">
@@ -229,10 +244,11 @@
         <%
 
             List<Sale> saleList = (List<Sale>) request.getAttribute("saleList");
-
-            for (Sale s : saleList
-            ) {
-                if (!s._phones().isEmpty()) {
+            if (!saleList.isEmpty()) {
+                for (Sale s : saleList
+                ) {
+                    if (!s._phones().isEmpty()) {
+                        System.out.println("da");
         %>
 
         <section class="my-5 select-event">
@@ -286,26 +302,24 @@
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                             <jsp:param name="phoneName"
-                                                       value="<%=phone.getPhoneCap().buildName() %>"/>
+                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
-                                                       value="<%=phone.getPhoneCap().getCapId() %>"/>
-
+                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                             <jsp:param name="addcart"
-                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                       value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                             <jsp:param name="addwish"
-                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
-
+                                                       value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                         </jsp:include>
                                     </div>
                                 </div>
@@ -328,680 +342,10 @@
         </section>
 
         <%
+                    }
                 }
             }
         %>
-
-
-        <!--end section sale-->
-        <section class="sale-mobile d-block d-sm-none">
-            <div class="catetitle">
-                <h2><a href="">Điện thoại khuyến mại hot</a></h2>
-            </div>
-            <div class="item-sale">
-                <ul class="nav">
-                    <li class="nav-item">
-                        <a class="nav-link text-dark rounded-pill" href="#">
-                            Samsung|Từ 6 - 10 triệu
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark rounded-pill" href="#">
-                            Oppo từ 3 - 6 triệu
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark rounded-pill" href="#">Xiaomi</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark rounded-pill" href="#">Apple</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-dark rounded-pill" href="#">Samsung|Từ 10 - 15 triệu</a>
-                    </li>
-                </ul>
-
-            </div>
-
-            <div class="row row-md">
-                <div class="col-6" style="border-right : 1px solid #e6e6e6; border-bottom : 1px solid #e6e6e6">
-                    <div class="card rounded-0 border-0">
-                        <a href="#" title="" class="mt-2"><img src="/assets/images/mobile2.jpg" class=" img-fluid"
-                                                               alt="..." style="width: 130px;height: 130px"></a>
-                        <div class="card-body">
-                            <h3><a href="#" title="" class="text-dark">SAMSUNG GALAXY</a></h3>
-                            <h5>14.990.000 <sup>đ</sup></h5>
-                            <p class="card-text">
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star-o" aria-hidden="true"></i>
-                                <br>
-                                <span>(66 đánh giá)</span>
-                            </p>
-                        </div>
-                        <p class="info-sale text-white">Trả góp 0%</p>
-                    </div>
-                </div>
-                <div class="col-6">
-                    <div class="card rounded-0 border-0">
-                        <a href="#" title="" class="mt-2"><img src="/assets/images/mobile1.jpg" class=" img-fluid"
-                                                               alt="..." style="width: 130px;height: 130px"></a>
-                        <div class="card-body">
-                            <h3><a href="#" title="" class="text-dark">SAMSUNG GALAXY</a></h3>
-                            <h5>14.990.000 <sup>đ</sup></h5>
-                            <p class="card-text">
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star-o" aria-hidden="true"></i>
-                                <br>
-                                <span>(66 đánh giá)</span>
-                            </p>
-                        </div>
-                        <p class="info-sale text-white">Trả góp 0%</p>
-                    </div>
-                </div>
-                <div class="col-6" style="border-right : 1px solid #e6e6e6">
-                    <div class="card rounded-0 border-0">
-                        <a href="#" title="" class="mt-2"><img src="/assets/images/mobile3.jpg" class=" img-fluid"
-                                                               alt="..." style="width: 130px;height: 130px"></a>
-                        <div class="card-body">
-                            <h3><a href="#" title="" class="text-dark">SAMSUNG GALAXY</a></h3>
-                            <h5>14.990.000 <sup>đ</sup></h5>
-                            <p class="card-text">
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star-o" aria-hidden="true"></i>
-                                <br>
-                                <span>(66 đánh giá)</span>
-                            </p>
-                        </div>
-                        <p class="info-sale text-white">Trả góp 0%</p>
-                    </div>
-                </div>
-                <div class="col-6" style="border-top : 1px solid #e6e6e6">
-                    <div class="card rounded-0 border-0">
-                        <a href="#" title="" class="mt-2"><img src="/assets/images/mobile4.jpg" class=" img-fluid"
-                                                               alt="..." style="width: 130px;height: 130px"></a>
-                        <div class="card-body">
-                            <h3><a href="#" title="" class="text-dark">SAMSUNG GALAXY</a></h3>
-                            <h5>14.990.000 <sup>đ</sup></h5>
-                            <p class="card-text">
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star" aria-hidden="true"></i>
-                                <i class="fa fa-star-o" aria-hidden="true"></i>
-                                <br>
-                                <span>(66 đánh giá)</span>
-                            </p>
-                        </div>
-                        <p class="info-sale text-white">Trả góp 0%</p>
-                    </div>
-                </div>
-
-            </div>
-        </section>
-        <section class="lapBuyFast d-block d-sm-none">
-            <div class="catetitle">
-                <h2><a href="">Lap bán chạy</a></h2>
-            </div>
-            <div class="media">
-                <a href="#" title=""><img src="/assets/images/lap10.jpg" class="align-self-center mr-3" alt="..."
-                                          style="width: 126px;height: 126px"></a>
-                <div class="media-body">
-                    <h3><a href="#" title="">Macbook Air 13 128GB 2018</a></h3>
-                    <h5 class="m-price">31.990.000 <u>đ</u></h5>
-                    <ul class="nav">
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><span>(80 đánh giá)</span></a>
-                        </li>
-
-                    </ul>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>Màn hình :</b>
-                                <span>13.3 inchs LED Backlit</span>
-
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>CPU: </b>
-                                Intel core i5 Dual-Core
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>RAM: </b>
-                                8GB LPDDR3 213Mhz
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>VGA: </b>
-                                Intel UHD Graphics 617 Shared
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>HDH : </b>
-                                Mac0S
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>Nặng : </b>
-                                1250g
-                            </a>
-                        </li>
-
-                    </ul>
-                </div>
-            </div>
-            <hr>
-            <div class="media">
-                <a href="#" title=""><img src="/assets/images/lap12.jpg" class="align-self-center mr-3" alt="..."
-                                          style="width: 126px;height: 126px"></a>
-                <div class="media-body">
-                    <h3><a href="#" title="">Macbook Air 13 128GB 2018</a></h3>
-                    <h5 class="m-price">31.990.000 <u>đ</u></h5>
-                    <ul class="nav">
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><span>(80 đánh giá)</span></a>
-                        </li>
-
-                    </ul>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>Màn hình :</b>
-                                <span>13.3 inchs LED Backlit</span>
-
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>CPU: </b>
-                                Intel core i5 Dual-Core
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>RAM: </b>
-                                8GB LPDDR3 213Mhz
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>VGA: </b>
-                                Intel UHD Graphics 617 Shared
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>HDH : </b>
-                                Mac0S
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>Nặng : </b>
-                                1250g
-                            </a>
-                        </li>
-
-                    </ul>
-                </div>
-            </div>
-            <hr>
-            <div class="media">
-                <a href="#" title=""><img src="/assets/images/lap13.jpg" class="align-self-center mr-3" alt="..."
-                                          style="width: 126px;height: 126px"></a>
-                <div class="media-body">
-                    <h3><a href="#" title="">Macbook Air 13 128GB 2018</a></h3>
-                    <h5 class="m-price">31.990.000 <u>đ</u></h5>
-                    <ul class="nav">
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><span>(80 đánh giá)</span></a>
-                        </li>
-
-                    </ul>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>Màn hình :</b>
-                                <span>13.3 inchs LED Backlit</span>
-
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>CPU: </b>
-                                Intel core i5 Dual-Core
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>RAM: </b>
-                                8GB LPDDR3 213Mhz
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>VGA: </b>
-                                Intel UHD Graphics 617 Shared
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>HDH : </b>
-                                Mac0S
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>Nặng : </b>
-                                1250g
-                            </a>
-                        </li>
-
-                    </ul>
-                </div>
-            </div>
-            <hr>
-            <div class="media">
-                <a href="#" title=""><img src="/assets/images/lap15.jpg" class="align-self-center mr-3" alt="..."
-                                          style="width: 126px;height: 126px"></a>
-                <div class="media-body">
-                    <h3><a href="#" title="">Macbook Air 13 128GB 2018</a></h3>
-                    <h5 class="m-price">31.990.000 <u>đ</u></h5>
-                    <ul class="nav">
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><i class="fa fa-star-o" aria-hidden="true"></i></a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#"><span>(80 đánh giá)</span></a>
-                        </li>
-
-                    </ul>
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>Màn hình :</b>
-                                <span>13.3 inchs LED Backlit</span>
-
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>CPU: </b>
-                                Intel core i5 Dual-Core
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>RAM: </b>
-                                8GB LPDDR3 213Mhz
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>VGA: </b>
-                                Intel UHD Graphics 617 Shared
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>HDH : </b>
-                                Mac0S
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="text-dark" href="#">
-                                <b>Nặng : </b>
-                                1250g
-                            </a>
-                        </li>
-
-                    </ul>
-                </div>
-            </div>
-            <hr>
-        </section>
-        <!--end lapBuyFast-->
-        <section class="foreign-product">
-
-        </section>
-        <!--end foreign-product-->
-        <section class="accessories-mobile d-block d-sm-none">
-            <div class="catetitle">
-                <h2><a href="">Phụ kiện</a></h2>
-            </div>
-            <div class="row row-smm">
-                <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/assets/images/mob2.PNG" alt=""></a>
-                    <h6 class="text-center">Dán màn hình</h6>
-                </div>
-                <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/assets/images/sac.png" alt=""></a>
-                    <h6 class="text-center">Sạc</h6>
-                </div>
-                <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/assets/images/accessories6.PNG" alt=""></a>
-                    <h6 class="text-center">Phụ kiện khác</h6>
-                </div>
-                <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/assets/images/memory.png" alt=""></a>
-                    <h6 class="text-center">Thẻ nhớ</h6>
-                </div>
-                <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/assets/images/accessories6.PNG" alt=""></a>
-                    <h6 class="text-center">Phụ kiện khác</h6>
-                </div>
-                <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/assets/images/memory.png" alt=""></a>
-                    <h6 class="text-center">Thẻ nhớ</h6>
-                </div>
-                <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/assets/images/sac.png" alt=""></a>
-                    <h6 class="text-center">Sạc</h6>
-                </div>
-                <div class="col-sm-3 col-3">
-                    <a href="#" title=""><img src="/assets/images/mob2.PNG" alt=""></a>
-                    <h6 class="text-center">Dán màn hình</h6>
-                </div>
-            </div>
-        </section>
-        <!--end accessories-mobile-->
-        <section class="card-phone d-block d-sm-none mt-3">
-            <div class="row">
-                <div class="col-4">
-                    <a href="#" title=""><img src="/assets/images/egift (1).png" class="img-fluid"></a>
-                </div>
-                <div class="col-4">
-                    <a href="#" title=""><img src="/assets/images/the-cao (1).png" class="img-fluid"></a>
-                </div>
-                <div class="col-4">
-                    <a href="#" title=""><img src="/assets/images/sim-so (1).png" class="img-fluid"></a>
-                </div>
-            </div>
-        </section>
-        <!--end card-phone-->
-        <!--end news-->
-
-        <!--end section homecate-->
-
-        <section class="my-5 tab-index section-multi">
-            <div class="d-flex w-100 justify-content-between text-center align-items-center">
-                <h5 class="mt-2 text-uppercase font-weight-bold">gợi ý hôm nay</h5>
-                <ul class="nav w-75 nav-tabs row " id="myTab" role="tablist" style="border: 0;">
-                    <li class="nav-item col-3 text-center  ">
-                        <a class="nav-link bg-light text-dark text-uppercase active " data-toggle="tab" href="#new">
-                         <span class="btn-floating btn-md  btn-default m-0 mr-2"
-                               style="box-shadow: none;">
-                            <i class="fas fa-bolt"></i></span><strong>
-                            mới
-                        </strong></a>
-
-
-                    </li>
-                    <li class="nav-item col-3 text-center ">
-                        <a class="nav-link bg-light text-dark text-uppercase  " data-toggle="tab" href="#TG">
-                         <span class="btn-floating btn-md  btn-default m-0 mr-2"
-                               style="box-shadow: none;">
-                            <i class="fas fa-bolt"></i></span><strong>
-                            trả góp
-                        </strong></a>
-
-
-                    </li>
-                    <li class="nav-item col-3 text-center ">
-                        <a class="nav-link bg-light text-dark text-uppercase  " data-toggle="tab" href="#GG">
-                         <span class="btn-floating btn-md  btn-default m-0 mr-2"
-                               style="box-shadow: none;">
-                            <i class="fas fa-bolt"></i></span><strong>
-                            giảm giá
-                        </strong></a>
-
-
-                    </li>
-
-
-                </ul>
-            </div>
-            <div class="catebody">
-
-                <div class="tab-content    pl-0 pr-0 ">
-
-
-                    <div class="tab-pane fade  show active" id="new">
-
-
-                        <div class="products-mobile mt-3 w-100 " style="margin-top: 0 !important;">
-                            <div class="row w-100 mx-auto phones-new ">
-                                <%
-                                    for (Phone phone : phones1
-                                    ) {
-                                %>
-                                <div class="p-2" style="box-shadow: unset; width: 20%;">
-                                    <div class="card border rounded-2 ">
-                                        <div class="card-body " style="padding: 0.75rem;">
-                                            <jsp:include page="../../common/web/card.jsp">
-                                                <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
-                                                <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
-                                                <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                                <jsp:param name="phoneName"
-                                                           value="<%=phone.getPhoneCap().buildName() %>"/>
-                                                <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
-                                                <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                                <jsp:param name="priceOrigin"
-                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
-                                                <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                                <jsp:param name="priceSale"
-                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
-                                                <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
-                                                <jsp:param name="count" value="<%=phone.count() %>"/>
-                                                <jsp:param name="phoneColor"
-                                                           value="<%=phone.phoneColorDefault().getColorId() %>"/>
-                                                <jsp:param name="phoneCap"
-                                                           value="<%=phone.getPhoneCap().getCapId() %>"/>
-                                                <jsp:param name="addcart"
-                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
-                                                <jsp:param name="addwish"
-                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
-                                            </jsp:include>
-                                        </div>
-                                    </div>
-                                </div>
-                                <% }%>
-                            </div>
-                        </div>
-
-                        <%--                        <%if (pagen != null) {%>--%>
-                        <div class="text-center mt-2">
-                            <a class="btn btn-danger text-uppercase px-5"
-                            >xem
-                                thêm</a>
-                        </div>
-                        <%--                        <%}%>--%>
-                    </div>
-                    <div class="tab-pane fade   " id="TG">
-
-
-                        <div class="products-mobile mt-3 w-100 " style="margin-top: 0 !important;">
-                            <div class="row w-100 mx-auto phones-TG">
-                                <%
-                                    for (Phone phone : phones2
-                                    ) {
-                                %>
-                                <div class="p-2" style="box-shadow: unset; width: 20%;">
-                                    <div class="card border rounded-2 ">
-                                        <div class="card-body " style="padding: 0.75rem;">
-                                            <jsp:include page="../../common/web/card.jsp">
-                                                <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
-                                                <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
-                                                <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                                <jsp:param name="phoneName"
-                                                           value="<%=phone.getPhoneCap().buildName() %>"/>
-                                                <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
-                                                <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                                <jsp:param name="priceOrigin"
-                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
-                                                <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                                <jsp:param name="priceSale"
-                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
-                                                <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
-                                                <jsp:param name="count" value="<%=phone.count() %>"/>
-                                                <jsp:param name="phoneColor"
-                                                           value="<%=phone.phoneColorDefault().getColorId() %>"/>
-                                                <jsp:param name="phoneCap"
-                                                           value="<%=phone.getPhoneCap().getCapId() %>"/>
-                                                <jsp:param name="addcart"
-                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
-                                                <jsp:param name="addwish"
-                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
-                                            </jsp:include>
-                                        </div>
-                                    </div>
-                                </div>
-                                <% }%>
-                            </div>
-                        </div>
-
-                        <%--                        <%if (pagen != null) {%>--%>
-                        <%--                        <form action="/home">--%>
-                        <%--                            <div class="text-center mt-2">--%>
-                        <%--                                <a class="btn btn-danger text-uppercase px-5"--%>
-                        <%--                                   href="/home?page=<%=Integer.parseInt(pagen)+1%>&different=<%=map.get(s)%>">xem--%>
-                        <%--                                    thêm</a>--%>
-
-                        <%--                            </div>--%>
-                        <%--                        </form>--%>
-                        <%--                        <%}%>--%>
-                    </div>
-                    <div class="tab-pane fade   " id="GG">
-
-
-                        <div class="products-mobile mt-3 w-100 " style="margin-top: 0 !important;">
-                            <div class="row w-100 mx-auto phones-GG ">
-                                <%
-                                    for (Phone phone : phones3
-                                    ) {
-                                %>
-                                <div class="p-2" style="box-shadow: unset; width: 20%;">
-                                    <div class="card border rounded-2 ">
-                                        <div class="card-body " style="padding: 0.75rem;">
-                                            <jsp:include page="../../common/web/card.jsp">
-                                                <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
-                                                <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
-                                                <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
-                                                <jsp:param name="phoneName"
-                                                           value="<%=phone.getPhoneCap().buildName() %>"/>
-                                                <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
-                                                <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
-                                                <jsp:param name="priceOrigin"
-                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
-                                                <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
-                                                <jsp:param name="priceSale"
-                                                           value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
-                                                <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
-                                                <jsp:param name="count" value="<%=phone.count() %>"/>
-                                                <jsp:param name="phoneColor"
-                                                           value="<%=phone.phoneColorDefault().getColorId() %>"/>
-                                                <jsp:param name="phoneCap"
-                                                           value="<%=phone.getPhoneCap().getCapId() %>"/>
-                                                <jsp:param name="addcart"
-                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
-                                                <jsp:param name="addwish"
-                                                           value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
-                                            </jsp:include>
-                                        </div>
-                                    </div>
-                                </div>
-                                <% }%>
-                            </div>
-                        </div>
-
-                        <%--                        <%if (pagen != null) {%>--%>
-                        <%--                        <form action="/home">--%>
-                        <%--                            <div class="text-center mt-2">--%>
-                        <%--                                <a class="btn btn-danger text-uppercase px-5"--%>
-                        <%--                                   href="/home?page=<%=Integer.parseInt(pagen)+1%>&different=<%=map.get(s)%>">xem--%>
-                        <%--                                    thêm</a>--%>
-
-                        <%--                            </div>--%>
-                        <%--                        </form>--%>
-                        <%--                        <%}%>--%>
-                    </div>
-                </div>
-            </div>
-
-
-        </section>
 
 
         <%
@@ -1009,7 +353,7 @@
             List<Brand> brands = (List<Brand>) request.getAttribute("brandList");
             for (Brand b : brands
             ) {
-                if (b._models().size() > 0) {
+                if (b._models().size() > 2) {
 
 
         %>
@@ -1050,6 +394,8 @@
                         <div class="owl-carousel owl-theme ">
 
                             <%
+
+
                                 List<Phone> phones = b._phones();
                                 for (Phone phone : phones
                                 ) {
@@ -1065,24 +411,24 @@
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                             <jsp:param name="phoneName"
-                                                       value="<%=phone.getPhoneCap().buildName() %>"/>
+                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceOr()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.getPhoneCap().getPriceSale()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
-                                                       value="<%=phone.getPhoneCap().getCapId() %>"/>
+                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                             <jsp:param name="addcart"
-                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                       value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                             <jsp:param name="addwish"
-                                                       value='<%=phone.getPhoneCap().getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                                                       value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
                                         </jsp:include>
                                     </div>
                                 </div>
@@ -1103,8 +449,6 @@
         %>
 
         <section class="my-5 brand">
-
-
             <div class="owl-carousel owl-theme my-owl-carousel">
                 <a href=""> <img class="owl-lazy border border-danger  rounded" style="border-width: 2px !important;"
                                  data-src="https://cdn2.cellphones.com.vn/690x300,webp,q100/https://dashboard.cellphones.com.vn/storage/uu-dai-tt-hp-1.png"
@@ -1138,6 +482,7 @@
 
 <content tag="local_script">
     <script>// Material Select Initialization
+
     $(document).ready(function () {
 
 
@@ -1156,47 +501,52 @@
 
     })
 
-    function updateTimeSale() {
+    function updateTimeSale2() {
         const cD = $('.box-time li .days');
         const cH = $('.box-time li .hours');
         const cM = $('.box-time li .minutes');
         const cS = $('.box-time li .seconds');
+        for (let i = 0; i < cD.length; i++) {
+            console.log(cD[i])
+            let d = parseInt($(cD[i]).text().trim());
+            let h = parseInt($(cH[i]).text().trim());
+            let m = parseInt($(cM[i]).text().trim());
+            let s = parseInt($(cS[i]).text().trim());
 
-        let d = parseInt(cD.text());
-        let h = parseInt(cH.text());
-        let m = parseInt(cM.text());
-        let s = parseInt(cS.text());
 
-        s -= 1;
+            s -= 1;
 
-        if (s < 0) {
-            s = 59;
-            m -= 1;
+            if (s < 0) {
+                s = 59;
+                m -= 1;
+            }
+
+            if (m < 0) {
+                m = 59;
+                h -= 1;
+            }
+
+            if (h < 0) {
+                h = 23;
+                d -= 1;
+            }
+
+            $(cS[i]).text(s);
+            $(cM[i]).text(m);
+            $(cH[i]).text(h);
+
+            if (d >= 0) {
+                $(cD[i]).text(d);
+            }
         }
 
-        if (m < 0) {
-            m = 59;
-            h -= 1;
-        }
 
-        if (h < 0) {
-            h = 23;
-            d -= 1;
-        }
-
-        cS.text(s);
-        cM.text(m);
-        cH.text(h);
-
-        if (d >= 0) {
-            cD.text(d);
-        }
         // Gọi lại hàm này sau 1 giây
-        setTimeout(updateTimeSale, 1000);
+        setTimeout(updateTimeSale2, 1000);
     }
 
     // Bắt đầu đếm ngược
-    updateTimeSale();
+    updateTimeSale2();
     </script>
 
 </content>

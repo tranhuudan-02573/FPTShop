@@ -120,7 +120,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>;
+                j['id'] = <%=phoneSpec.getId()%>;
                 update(j, "/api/phone-spec");
             });
         })

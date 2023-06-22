@@ -1,8 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietxuat;
 
+import vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoiceDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 
 import java.sql.Timestamp;
+import java.util.concurrent.CompletableFuture;
 
 public class ExportInvoiceDetailDAO extends AbstractDAO<ExportInvoiceDetail> {
     public ExportInvoiceDetailDAO() {
@@ -13,8 +16,32 @@ public class ExportInvoiceDetailDAO extends AbstractDAO<ExportInvoiceDetail> {
     public void save(ExportInvoiceDetail ex) {
         ex.setCreated_at(new Timestamp(System.currentTimeMillis()));
         ex.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        insert("insert into export_invoice_detail(import_invoiceId, phoneId, total, price, expiration_date,created_at, updated_at, colorId)" +
-                " values (:t.import_invoiceId, :t.phoneId, :t.total, :t.price, :t.expiration_date, :t.created_at, :t.updated_at, :t.colorId)", ex);
+
+
+        CompletableFuture<Void> insertInvoiceDetailFuture = CompletableFuture.runAsync(() -> {
+            insert("insert into export_invoice_detail(export_invoiceId, phoneId, total, price,created_at, updated_at)" +
+                    " values (:t.export_invoiceId, :t.phoneId, :t.total, :t.price, :t.created_at, :t.updated_at)", ex);
+        });
+
+        CompletableFuture<Void> updatePhoneCapFuture = CompletableFuture.runAsync(() -> {
+            new PhoneCapDAO().update("update phone_cap set updated_at='" + new Timestamp(System.currentTimeMillis()) + "', quantity=quantity-" + ex.getTotal() + " where phoneId=" + ex.getPhoneId() + " and capId=" + ex.getCapId() + " and agencyId=" + ex._exportInvoice().getAgencyId(), null);
+        });
+
+        CompletableFuture<Void> updateImportInvoiceFuture = CompletableFuture.runAsync(() -> {
+            new ImportInvoiceDAO().update("update export_invoice set `total`=total-" + ex.getTotal() + ", `price`=price-" + ex.getPrice() + ", updated_at='" + new Timestamp(System.currentTimeMillis()) + "' where id=" + ex._exportInvoice().getId(), null);
+        });
+
+        CompletableFuture<Void> combinedFuture = CompletableFuture.allOf(insertInvoiceDetailFuture, updatePhoneCapFuture, updateImportInvoiceFuture);
+
+        combinedFuture.whenComplete((result, e) -> {
+            if (e != null) {
+                e.printStackTrace(); // Handle or log the error
+            } else {
+                System.out.println("Save operation completed successfully");
+            }
+        });
+
+
     }
 
     public boolean update(ExportInvoiceDetail ex) {

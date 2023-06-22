@@ -88,23 +88,23 @@
                                         </select>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <th>phone cap id</th>
-                                    <td>
-                                        <select data-value-type="number" class="  mdb-select mdb-select2 md-form"
-                                                name="phone_capId"
-                                                searchable="Search and add here..." data-stop-refresh="false">
-                                            <%
-                                                for (Phone p : phones
-                                                ) {
-                                            %>
-                                            <option <%=(phoneCap.getPhone_capId() != null && phoneCap.getPhone_capId() == p.getId()) ? "selected" : ""%>
-                                                    value="<%=p.getId()%>"><%=p.getName() + " " + p._cap().getCap() + " " + p._cap().getUnit()%>
-                                            </option>
-                                            <%}%>
-                                        </select>
-                                    </td>
-                                </tr>
+<%--                                <tr>--%>
+<%--                                    <th>phone cap id</th>--%>
+<%--                                    <td>--%>
+<%--                                        <select data-value-type="number" class="  mdb-select mdb-select2 md-form"--%>
+<%--                                                name="phone_capId"--%>
+<%--                                                searchable="Search and add here..." data-stop-refresh="false">--%>
+<%--                                            <%--%>
+<%--                                                for (Phone p : phones--%>
+<%--                                                ) {--%>
+<%--                                            %>--%>
+<%--                                            <option <%=(phoneCap.getPhone_capId() != null && phoneCap.getPhone_capId() == p.getId()) ? "selected" : ""%>--%>
+<%--                                                    value="<%=p.getId()%>"><%=p.getName() + " " + p._cap().getCap() + " " + p._cap().getUnit()%>--%>
+<%--                                            </option>--%>
+<%--                                            <%}%>--%>
+<%--                                        </select>--%>
+<%--                                    </td>--%>
+<%--                                </tr>--%>
                                 </tbody>
                             </table>
                         </form>
@@ -131,7 +131,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>;
+                j['id'] = <%=phoneCap.getId()%>;
                 update(j, "/api/phone-cap");
             });
         })

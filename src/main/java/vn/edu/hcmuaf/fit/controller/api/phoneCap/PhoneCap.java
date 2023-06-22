@@ -27,6 +27,7 @@ public class PhoneCap extends Base<PhoneCap> implements Serializable {
     private Integer quantity;
     private Integer agencyId;
     private String status;
+    private Integer priceImp;
 
     public Agency _agency() {
         return new AgencyDAO().get(" and id = " + this.agencyId, Agency.class, null).get();

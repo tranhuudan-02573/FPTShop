@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
@@ -26,11 +27,11 @@ public class Model extends Base<Model> implements Serializable {
     }
 
     public String _minPrice() {
-        return new AbstractDAO<Phone>("phones").getCustom(" min(priceOr)", " and modelId =" + this.id);
+        return new PhoneCapDAO().getCustom2(" min(phone_cap.priceOr)", " and phones.enable is true and phones.isDelete is false and phones.modelId = " + this.id, " left join phones on phones.id = phone_cap.phoneId ");
     }
 
     public List<Phone> _phones() {
-        return new AbstractDAO<Phone>("phones").list(" and modelId = " + this.id, Phone.class, null, null, null, null);
+        return new AbstractDAO<Phone>("phones").list(" and phone_cap.priceOr is not null and enable is true and (isDelete is false or isDelete is not null) and modelId = " + this.id, Phone.class, null, null, null, null);
     }
 
     @Override

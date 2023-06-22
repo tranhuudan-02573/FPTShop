@@ -26,6 +26,7 @@ public class Agency extends Base<Agency> implements Serializable {
     private Integer districtID;
     private String wardCode;
     private String name;
+    private Boolean enable;
 
 
     public User _users() {
@@ -34,3 +35,5 @@ public class Agency extends Base<Agency> implements Serializable {
 
 
 }
+
+

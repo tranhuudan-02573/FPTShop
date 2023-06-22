@@ -84,13 +84,6 @@
                                         <label for="name"></label>
                                 </tr>
                                 <tr>
-                                    <th>key</th>
-                                    <td><input id="key" type="text" name="key" class="form-control"
-                                               value="<%=(spec.getKey()!=null)?spec.getKey():""%>">
-                                        <label for="key"></label></td>
-                                </tr>
-
-                                <tr>
                                     <th>spec type Id</th>
                                     <td>
                                         <select data-value-type="number" class="mdb-select md-form" name="spec_typeId">

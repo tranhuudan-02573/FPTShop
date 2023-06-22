@@ -10,6 +10,7 @@ import vn.edu.hcmuaf.fit.model.common.Base;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 
 import java.io.Serializable;
+import java.sql.Timestamp;
 
 @Data
 @NoArgsConstructor
@@ -19,6 +20,7 @@ public class ExportInvoice extends Base<ExportInvoice> implements Serializable {
     private Integer total;
     private Integer userId;
     private Integer price;
+    private Timestamp started_at;
 
 
 

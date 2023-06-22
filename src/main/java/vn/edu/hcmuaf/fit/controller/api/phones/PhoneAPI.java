@@ -9,7 +9,6 @@ import vn.edu.hcmuaf.fit.helper.FileManage;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -18,7 +17,6 @@ import javax.servlet.http.Part;
 import java.io.IOException;
 
 @WebServlet(urlPatterns = {"/api/phone"})
-@MultipartConfig
 public class PhoneAPI extends HttpServlet {
 
     @Override
@@ -32,8 +30,7 @@ public class PhoneAPI extends HttpServlet {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("phone", new JSONObject(users));
         JSONArray jsonArray = new JSONArray();
-        for (PhoneColor per : users._colors()
-        ) {
+        for (PhoneColor per : users._colors()) {
 
             JSONObject jsonObject1 = new JSONObject();
             jsonObject1.put("phoneColor", new JSONObject(per));
@@ -43,8 +40,7 @@ public class PhoneAPI extends HttpServlet {
         }
         jsonObject.put("phoneColors", jsonArray);
         JSONArray jsonArray2 = new JSONArray();
-        for (PhoneCap per : users._caps()
-        ) {
+        for (PhoneCap per : users._caps()) {
 
             JSONObject jsonObject1 = new JSONObject();
             jsonObject1.put("phoneCap", new JSONObject(per));
@@ -58,31 +54,8 @@ public class PhoneAPI extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ObjectMapper mapper = new ObjectMapper();
-        request.setCharacterEncoding("UTF-8");
-        response.setContentType("application/json");
-        Phone phone = new Phone();
-        phone.setName(request.getParameter("name"));
-//        phone.setPrice(Integer.parseInt(request.getParameter("price")));
-        phone.setDesc(request.getParameter("desc"));
-        phone.setContent(request.getParameter("content"));
-//        phone.setTotal(Integer.parseInt(request.getParameter("total")));
-//        phone.setTypeId(Integer.parseInt(request.getParameter("typeId")));
-//        phone.setNew(Integer.parseInt(request.getParameter("isNew")) == 1);
-        phone.setBrandId(Integer.parseInt(request.getParameter("brandId")));
-        phone.setModelId(Integer.parseInt(request.getParameter("modelId")));
-//        phone.setCapId(Integer.parseInt(request.getParameter("capId")));
-        phone.setSaleId(Integer.parseInt(request.getParameter("saleId")));
-        phone.setCreated_by(Integer.parseInt(request.getParameter("created_by")));
-        phone.setUpdated_by(Integer.parseInt(request.getParameter("created_by")));
-//        phone.setPhone_stateId(Integer.parseInt(request.getParameter("phone_stateId")));
-        Part part = request.getPart("thumbnail");
-        String folder = request.getServletContext().getRealPath("/assets/images/phone");
-        FileManage fileManage = new FileManage();
-        String file = fileManage.upLoad(part, folder);
-        phone.setThumbnail("/assets/images/phone/" + file);
-        new PhoneDAO().savePhone(phone);
-        mapper.writeValue(response.getOutputStream(), "");
+
+
     }
 
     @Override
@@ -93,7 +66,7 @@ public class PhoneAPI extends HttpServlet {
         String id = request.getParameter("id");
         Phone phone = new PhoneDAO().get(" and id = " + id, Phone.class, null).get();
         phone.setName(request.getParameter("name"));
-//        phone.setPrice(Integer.parseInt(request.getParameter("price")));
+//        phone.setPrice(Integer.parseInt(request.getParameter("price")));x`
         phone.setDesc(request.getParameter("desc"));
         phone.setContent(request.getParameter("content"));
 //        phone.setTotal(Integer.parseInt(request.getParameter("total")));

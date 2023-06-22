@@ -25,12 +25,12 @@ public class UserAPI extends HttpServlet {
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("user", new JSONObject(users));
 
-        if (users._socialAccount() != null) {
+        if (!users._socialAccount().isEmpty()) {
             jsonObject.put("social_account", new JSONObject(users._socialAccount()));
         }
-        jsonObject.put("tinh", TranportUntil.getNameTinh( users.getProvinceID()));
-        jsonObject.put("xa", TranportUntil.getNameHuyen( users.getProvinceID(), users.getDistrictID()));
-        jsonObject.put("huyen", TranportUntil.getNameXa( users.getProvinceID(), users.getDistrictID(), users.getWardCode()));
+        jsonObject.put("tinh", TranportUntil.getNameTinh(users.getProvinceID()));
+        jsonObject.put("xa", TranportUntil.getNameHuyen(users.getProvinceID(), users.getDistrictID()));
+        jsonObject.put("huyen", TranportUntil.getNameXa(users.getProvinceID(), users.getDistrictID(), users.getWardCode()));
 
         response.getWriter().write(jsonObject.toString());
     }
@@ -70,6 +70,7 @@ public class UserAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         User user = HttpUtil.of(request.getReader()).toModel(User.class);
+        System.out.println(user);
         new UserDAO().deleteSoftUser(user);
         mapper.writeValue(response.getOutputStream(), user);
     }

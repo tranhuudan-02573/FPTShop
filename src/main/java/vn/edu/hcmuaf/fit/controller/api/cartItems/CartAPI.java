@@ -23,12 +23,11 @@ public class CartAPI extends HttpServlet {
         String json = "";
         String name = request.getParameter("name");
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
+        System.out.println(carts);
         if (name.equals("cart"))
             json = new Gson().toJson(carts.toCartView());
         else if (name.equals("wish"))
             json = new Gson().toJson(carts.getAll(true).size());
-
-
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
         response.getWriter().write(json);
@@ -44,7 +43,7 @@ public class CartAPI extends HttpServlet {
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
         carts.add(cartItem);
         SessionUntil.set(request, Variable.Global.CART.toString(), carts);
-
+        System.out.println(carts);
         response.setContentType("application/json");
         Map<String, String> resultMap = new HashMap<>();
 

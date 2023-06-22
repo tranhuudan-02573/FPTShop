@@ -136,8 +136,9 @@
                 <%}%>
             </div>
         </a>
-        <%if (!Boolean.parseBoolean(request.getParameter("addwish"))) {%>
-        <div class="mt-2  d-flex justify-content-between ">
+
+        <div class="mt-4  d-flex justify-content-between ">
+            <%if (!Boolean.parseBoolean(request.getParameter("addwish"))) {%>
             <a val="<%=request.getParameter("phoneId")%>" val2="<%=request.getParameter("phoneColor")%>"
                data-toggle="tooltip" data-placement="top"
                title="Thêm vào giỏ hàng" val1="<%=request.getParameter("phoneCap")%>"
@@ -153,8 +154,9 @@
                style="font-size:14px ;">
                 <i class="fa-regular fa-heart fa-sm"></i> yêu thích
             </a>
+            <%}%>
         </div>
-        <%}%>
+
     </div>
 </div>
 

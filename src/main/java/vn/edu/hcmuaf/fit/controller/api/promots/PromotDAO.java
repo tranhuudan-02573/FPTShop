@@ -33,8 +33,8 @@ public class PromotDAO extends AbstractDAO<Promot> {
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pp.setUpdated_at(new Timestamp(System.currentTimeMillis()));
 
-        return insertWithId("insert into promots (name,created_at,updated_at)" +
-                        " values(:t.name,:t.created_at,:t.updated_at)",
+        return insertWithId("insert into promots (name,created_at,updated_at,start_at,end_at)" +
+                        " values(:t.name,:t.created_at,:t.updated_at,:t.start_at,:t.end_at)",
                 pp);
     }
 

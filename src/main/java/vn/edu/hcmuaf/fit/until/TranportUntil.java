@@ -2,6 +2,7 @@ package vn.edu.hcmuaf.fit.until;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.NonNull;
 import org.apache.http.HttpEntity;
 import org.apache.http.HttpHeaders;
 import org.apache.http.HttpResponse;
@@ -102,7 +103,7 @@ public class TranportUntil {
         return false;
     }
 
-    public static Integer registerTran(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
+    public static String registerTran(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/registerTransport");
@@ -117,14 +118,14 @@ public class TranportUntil {
         HttpEntity responseEntity = httpResponse.getEntity();
         String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
         JSONObject loginJson = new JSONObject(responseString);
-        String status = loginJson.getString("status");
+        String status = loginJson.getString("message");
         if (!status.equals("Registered Transport successfully")) {
             return null;
         }
         JSONObject ja = loginJson.getJSONObject("Transport");
 
 
-        return ja.getInt("id");
+        return ja.getString("id");
     }
 
     public static Boolean registerAccount(String name, String email, String pass, String repass) throws IOException {
@@ -264,6 +265,7 @@ public class TranportUntil {
         HttpEntity entity = response.getEntity();
 
         String result = EntityUtils.toString(entity, StandardCharsets.UTF_8);
+        System.out.println(result);
         JSONObject all = new JSONObject(result);
         JSONObject original = all.getJSONObject("original");
 
@@ -280,8 +282,7 @@ public class TranportUntil {
         return provinceMap;
     }
 
-    public static String getNameTinhCurrent(String tinhID) {
-        System.out.println(tinhID);
+    public static String getNameTinhCurrent(@NonNull String tinhID) {
         String rs = "";
         try {
             for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
@@ -293,15 +294,13 @@ public class TranportUntil {
                 }
             }
         } catch (IOException | URISyntaxException e) {
-            System.out.println(e.getMessage());
             throw new RuntimeException(e);
         }
-        System.out.println(rs);
         return rs;
     }
 
 
-    public static String getNameTinh(int tinh) {
+    public static String getNameTinh(@NonNull int tinh) {
         String rs = "";
         try {
             for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
@@ -359,7 +358,7 @@ public class TranportUntil {
     }
 
 
-    public static Map<String, String> getWardsByDistricID(int districID) throws IOException, URISyntaxException {
+    public static Map<String, String> getWardsByDistricID(@NonNull int districID) throws IOException, URISyntaxException {
 
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/ward?districtID=" + districID);
@@ -394,7 +393,7 @@ public class TranportUntil {
 
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/allTransports");
         httpGet.setHeader("Authorization", getAccessToken());
-        httpGet.addHeader("Content-Type", "application/json");
+//        httpGet.addHeader("Content-Type", "application/json");
 
         CloseableHttpResponse response = client.execute(httpGet);
 
@@ -405,6 +404,7 @@ public class TranportUntil {
 
         return transportList;
     }
+
 
     public static UTransport getInfoTranport() throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
@@ -429,41 +429,14 @@ public class TranportUntil {
     }
 
 
-    public static String getNameHuyen2(int parseInt) {
 
-        try {
-            for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
-                Integer key = entry.getKey();
-                String value = entry.getValue();
-                try {
-                    for (Map.Entry<Integer, String> entry2 : getDistrictsByProvinceID(key).entrySet()) {
-                        Integer key2 = entry2.getKey();
-                        String value2 = entry2.getValue();
-
-                        if (key2 == parseInt) {
-                            System.out.println(value2);
-                            return value2;
-                        }
-
-                    }
-                } catch (IOException | URISyntaxException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        } catch (IOException | URISyntaxException e) {
-            throw new RuntimeException(e);
-        }
-        return null;
-    }
-
-    public static String getNameXa2(int parseInt, String xa) {
+    public static String getNameXa2(Integer parseInt, String xa) {
 
         try {
             for (Map.Entry<String, String> entry3 : getWardsByDistricID(parseInt).entrySet()) {
                 String key3 = entry3.getKey();
                 String value3 = entry3.getValue();
                 if (key3.equals(xa)) {
-                    System.out.println(value3);
                     return value3;
                 }
             }

@@ -30,7 +30,7 @@
     List<PermissionAction> permissionActionList = new PermissionActionDAO().list(" and userId = " + id, PermissionAction.class, null, null, null, null);
     List<Action> actions = new ActionDAO().list(" and permission_action.actionId is null", Action.class, null, null, null, PERMISSION_ACTION);
 %>
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -80,14 +80,15 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="submit"
+                       class="btn btn-warning text-uppercase  ">tạo</button>
+                    <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                       data-dismiss="modal">Hủy</a>
+                </div>
             </form>
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('form#form-add').trigger('submit')"
-                   class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -142,7 +143,7 @@
                         class="view view-cascade gradient-card-header blue-gradient narrower py-2 mx-4 mb-3 d-flex justify-content-between align-items-center">
 
                     <div>
-                        <button type="button" onclick="history.back()"
+                        <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-arrow-left-long"></i>
                         </button>
@@ -152,7 +153,7 @@
                     </div>
 
                     <a href="" class="white-text mx-3 text-uppercase ">danh sách
-                        quyen <%=user1.getName()%>
+                        quyền <%=user1.getName()%>
                     </a>
 
                     <div>
@@ -160,7 +161,7 @@
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -236,35 +237,6 @@
                     </div>
                 </div>
                 <!-- Modal: modalCart -->
-                <!--Modal: modalConfirmDelete-->
-                <div class="modal fade" id="modalConfirmDelete" tabindex="-1" role="dialog"
-                     aria-labelledby="exampleModalLabel"
-                     aria-hidden="true">
-                    <div class="modal-dialog modal-sm modal-notify modal-danger" role="document">
-                        <!--Content-->
-                        <div class="modal-content text-center">
-                            <!--Header-->
-                            <div class="modal-header d-flex justify-content-center">
-                                <p class="heading">Are you sure?</p>
-                            </div>
-
-                            <!--Body-->
-                            <div class="modal-body">
-
-                                <i class="fas fa-times fa-4x animated rotateIn"></i>
-
-                            </div>
-
-                            <!--Footer-->
-                            <div class="modal-footer flex-center">
-                                <a href="" class="btn  btn-outline-danger">Yes</a>
-                                <a type="button" class="btn  btn-danger waves-effect" data-dismiss="modal">No</a>
-                            </div>
-                        </div>
-                        <!--/.Content-->
-                    </div>
-                </div>
-                <!--Modal: modalConfirmDelete-->
                 <div class="px-4">
 
                     <div class="table-wrapper">
@@ -371,14 +343,6 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
-            $('form#form-add').submit(function (event) {
-                event.preventDefault(); // Prevent the form from submitting via the browser
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['userId'] = <%=user.getId()%>;
-                add(j, "/api/permission-action");
-            });
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
                     userId: $(this).attr('val'),

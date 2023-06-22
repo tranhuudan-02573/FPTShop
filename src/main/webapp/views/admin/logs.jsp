@@ -65,6 +65,10 @@
                         <button type="button" id="exportpdf" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-file-pdf"></i>
                         </button>
+                        <button type="button" id="delete-log-all" class="btn btn-outline-white btn-rounded btn-sm px-2">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+
                     </div>
 
                 </div>
@@ -167,13 +171,6 @@
     <script>
         $(document).ready(function () {
 
-            $(' tbody').on('click', 'i.fa-trash-alt ', function () {
-                data = {
-                    id: $(this).attr('val'),
-                    deleted_by:<%=user.getId()%>
-                }
-                dele(data, "/api/user");
-            });
 
             var data5 = $('table#detail').DataTable({
                 "scrollY": "100vh",
@@ -182,7 +179,88 @@
                 "pagingType": "full_numbers"
             });
             $('.dataTables_length').addClass('bs-select');
+            $('#delete-log-all').on('click', function () {
+                Swal.fire({
+                    title: 'Are you sure delete all?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete all it!'
+                }).then((result) => {
+                    if (result.value === true) {
+                        $("div.loading").show();
+                        $.ajax({
+                            type: 'DELETE', url: "/api/log",
+                            dataType: 'json',
+                            contentType: 'application/json',
+                            data: JSON.stringify({}),
 
+                        }).done(function (responseText) {
+                            Swal.fire({
+                                title: ' add success',
+                                icon: 'success',
+                                confirmButtonColor: '#3085d6',
+                                cancelButtonColor: '#d33',
+                                confirmButtonText: 'OK',
+                                allowOutsideClick: false,
+                                allowEscapeKey: false,
+                                allowEnterKey: false
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    var url = window.location.href;
+                                    window.location.href = url.replace("#show", "");
+                                }
+                            })
+                        }).fail(function (jqXHR, status, error) {
+                            if (jqXHR.status !== 500) {
+                                warningAlert(jqXHR.responseText);
+                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                        })
+
+                    }
+                })
+            });
+            $('tbody').on('click', 'i.fa-trash-alt ', function () {
+                let data2 = {
+                    id: $(this).attr('val')
+                }
+                let current = $(this);
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.value === true) {
+                        var row = data5.row(current.parents('tr'));
+                        $.ajax({
+                            type: 'DELETE', url: "/api/log",
+                            dataType: 'json',
+                            contentType: 'application/json',
+                            data: JSON.stringify(data2),
+
+                        }).done(function (responseText) {
+
+                            Toast.fire({
+                                icon: 'success',
+                                title: '<p>xóa thành công </p>'
+                            })
+
+                            row.remove().draw();
+                        }).fail(function (jqXHR, status, error) {
+                            if (jqXHR.status !== 500) {
+                                warningAlert(jqXHR.responseText);
+                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                        })
+
+                    }
+                })
+            });
         })
     </script>
 </content>

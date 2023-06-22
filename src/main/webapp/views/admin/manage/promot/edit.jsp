@@ -73,10 +73,30 @@
 
                                 <tr>
                                     <th>name</th>
-                                    <td><!-- Material outline counter input -->
-                                        <input id="name" type="text" name="name" class="form-control"
-                                               value="<%=(promot.getName()!=null)?promot.getName():""%>">
+                                    <td>
+                                        <input id="name" type="text" name="name"
+                                               value="<%= (promot.getName() != null) ? promot.getName() : "" %>"
+                                               class="form-control">
                                         <label for="name"></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>end_at</th>
+                                    <td>
+                                        <input id="end_at" type="text" name="end_at"
+                                               value="<%= (promot.getEnd_at() != null) ? promot.getEnd_at().toString() : "" %>"
+                                               class="form-control">
+                                        <label for="end_at"></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>start_at</th>
+                                    <td>
+                                        <input id="start_at" type="text" name="start_at"
+                                               value="<%= (promot.getStart_at() != null) ? promot.getStart_at().toString() : "" %>"
+                                               class="form-control">
+                                        <label for="start_at"></label>
+                                    </td>
                                 </tr>
 
                                 </tbody>

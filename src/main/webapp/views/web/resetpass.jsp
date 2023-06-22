@@ -43,7 +43,7 @@
                                 }
 
                             %>
-                            <form action="/ResetPassHandle" method="post" onsubmit="return checkPasswordMatch()">
+                            <form action="/reset-pass" method="post" onsubmit="return checkPasswordMatch()">
                                 <div class="md-form">
                                     <i class="fas fa-envelope prefix text-danger"></i>
                                     <input type="email" name="email" id="email" class="form-control validate" required

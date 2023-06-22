@@ -29,15 +29,22 @@
 
     Map<String, List<Object>> map = new HashMap<>();
     List<Object> obs = new ArrayList<>(new PhoneCapDAO().listValue(" capId ", " and phoneId=" + id, Integer.class));
-    map.put("id", obs);
+    String sql = "";
+    if (!obs.isEmpty()) {
+        map.put("id", obs);
+        sql = " and id not in (<id>)";
+    }
 
     Map<String, List<Object>> map2 = new HashMap<>();
     List<Object> obs2 = new ArrayList<>(new PhoneCapDAO().listValue(" capId ", " and phoneId=" + id, Integer.class));
-    map.put("id2", obs2);
-
+    String sql2 = "";
+    if (!obs2.isEmpty()) {
+        map2.put("id", obs);
+        sql2 = " and id not in (<id>)";
+    }
     List<PhoneCap> phoneCaps = new PhoneCapDAO().list(" and phoneId =" + id, PhoneCap.class, null, null, null, null);
-    List<Cap> caps = new CapDAO().list(" and id not in (<id>)", Cap.class, null, null, map, null);
-    List<Phone> phones = new PhoneDAO().list(" and id not in (<id2>)", Phone.class, null, null, map, null);
+    List<Cap> caps = new CapDAO().list(sql, Cap.class, null, null, map, null);
+    List<Phone> phones = new PhoneDAO().list(sql2, Phone.class, null, null, map2, null);
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
      aria-hidden="true">
@@ -97,7 +104,7 @@
 
     </div>
 </div>
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -158,15 +165,16 @@
 
                         </tbody>
                     </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
                 </form>
             </div>
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -199,7 +207,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -312,14 +320,6 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect({});
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>
-                    add(j, "/api/phone-cap");
-            });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {

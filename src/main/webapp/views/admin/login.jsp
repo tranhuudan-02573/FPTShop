@@ -1,5 +1,6 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@include file="/common/taglib.jsp" %>
 <html>
@@ -24,6 +25,8 @@
     String n = CookieUntil.get("failedAttempts2", request);
     if (n == null) n = "0";
 %>
+
+
 <main class="mt-1">
     <!-- Section: Design Block -->
     <section class="background-radial-gradient overflow-hidden">
@@ -114,7 +117,7 @@
                                 }
                             %>
 
-                            <form class="text-center" style="color: #757575;" action="/login/admin/handle"
+                            <form class="text-center" style="color: #757575;" action="/login/admin"
                                   method="post">
 
                                 <div class="md-form mb-3">
@@ -146,7 +149,7 @@
                                                id="remem">
                                         <label class="form-check-label" for="remem">Remember me</label>
                                     </div>
-                                    <a href="/admin/forgot-pass" class="text-danger">Forgot password?</a>
+                                    <a href="/forgot-pass/admin" class="text-danger">Forgot password?</a>
                                 </div>
                                 <button type="submit" class="btn btn-danger">
                                     Sign in
@@ -167,6 +170,34 @@
 <script src="<c:url value='/lib/mdb4/js/bootstrap.min.js'/>"></script>
 <script src="<c:url value='/lib/sweetAlert2/sweetalert2.js'/>"></script>
 <script src="<c:url value='/lib/jquery.serializejson.js'/>"></script>
+<script>
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 7000,
+        showCloseButton: true,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    })
 
+    <%if (SessionUntil.get(request, "message") != null) { %>
+
+
+    Toast.fire({
+        icon: '<%=SessionUntil.get(request, "type") %>',
+        title: '<%=SessionUntil.get(request, "message") %>'
+    })
+
+    <%
+
+            SessionUntil.delItem(request, "message");
+        }
+
+    %>
+</script>
 </body>
 </html>

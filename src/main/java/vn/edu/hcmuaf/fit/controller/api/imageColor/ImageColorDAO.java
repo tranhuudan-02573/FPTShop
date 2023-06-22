@@ -12,8 +12,8 @@ public class ImageColorDAO extends AbstractDAO<ImageColor> {
     public int save(ImageColor i) {
         i.setCreated_at(new Timestamp(System.currentTimeMillis()));
         i.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into image_color(phoneId, colorId, `link`, created_at, updated_at) " +
-                "values (:t.phoneId, :t.colorId, :t.link, :t.created_at, :t.updated_at)", i);
+        return insertWithId("insert into image_color(phone_colorId,name, `link`, created_at, updated_at) " +
+                "values (:t.phone_colorId,:t.name, :t.link, :t.created_at, :t.updated_at)", i);
     }
 
     public boolean update(ImageColor i) {

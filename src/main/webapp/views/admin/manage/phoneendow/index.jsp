@@ -30,10 +30,14 @@
     String id = request.getParameter("id");
     Map<String, List<Object>> map = new HashMap<>();
     List<Object> obs = new ArrayList<>(new PhoneEndowDAO().listValue(" endowId ", " and phoneId=" + id, Integer.class));
-    map.put("id", obs);
+    String sql="";
+    if (!obs.isEmpty()) {
+        map.put("id", obs);
+        sql = " and id not in (<id>)";
+    }
     List<PhoneEndow> phonePromots = new PhoneEndowDAO().list(" and phoneId =" + id, PhoneEndow.class, null, null, null, null);
     Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
-    List<Endow> promots = new EndowDAO().list(" and id not in (<id>)", Endow.class, null, null, map, null);
+    List<Endow> promots = new EndowDAO().list(sql, Endow.class, null, null, map, null);
 
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -99,7 +103,7 @@
 
     </div>
 </div>
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -160,15 +164,16 @@
 
                         </tbody>
                     </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
                 </form>
             </div>
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -203,7 +208,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>

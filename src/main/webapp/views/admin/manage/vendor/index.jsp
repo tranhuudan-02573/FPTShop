@@ -20,8 +20,111 @@
 <body class="fixed-sn mdb-skin">
 <%
     List<Vendor> reviews = new VendorDAO().list("", Vendor.class, null, null, null, null);
+    List<String> errors = (List<String>) request.getAttribute("errors");
+    String address = (String) request.getAttribute("address");
+    String email = (String) request.getAttribute("email");
+    String phone = (String) request.getAttribute("phone");
 %>
 <!--Double navigation-->
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-notify modal-warning" role="document">
+        <!--Content-->
+        <div class="modal-content">
+            <!--Header-->
+            <div class="modal-header">
+                <p class="heading lead text-uppercase">thêm </p>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" class="white-text">&times;</span>
+                </button>
+            </div>
+
+            <!--Body-->
+            <div class="modal-body">
+                <%
+
+                    if (errors != null && !errors.isEmpty()) { %>
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <% for (String error : errors) { %> <strong><%= error %>
+                </strong> <br> <% } %>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <%
+                    }
+                %>
+                <form id="form" action="/admin/manage/vendor" method="post">
+                    <table class="table table-hover border">
+                        <thead>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th>
+                                <label data-error="error" data-success="right" for="input-char-counter1"> name</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0">
+                                    <input id="input-char-counter1" type="text" name="name"
+                                           pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                           title="tên phải 2 cụm trở lên"
+                                           required
+                                           class="form-control validate m-0 ">
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th><label data-error="error" data-success="right" for="input-char-counter2">Address</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0">
+                                    <input id="input-char-counter2" name="address" type="text"
+                                           required value="<%=address!=null?address:""%>"
+                                           class="form-control validate m-0">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label data-error="error" data-success="right" for="input-char-counter4">Email</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0"><input id="input-char-counter4" name="email" type="email"
+                                                                required value="<%=email!=null?email:""%>"
+                                                                class="form-control validate m-0">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label data-error="error" data-success="right" for="input-char-counter5">Phone</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0"><input id="input-char-counter5" name="phone" type="text"
+                                                                required value="<%=phone!=null?phone:""%>"
+                                                                pattern="^0\d{9}$"
+                                                                title="số điện thoại phải bắt đầu là 0 và có 10 chữ số"
+                                                                class="form-control validate m-0">
+                                </div>
+                            </td>
+                        </tr>
+
+
+                        </tbody>
+                    </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
+                </form>
+            </div>
+
+            <!--Footer-->
+        </div>
+        <!--/.Content-->
+    </div>
+</div>
 
 <!--Main Layout-->
 <main class="mt-1">
@@ -58,6 +161,10 @@
                         </button>
                         <button type="button" id="exportpdf" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-file-pdf"></i>
+                        </button>
+                        <button id="btn_show" type="button"
+                                class="btn btn-outline-white btn-rounded btn-sm px-2">
+                            <i class="fa-solid fa-plus"></i>
                         </button>
                     </div>
 

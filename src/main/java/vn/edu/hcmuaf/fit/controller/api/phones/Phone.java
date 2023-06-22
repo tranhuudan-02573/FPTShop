@@ -3,6 +3,9 @@ package vn.edu.hcmuaf.fit.controller.api.phones;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import lombok.NonNull;
+import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
+import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
 import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
 import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
 import vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColor;
@@ -32,12 +35,13 @@ import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
-import javax.servlet.http.HttpServletRequest;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.sql.Timestamp;
 import java.util.*;
+
+import static vn.edu.hcmuaf.fit.constant.Variable.Global.AGENCY;
 
 @Data
 @AllArgsConstructor
@@ -46,7 +50,6 @@ public class Phone extends Base<Phone> implements Serializable {
 
 
     private String name;
-    private Double avgstar;
     private String content;
     private String thumbnail;
     private String desc;
@@ -58,13 +61,15 @@ public class Phone extends Base<Phone> implements Serializable {
     private Double weight;
     private Double length;
     private Double width;
-    private Integer created_by;
-    private Integer updated_by;
     private Boolean isNew;
     private Boolean isDelete;
 
     private Boolean enable;
     private Boolean installment;
+    private Integer created_by;
+    private Integer updated_by;
+    private Double avgstar;
+
     private Integer deleted_by;
     private Timestamp deleted_at;
     private Integer restored_by;
@@ -73,49 +78,6 @@ public class Phone extends Base<Phone> implements Serializable {
     public User _deleteBy() {
         return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
     }
-
-
-    public Integer getQuantity(HttpServletRequest request) {
-        return new PhoneCapDAO().getQuantity(request, this.id, getPhoneCap().getCapId());
-    }
-
-//
-//    private Brand brand;
-//    private Model model;
-//    private List<PhoneColor> colors;
-//    private Sale sale;
-//    private List<Image> images;
-//    private List<Review> reviews;
-//    private List<PhoneCap> caps;
-//
-//    public List<PhoneCap> getCaps() {
-//        return _caps();
-//    }
-//
-//    public Brand getBrand() {
-//        return _brand();
-//    }
-//
-//    public Model getModel() {
-//        return _model();
-//    }
-//
-//    public List<PhoneColor> getColors() {
-//        return _colors();
-//    }
-//
-//
-//    public Sale getSale() {
-//        return _sale();
-//    }
-//
-//    public List<Image> getImages() {
-//        return _images();
-//    }
-//
-//    public List<Review> getReviews() {
-//        return _reviews();
-//    }
 
 
     public boolean getNew() {
@@ -221,26 +183,49 @@ public class Phone extends Base<Phone> implements Serializable {
 
 
     public List<PhoneCap> _caps() {
-        return new PhoneCapDAO().list(" and phoneId =" + this.id, PhoneCap.class, null, null, null, null);
+        return new PhoneCapDAO().list(" and priceOr is not null and phoneId =" + this.id, PhoneCap.class, null, null, null, null);
     }
 
-    private PhoneCap phoneCapDefault() {
+    public PhoneCap phoneCapDefault() {
         return _caps().get(0);
     }
 
-    private PhoneCap phoneCap;
-    private PhoneColor phoneColor;
+    private String capId;
+    private String colorId;
 
-    public PhoneCap getPhoneCap() {
-        if (phoneCap == null) return phoneCapDefault();
-        return phoneCap;
+    public PhoneCap getPhoneCap2() {
+        if (capId == null) return phoneCapDefault();
+        return new PhoneCapDAO().get(" and phoneId = " + this.id + " and capId =" + capId, PhoneCap.class, null).orElse(null);
     }
 
-    public PhoneColor getPhoneColor() {
-        if (phoneColor == null) return phoneColorDefault();
-        return phoneColor;
+    public List<Agency> getAgencyAll(@NonNull String tinh) {
+
+        return new AgencyDAO().list(" and ProvinceID = " + tinh, Agency.class, null, null, null, null);
+
     }
 
+    public PhoneCap checkPhoneCap(@NonNull String tinh) {
+        PhoneCap pc = null;
+        PhoneCap phoneCap1 = getPhoneCap2();
+        for (Agency a : getAgencyAll(tinh)
+        ) {
+            pc = new PhoneCapDAO().get(" and phoneId =" + phoneCap1.getPhoneId() + " and capId =" + phoneCap1.getCapId() + " and agencyId =" + a.getId(), PhoneCap.class, null).orElse(null);
+            if (pc != null && pc.getStatus().equalsIgnoreCase("còn hàng")) break;
+        }
+
+        return pc;
+
+
+    }
+
+    public List<Agency> checkAgency(PhoneCap pc) {
+        return new AgencyDAO().list(" and phone_cap.status='còn hàng' and agencys.enable is true  and phone_cap.capId =" + pc.getCapId() + " and phoneId = " + pc.getPhoneId(), Agency.class, null, null, null, AGENCY);
+    }
+
+    public PhoneColor getPhoneColor2() {
+        if (colorId == null) return phoneColorDefault();
+        return new PhoneColorDAO().get(" and  phoneId = " + this.id + " and colorId =" + colorId, PhoneColor.class, null).orElse(null);
+    }
 
     public PhoneColor phoneColorDefault() {
         return _colors().get(0);
@@ -278,11 +263,11 @@ public class Phone extends Base<Phone> implements Serializable {
         if (o == null || getClass() != o.getClass()) return false;
         if (!super.equals(o)) return false;
         Phone phone = (Phone) o;
-        return Objects.equals(phoneCap, phone.phoneCap);
+        return Objects.equals(capId, phone.capId);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(super.hashCode(), phoneCap);
+        return Objects.hash(super.hashCode(), capId);
     }
 }

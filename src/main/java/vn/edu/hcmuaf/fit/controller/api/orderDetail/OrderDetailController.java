@@ -46,7 +46,7 @@ public class OrderDetailController extends HttpServlet {
         jsonObject.put("height", od._order().getHeight() + " cm");
         jsonObject.put("width", od._order().getWidth() + " cm");
         jsonObject.put("status", od._order().getStatus());
-        jsonObject.put("img", od._phoneColor().getImg());
+        jsonObject.put("img", od._phoneColor().getImage());
         jsonObject.put("huy", new Timestamp(System.currentTimeMillis()).before(od._order().getTimeTran()) && od._order().getTranportId() != null && od._order().getStatus().equalsIgnoreCase("Đang vận chuyển"));
         response.getWriter().write(jsonObject.toString());
 

@@ -12,7 +12,6 @@ import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
-import java.sql.Timestamp;
 
 @Data
 @NoArgsConstructor
@@ -21,7 +20,6 @@ public class ExportInvoiceDetail extends Base<ExportInvoiceDetail> implements Se
     private Integer export_invoiceId;
     private Integer total;
     private Integer price;
-    private Timestamp expiration_date;
     private Integer phoneId;
     private Integer capId;
 

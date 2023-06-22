@@ -12,8 +12,8 @@ public class SaleDAO extends AbstractDAO<Sale> {
     public int insertSale(Sale pp) {
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pp.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into sales (name,`desc`,img,created_at,updated_at,end_at,start_at,value,unit)" +
-                        " values(:t.name,:t.desc,:t.img,:t.created_at,:t.updated_at,:t.end_at,:t.start_at,:t.value,:t.unit)",
+        return insertWithId("insert into sales (name,`desc`,img,created_at,updated_at,end_at,start_at,value)" +
+                        " values(:t.name,:t.desc,:t.img,:t.created_at,:t.updated_at,:t.end_at,:t.start_at,:t.value)",
                 pp);
     }
 

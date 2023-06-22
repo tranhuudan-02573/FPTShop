@@ -7,6 +7,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietxuat.ExportInvoiceDetailDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietxuat.ExportInvoiceDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -20,6 +22,101 @@
     <title>Document</title>
 </head>
 <body>
+<%
+    List<Phone> phones = new PhoneDAO().list("", Phone.class, null, null, null, null);
+
+%>
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-notify modal-warning" role="document">
+        <!--Content-->
+        <div class="modal-content">
+            <!--Header-->
+            <div class="modal-header">
+                <p class="heading lead text-uppercase">thêm </p>
+
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" class="white-text">&times;</span>
+                </button>
+            </div>
+
+            <!--Body-->
+            <div class="modal-body">
+                <form id="form">
+                    <table class="table table-hover border">
+                        <thead>
+
+                        </thead>
+                        <tbody>
+
+
+                        <tr>
+                            <th>
+                                phoneId
+                            </th>
+                            <td>  <select  name="phoneId" id="phone" required data-value-type="number"
+                                           searchable="Search and add here..."
+                                           class="mdb-select md-form m-0">
+
+                                <%for (Phone p : phones) {%>
+
+                                <option value="<%=p.getId()%>"><%=p.getName()%>
+                                </option>
+                                <%}%>
+
+                            </select></td>
+                        </tr>
+                        <tr>
+                            <th>
+                                capId
+                            </th>
+                            <td>
+                                <select id="cap" name="capId"  required data-value-type="number"
+                                        searchable="Search and add here..."
+                                        class="mdb-select md-form m-0">
+
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label data-error="error" data-success="right" for="total"> Total</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0">
+                                    <input name="total" id="total" data-value-type="number" min="0" type="number"
+                                           required
+                                           class="form-control validate m-0 ">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label data-error="error" data-success="right" for="price"> Price</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0">
+                                    <input name="price" id="price" min="0" type="number"
+                                           required
+                                           class="form-control validate m-0 ">
+                                </div>
+                            </td>
+                        </tr>
+
+                        </tbody>
+                    </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
+                </form>
+            </div>
+
+            <!--Footer-->
+
+        </div>
+        <!--/.Content-->
+    </div>
+</div>
 
 <!--Double navigation-->
 
@@ -48,6 +145,10 @@
                     <a href="" class="white-text mx-3 text-uppercase ">danh sách chi tiết đơn hàng</a>
 
                     <div>
+                        <button id="btn_show" type="button"
+                                class="btn btn-outline-white btn-rounded btn-sm px-2">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
@@ -180,7 +281,7 @@
 
                                 <td><%=i%>
                                 </td>
-                                <td><%=ods.get(i)._phone().getPhoneCap().buildName()%>
+                                <td><%=ods.get(i)._phone().getPhoneCap2().buildName()%>
                                 </td>
                                 <td><img src="<%=ods.get(i)._phone().getThumbnail()%>" width="50px" height="50px"/>
                                 </td>
@@ -196,6 +297,8 @@
                                 <td>
                                     <a><i val="<%=ods.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
+                                    <a href="/admin/manage/agency/export-detail/edit?id=<%=ods.get(i).getId()%>"><i
+                                            class="far fa-edit"></i></a>
                                 </td>
 
                             </tr>
@@ -223,7 +326,45 @@
 
     <script>
         $(document).ready(function () {
+            getS($('#phone').val());
 
+            function getS(va) {
+
+                $.ajax({
+                    type: 'GET',
+                    url: "/api/get-export-invoice-detail?phoneId=" + va + "&export_invoiceId=<%=id%>"
+                }).done(function (responseText) {
+                    var st = "";
+                    console.log(responseText)
+                    var i = responseText['caps'];
+                    i.forEach(function (item) {
+                        st += '<option value="' + item.id + '">' + item.name + '</option>';
+                    });
+                    $('#cap').html("");
+                    $('#cap').html(st);
+                }).fail(function (jqXHR, status, error) {
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                })
+
+            }
+
+            $('form#form').submit(function (event) {
+                event.preventDefault();
+                var form = $(this);
+                var j = {};
+                j = form.serializeJSON();
+                j['export_invoiceId']=<%=id%>;
+                console.log(j)
+                add(j, "/api/export-invoice-detail");
+            });
+
+            $('#phone').on('change', function (e) {
+                getS($(this).val());
+            });
+
+            $('.mdb-select').materialSelect();
 
             $(' tbody').on('click', 'i.fa-eye', function () {
                 view($(this).attr('val'));

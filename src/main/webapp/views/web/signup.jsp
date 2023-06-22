@@ -33,7 +33,7 @@
             <div class="col-xl-6 p-4 ">
 
                 <div class="card" id="form-register">
-                    <form action="/register-handle" method="post" onsubmit="return checkPasswordMatch()">
+                    <form action="/register" method="post" onsubmit="return checkPasswordMatch()">
                         <div class="card-header text-white text-center bg-danger text-uppercase font-weight-bold ">
                             <h4 class="mt-2"> đăng ký tài khoản</h4>
                         </div>

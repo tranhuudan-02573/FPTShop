@@ -1,5 +1,4 @@
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.images.Image" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -61,7 +60,7 @@
                     <div class="table-wrapper">
                         <!--Table-->
                         <form id="form">
-<input hidden name="id" value="<%=image.getId() %>" >
+                            <input hidden name="id" value="<%=image.getId() %>">
                             <img width="50" height="50" id="image" src="<%=image.getLink()%>"
                                  class="w-full h-full align-middle"/>
                             <div class="absolute top-5 right-2">
@@ -91,10 +90,10 @@
 
                                 </tr>
                                 <tr>
-                                    <th>desc</th>
+                                    <th>name</th>
                                     <td>
-                                        <input type="text" name="desc" id="desc" class="form-control"
-                                               value="<%=(image.getDesc()!=null)?image.getDesc():""%>">
+                                        <input type="text" name="name" id="desc" class="form-control"
+                                               value="<%=(image.getName()!=null)?image.getName():""%>">
                                         <label for="desc"></label>
                                     </td>
                                 </tr>

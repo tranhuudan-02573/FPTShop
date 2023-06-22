@@ -1,13 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.api.phoneCap;
 
-import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
-import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
 import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
 import vn.edu.hcmuaf.fit.controller.api.orders.Order;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.until.CookieUntil;
 
-import javax.servlet.http.HttpServletRequest;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,19 +18,9 @@ public class PhoneCapDAO extends AbstractDAO<PhoneCap> {
         pcap.setPhoneId(id);
         pcap.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pcap.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        insert("insert into phone_cap(created_at,updated_at,phoneId, capId) " + "values(:t.created_at," + ":t.updated_at,:t.phoneId, :t.capId)", pcap);
+        insert("insert into phone_cap(created_at,updated_at,phoneId, capId) values(:t.created_at," + ":t.updated_at,:t.phoneId, :t.capId)", pcap);
     }
 
-    public Integer getQuantity(HttpServletRequest request, int phoneId, int capId) {
-
-        String tinh = CookieUntil.get("tinh", request);
-        String huyen = CookieUntil.get("huyen", request);
-        String xa = CookieUntil.get("xa", request);
-
-        Agency agency = new AgencyDAO().get(" and ProvinceID=" + tinh + " and DistrictID=" + huyen + " and WardCode=" + xa, Agency.class, null).get();
-
-        return get(" and status ='còn hàng' and agencyId = " + agency.getId() + " and phoneId=" + phoneId + " and capId=" + capId, PhoneCap.class, null).get().getQuantity();
-    }
 
     public void insertPhoneCap(PhoneCap pcap) {
         pcap.setCreated_at(new Timestamp(System.currentTimeMillis()));
@@ -146,6 +132,15 @@ public class PhoneCapDAO extends AbstractDAO<PhoneCap> {
 
         }
 
+
+    }
+
+    public void save(PhoneCap phoneCap) {
+
+        phoneCap.setUpdated_at(new Timestamp(System.currentTimeMillis()));
+        phoneCap.setCreated_at(new Timestamp(System.currentTimeMillis()));
+
+        insert(" insert into phone_cap(created_at,updated_at,phoneId, capId) values(:t.created_at,:t.updated_at,:t.phoneId,:t.capId) ", phoneCap);
 
     }
 }

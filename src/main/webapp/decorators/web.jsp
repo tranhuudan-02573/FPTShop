@@ -47,6 +47,19 @@
         .dropdown-item:hover {
             background-color: #dc3545 !important;
         }
+        .over-suggest {
+            position: fixed;
+            right: 0;
+            left: 0;
+            bottom: 0;
+            opacity: 0.7 !important;
+            visibility: visible !important;
+            background-color: rgba(0, 0, 0, .7);
+            width: 100%;
+            height: 100%;
+            transition: all .3s;
+            z-index: 98;
+        }
 
         .text-cart strong:hover {
             color: #dc3545 !important;
@@ -74,7 +87,7 @@
 </head>
 <body>
 <!-- header -->
-
+<div id="layer" style="opacity: 0; visibility: hidden;" class=""></div>
 <div class="loading">
     <img src="../js/loading.gif" alt="Loading...">
 </div>
@@ -114,6 +127,32 @@
 <dec:getProperty property="page.local_script"/>
 
 <script type="text/javascript">
+    Fancybox.bind('[data-fancybox="gallery"]', {
+        Slideshow: {
+            progressParentEl: (slideshow) => {
+                return slideshow.instance.container;
+            }
+        },
+        Toolbar: {
+            display: {
+                left: ["infobar"],
+                middle: [
+                    "zoomIn",
+                    "zoomOut",
+                    "toggle1to1",
+                    "rotateCCW",
+                    "rotateCW",
+                    "flipX",
+                    "flipY",
+                ],
+                right: ["slideshow", "thumbs", "close"],
+            },
+        },
+        Thumbs: {
+            type: "classic",
+        }, Hash: false,
+    });
+
 
     function checkPasswordMatch() {
         var password = document.getElementById("password");
@@ -237,12 +276,6 @@
         $('.hethang').on('click', function (e) {
             alert('đã hết hàng', 'error')
         })
-
-        const provinceId4 = <%=tinh%>;
-        const districId4 = <%=huyen%>;
-        const wardCode4 = <%=xa%>;
-
-        getTinh2();
         $(function () {
             $('.material-tooltip-main').tooltip({
                 template: '<div class="tooltip md-tooltip"><div class="tooltip-arrow md-arrow"></div><div class="tooltip-inner md-inner"></div></div>'
@@ -253,6 +286,12 @@
                 template: '<div class="tooltip md-tooltip-email"><div class="tooltip-arrow md-arrow"></div><div class="tooltip-inner md-inner-email"></div></div>'
             });
         })
+        const provinceId4 = <%=tinh%>;
+        const districId4 = <%=huyen%>;
+        const wardCode4 = <%=xa%>;
+
+        getTinh2();
+
 
         function getTinh2() {
             $.ajax({
@@ -275,10 +314,6 @@
                 } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
             });
         }
-
-        // $('.mdb-select').materialSelect();
-
-        // $('.mdb-select').materialSelect();
         function getHuyen2(huyen) {
             $.ajax({
                 url: "/AgencyController/huyen?tinh=" + huyen,
@@ -300,12 +335,40 @@
                 } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
             });
         }
+        function getXa2(xa) {
+            $.ajax({
+                url: "/AgencyController/xa?huyen=" + xa,
+            }).done(function (responseText) {
+                let data = responseText.data;
+                let html = '';
+                for (let i = 0; i < data.length; i++) {
+                    html += '<option value="' + data[i].WardCode + '" ' + (wardCode4 === data[i].WardCode ? "selected" : "") + ' >' + data[i].WardName + '</option>';
+                }
+                $('#xa2').html("");
+                $('#xa2').html(html);
 
+                $('#xa2').materialSelect();
+                // $('.mdb-select').materialSelect();
+            }).fail(function (jqXHR, status, error) {
+                alert('that bai', 'warning')
+                if (jqXHR.status !== 500) {
+                    warningAlert('Lỗi liệu lỗi');
+                } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+            });
+        }
+        $('#huyen2').on('change', function (e) {
+            let id = $(this).val();
+            getXa2(id);
+
+        })
         $('#tinh2').on('change', function (e) {
             let id = $(this).val();
             getHuyen2(id);
 
         })
+
+
+
 
         $('form#form_city').on('submit', function (e) {
             e.preventDefault();
@@ -329,34 +392,7 @@
         })
 
 
-        function getXa2(xa) {
-            $.ajax({
-                url: "/AgencyController/xa?huyen=" + xa,
-            }).done(function (responseText) {
-                let data = responseText.data;
-                let html = '';
-                for (let i = 0; i < data.length; i++) {
-                    html += '<option value="' + data[i].WardCode + '" ' + (wardCode4 === data[i].WardCode ? "selected" : "") + ' >' + data[i].WardName + '</option>';
-                }
-                $('#xa2').html("");
-                $('#xa2').html(html);
 
-                $('#xa2').materialSelect();
-                // $('.mdb-select').materialSelect();
-            }).fail(function (jqXHR, status, error) {
-                alert('that bai', 'warning')
-                if (jqXHR.status !== 500) {
-                    warningAlert('Lỗi liệu lỗi');
-                } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-            });
-        }
-
-
-        $('#huyen2').on('change', function (e) {
-            let id = $(this).val();
-            getXa2(id);
-
-        })
 
         $(window).on('load', function () {
             var d = $(location).attr('href');
@@ -510,12 +546,140 @@
         });
     }
 
+    $('#search_ajax').on('focus', function () {
+        $('#layer').addClass('over-suggest');
+        ajaxSearch($(this).val());
+    });
+
+    function buildViewSearch(responseText) {
+
+        if(responseText.key===""){
+
+            var html6= '';
+            responseText.data.str.forEach(e => {
+
+                html6+= ' <tr style="border-radius: 5%;  "> <td style="vertical-align: middle; width: 30%;"> <a href="/phone-filter?search='+e+'" >' + e + '   </td></tr>'
+            })
+
+            $('#nospace').html(html6)
+
+            $('#table_hang').css('display','none')
+            $('#table_nospace').css('display','block')
+            $('#table_noresult').css('display','none')
+            $('#table_dong').css('display','none')
+            $('#str').css('display','none')
+            // $('#table_result').css('display','block')
+            var body = '';
+            responseText.data.phones.forEach(e => {
+                body += '<tr style="border-radius: 5%;"><td style="vertical-align: middle; width: 30%;"><a href="/phone-detail?id='+e.id+'" ><img style="width: 80px; height: 80px;" src="' + e.img + '" class="img-thumbnail"></a></td><td style="vertical-align: middle; max-width: 150px; overflow-wrap: break-word;"><a style="font-size: large; font-weight: 800;" href="/phone-detail?id=1">' + e.name + '</a><br><span class="text-danger" style="font-size: large;">' + e.priceOr + ' ₫</span><span class="ml-2" style="text-decoration: line-through;">' + e.priceSale + ' ₫</span></td></tr>';
+
+            });
+            $('#search_result').html(body);
+            $('#table_result').css('display','block')
+
+        }else{
+
+            $('#table_nospace').css('display','none')
+
+            if (responseText.length === 0) {
+
+                $('#noresult').html('<tr style=" border-radius: 5%; "> <td> ' + responseText.key + ' </td> </tr>');
+                $('#table_hang').css('display','none')
+                $('#table_dong').css('display','none')
+                $('#str').css('display','none')
+                $('#table_noresult').css('display','block')
+                $('#table_nospace').css('display','none')
+                $('#table_result').css('display','none')
+
+            }else{
+                $('#table_noresult').css('display','none')
+
+                $('#table_hang').css('display','block')
+
+                $('#table_dong').css('display','block')
+                $('#str').css('display','block')
+                $('#table_result').css('display','block')
+
+
+                var html3 = '';
+                var html4 = '';
+
+
+                if (responseText.data.models.length > 0) {
+                    responseText.data.models.data.forEach(e => {
+                        html3 += '<tr style=" border-radius: 5%; "> <td> <a href="/phone-filter?modelCheck='+e.id+'&brandCheck='+e.brandId+'">' + e.name + ' </a> </td> </tr>'
+                    })
+
+                    $('#models').html(html3)
+                }
+
+                responseText.data.brands.forEach(e => {
+                    html4 += '<tr style=" border-radius: 5%; "> <td> <a href="/phone-filter?brandId="'+e.id+'>' + e.name + '</a> </td> </tr>'
+                })
+
+                $('#brands').html(html4)
+                var html2 = '';
+                responseText.data.str.forEach(e => {
+
+
+                    html2 += ' <tr style="border-radius: 5%;  "> <td style="vertical-align: middle; width: 30%;"><a href="/phone-filter?search='+e+'"> ' + e + ' </a>  </td></tr>'
+
+
+                })
+
+                $('#str tbody').html(html2)
+
+
+                // var head =    '<table id="search-result" class="table" style="display: none; width: 90%; position: absolute; top: 100%; left: 0; overflow: hidden; border-radius: 1%; border: none; background: whitesmoke;"><tbody style="border-radius: 5%;">'
+                var body = '';
+                responseText.data.phones.forEach(e => {
+                    body += '<tr style="border-radius: 5%;"><td style="vertical-align: middle; width: 30%;"><a href="/phone-detail?id='+e.id+'" ><img style="width: 80px; height: 80px;" src="' + e.img + '" class="img-thumbnail"></a></td><td style="vertical-align: middle; max-width: 150px; overflow-wrap: break-word;"><a style="font-size: large; font-weight: 800;" href="/phone-detail?id=1">' + e.name + '</a><br><span class="text-danger" style="font-size: large;">' + e.priceOr + ' ₫</span><span class="ml-2" style="text-decoration: line-through;">' + e.priceSale + ' ₫</span></td></tr>';
+
+                });
+
+
+                $('#search_result').html(body);
+            }
+        }
+    }
+
+    //
+    $('#search_ajax').on('keyup', function (e) {
+        ajaxSearch($(this).val())
+    })
+
+    function ajaxSearch(val) {
+        $.ajax({
+            type: 'GET', url: "/api/search?key=" + val,
+            dataType: 'json',
+        }).done(function (responseText) {
+            console.log(responseText)
+            buildViewSearch(responseText)
+
+            $('#search_box').css('visibility', 'visible');
+
+
+        }).fail(function (jqXHR, status, error) {
+            alert('thất bại', 'warning')
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+
+    }
+
+    $('#search_ajax').on('blur', function () {
+        $('#search_box').css('visibility', 'hidden');
+        $('#layer').removeClass('over-suggest');
+
+    });
+
     function updateViewCart(responseText) {
         let total = responseText.total;
         let html = '';
         if (total > 0) {
             $('header .fa-shopping-cart').addClass('fa-shake')
-            html += '<div class="dropdown-menu p-0"  style="background-color: #f7f4f4; transform: translateX(-200px) translateY(-4px); width: 550px !important;"><table class="table"><tbody>';
+            html += '<div class="dropdown-menu p-0"  style="background-color: whitesmoke; transform: translateX(-160px) translateY(-15px); width: 530px !important;"><table class="table"><tbody>';
             responseText.cartItems.forEach(cartItem => {
                 html += '<tr>';
                 html += '<td style="vertical-align: middle"><a href="/phone-detail?id=' + cartItem.phoneId + '"><img style="width: 80px;height: 80px" src="' + cartItem.img + '" class="img-thumbnail"></a></td>';

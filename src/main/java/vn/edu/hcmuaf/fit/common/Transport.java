@@ -25,17 +25,12 @@ public class Transport {
     private String leadTime;
     private int active;
 
-    public String getNameFromDistrict() {
-        return TranportUntil.getNameHuyen2(Integer.parseInt(fromDistrictId));
-    }
 
-    public String getNameToDistrict() {
-        return TranportUntil.getNameHuyen2(Integer.parseInt(toDistrictId));
-    }
 
     public String getNameToWard() {
         return TranportUntil.getNameXa2(Integer.parseInt(toDistrictId), toWardId);
     }
+
 
     public String getNameFromWard() {
         return TranportUntil.getNameXa2(Integer.parseInt(fromDistrictId), fromWardId);

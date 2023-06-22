@@ -5,7 +5,7 @@ import org.jdbi.v3.core.statement.Update;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.db.JDBiConnector;
 
-import java.math.BigInteger;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -70,6 +70,12 @@ public class AbstractDAO<T> {
             if (gl.equals(Variable.Global.SPEC_TYPE)) {
                 j = " LEFT JOIN spec_type on spec_type.id = specs.spec_typeId ";
             }
+            if (gl.equals(Variable.Global.AGENCY)) {
+                j = " LEFT JOIN phone_cap on phone_cap.agencyId = agencys.id ";
+            }
+            if (gl.equals(Variable.Global.PHONE_CAP)) {
+                j = " LEFT JOIN phones on phone_cap.phoneId = phones.id LEFT JOIN caps on caps.id = phone_cap.capId ";
+            }
         }
 
 
@@ -96,7 +102,7 @@ public class AbstractDAO<T> {
         String j = "";
         if (gl != null) {
             if (gl.equals(Variable.Global.JOIN_PHONE)) {
-                j = " LEFT JOIN phone_cap on phones.id = phone_cap.phoneId    LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId ";
+                j = " LEFT JOIN phone_cap on phones.id = phone_cap.phoneId    LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId  left join caps on phone_cap.capId = caps.id   left join colors on phone_color.colorId = colors.id left join promots on phone_promot.promotId = promots.id left join phone_endow on phones.id = phone_endow.phoneId left join endows on phone_endow.endowId = endows.id ";
             }
             if (gl.equals(Variable.Global.JOIN_ORDER)) {
             }
@@ -235,8 +241,8 @@ public class AbstractDAO<T> {
         String q = "select distinct " + this.table + ".* from <TABLE> " + join + " where 0=0 " + sql;
         return JDBiConnector.get().withHandle(handle -> {
             Query query = handle.createQuery(q).define("TABLE", this.table);
-            if (t2 == null) return query.mapToBean(t).findOne();
-            else return query.bindBean("t", t2).mapToBean(t).findOne();
+            if (t2 == null) return query.mapToBean(t).findFirst();
+            else return query.bindBean("t", t2).mapToBean(t).findFirst();
         });
     }
 
@@ -255,20 +261,39 @@ public class AbstractDAO<T> {
         String q = "select distinct " + this.table + ".* from <TABLE>" + j + " where true " + sql;
         return JDBiConnector.get().withHandle(handle -> {
             Query query = handle.createQuery(q).define("TABLE", this.table);
-            if (t2 == null) return query.mapToBean(t).findOne();
-            else return query.bindBean("t", t2).mapToBean(t).findOne();
+            if (t2 == null) return query.mapToBean(t).findFirst();
+            else return query.bindBean("t", t2).mapToBean(t).findFirst();
         });
     }
 
     // insert 1 dòng dữ liệu trong bảng và trả ra id của  ảng nếu có
     public int insertWithId(String sql, T t) {
-        return JDBiConnector.get().withHandle(handle -> {
-            Update rb = handle.createUpdate(sql);
-            if (t != null) rb.bindBean("t", t).executeAndReturnGeneratedKeys("id");
-            Object id = rb.executeAndReturnGeneratedKeys("id").mapToMap().findOnly().get("generated_key");
-            return ((BigInteger) id).intValue();
-        });
+        try {
+            return JDBiConnector.get().withHandle(handle -> {
+                handle.getConnection().setAutoCommit(false); // Disable auto-commit
+
+                try {
+                    Update rb = handle.createUpdate(sql);
+                    if (t != null) rb.bindBean("t", t);
+
+                    // Thực hiện truy vấn INSERT
+                    int result = rb.execute();
+
+                    // Trả về giá trị ID được sinh ra tự động
+                    Object id = handle.createQuery("SELECT LAST_INSERT_ID()").mapTo(Long.class).one();
+                    return (int) (long) id;
+                } catch (Exception e) {
+                    handle.rollback(); // Rollback trong trường hợp xảy ra lỗi
+                    throw e;
+                } finally {
+                    handle.getConnection().setAutoCommit(true); // Re-enable auto-commit
+                }
+            });
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
+
 
     // insert dùng cho bảng ko có id chỉ trả ra có insert thành công hay thât bại
     public boolean insert(String sql, T t) {
@@ -278,12 +303,31 @@ public class AbstractDAO<T> {
 
     //
     public boolean update(String sql, T t) {
-        int i = JDBiConnector.get().withHandle(handle -> {
-            Update u = handle.createUpdate(sql);
-            if (t != null)
-                u.bindBean("t", t);
-            return u.execute();
-        });
+        int i = 0;
+        try {
+            i = JDBiConnector.get().withHandle(handle -> {
+                handle.getConnection().setAutoCommit(false); // Chuyển đổi autocommit thành false
+
+                try {
+                    Update u = handle.createUpdate(sql);
+                    if (t != null)
+                        u.bindBean("t", t);
+                    int result = u.execute();
+
+                    handle.commit(); // Commit thay vì rollback
+
+                    return result;
+                } catch (Exception e) {
+                    handle.rollback(); // Rollback trong trường hợp xảy ra lỗi
+                    throw e;
+                } finally {
+                    handle.getConnection().setAutoCommit(true); // Chuyển đổi lại autocommit thành true sau khi hoàn thành
+                }
+            });
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
         return i != 0;
     }
 

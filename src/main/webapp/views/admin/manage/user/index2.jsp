@@ -464,14 +464,14 @@
     <script>
         $(document).ready(function () {
 
+
             $(' tbody').on('click', 'i.fa-trash-alt ', function () {
                 data = {
-                    id: $(this).attr('val'),
+                    id: parseInt($(this).attr('val')),
                     deleted_by:<%=user.getId()%>
                 }
-                dele(data, "/api/user");
+                dele(data5, $(this), data, "/api/user");
             });
-
 
 
             $(' tbody').on('click', 'i.fa-eye', function () {

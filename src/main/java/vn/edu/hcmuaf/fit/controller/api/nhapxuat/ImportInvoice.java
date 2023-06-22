@@ -12,6 +12,7 @@ import vn.edu.hcmuaf.fit.controller.api.vendor.Vendor;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
+import java.sql.Timestamp;
 
 @Data
 @NoArgsConstructor
@@ -22,6 +23,7 @@ public class ImportInvoice extends Base<ImportInvoice> implements Serializable {
     private Integer userId;
     private Integer price;
     private Integer vendorId;
+    private Timestamp started_at;
 
 
     public Agency _agency() {

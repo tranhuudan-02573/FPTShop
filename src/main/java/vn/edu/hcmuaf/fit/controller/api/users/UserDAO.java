@@ -31,7 +31,7 @@ public class UserDAO extends AbstractDAO<User> {
         Boolean b = new UserDAO().get(" and id=" + phone.getId(), User.class, null).get().getIsDelete();
         if (b == null || !b) {
             phone.setDeleted_at(new Timestamp(System.currentTimeMillis()));
-            update("update users set  isDelete is true,deleted_at =:t.deleted_at,deleted_by=:t.deleted_by where id = :t.id ", phone);
+            update("update users set  isDelete = true,deleted_at =:t.deleted_at,deleted_by=:t.deleted_by where id = :t.id ", phone);
         }
     }
 
@@ -56,7 +56,7 @@ public class UserDAO extends AbstractDAO<User> {
     public int save2(User u) {
         u.setCreated_at(new Timestamp(System.currentTimeMillis()));
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId(" insert into users(avatar,enable,`name`,gender,email,created_at,updated_at,active,permission,method_pass,isDelete,ProvinceID,DistrictID,WardCode)" + " values(:t.avatar,enable,:t.name,:t.gender,:t.email,:t.created_at,:t.updated_at,:t.active,:t.permission,:t.method_pass,:t.isDelete.:t.provinceID,:t.districtID,:t.wardCode)  ", u);
+        return insertWithId(" insert into users(avatar,enable,`name`,gender,email,created_at,updated_at,active,permission,method_pass,isDelete,ProvinceID,DistrictID,WardCode)" + " values(:t.avatar,enable,:t.name,:t.gender,:t.email,:t.created_at,:t.updated_at,:t.active,:t.permission,:t.method_pass,:t.isDelete,:t.provinceID,:t.districtID,:t.wardCode)  ", u);
     }
 
 

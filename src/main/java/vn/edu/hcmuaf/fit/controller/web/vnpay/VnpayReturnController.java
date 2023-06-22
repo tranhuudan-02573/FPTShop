@@ -115,7 +115,7 @@ public class VnpayReturnController extends HttpServlet {
     public Timestamp convertStringToTimestamp(String str_date) {
         SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMddHHmmss");
         try {
-            Date parsedDate = dateFormat.parse("20230608013918");
+            java.util.Date parsedDate = dateFormat.parse("20230608013918");
             return new Timestamp(parsedDate.getTime());
         } catch (Exception e) {
             e.printStackTrace();

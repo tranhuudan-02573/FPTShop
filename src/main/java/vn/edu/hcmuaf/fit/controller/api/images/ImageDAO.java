@@ -22,7 +22,7 @@ public class ImageDAO extends AbstractDAO<Image> {
     public int insertImage(Image img) {
         img.setCreated_at(new Timestamp(System.currentTimeMillis()));
         img.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into images (link,`desc`,phoneId,created_at,updated_at) values(:t.link,:t.desc,:t.phoneId,:t.created_at,:t.updated_at)",
+        return insertWithId("insert into images (link,`name`,phoneId,created_at,updated_at) values(:t.link,:t.name,:t.phoneId,:t.created_at,:t.updated_at)",
                 img);
     }
 

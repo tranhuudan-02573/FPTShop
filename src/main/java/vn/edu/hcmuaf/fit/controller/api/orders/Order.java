@@ -27,7 +27,7 @@ import java.util.List;
 public class Order extends Base<Order> implements Serializable {
 
     private Integer userId;
-    private Integer tranportId;
+    private String tranportId;
     private String phone;
     private String email;
     private Integer customerId;
@@ -35,6 +35,7 @@ public class Order extends Base<Order> implements Serializable {
     private Integer priceOr;
     private Integer total;
     private Integer billerId;
+    private String method;
     private Integer discount;
 
     private Integer priceSale;
@@ -58,27 +59,9 @@ public class Order extends Base<Order> implements Serializable {
     }
 
 
-//    public void setState(String s) {
-//        this.order_stateId = new StateDAO().get(" and name='" + s + "'", State.class, null).get().getId();
-//    }
-//
-//    public State _state() {
-//        return new StateDAO().get(" and id=" + this.order_stateId, State.class, null).get();
-//    }
-
-
     public List<OrderDetail> _orderDetails() {
         return new AbstractDAO<OrderDetail>("order_detail").list(" and orderId =" + this.id, OrderDetail.class, null, null, null, null);
     }
-
-
-//    public Code _code() {
-//        return new AbstractDAO<Code>("codes").get(" and id=" + this.codeId, Code.class, null).get();
-//    }
-
-//    public State _orderState() {
-//        return new StateDAO().get(" and id=" + this.order_stateId, State.class, null).get();
-//    }
 
 
     public User _user() {

@@ -7,3 +7,4 @@
 <script type="text/javascript" src="<c:url value='/js/product.js'/>"></script>
 <script src="<c:url value='/lib/sweetAlert2/sweetalert2.js'/>"></script>
 <script src="<c:url value='/lib/jquery.serializejson.js'/>"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.17/dist/fancybox/fancybox.umd.js"></script>
