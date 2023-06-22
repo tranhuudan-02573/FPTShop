@@ -27,10 +27,8 @@ public class VnpayController extends HttpServlet {
 
         } else {
             SessionUntil.set(request, "type", "error");
-            User user = (User) SessionUntil.get(request, "user");
 
-
-            new LogDAO().saveLogALERT(request, "Lỗi thanh toán ở người dùng"+ user, VnpayController.class);
+            new LogDAO().saveLogALERT(request, "Lỗi thanh toán ở người dùng", VnpayController.class);
             SessionUntil.set(request, "message", "lỗi thanh toán");
 
             response.sendRedirect("/home");
