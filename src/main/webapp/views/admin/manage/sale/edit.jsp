@@ -1,5 +1,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
+<%@ page import="java.sql.Timestamp" %>
+<%@ page import="java.util.List" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,6 +18,14 @@
 <%
     String ids = request.getParameter("id");
     Sale sale = new SaleDAO().get(" and id = " + ids, Sale.class, null).get();
+
+
+    List<String> errors = (List<String>) request.getAttribute("errors");
+
+    String desc = (String) request.getAttribute("desc");
+    Timestamp start = (Timestamp) request.getAttribute("start");
+    Timestamp end = (Timestamp) request.getAttribute("end");
+    String value = (String) request.getAttribute("value");
 
 %>
 <!--Double navigation-->
@@ -67,8 +77,11 @@
 
                             </thead>
                             <tbody>
-                            <form id="form">
+                            <form id="form" method="post" action="/admin/api/sale" enctype="multipart/form-data">
                                 <tr>
+                                    <input name="id" type="hidden" value="<%=sale.getId()%>">
+                                    <input name="action" type="hidden" value="edit">
+
                                     <th>Name</th>
                                     <td><!-- Material outline counter input -->
                                         <input id="name" type="text" name="name" class="form-control"
@@ -101,8 +114,14 @@
                                     <th>img</th>
                                     <td>
 
-                                        <input type="file" name="img"
-                                               value="<%=(sale.getImg()!=null)?sale.getImg():""%>">
+                                        <img width="50" height="50" id="image"
+                                             src="<%= (sale.getImg()!=null)?sale.getImg():"" %>"
+                                             class="w-full h-full align-middle"/>
+
+                                        <input name="avatar" type="file" required
+                                               value="<%=(sale.getImg()!=null)?sale.getImg():""%>" id="image-upload"
+                                               accept=".png, .jpg, .jpeg"
+                                        />
                                     </td>
                                 </tr>
 
@@ -112,12 +131,9 @@
                                                value="<%=(sale.getValue()!=null)?sale.getValue():""%>">
                                         <label for="value"></label></td>
                                 </tr>
-                                <th>Unit</th>
-                                <td><input id="unit" type="text" name="unit" class="form-control"
-                                           value="<%=(sale.getUnit()!=null)?sale.getUnit():""%>">
-                                    <label for="unit"></label></td>
-                                </tr>
 
+                                </tr>
+                                <button type="submit"> edit</button>
 
                             </form>
                             </tbody>
@@ -137,16 +153,6 @@
     <script>
         $(document).ready(function () {
 
-
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['id'] = <%=sale.getId()%>;
-                update(j, "/api/sale");
-            })
-
             // SideNav Initialization
             $(".button-collapse").sideNav({
                 slim: true
@@ -157,6 +163,15 @@
             $('.dataTables_length').addClass('bs-select');
 
 
+        })
+        var file;
+        $("#image-upload").on('change', function (e) {
+            if (file) {
+                URL.revokeObjectURL(file.preview);
+            }
+            file = e.target.files[0];
+            file.preview = URL.createObjectURL(file);
+            $("#image").attr("src", file.preview);
         })
     </script>
 </content>

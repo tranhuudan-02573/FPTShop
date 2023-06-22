@@ -81,5 +81,16 @@ public class S3Uploader {
         String[] strings = url.split("/phone/thumbnail/");
         return "phone/thumbnail/" + strings[1];
     }
-
+    public static String getObjectKeyName3(String url) {
+        String[] strings = url.split("/phone/model/");
+        return "phone/model/" + strings[1];
+    }
+    public static String getObjectKeyName4(String url) {
+        String[] strings = url.split("/phone/brand/");
+        return "phone/brand/" + strings[1];
+    }
+    public static String getObjectKeyName5(String url) {
+        String[] strings = url.split("/phone/sale/");
+        return "phone/sale/" + strings[1];
+    }
 }

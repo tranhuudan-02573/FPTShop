@@ -64,14 +64,13 @@
                     }
 
                 %>
-                <form id="form" action="/api/sale" method="post" enctype="multipart/form-data">
+                <form id="form" action="/admin/api/sale" method="post" enctype="multipart/form-data">
                     <table class="table table-hover border">
                         <thead>
 
                         </thead>
                         <tbody>
-
-
+                       <input type="hidden" name="action" value="create">
                         <tr>
                             <th>
                                 <label data-error="error" data-success="right" for="input-char-counter1"> name</label>
@@ -138,7 +137,6 @@
                                 </div>
                             </td>
                         </tr>
-
                         </tbody>
                     </table>
                     <div class="modal-footer justify-content-center">

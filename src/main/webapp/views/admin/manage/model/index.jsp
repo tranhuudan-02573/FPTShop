@@ -55,7 +55,8 @@
                     }
 
                 %>
-                <form id="form" action="/api/model" method="post" enctype="multipart/form-data">
+                <form id="form" action="/admin/api/model" method="post" enctype="multipart/form-data">
+                    <input name="action" type="hidden" value="create">
                     <table class="table table-hover border">
                         <thead>
                         </thead>
@@ -387,8 +388,7 @@
                 "pagingType": "full_numbers"
             });
             $('.dataTables_length').addClass('bs-select');
-            // SideNav Initialization
-            var file;
+            // SideNav Initialization   var file;
             $("#image-upload").on('change', function (e) {
                 if (file) {
                     URL.revokeObjectURL(file.preview);
@@ -397,6 +397,7 @@
                 file.preview = URL.createObjectURL(file);
                 $("#image").attr("src", file.preview);
             })
+
 
 
             // $('form#form').on('submit', function (event) {

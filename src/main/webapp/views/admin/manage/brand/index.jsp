@@ -55,14 +55,14 @@
                     }
 
                 %>
-                <form id="form" action="/api/brand" method="post" enctype="multipart/form-data">
+                <form id="form" action="/admin/api/brand" method="post" enctype="multipart/form-data">
                     <table class="table table-hover border">
                         <thead>
 
                         </thead>
                         <tbody>
 
-
+                        <input type="hidden" name="action" value="create">
                         <tr>
                             <th>
                                 <label data-error="error" data-success="right" for="input-char-counter1"> name</label>
