@@ -11,9 +11,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header id="header">
     <%
-        CookieUntil.addIfAbsent("tinh", "260", 3, response, request);
-        CookieUntil.addIfAbsent("huyen", "1663", 3, response, request);
-        CookieUntil.addIfAbsent("xa", "390103", 3, response, request);
 
         String username = CookieUntil.get("username", request);
         String password = CookieUntil.get("password", request);
@@ -21,11 +18,11 @@
         String remem = (String) SessionUntil.get(request, "remem");
         User user = (User) SessionUntil.get(request, "USER");
 
-        List<Agency> agencies = new AgencyDAO().list("", Agency.class, null, null, null, null);
         String n = CookieUntil.get("failedAttempts", request);
         if (n == null) n = "0";
 
     %>
+
     <div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -89,7 +86,7 @@
                             <a href="https://accounts.google.com/o/oauth2/auth?scope=profile+email&redirect_uri=http://localhost:8088/login-google&response_type=code
 		                            &client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Đăng
                                 nhập bằng Google</a>
-                            <a href="https://www.facebook.com/dialog/oauth?client_id=577448040948895&redirect_uri=http://localhost:8088/login-facebook">Đăng
+                            <a href="https://www.facebook.com/dialog/oauth?client_id=232200559559049&redirect_uri=http://localhost:8088/login-facebook&scope=public_profile+email">Đăng
                                 nhập bằng Facebook</a>
                         </div>
                         <div class="d-flex justify-content-between">
@@ -156,7 +153,7 @@
 
 
     <div class="d-head ">
-        <div class="head-top bg-danger">
+        <div class="head-top bg-danger" style="z-index: 99; position: relative ">
             <div class="container">
                 <div class="row align-items-center w-100 mx-auto ">
                     <div class="col-1 d-block d-sm-none d-flex align-items-center text-white"><i class="fa fa-bars"></i>
@@ -185,14 +182,96 @@
                     <div class=" p-0 " style="max-width: 30% !important;flex: 0 0 30% !important;">
                         <div class="input-group ">
                             <form action="/phone-filter" id="search" style="width: 80%">
-                                <input type="text" class="form-control " value="<%=(search!=null)?search:"" %>"
-                                       placeholder="Tìm kiếm sản phẩm"
+                                <input type="text" class="form-control " id="search_ajax"
+                                       value="<%=(search!=null)?search:"" %>"
+                                       placeholder="Tìm kiếm sản phẩm" autocomplete="off"
                                        aria-label="Recipient's username" aria-describedby="basic-addon2" name="search">
                             </form>
                             <div class="input-group-append ">
                                 <a class="input-group-text bg-dark text-white  border-0 " id="basic-addon2"
                                    onclick="document.getElementById('search').submit()"><i
                                         class="fa fa-search"></i></a>
+                            </div>
+                            <style>
+                                /*th {*/
+                                /*    padding: 0 !important;*/
+                                /*}*/
+
+                                td, th {
+                                    padding-top: 8px !important;
+                                    padding-bottom: 8px !important;
+                                    /*padding-left: 0 !important;*/
+                                }
+
+                            </style>
+                            <div id="search_box" class="pl-2 pb-2 " style=" visibility: hidden;
+    width: 160%;position: absolute;top: 100%;left: 0;
+    overflow: hidden;
+    border-radius: 1%;
+    border: none;
+    display: flex;
+    background: whitesmoke;
+">
+                                <div style=" width: 80%;
+    border-radius: 5%;
+">
+                                    <table class="table m-0" id="table_noresult">
+                                        <tbody id="noresult">
+                                        </tbody>
+                                    </table>
+                                    <table class="table " id="table_nospace">
+                                        <thead class="grey lighten-2 black-text">
+                                        <tr>
+                                            <th colspan="2" class="">từ khóa phổ biến</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="nospace">
+
+                                        </tbody>
+                                    </table>
+
+                                    <table id="str" class="table m-0">
+                                        <tbody>
+
+
+                                        </tbody>
+                                    </table>
+
+
+                                    <table class="table " id="table_hang">
+                                        <thead class="grey lighten-2 black-text">
+                                        <tr>
+                                            <th colspan="2" style="width: 500px;" class="">Hãng</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="brands">
+
+                                        </tbody>
+                                    </table>
+
+
+                                    <table class="table w-100" id="table_dong">
+                                        <thead class="grey lighten-2  black-text">
+                                        <tr>
+                                            <th colspan="2" style="width: 500px;" class="">Dòng</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="models">
+
+                                        </tbody>
+                                    </table>
+
+
+                                </div>
+                                <div style=" width: 80%;
+    border-radius: 5%;
+">
+                                    <table class="table" id="table_result">
+                                        <tbody id="search_result">
+
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
