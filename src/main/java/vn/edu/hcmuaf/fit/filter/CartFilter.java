@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.filter;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.model.cart.Carts;
+import vn.edu.hcmuaf.fit.controller.api.cartItems.Carts;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.*;
@@ -19,9 +19,15 @@ public class CartFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
-        HttpServletRequest request1 = (HttpServletRequest) request;
-        Carts carts = (Carts) SessionUntil.get(request1, Variable.Global.CART.toString());
-        if (carts == null) SessionUntil.set(request1, Variable.Global.CART.toString(), new Carts());
+        HttpServletRequest httpRequest = (HttpServletRequest) request;
+
+        String requestURI = httpRequest.getRequestURI();
+
+        if (!requestURI.startsWith("/admin/")) {
+            Carts carts = (Carts) SessionUntil.get(httpRequest, Variable.Global.CART.toString());
+            if (carts == null) SessionUntil.set(httpRequest, Variable.Global.CART.toString(), new Carts());
+        }
+
         chain.doFilter(request, response);
     }
 }

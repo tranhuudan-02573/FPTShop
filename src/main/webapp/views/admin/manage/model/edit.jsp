@@ -1,6 +1,8 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -15,8 +17,10 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    Model model = (Model) request.getAttribute("model");
-    List<Brand> listBrand = (List<Brand>) request.getAttribute("brands");
+    String ids = request.getParameter("id");
+    Model model = new ModelDAO().get(" and id = " + ids, Model.class, null).get();
+    List<Brand> listBrand = new BrandDAO().list("", Brand.class, null, null, null, null);
+
 %>
 <!--Double navigation-->
 <!--/.Double navigation-->

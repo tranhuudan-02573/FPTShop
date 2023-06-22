@@ -1,0 +1,161 @@
+<%@ page import="java.util.List" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@include file="/common/taglib.jsp" %>
+<html>
+<head>
+    <title>Title</title>
+    <link rel="stylesheet" type="text/css" href="<c:url value='/lib/mdb4/css/bootstrap.min.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/css/custom.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/lib/mdb4/css/mdb.min.css'/>">
+    <link rel="stylesheet" type="text/css"
+          href="<c:url value='/lib/fa6/fontawesome-free-6.2.0-web/css/fontawesome.min.css'/>">
+    <link rel="stylesheet" type="text/css" href="<c:url value='/lib/fa6/fontawesome-free-6.2.0-web/css/all.css'/>">
+</head>
+<body>
+
+
+<main class="mt-1">
+    <!-- Section: Design Block -->
+    <section class="background-radial-gradient overflow-hidden">
+        <style>
+            .background-radial-gradient {
+                background-color: hsl(218, 41%, 15%);
+                background-image: radial-gradient(650px circle at 0% 0%,
+                hsl(218, 41%, 35%) 15%,
+                hsl(218, 41%, 30%) 35%,
+                hsl(218, 41%, 20%) 75%,
+                hsl(218, 41%, 19%) 80%,
+                transparent 100%),
+                radial-gradient(1250px circle at 100% 100%,
+                        hsl(218, 41%, 45%) 15%,
+                        hsl(218, 41%, 30%) 35%,
+                        hsl(218, 41%, 20%) 75%,
+                        hsl(218, 41%, 19%) 80%,
+                        transparent 100%);
+            }
+
+            #radius-shape-1 {
+                height: 220px;
+                width: 220px;
+                top: -60px;
+                left: -130px;
+                background: radial-gradient(#44006b, #ad1fff);
+                overflow: hidden;
+            }
+
+            #radius-shape-2 {
+                border-radius: 38% 62% 63% 37% / 70% 33% 67% 30%;
+                bottom: -60px;
+                right: -110px;
+                width: 300px;
+                height: 300px;
+                background: radial-gradient(#44006b, #ad1fff);
+                overflow: hidden;
+            }
+
+            .bg-glass {
+                background-color: hsla(0, 0%, 100%, 0.9) !important;
+                backdrop-filter: saturate(200%) blur(25px);
+            }
+        </style>
+        <%
+
+            String email = (String) request.getAttribute("email");
+
+            List<String> errors = (List<String>) request.getAttribute("errors");
+        %>
+        <div class="container px-4 py-5 px-md-5 text-center text-lg-start my-5">
+            <div class="row gx-lg-5 align-items-center mb-5">
+                <div class="col-lg-6 mb-5 mb-lg-0" style="z-index: 10">
+                    <h1 class="my-5 display-5 fw-bold ls-tight" style="color: hsl(218, 81%, 95%)">
+                        The best offer <br/>
+                        <span style="color: hsl(218, 81%, 75%)">for your business</span>
+                    </h1>
+                    <p class="mb-4 opacity-70" style="color: hsl(218, 81%, 85%)">
+                        Forgot password
+                    </p>
+                </div>
+
+                <div class="col-lg-6 mb-5 mb-lg-0 position-relative">
+                    <div id="radius-shape-1" class="position-absolute rounded-circle shadow-5-strong"></div>
+                    <div id="radius-shape-2" class="position-absolute shadow-5-strong"></div>
+
+                    <div class="card bg-glass">
+                        <div class="card-body px-4 py-5 px-md-5">
+                            <%
+
+                                if (errors != null && !errors.isEmpty()) { %>
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                <% for (String error : errors) { %> <strong><%= error %>
+                            </strong> <br> <% } %>
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <%
+                                }
+
+                            %>
+
+
+                            <form action="/forgot-pass/admin" method="post" onsubmit="return checkPasswordMatch()">
+                                <div class="md-form">
+                                    <i class="fas fa-envelope prefix text-danger" style="right: 0px !important;"></i>
+                                    <input type="email" name="email" id="email" class="form-control validate" required
+                                           value="">
+                                    <label for="email" data-error="wrong" data-success="right">Email</label>
+                                </div>
+
+                                <div class="md-form mb-4">
+                                    <i class="fas fa-lock prefix text-danger" style="right: 0px !important;"></i>
+                                    <input type="password" name="pass" id="password" class="form-control validate"
+                                           required
+                                           pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                           title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+                                           value=""
+                                    >
+                                    <label data-error="wrong" data-success="right" for="password">Mật khẩu mới</label>
+                                </div>
+
+                                <div class="md-form mb-4">
+                                    <i class="fa-solid fa-repeat prefix text-danger" style="right: 0px !important;"></i>
+                                    <input type="password" name="repass" id="repassword" class="form-control validate "
+                                           required
+                                           pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                           value=""
+                                           onblur="checkPasswordMatch()"
+                                           title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+                                    >
+                                    <label data-error="Mật khẩu nhập lại không chính xác" data-success="right"
+                                           for="repassword">Nhập lại mật
+                                        khẩu mới</label>
+                                </div>
+
+                                <div class=" d-flex justify-content-between align-items-center">
+											<span>Đăng nhập bằng tài khoản khác? <a href="/login/admin"
+                                                                                    class="text-danger">Đăng nhập</a></span>
+                                    <button type="submit" id="btn-reset" class="btn btn-danger waves-effect">cập nhật
+                                    </button>
+                                </div>
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<script type="text/javascript" src="<c:url value='/lib/mdb4/js/jquery.min.js'/>"></script>
+<script src="<c:url value='/lib/mdb4/js/popper.min.js'/>"></script>
+<script src="<c:url value='/lib/mdb4/js/mdb.min.js'/>"></script>
+<script src="<c:url value='/lib/mdb4/js/bootstrap.min.js'/>"></script>
+<script src="<c:url value='/lib/sweetAlert2/sweetalert2.js'/>"></script>
+<script src="<c:url value='/lib/jquery.serializejson.js'/>"></script>
+
+<!-- MDB -->
+</body>
+</html>

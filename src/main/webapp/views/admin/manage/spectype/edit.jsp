@@ -1,7 +1,8 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Spec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.Spec" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.SpecType" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecTypeDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,7 +17,9 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    SpecType specType = (SpecType) request.getAttribute("specT");
+    String ids = request.getParameter("id");
+    SpecType specType = new SpecTypeDAO().get(" and id = " + ids, SpecType.class, null).get();
+
 %>
 <!--Double navigation-->
 <!--/.Double navigation-->
@@ -76,12 +79,6 @@
                                         <input id="name" type="text" name="name" class="form-control"
                                                value="<%=(specType.getName()!=null)?specType.getName():""%>">
                                         <label for="name"></label>
-                                </tr>
-                                <tr>
-                                    <th>key</th>
-                                    <td><input id="key" type="text" name="key" class="form-control"
-                                               value="<%=(specType.getKey()!=null)?specType.getKey():""%>">
-                                        <label for="key"></label></td>
                                 </tr>
 
 

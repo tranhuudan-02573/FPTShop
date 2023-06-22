@@ -1,4 +1,5 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Sale" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -13,7 +14,9 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    Sale sale = (Sale) request.getAttribute("sale");
+    String ids = request.getParameter("id");
+    Sale sale = new SaleDAO().get(" and id = " + ids, Sale.class, null).get();
+
 %>
 <!--Double navigation-->
 <!--/.Double navigation-->

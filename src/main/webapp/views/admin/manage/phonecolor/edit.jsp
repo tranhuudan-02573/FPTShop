@@ -1,5 +1,7 @@
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -84,13 +86,6 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th>Total</th>
-                                    <td><input id="total" type="text" data-value-type="number"
-                                               value="<%=(phoneColor.getTotal()!=null)?phoneColor.getTotal():""%>"
-                                               name="total" class="form-control">
-                                        <label for="total">Input text</label></td>
-                                </tr>
-                                <tr>
                                     <th>Img</th>
                                     <td>
                                         <input type="file" name="img">
@@ -122,7 +117,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>;
+                j['id'] = <%=phoneColor.getId()%>;
                 update(j, "/api/phone-color");
             });
 

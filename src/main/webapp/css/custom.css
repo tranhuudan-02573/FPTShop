@@ -229,15 +229,15 @@ ul.stepper > .step-after:not(:last-of-type):after {
 }
 
 .owl-carousel .owl-next {
-    box-shadow: -6px 0 4px rgb(0 0 0 / 5%), -4px 0 4px rgb(0 0 0 / 9%);
     border-radius: 4px 0 0 4px !important;
-    right: -25px !important;
+    right: 10px !important;
+    top: 25px !important;
 }
 
 .owl-carousel .owl-prev {
-    box-shadow: -6px 0 4px rgb(0 0 0 / 5%), -4px 0 4px rgb(0 0 0 / 9%);
     border-radius: 0px 4px 4px 0px !important;
-    left: -25px !important;
+    left: 0px !important;
+    top: 25px !important;
 }
 
 .tab-index .nav-tabs .nav-item .active {
@@ -259,3 +259,4 @@ ul.stepper > .step-after:not(:last-of-type):after {
 .mb {
     margin-bottom: 45px;
 }
+

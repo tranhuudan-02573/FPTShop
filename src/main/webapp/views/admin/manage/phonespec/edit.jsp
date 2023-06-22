@@ -1,7 +1,7 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneColor" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneSpec" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Spec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.Spec" %>
 <%@ page import="java.util.List" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -120,7 +120,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>;
+                j['id'] = <%=phoneSpec.getId()%>;
                 update(j, "/api/phone-spec");
             });
         })

@@ -1,7 +1,8 @@
 package vn.edu.hcmuaf.fit.filter;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.model.user.User;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.model.common.Breadcrumb;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.*;
@@ -9,6 +10,8 @@ import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 @WebFilter(urlPatterns = {"/admin/*"}, filterName = "AdminFilter")
 public class AdminFilter implements Filter {
@@ -21,13 +24,27 @@ public class AdminFilter implements Filter {
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
         HttpServletResponse response1 = (HttpServletResponse) response;
-        User user = (User) SessionUntil.get((HttpServletRequest) request, Variable.Global.USER.toString());
-        if (user.getPermission() != null && user.getPermission().equals(Variable.Global.ADMIN.toString()))
+        User user = (User) SessionUntil.get((HttpServletRequest) request, Variable.Global.ADMIN.toString());
+        if (user != null) {
+            HttpServletRequest httpRequest = (HttpServletRequest) request;
+            String requestUrl = httpRequest.getServletPath();
+
+            List<Breadcrumb> bread = new ArrayList<>();
+            bread.add(new Breadcrumb("Home", "/admin/home"));
+
+            switch (requestUrl) {
+
+                case "/admin/home":
+                    request.setAttribute("breadcrumb2", bread);
+                    break;
+
+            }
             chain.doFilter(request, response);
-        else {
-            SessionUntil.set((HttpServletRequest) request, Variable.Global.TYPE.toString(), "error");
-            SessionUntil.set((HttpServletRequest) request, Variable.Global.MESSAGE.toString(), " ban ko co quyen");
-            response1.sendRedirect("/home?page=1&different=moi");
+        } else {
+            response1.sendError(HttpServletResponse.SC_NOT_FOUND);
+//            SessionUntil.set((HttpServletRequest) request, Variable.Global.TYPE.toString(), "error");
+//            SessionUntil.set((HttpServletRequest) request, Variable.Global.MESSAGE.toString(), "Bạn không có quyền truy cập vào trang này");
+//            response1.sendRedirect("/home");
         }
     }
 }

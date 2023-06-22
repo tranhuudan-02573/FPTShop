@@ -1,4 +1,5 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -13,7 +14,11 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    Cap cap = (Cap) request.getAttribute("cap");
+
+    String ids = request.getParameter("id");
+
+
+    Cap cap = new CapDAO().get(" and id = " + ids, Cap.class, null).get();
 
 %>
 <!--Double navigation-->
@@ -70,7 +75,8 @@
                                 <tr>
                                     <th>Cap</th>
                                     <td><!-- Material outline counter input -->
-                                        <input id="cap" type="number" data-value-type="number" name="cap" class="form-control"
+                                        <input id="cap" type="number" data-value-type="number" name="cap"
+                                               class="form-control"
                                                value="<%=(cap.getCap()!=null)?cap.getCap():""%>">
                                         <label for="cap"></label>
                                 </tr>

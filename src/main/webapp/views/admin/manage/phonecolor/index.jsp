@@ -1,8 +1,14 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColorDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -16,75 +22,24 @@
 </head>
 <body class="fixed-sn mdb-skin">
 
-<%
-    List<PhoneColor> phoneColors = (List<PhoneColor>) request.getAttribute("pcolor");
-    Phone phone = (Phone) request.getAttribute("phone");
-    List<Color> colors = (List<Color>) request.getAttribute("colors");
+<% String id = request.getParameter("id");
+
+
+    Map<String, List<Object>> map = new HashMap<>();
+    List<Object> obs = new ArrayList<>(new PhoneColorDAO().listValue(" colorId ", " and phoneId=" + id, Integer.class));
+
+    List<PhoneColor> phoneColors = new PhoneColorDAO().list(" and phoneId =" + id, PhoneColor.class, null, null, null, null);
+    String sql = "";
+    if (!obs.isEmpty()) {
+        map.put("id", obs);
+        sql = " and id not in (<id>)";
+    }
+    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
+    List<Color> colors = new ColorDAO().list(sql, Color.class, null, null, map, null);
+
 
 %>
-<div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-     aria-hidden="true">
-    <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
-        <div class="modal-content">
-            <!--Header-->
-            <div class="modal-header">
-                <h4 class="modal-title" id="myModalLabel">thông tin chi tiết</h4>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                </button>
-            </div>
-            <!--Body-->
-
-            <div class="modal-body">
-
-                <table class="table table-hover border">
-                    <thead>
-
-                    </thead>
-                    <tbody>
-
-                    <tr>
-                        <th>phoneId</th>
-                        <td class="font-weight-normal align-left-10 detail-phoneId"></td>
-                    </tr>
-                    <tr>
-                        <th>colorId</th>
-                        <td class="font-weight-normal align-left-10 detail-colorId"></td>
-                    </tr>
-                    <tr>
-                        <th>img</th>
-                        <td class="font-weight-normal align-left-10 detail-img"></td>
-                    </tr>
-                    <tr>
-                        <th>total</th>
-                        <td class="font-weight-normal align-left-10 detail-total"></td>
-                    </tr>
-                    <tr>
-
-                        <th>created_at</th>
-                        <td class="font-weight-normal align-left-10 detail-created"></td>
-                    </tr>
-                    <tr>
-                        <th> updated_at</th>
-                        <td class="font-weight-normal align-left-10 detail-updated"></td>
-                    </tr>
-                    <tr>
-                    </tbody>
-                </table>
-
-            </div>
-            <!--Footer-->
-            <div class="modal-footer">
-                <button type="button" class="btn btn-outline-default text-uppercase" id="delete" val="" val2="">
-                    close
-                </button>
-                <a href="" id="edit" class="btn btn-default text-uppercase edit">chỉnh sửa</a>
-            </div>
-        </div>
-
-    </div>
-</div>
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -106,25 +61,26 @@
 
                         </thead>
                         <tbody>
+                        <input value="<%=phone.getId()%>" type="hidden" name="phoneId"/>
 
-
-                        <tr>
-                            <th>total</th>
-                            <td><input id="total" type="number" data-value-type="number" name="total"
-                                       class="form-control">
-                                <label for="total"></label></td>
-                        </tr>
                         <tr>
                             <th>img</th>
-                            <td><input id="img" type="file" name="img" class="form-control">
-                                <label for="img"></label></td>
+                            <td>
+
+                                <img width="50" height="50" id="image" src=""
+                                     class="w-full h-full align-middle"/>
+
+                                <input name="thumbnail" type="file" multiple required
+                                       id="image-upload" accept=".png, .jpg, .jpeg"
+                                />
+                            </td>
                         </tr>
 
                         <tr>
                             <th>colorId</th>
                             <td>
-                                <select data-value-type="number" searchable="Search and add here..."
-                                        class="mdb-select md-form" name="colorId">
+                                <select name="colorId" data-value-type="number" searchable="Search and add here..."
+                                        class="mdb-select md-form">
                                     <%
                                         for (Color pc : colors
                                         ) {
@@ -140,15 +96,16 @@
 
                         </tbody>
                     </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
                 </form>
             </div>
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -174,13 +131,14 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3">DANH SÁCH MÀU</a>
+                    <a href="" class="white-text mx-3">DANH SÁCH MÀU <%=phone.getName()%>
+                    </a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -215,9 +173,6 @@
                                 <th class="th-sm">
                                     img
                                 </th>
-                                <th class="th-sm">
-                                    total
-                                </th>
                                 <th class="th-lg">
                                     name
                                 </th>
@@ -248,25 +203,31 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=phoneColors.get(i).getImg()%>
-                                </td>
-                                <td><%=phoneColors.get(i).getTotal()%>
+                                <td>
+
+                                    <a data-caption="<%=phoneColors.get(i)._color().getName()%>" data-fancybox="gallery"
+                                       data-src="<%=phoneColors.get(i).getImage()%>">
+                                        <img src="<%=phoneColors.get(i).getImage()%>" alt="" width="50px" height="50px">
+                                    </a>
                                 </td>
                                 <td><%=phoneColors.get(i)._color().getName()%>
                                 </td>
-                                <td><%=phoneColors.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=phoneColors.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=phoneColors.get(i).getUpdated_at()%>
                                 </td>
 
                                 <td>
-                                    <a><i val="<%=phoneColors.get(i).getPhoneId()%>"
-                                          val2="<%=phoneColors.get(i).getColorId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/phonecolor/edit?phoneId=<%=phoneColors.get(i).getPhoneId()%>&colorId=<%=phoneColors.get(i).getColorId()%>"><i
+                                    <a href="/admin/manage/phone/phonecolor/edit?phoneId=<%=phoneColors.get(i).getPhoneId()%>&colorId=<%=phoneColors.get(i).getColorId()%>"><i
                                             class="far fa-edit"></i></a>
-
                                     <a><i val="<%=phoneColors.get(i).getPhoneId()%>"
                                           val2="<%=phoneColors.get(i).getColorId()%>"
                                           class="far fa-trash-alt"></i></a>
+                                    <a href="/admin/manage/phone/phonecolor/image?id=<%=phoneColors.get(i).getId()%>">
+                                        <i class="fa-solid fa-up-right-from-square mr-1">
+                                        </i>
+                                    </a>
                                 </td>
 
                             </tr>
@@ -290,13 +251,15 @@
     <script>
         $(document).ready(function () {
 
-            $('form#form').submit(function (event) {
+            $('form#form').on('submit', function (event) {
                 event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>
-                    add(j, "/api/phone-color");
+                console.log($(this)[0])
+                var formData = new FormData($(this)[0]);
+                for (var pair of formData.entries()) {
+                    console.log(pair[0] + ": " + pair[1]);
+                }
+
+                addFile(formData, "/api/phone-color");
             });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
@@ -317,32 +280,6 @@
             })
 
 
-            $(' tbody').on('click', 'i.fa-eye', function () {
-                view($(this).attr('val'), $(this).attr('val2'));
-            });
-
-
-            function view(phoneId, colorId) {
-                $.ajax({
-                    type: 'GET', url: "/api/phone-color" + "?phoneId=" + phoneId + "&colorId=" + colorId
-                }).done(function (responseText) {
-                    $('#viewDetail').modal();
-                    $('#viewDetail .detail-phoneId').text(responseText.phoneId);
-                    $('#viewDetail .detail-colorId').text(responseText.colorId);
-                    $('#viewDetail .detail-img').text(responseText.img);
-                    $('#viewDetail .detail-total').text(responseText.total);
-                    $('#viewDetail .detail-created').text(responseText.created_at);
-                    $('#viewDetail .detail-updated').text(responseText.updated_at);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/phonecolor/edit?phoneId=' + responseText.phoneId + '&colorId=' + responseText.colorId);
-                    $('#viewDetail #delete').attr('val', responseText.phoneId);
-                    $('#viewDetail #delete').attr('val2', responseText.colorId);
-                }).fail(function (jqXHR, status, error) {
-                    if (jqXHR.status !== 500) {
-                        warningAlert('Lỗi liệu lỗi');
-                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                })
-            }
-
             $('.mdb-select').materialSelect({});
             $('table#detail').DataTable({
                 "scrollY": "100vh",
@@ -352,7 +289,15 @@
             });
             $('.dataTables_length').addClass('bs-select');
             // SideNav Initialization
-
+            var file;
+            $("#image-upload").on('change', function (e) {
+                if (file) {
+                    URL.revokeObjectURL(file.preview);
+                }
+                file = e.target.files[0];
+                file.preview = URL.createObjectURL(file);
+                $("#image").attr("src", file.preview);
+            })
         })
     </script>
 </content>

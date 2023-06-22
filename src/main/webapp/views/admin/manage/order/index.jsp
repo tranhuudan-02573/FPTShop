@@ -1,8 +1,10 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.review.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.order.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -17,7 +19,14 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Order> orders = (List<Order>) request.getAttribute("orders");
+
+    String sql = "";
+    String id  = request.getParameter("id");
+    if(id != null){
+        sql = "and userId = "+id;
+    }
+
+    List<Order> orders = new OrderDAO().list( sql, Order.class, null, null, null, null);
 %>
 <!--Double navigation-->
 
@@ -42,7 +51,7 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách người dùng</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách đơn hàng</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -148,9 +157,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     user name
                                 </th>
@@ -181,13 +187,11 @@
                                 %>
                                 <td><%=i%>
                                 </td>
-                                <td><%=orders.get(i).getId()%>
-                                </td>
                                 <td><%=(orders.get(i).getUserId() != null) ? orders.get(i)._user().getName() : orders.get(i)._customer().getName()%>
                                 </td>
-                                <td><%=orders.get(i).getTotal()%>
+                                <td><%=FormatMoney.format(orders.get(i).getTotal())%>
                                 </td>
-                                <td><%=(orders.get(i).getOrder_stateId() != null) ? orders.get(i)._orderState().getName() : ""%>
+                                <td><%=orders.get(i).getStatus()%>
                                 </td>
                                 <td><%=orders.get(i).getUpdated_at()%>
                                 </td>

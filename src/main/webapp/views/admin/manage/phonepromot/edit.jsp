@@ -1,7 +1,7 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhoneColor" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.PhonePromot" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
 <%@ page import="java.util.List" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -74,7 +74,8 @@
                                 <tr>
                                     <th>PromotId</th>
                                     <td>
-                                        <select data-value-type="number" class="  mdb-select mdb-select2 md-form" name="promotId"
+                                        <select data-value-type="number" class="  mdb-select mdb-select2 md-form"
+                                                name="promotId"
                                                 searchable="Search and add here..." data-stop-refresh="false">
                                             <%
                                                 for (Promot p : promots
@@ -89,27 +90,6 @@
                                     </td>
                                 </tr>
 
-                                <tr>
-                                    <th>Start_at</th>
-                                    <td>
-                                        <input
-                                                id="start"
-                                                type="datetime-local"
-                                                name="start_at"
-                                                value="<%=(phonePromot.getStart_at()!=null)?phonePromot.getStart_at():""%>"/>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>End_at</th>
-                                    <td>
-                                        <input
-                                                id="end"
-                                                type="datetime-local"
-                                                name="end_at"
-                                                value="<%=(phonePromot.getEnd_at()!=null)?phonePromot.getEnd_at():""%>"/>
-
-                                    </td>
-                                </tr>
                                 </tbody>
                             </table>
                             <!--Table-->
@@ -135,7 +115,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>;
+                j['id'] = <%=phonePromot.getId()%>;
                 update(j, "/api/phone-promot");
             });
         })

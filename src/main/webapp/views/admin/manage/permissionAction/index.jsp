@@ -1,7 +1,13 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.PermissionAction" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.Action" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO" %>
+<%@ page import="static vn.edu.hcmuaf.fit.constant.Variable.Global.PERMISSION_ACTION" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -17,18 +23,21 @@
 <body class="fixed-sn mdb-skin">
 <!-- Central Modal Medium Success -->
 <%
-    List<PermissionAction> permissionActionList = (List<PermissionAction>) request.getAttribute("actions");
-    User user = (User) request.getAttribute("user");
-    List<Action> actions = (List<Action>) request.getAttribute("actions1");
+
+    String id = request.getParameter("id");
+    User user = (User) SessionUntil.get(request, "ADMIN");
+    User user1 = new UserDAO().get(" and id = " + id, User.class, null).get();
+    List<PermissionAction> permissionActionList = new PermissionActionDAO().list(" and userId = " + id, PermissionAction.class, null, null, null, null);
+    List<Action> actions = new ActionDAO().list(" and permission_action.actionId is null", Action.class, null, null, null, PERMISSION_ACTION);
 %>
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
         <div class="modal-content">
             <!--Header-->
             <div class="modal-header">
-                <p class="heading lead text-uppercase">thêm quyen</p>
+                <p class="heading lead text-uppercase">Thêm quyền</p>
 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="white-text">&times;</span>
@@ -45,13 +54,14 @@
 
                         <select type="text" class="mdb-select md-form" name="actionId">
                             <%
-
-                                for (Action pc : actions
-                                ) {
+                                if (actions != null && !actions.isEmpty()) {
+                                    for (Action pc : actions
+                                    ) {
                             %>
                             <option value="<%=pc.getId()%>"><%=pc.getGroup()%>
                             </option>
                             <%
+                                    }
                                 }
                             %>
                         </select>
@@ -70,14 +80,15 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="submit"
+                       class="btn btn-warning text-uppercase  ">tạo</button>
+                    <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                       data-dismiss="modal">Hủy</a>
+                </div>
             </form>
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('form#form-add').trigger('submit')"
-                   class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -132,7 +143,7 @@
                         class="view view-cascade gradient-card-header blue-gradient narrower py-2 mx-4 mb-3 d-flex justify-content-between align-items-center">
 
                     <div>
-                        <button type="button" onclick="history.back()"
+                        <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-arrow-left-long"></i>
                         </button>
@@ -141,15 +152,16 @@
                         </a>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách quyen <%=user.getName()%>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách
+                        quyền <%=user1.getName()%>
                     </a>
 
                     <div>
-                        <button type="button" onclick="location.reload()"
+                        <button type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -225,35 +237,6 @@
                     </div>
                 </div>
                 <!-- Modal: modalCart -->
-                <!--Modal: modalConfirmDelete-->
-                <div class="modal fade" id="modalConfirmDelete" tabindex="-1" role="dialog"
-                     aria-labelledby="exampleModalLabel"
-                     aria-hidden="true">
-                    <div class="modal-dialog modal-sm modal-notify modal-danger" role="document">
-                        <!--Content-->
-                        <div class="modal-content text-center">
-                            <!--Header-->
-                            <div class="modal-header d-flex justify-content-center">
-                                <p class="heading">Are you sure?</p>
-                            </div>
-
-                            <!--Body-->
-                            <div class="modal-body">
-
-                                <i class="fas fa-times fa-4x animated rotateIn"></i>
-
-                            </div>
-
-                            <!--Footer-->
-                            <div class="modal-footer flex-center">
-                                <a href="" class="btn  btn-outline-danger">Yes</a>
-                                <a type="button" class="btn  btn-danger waves-effect" data-dismiss="modal">No</a>
-                            </div>
-                        </div>
-                        <!--/.Content-->
-                    </div>
-                </div>
-                <!--Modal: modalConfirmDelete-->
                 <div class="px-4">
 
                     <div class="table-wrapper">
@@ -293,7 +276,8 @@
                             <!--Table body-->
                             <tbody>
                             <%
-                                for (int i = 0; i < permissionActionList.size(); i++) {
+                                if (permissionActionList != null && !permissionActionList.isEmpty()) {
+                                    for (int i = 0; i < permissionActionList.size(); i++) {
 
 
                             %>
@@ -318,21 +302,27 @@
                                 </td>
                                 <td><%=permissionActionList.get(i)._action().getGroup()%>
                                 </td>
-                                <td><%=permissionActionList.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=permissionActionList.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=permissionActionList.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
                                     <a><i val="<%=permissionActionList.get(i).getUserId()%>"
                                           val2="<%=permissionActionList.get(i).getActionId()%>"
                                           class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/user/edit?userId=<%=user.getId()%>&actionId=<%=permissionActionList.get(i).getActionId()%>"><i
+                                    <a href="/admin/manage/user/edit?userId=<%=permissionActionList.get(0).getUserId()%>&actionId=<%=permissionActionList.get(i).getActionId()%>"><i
                                             class="far fa-edit"></i></a>
-                                    <a><i val="<%=user.getId()%>"
+                                    <a><i val="<%=permissionActionList.get(0).getUserId()%>"
                                           val2="<%=permissionActionList.get(i).getActionId()%>"
                                           class="far fa-trash-alt"></i></a>
                                 </td>
 
                             </tr>
-                            <%}%>
+                            <%
+                                    }
+                                }
+                            %>
                             </tbody>
                             <!--Table body-->
                         </table>
@@ -353,14 +343,6 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
-            $('form#form-add').submit(function (event) {
-                event.preventDefault(); // Prevent the form from submitting via the browser
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['userId'] = <%=user.getId()%>;
-                add(j, "/api/permission-action");
-            });
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
                     userId: $(this).attr('val'),

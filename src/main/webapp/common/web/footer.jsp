@@ -1,11 +1,4 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: dell
-  Date: 11/14/2022
-  Time: 3:39 PM
-  To change this template use File | Settings | File Templates.
---%>
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <footer class="p-4 border-top  bg-white">
 
 
@@ -113,6 +106,7 @@
         <a href="#header" class="btn-floating btn-large red waves-effect waves-light">
             <i class="fa fa-arrow-up"></i>
         </a>
+
     </div>
 
 </footer>

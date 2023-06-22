@@ -1,26 +1,37 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
 <%@ page import="java.util.*" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.review.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.review.PhoneReview" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.review.QuestionType" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.review.Vote" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.images.Image" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneEndow.PhoneEndow" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
+<%@ page buffer="8192kb" %>
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <content tag="local_style">
-        <style>
 
+        <style>
             .my-custom-scrollbar {
                 position: relative;
                 height: 200px;
@@ -38,15 +49,12 @@
 
             .style-product .form-check:has(.form-check-input[type="radio"]:not(:checked)) {
                 border: 1px solid #d7d7d7 !important;
-
             }
 
             .style-product .form-check-input[type="radio"]:not(:checked) + label::before {
-
                 border-radius: 0;
                 background-color: transparent !important;
                 border-color: transparent;
-
             }
 
             .style-product .form-check-input[type="radio"]:checked + label::after {
@@ -66,11 +74,9 @@
                 max-width: 150px;
             }
 
-
             .my-custom-scrollbar {
                 position: relative;
                 height: 500px;
-
                 overflow: auto;
             }
 
@@ -176,119 +182,68 @@
                     }
                 }
             }
-
         </style>
     </content>
 </head>
-
-
 <body class="">
-
+<div id="fb-root"></div>
+<script async defer crossorigin="anonymous"
+        src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v17.0&appId=2075125719360556&autoLogAppEvents=1"
+        nonce="8lDBPxEI"></script>
 <%
-    List<QuestionType> qs = (List<QuestionType>) request.getAttribute("qs");
-    User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
-    Phone phoneP = (Phone) request.getAttribute("phoneP");
-    String num = (String) request.getAttribute("num");
-    String colorId = (String) request.getAttribute("colorId");
+
+
+    User user = (User) SessionUntil.get(request, "USER");
     Phone p = (Phone) request.getAttribute("phone");
-    double total = (double) request.getAttribute("total");
-    double total2 = (double) request.getAttribute("total2");
-    int paginationnum = (int) request.getAttribute("paginationnum");
-    int paginationnum2 = (int) request.getAttribute("paginationnum2");
-    int capId = (int) request.getAttribute("capId");
-    List<Review> questions = (List<Review>) request.getAttribute("question");
-    List<Review> reviews = (List<Review>) request.getAttribute("review");
-    String key = (String) request.getAttribute("key");
+
+
+    List<ImageColor> ics = p._imageColors();
+    List<Image> images = p._images();
+
 %>
 <div class="homeContent  mb-5">
     <div class="container">
-        <div class="row w-100 mx-auto mb-2">
-            <div class="col-12">
-                <div id="breadcrumb"></div>
-            </div>
-        </div>
-        <!-- Modal: modalAbandonedCart-->
-        <div class="modal fade right" id="modalAbandonedCart" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
-             aria-hidden="true" data-backdrop="
-             false">
-            <div class="modal-dialog modal-side modal-bottom-right modal-notify modal-info" role="document">
-                <!--Content-->
-                <div class="modal-content">
-                    <!--Header-->
-                    <div class="modal-header">
-                        <p class="heading">đã thêm vào giỏ hàng
-                        </p>
-
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true" class="white-text">&times;</span>
-                        </button>
-                    </div>
-
-                    <!--Body-->
-                    <div class="modal-body">
-
-                        <div class="row">
-                            <div class="col-3">
-                                <p></p>
-                                <p class="text-center"><i class="fas fa-shopping-cart fa-4x"></i></p>
-                            </div>
-
-                            <div class="col-9">
-                                <p>Do you need more time to make a purchase decision?</p>
-                                <p>No pressure, your product will be waiting for you in the cart.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!--Footer-->
-                    <div class="modal-footer justify-content-center">
-                        <a type="button" class="btn btn-info">đến</a>
-                        <a type="button" class="btn btn-outline-info waves-effect" data-dismiss="modal">thanh toán</a>
-                    </div>
-                </div>
-                <!--/.Content-->
-            </div>
-        </div>
         <section class="">
             <div class="row w-100 mx-auto">
                 <div class="col-12">
                     <div class="row w-100 mx-auto name-product  bg-white ">
                         <h3 class="mb-0 col-12 col-sm-8 pl-0">
                             <a href="#" title=""
-                               class="text-dark name-products mb-0"><%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>
+                               class="text-dark name-products mb-0"><%=p.getPhoneCap2().buildName()%>
                                 <span class="note border-left-0"><%=p.getId()%></span>
-
                             </a>
                         </h3>
 
                         <div class="media align-items-center col-12 col-sm-4 pl-0">
                             <ul class="nav mr-2">
                                 <%
-                                    for (int i = 1; i <= p.avg(); i++) {
+                                    double avg = p.avg();
+                                    if (avg != 0) {
+                                        for (int i = 1; i <= 5; i++) {
                                 %>
                                 <li class="nav-item">
                                     <i class="fa-solid fa-star font-text" aria-hidden="true"></i>
                                 </li>
                                 <%
+                                        }
                                     }
-                                    if (p.avg() % 2 != 0 || p.avg() % 2 != 1) {
                                 %>
-                                <li class="nav-item">
-                                    <i class="fa-solid fa-star-half-stroke font-text"
-                                       style="color: #ff7500;"></i>
-                                </li>
-                                <%}%>
 
                             </ul>
-                            <div class="media-body">
+                            <div class="media-body d-flex justify-content-between  align-items-center ">
 										<span>
-											<a href="#review" title=""
-                                               class="text-dark font-text"><%=p._reviews().size()%> khách hàng đánh giá|</a>
-											<a href="#question" title=""
-                                               class="text-dark font-text"><%=p.questionHasReply()%> câu hỏi được trả
-												lời
-                                            </a>
+											<a href="#review" title="" id="tit_review"
+                                               class="text-dark font-text"><%=p._reviews().size()%> khách hàng đánh giá</a>
+
+
 										</span>
+                                <span>  <a>
+
+                                                <%if (p.checkPhoneCap(CookieUntil.get("tinh", request)).getStatus().equalsIgnoreCase("còn hàng")) {%>số lượng còn lại:
+                                                <%=p.checkPhoneCap(CookieUntil.get("tinh", request)).getQuantity()%>
+                                            <%} else {%><%=p.getPhoneCap2().getStatus()%>
+                                                <%}%>
+                                            </a></span>
                             </div>
                         </div>
 
@@ -299,20 +254,60 @@
                         <div class="row w-100 mx-auto">
                             <!--end col-xl-4-->
                             <div class="col-xl-4 pl-0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <a href=""
+                                       class="d-flex justify-content-center align-items-center  hvr-pulse-shrink">
+                                        <i class="fa-regular fa-square-plus fa-sm mr-2"></i> so
+                                        sánh
+                                    </a>
+                                    <%if (!p.checkPhoneCap(CookieUntil.get("tinh", request)).getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
+                                    <a href="" id="add-wish"
+                                       class="add-wish d-flex justify-content-center align-items-center  hvr-pulse-shrink"
+                                       val="<%=p.getId()%>"
+                                       val1="<%=p.getPhoneCap2().getCapId()%>"
+                                       val2="<%=p.getPhoneColor2().getColorId()%>"
+
+                                    >
+                                        <i class="fa-regular fa-heart fa-sm mr-2"></i> yêu thích
+                                    </a>
+                                    <%}%>
+                                </div>
                                 <div id="carouselSlideImg" class="carousel slide pointer-event mb-4"
                                      data-ride="carousel">
-                                    <div class="carousel-inner">
+                                    <div class="carousel-inner" id="carousel-inner1">
+
 
                                         <%
-                                            List<Image> images = p._images();
-                                            for (int i = 0; i < images.size(); i++) {
+                                            if (!images.isEmpty()) {
+                                                for (int i = 0; i < images.size(); i++) {
 
                                         %>
-                                        <div class="carousel-item text-center <%=(i==0)?"active":""%> ">
+                                        <div class="carousel-item text-center <%=(ics.isEmpty()&&i==0)?"active":""%> ">
+                                            <a data-caption="<%=images.get(i).getName()%>" data-fancybox="gallery"
+                                               data-src="<%=images.get(i).getLink()%>">
                                             <img src="<%=images.get(i).getLink()%>" alt="" class="img-fluid"
                                                  style="width: 300px;height:300px;">
+                                            </a>
                                         </div>
-                                        <%}%>
+                                        <%
+                                                }
+                                            }
+                                        %>
+                                        <%
+                                            if (!ics.isEmpty()) {
+                                                for (int i = 0; i < ics.size(); i++) {
+                                        %>
+                                        <div class="carousel-item text-center imagecolor <%=(i==0)?"active":""%> ">
+                                            <a data-caption="<%=ics.get(i).getName()%>" data-fancybox="gallery"
+                                               data-src="<%=ics.get(i).getLink()%>">
+                                            <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
+                                                 style="width: 300px;height:300px;">
+                                            </a>
+                                        </div>
+                                        <%
+                                                }
+                                            }
+                                        %>
                                     </div>
                                     <a class="carousel-control-prev" href="#carouselSlideImg" role="button"
                                        data-slide="prev">
@@ -324,20 +319,44 @@
                                         <i class="fa-solid fa-circle-chevron-right fa-lg text-black-50"></i>
                                         <span class="sr-only">Next</span>
                                     </a>
-                                    <ol class="carousel-indicators m-0   " style="bottom: -100px !important;">
+                                    <ol class="carousel-indicators m-0   " id="carousel-cator1"
+                                        style="bottom: -100px !important;">
 
-                                        <%for (int i = 0; i < images.size(); i++) {%>
+                                        <%
+                                            if (!images.isEmpty()) {
+                                                for (int i = 0; i < images.size(); i++) {%>
                                         <li data-target="#carouselSlideImg" data-slide-to="<%=i%>"
-                                            class="w-100 h-100 text-center <%=(i==0)?"active":""%> "
+                                            class="w-100 h-100 text-center <%=(ics.isEmpty()&&i==0)?"active":""%> "
                                             style="background-color: transparent;">
                                             <div class="d-sm-block ">
                                                 <br>
-                                                <img class="object-fit border border-dark rounded"
-                                                     style="width: 55px;height: auto;"
-                                                     src="<%=images.get(i).getLink()%>">
+
+                                                    <img class="object-fit border border-dark rounded"
+                                                         style="width: 55px;height: auto;"
+                                                         src="<%=images.get(i).getLink()%>">
                                             </div>
                                         </li>
-                                        <%}%>
+                                        <%
+                                                }
+                                            }
+                                        %>
+                                        <% if (!ics.isEmpty()) {
+                                            int start = ics.size();
+                                            for (int i = 0; i < ics.size(); i++) {%>
+                                        <li data-target="#carouselSlideImg" data-slide-to="<%=i+start%>"
+                                            class="w-100 h-100 text-center imagecolor-cator <%=(i==0)?"active":""%> "
+                                            style="background-color: transparent;">
+                                            <div class="d-sm-block ">
+                                                <br>
+                                                    <img class="object-fit border border-dark rounded"
+                                                         style="width: 55px;height: auto;"
+                                                         src="<%=ics.get(i).getLink()%>">
+                                            </div>
+                                        </li>
+                                        <%
+                                                }
+                                            }
+                                        %>
                                     </ol>
                                 </div>
                                 <div style="height: 70px;"></div>
@@ -396,102 +415,97 @@
                             </div>
                             <div class="col-xl-4 pl-0 bg-white ">
                                 <%
-                                    List<PhonePromot> pps = p._promots();
 
-                                    for (PhonePromot pp : pps
-                                    ) {
-                                        if ("TG0".equalsIgnoreCase(pp._promot().getKey())) {
+                                    if (p.getInstallment()) {
                                 %>
                                 <div class="mb-2">
-                                    <span href="" class="badge badge-danger"><%=pp._promot().getName()%></span>
+                                    <span href="" class="badge badge-danger">Trả góp 0%</span>
                                 </div>
                                 <%
-                                        }
+
                                     }
                                 %>
                                 <div class="d-flex align-items-center mb-2">
-                                    <strong val="213213" id="price"
-                                            class="prices text-danger">34324324 <sup>đ</sup></strong>
-                                    <strong class="pl-2" style="text-decoration: line-through;">34.500.000đ</strong>
+                                    <strong id="price"
+                                            class="prices text-danger"><%=FormatMoney.format(p.getPhoneCap2().getPriceSale())%>
+                                    </strong>
+                                    <strong class="pl-2"
+                                            style="text-decoration: line-through;"><%=FormatMoney.format(p.getPhoneCap2().getPriceOr())%>
+                                    </strong>
                                 </div>
 
-                                <form action="/phone-detail">
-                                    <input hidden name="id" value="<%=phoneP.getId()%>">
-                                    <input hidden name="page" value="<%=paginationnum%>">
-                                    <input hidden name="page2" value="<%=paginationnum2%>">
-                                    <div class="style-product mb-3 w-100 mx-auto row  ">
-                                        <%
-                                            List<PhoneCap> pcs = phoneP._caps();
+                                <div class="style-product mb-3 w-100 mx-auto row  ">
+                                    <%
+                                        List<PhoneCap> pcs = p._caps();
+                                        if (!pcs.isEmpty() && pcs.size() > 1) {
                                             for (int i = 0; i < pcs.size(); i++) {
-                                        %>
-                                        <div class="p-1  col-4 ">
-                                            <div class="form-check p-0   rounded">
-                                                <input type="radio" class="form-check-input"
-                                                       id="cap-<%=pcs.get(i).getCapId()%>"
-                                                       value="<%=pcs.get(i).getPhone_capId()%>"
-                                                       name="capId" <%=(phoneP.getId()!=p.getId())?(pcs.get(i).getCapId()==p._cap().getId()?"checked":""):((i==0)?"checked":"")%>
-                                                       onclick="this.form.submit()">
-                                                <label class="form-check-label  px-3 "
-                                                       for="cap-<%=pcs.get(i).getCapId()%>"
-                                                       style="width: 96.5%; height: 100%; ">
-                                                    <div class="text-center">
-                                                        <div class=" text-center">
-                                                            <strong class="font-weight-bold  "
-                                                                    style="font-size: 12px;"><%=pcs.get(i)._cap().getCap()%>
-                                                            </strong>
-                                                        </div>
-                                                        <span class="font-weight-light"
-                                                              style="font-size: 12px;">432432đ</span>
+                                    %>
+                                    <div class="p-1  col-4 ">
+                                        <div class="form-check p-0   rounded">
+                                            <input type="radio" class="form-check-input"
+                                                   id="cap-<%=pcs.get(i).getCapId()%>"
+                                                   value="<%=pcs.get(i).getCapId()%>"
+                                                   name="capId" <%=(Objects.equals(pcs.get(i).getCapId(), p.getPhoneCap2().getCapId()))?"checked":((i==0)?"checked":"")%>
+                                            >
+                                            <label class="form-check-label  px-3 "
+                                                   for="cap-<%=pcs.get(i).getCapId()%>"
+                                                   style="width: 96.5%; height: 100%; ">
+                                                <div class="text-center">
+                                                    <div class=" text-center">
+                                                        <strong class="font-weight-bold  "
+                                                                style="font-size: 12px;"><%=pcs.get(i)._cap().getName()%>
+                                                        </strong>
                                                     </div>
-                                                </label>
-                                            </div>
+                                                    <span class="font-weight-light"
+                                                          style="font-size: 12px;"><%=FormatMoney.format(pcs.get(i).getPriceSale())%></span>
+                                                </div>
+                                            </label>
                                         </div>
-                                        <%}%>
                                     </div>
-                                </form>
-                                <strong class="font-weight-bold">Chọn màu để xem giá và chi nhánh có hàng</strong>
+                                    <%
+                                            }
+                                        }
+                                    %>
+                                </div>
+                                <strong class="font-weight-bold">Chọn màu</strong>
                                 <div class="style-product mb-3 w-100 mx-auto row  ">
                                     <%
                                         List<PhoneColor> colors = p._colors();
-                                        for (int i = 0; i < colors.size(); i++) {
+                                        if (!colors.isEmpty() && colors.size() > 1) {
+
+                                            for (PhoneColor phoneColor : colors) {
+
                                     %>
                                     <div class="p-1  col-4 ">
                                         <div class="form-check p-0 rounded">
-                                            <input type="radio" class="form-check-input"
-                                                   id="color-<%=colors.get(i).getColorId()%>"
-                                                   value="<%=colors.get(i).getColorId()%>"
-                                                   name="colorId" <%=((colorId!=null)?((Integer.parseInt(colorId)==colors.get(i).getColorId())?"checked":""):(i==0?"checked":""))%>  >
+                                            <input type="radio"
+                                                   class=" color_input form-check-input" <%=p.getPhoneCap2().getStatus().equalsIgnoreCase("đã ngừng bán")?"disable":""%>
+                                                   id="color-<%=phoneColor.getColorId()%>"
+                                                   value="<%=phoneColor.getColorId()%>"<%System.out.println(p.getPhoneColor2().getColorId());%>
+                                                   name="colorId" <%=(Objects.equals(p.getPhoneColor2().getColorId(), phoneColor.getColorId()))?"checked":""%>  >
                                             <label class="form-check-label  px-1 " style=" height: 100%; "
-                                                   for="color-<%=colors.get(i).getColorId()%>">
+                                                   for="color-<%=phoneColor.getColorId()%>">
                                                 <div class="d-flex justify-content-center align-items-center  ">
-                                                    <img src="<%=colors.get(i).getImg()%>"
-                                                         alt="" class="img-fluid">
+                                                    <img src="<%=phoneColor.getImage()%>"
+                                                         alt="" class="img-fluid" width="40px">
                                                     <div class="">
                                                         <div class="d-block text-start">
                                                             <strong class="font-weight-bold  "
-                                                                    style="font-size: 12px;"><%=colors.get(i)._color().getName()%>
+                                                                    style="font-size: 12px;"><%=phoneColor._color().getName()%>
                                                             </strong>
                                                         </div>
                                                         <span class="font-weight-light"
-                                                              style="font-size: 12px;">43324đ</span>
+                                                              style="font-size: 12px;"><%=FormatMoney.format(p.getPhoneCap2().getPriceSale())%></span>
                                                     </div>
                                                 </div>
 
                                             </label>
                                         </div>
                                     </div>
-                                    <%}%>
-                                </div>
-                                <div class="mb-4  ">
-                                    <strong class=" font-weight-bold  ">Số lượng đặt hàng </strong>
-                                    <div class="def-number-input number-input safari_only">
-                                        <button onclick="this.parentNode.querySelector('input[type=number]').stepDown()"
-                                                class="minus"></button>
-                                        <input class="quantity" min="0" name="num" value="<%=(num!=null)?num:1%>"
-                                               type="number">
-                                        <button onclick="this.parentNode.querySelector('input[type=number]').stepUp()"
-                                                class="plus"></button>
-                                    </div>
+                                    <%
+                                            }
+                                        }
+                                    %>
                                 </div>
 
                                 <div class="card mb-4 border  " style="box-shadow: unset;">
@@ -513,25 +527,34 @@
 
                                     <li class="nav-item bg-primary   card-shop hvr-round-corners d-inline-block mr-auto"
                                         style="width: 49%">
-                                        <a class="nav-link text-white p-2 " href="#" id="add-wish"
-                                        >
-                                            <h6>yeu thich</h6>
+                                        <a class="nav-link text-white p-2 " href="#">
+                                            <h6>TRẢ GÓP QUA THẺ</h6>
                                             <span class="font-text">Visa , Master card, JCB</span>
                                         </a>
                                     </li>
+                                    <%if (!p.checkPhoneCap(CookieUntil.get("tinh", request)).getStatus().equalsIgnoreCase("tạm ngừng bán")) {%>
                                     <li class="nav-item bg-primary ml-auto  d-inline-block card-shop hvr-round-corners"
                                         style="width: 49%">
-                                        <a class="nav-link text-white p-2  " id="add-cart"
+                                        <a
+                                                class=" <%=p.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%> nav-link text-white p-2  "
+                                                val="<%=p.getId()%>"
+                                                val1="<%=p.getPhoneCap2().getCapId()%>"
+                                                val2="<%=p.getPhoneColor2().getColorId()%>"
                                         >
-                                            <h6>THÊM VÀO GIỎ HÀNG</h6>
-                                            <span class="font-text">thanh toán sau</span>
+                                            <h6>Thêm vào giỏ hàng</h6>
+                                            <span class="font-text">Thanh toán sau</span>
                                         </a>
                                     </li>
+                                    <%}%>
                                 </ul>
                             </div>
 
                             <!--end col-xl-5-->
                             <div class="col-xl-4 pl-0 bg-white ">
+                                <%
+                                    if (!p._promots().isEmpty()) {
+                                        List<PhonePromot> promotss = p._promots();
+                                %>
                                 <div class="card border-0 my-4">
                                     <div class="card-header">
                                         <i class="fa fa-clock-o text-danger" aria-hidden="true"></i>
@@ -543,8 +566,10 @@
                                         <ul class="nav flex-column">
 
                                             <%
-                                                for (PhonePromot pp : p._promots()
-                                                ) {
+
+                                                if (!promotss.isEmpty()) {
+                                                    for (PhonePromot pp : promotss
+                                                    ) {
 
                                             %>
 
@@ -556,12 +581,20 @@
 
 
                                             </li>
-                                            <%}%>
+                                            <%
+                                                    }
+                                                }
+                                            %>
 
                                         </ul>
                                     </div>
 
                                 </div>
+                                <% }%>
+                                <%
+                                    if (!p._endows().isEmpty()) {
+                                        List<PhoneEndow> endows = p._endows();
+                                %>
                                 <div class="card border-0">
                                     <div class="card-header">
                                         <i class="fa fa-clock-o text-danger" aria-hidden="true"></i>
@@ -571,38 +604,113 @@
                                         <h5 class="card-title text-white bg-success nav-link size"
                                             style="border: 1px dashed #d7d7d7;">Khuyến mại thêm</h5>
                                         <ul class="nav flex-column">
+
+                                            <%
+                                                if (!endows.isEmpty()) {
+                                                    for (int i = 0; i < endows.size(); i++
+                                                    ) {
+
+                                            %>
+
                                             <li class="nav-item">
-                                                <a class="nav-link active text-dark" href="#">
-                                                    <i class="fa fa-circle text-success" aria-hidden="true"></i>
-                                                    <span class="font-text">Trả góp 0%</span>
-                                                </a>
+                                                <div class="form-check">
+                                                    <input type="radio" class="form-check-input"
+                                                        <%=i==0?"checked":""%>
+                                                           id="endow<%=endows.get(i)._endow().getId()%>"
+                                                           name="endow">
+                                                    <label class="form-check-label"
+                                                           for="endow<%=endows.get(i)._endow().getId()%>"><%=endows.get(i)._endow().getName()%>
+                                                    </label>
+                                                </div>
                                             </li>
-                                            <li class="nav-item">
-                                                <a class="nav-link active text-dark" href="#">
-                                                    <i class="fa fa-circle text-success" aria-hidden="true"></i>
-                                                    <span class="font-text">Giảm ngay 1,500,000đ (Quà tặng
-																Galaxy)</span>
-                                                </a>
-                                            </li>
-                                            <li class="nav-item ">
-                                                <a class="nav-link active text-dark" href="#">
-                                                    <i class="fa fa-circle text-success" aria-hidden="true"></i>
-                                                    <span class="font-text">Giảm 50% Sim Viettel khi mua kèm
-																máy</span>
-                                                </a>
-                                            </li>
-                                            <li class="nav-item mb-2">
-                                                <a class="nav-link active text-dark" href="#">
-                                                    <i class="fa fa-circle text-success" aria-hidden="true"></i>
-                                                    <span class="font-text">Bảo hành 3 năm</span>
-                                                </a>
-                                            </li>
+                                            <!-- Group of material radios - option 1 -->
+
+
+                                            <!-- Group of material radios - option 2 -->
+
+                                            <%
+                                                    }
+                                                }
+                                            %>
 
                                         </ul>
                                     </div>
 
                                 </div>
+                                <%}%>
 
+                                <div class="mt-4">
+                                    <style>
+                                        .my-custom-scrollbar {
+                                            position: relative;
+                                            height: 200px;
+                                            overflow: auto;
+                                        }
+
+                                        .table-wrapper-scroll-y {
+                                            display: block;
+                                        }
+                                    </style>
+
+                                    <div class="d-flex justify-content-around ">
+                                        <!-- Material input -->
+                                        <div class="md-form">
+                                            <input type="text" disabled id="form1" class="form-control"
+                                                   style="margin: -2px"
+                                                   value="<%=TranportUntil.getNameTinhCurrent(CookieUntil.get("tinh",request))%>">
+                                        </div>
+
+                                        <select class="mdb-select md-form">
+                                            <%
+
+                                                List<Agency> agencies2 = new AgencyDAO().list(" and provinceID=" + CookieUntil.get("tinh", request), Agency.class, null, null, null, null);
+
+                                                if (!agencies2.isEmpty()) {
+                                                    for (int i = 0; i < agencies2.size(); i++
+                                                    ) {
+
+
+                                            %>
+                                            <option value="<%=agencies2.get(i).getDistrictID()%>"><%=TranportUntil.getNameHuyen(agencies2.get(i).getProvinceID(),agencies2.get(i).getDistrictID())%>
+                                            </option>
+                                            <% }
+                                            }%>
+                                        </select>
+                                    </div>
+
+                                    <div class="table-wrapper-scroll-y my-custom-scrollbar  ">
+
+                                        <table class="table table-bordered table-striped mb-0">
+                                            <thead>
+                                            <tr>
+                                                <th scope="col">phone</th>
+                                                <th scope="col">address</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <%
+                                                List<Agency> agencies = p.checkAgency(p.getPhoneCap2());
+
+                                                if (!agencies.isEmpty()) {
+                                                    for (Agency a : agencies
+                                                    ) {
+
+                                            %>
+                                            <tr>
+                                                <th scope="row"><%=a.getPhone()%>
+                                                </th>
+                                                <td><%=a.getAddress()%>
+                                                </td>
+                                            </tr>
+                                            <%
+                                                    }
+                                                }
+                                            %>
+                                            </tbody>
+                                        </table>
+
+                                    </div>
+                                </div>
 
                             </div>
                             <!--end col-xl-3-->
@@ -612,25 +720,8 @@
                 </div>
             </div>
         </section>
-        <!--products-->
-
-        <!--end introduce--products-->
+        <!--end details-product-->
         <section class="details-product ">
-            <nav id="navbar-example3" class="navbar navbar-light bg-light bg-dark">
-
-                <div class="menu-run float-right">
-                    <div class="media">
-                        <i class="fa fa-phone align-self-center mr-3 text-white" aria-hidden="true"></i>
-                        <div class="media-body">
-                            <p class="mb-0 text-white">Tư vấn miễn phí</p>
-                            <h5 class="text-warning mb-0">18001696</h5>
-                        </div>
-                        <a href="#" title="" class="text-white align-self-center ml-3 nav-link bg-danger">Mua
-                            ngay</a>
-                    </div>
-                </div>
-
-            </nav>
             <hr/>
             <div data-spy="scroll" data-target="#navbar-example3" data-offset="0">
                 <div class="row w-100 mx-auto">
@@ -638,499 +729,42 @@
                         <div class="card mb-4">
                             <div class="card-header red-text r text-center">
                                 <h5 class="font-weight-500 my-1">Đánh giá chi
-                                    tiết <%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>
+                                    tiết <%=p
+                                            .
+                                            getPhoneCap2
+                                                    (
+                                                    )
+                                                    .
+                                            buildName
+                                                    (
+                                                    )%>
                                 </h5>
                             </div>
                             <div class="card-body">
                                 <div class="bg-white">
-                                    <h4 id="fat" class="bg-white"></h4>
-                                    <div class="bg-white">
-
-                                        <div class="evaluate-product">
-
-                                            <h3 class="text-center"></h3>
-                                            <div class="">
-                                                <h3 class="size-text p-0" style="padding: 25px;"><a href="#"
-                                                                                                    title=""
-                                                                                                    class="text-info size-text">iPhone
-                                                    Xs Max
-                                                    64GB</a>
-                                                    là chiếc iPhone có màn hình lớn nhất từ trước đến nay, mang
-                                                    đến
-                                                    những trải nghiệm tuyệt vời về màn hình và thời lượng pin.
-                                                </h3>
-                                            </div>
-                                            <div class="info-show mb-4">
-                                                <div class="information-seeMore">
-                                                    <a href="#" title=""><img src="/images/b0.jpg"
-                                                                              class="img-fluid"></a>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b1.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b2.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b3.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b4.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b5.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b6.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b7.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b8.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b9.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b10.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b11.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                        <div class="content-next">
-																	<span>Nếu như bạn lo lắng màn hình lớn sẽ khiến cho
-																	</span>
-                                                            <b>iPhone Xs Max 64GB</b>
-                                                            <span>khó cầm nắm trên tay thì hãy quên ngay nỗi lo
-																		đó,
-																		vì viền màn hình tràn 4 cạnh giúp cho iPhone Xs
-																		Max
-																		thậm chí còn nhỏ gọn hơn iPhone 8 Plus. Chúng ta
-																		có
-																		một chiếc máy màn hình lớn hơn rất nhiều, nhưng
-																		vẫn
-																		đủ gọn gàng để dễ dàng cầm nắm và thao
-																		tác.</span>
-                                                        </div>
-
-                                                    </div>
-                                                    <div class="title-details">
-                                                        <b>Màn hình lớn 6,5 inch chuẩn Super Retina siêu sắc
-                                                            nét</b>
-                                                    </div>
-                                                    <div class="content-details">
-                                                        <b>iPhone Xs Max 64GB</b>
-                                                        <span>có màn hình vượt trội so với mọi thế hệ iPhone
-																	trước
-																	đây khi lớn tới 6,5 inch, được làm từ tấm nền OLED,
-																	hỗ
-																	trợ hiển thị HDR. HDR mang đến màu sắc chính xác,
-																	màu
-																	đen có chiều sâu, độ sáng và độ tương phản tuyệt
-																	vời.
-																	Bạn sẽ được tận hưởng một màn hình cực lớn, độ phân
-																	giải
-																	siêu cao 2688 x 1242 pixels cho trải nghiệm xem đáng
-																	kinh ngạc.</span>
-                                                        <a href="#" title=""><img src="/images/b12.jpg"
-                                                                                  class="img-fluid"></a>
-
-                                                    </div>
-                                                </div>
-                                                <div class="text-center mt-4 btn-hide knot">
-                                                    <button type="button" class="bg-white size">Rút gọn <i
-                                                            class="fa fa-caret-down"
-                                                            aria-hidden="true"></i></button>
-                                                </div>
-                                            </div>
-                                            <div class="info-hide mb-4">
-                                                <div class="background-seeMore"></div>
-                                                <div class="btn-show text-center mt-4 knot">
-                                                    <button type="button" class="bg-white size">Xem thêm <i
-                                                            class="fa fa-caret-up"
-                                                            aria-hidden="true"></i></button>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
+                                    <%=p
+                                            .
+                                            getContent
+                                                    (
+                                                    )%>
                                 </div>
                             </div>
+                            <%--                            aaaaaa--%>
                         </div>
 
 
                         <div class="card mb-4" id="review">
                             <div class="card-header text-danger text-center">
                                 <h5 class="font-weight-500 my-1">Đánh giá & Nhận
-                                    xét <%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>
+                                    xét <%=p
+                                            .
+                                            getPhoneCap2
+                                                    (
+                                                    )
+                                                    .
+                                            buildName
+                                                    (
+                                                    )%>
                                 </h5>
                             </div>
                             <div class="card-body">
@@ -1141,13 +775,31 @@
                                             <div class="col-xl-3">
                                                 <div class="card text-center border-0 rounded-0">
                                                     <div class="card-body mt-4">
-                                                        <p class="card-text mb-0 size-text"><%=p.avg()%>
+                                                        <p class="card-text mb-0 size-text" id="avg"><%=avg%>
                                                         </p>
-                                                        <ul class="nav justify-content-center">
+                                                        <ul class="nav justify-content-center" id="star_avg">
 
                                                             <%
-
-                                                                for (int i = 1; i <= p.avg(); i++) {
+                                                                if
+                                                                (
+                                                                        avg
+                                                                                !=
+                                                                                0
+                                                                ) {
+                                                                    for
+                                                                    (
+                                                                            int
+                                                                            i
+                                                                            =
+                                                                            1
+                                                                            ;
+                                                                            i
+                                                                                    <=
+                                                                                    avg
+                                                                            ;
+                                                                            i
+                                                                                    ++
+                                                                    ) {
 
                                                             %>
 
@@ -1155,8 +807,22 @@
                                                                 <i class="fa-solid fa-star" aria-hidden="true"></i>
                                                             </li>
                                                             <%
+                                                                    }
                                                                 }
-                                                                if (p.avg() % 2 != 0 || p.avg() % 2 != 1) {
+                                                                if
+                                                                (
+                                                                        avg
+                                                                                %
+                                                                                2
+                                                                                !=
+                                                                                0
+                                                                                ||
+                                                                                avg
+                                                                                        %
+                                                                                        2
+                                                                                        !=
+                                                                                        1
+                                                                ) {
                                                             %>
                                                             <li class="nav-item">
                                                                 <i class="fa-solid fa-star-half-stroke"
@@ -1166,7 +832,11 @@
 
                                                         </ul>
                                                         <p class="card-text"><small
-                                                                class="text-muted"><%=p.count()%>
+                                                                class="text-muted" id="count_review"><%=p
+                                                                .
+                                                                count
+                                                                        (
+                                                                        )%>
                                                             đánh
                                                             giá
                                                             và nhận xét</small></p>
@@ -1179,18 +849,38 @@
                                                         <ul class="nav flex-column">
 
                                                             <%
-                                                                for (int i = 5; i >= 1; i--) {
+                                                                for
+                                                                (
+                                                                        int
+                                                                        i
+                                                                        =
+                                                                        5
+                                                                        ;
+                                                                        i
+                                                                                >=
+                                                                                1
+                                                                        ;
+                                                                        i
+                                                                                --
+                                                                ) {
                                                             %>
                                                             <li class="nav-item mt-4 position-relative">
                                                                 <span class="stars font-text"><%=i%> sao</span>
                                                                 <div class="progress">
-                                                                    <div class="progress-bar <%=(i==1)?"bg-danger":""%><%=(i==2)?"bg-warning":""%> <%=(i==3)?"bg-info":""%> <%=(i==4)?"bg-primary":""%> <%=(i==5)?"bg-success":""%> "
+                                                                    <div id="progress_<%=i%>"
+                                                                         class="progress-bar  <%=(i==1)?"bg-danger":""%><%=(i==2)?"bg-warning":""%> <%=(i==3)?"bg-info":""%> <%=(i==4)?"bg-primary":""%> <%=(i==5)?"bg-success":""%> "
                                                                          style="width: <%=(int)(p.avg(i)*100)%>%"
                                                                          aria-valuenow="<%= (int)(p.avg(i)*100)%>"
                                                                          aria-valuemin="0" aria-valuemax="100">
                                                                     </div>
                                                                 </div>
-                                                                <span class="number-evaluate font-text"><%=p.count(i)%></span>
+                                                                <span class="number-evaluate font-text"
+                                                                      id="totalStar_<%=i%>"><%=p
+                                                                        .
+                                                                        count
+                                                                                (
+                                                                                        i
+                                                                                )%></span>
                                                             </li>
 
                                                             <%}%>
@@ -1212,486 +902,242 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <%
-                                            String star = (String) request.getAttribute("star");
-                                        %>
-                                        <form action="/phone-detail">
-                                            <input hidden name="id" value="<%=phoneP.getId()%>">
-                                            <input hidden name="capId" value="<%=capId%>">
-                                            <input hidden name="page2" value="<%=paginationnum2%>">
-                                            <input hidden name="page" value="<%=1%>">
-                                            <input hidden name="key" value="<%=(key!=null)?key:""%>">
-                                            <div class=" my-3 border  p-2">
-                                                <span>lọc xem theo: </span>
-                                                <!-- Material inline 1 -->
-                                                <div class="form-check form-check-inline">
-                                                    <input type="checkbox" class="form-check-input" name="bought"
-                                                           id="buy" onclick="this.form.submit()" value="true">
-                                                    <label class="form-check-label" for="buy">
-                                                        da mua hang</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input name="star" type="radio" class="form-check-input" value="0"
-                                                           onclick="this.form.submit()"
-                                                           id="star-all" <%=(star==null||Integer.parseInt(star)==0)?"checked":""%>  >
-                                                    <label class="form-check-label" for="star-all">all
-                                                        sao</label>
-                                                </div>
-                                                <%
-                                                    for (int i = 1; i <= 5; i++) {
-                                                %>
-                                                <div class="form-check form-check-inline">
-                                                    <input name="star" type="radio" class="form-check-input"
-                                                           value="<%=i%>" onclick="this.form.submit()"
-                                                           id="star-<%=i%>" <%=(star!=null)?((Integer.parseInt(star)==i)?"checked":""):""%>  >
-                                                    <label class="form-check-label" for="star-<%=i%>"><%=i %>
-                                                        sao</label>
-                                                </div>
-                                                <%}%>
-
-
+                                        <div class=" my-3 border  p-2">
+                                            <span>lọc xem theo: </span>
+                                            <!-- Material inline 1 -->
+                                            <div class="form-check form-check-inline">
+                                                <input type="checkbox" class="form-check-input" name="bought"
+                                                       id="buy" value="true">
+                                                <label class="form-check-label" for="buy">
+                                                    da mua hang</label>
                                             </div>
-                                        </form>
+                                            <div class="form-check form-check-inline">
+                                                <input name="star" type="radio" class="form-check-input" value="0"
 
+                                                       id="star-all"
+                                                       checked
+                                                >
+                                                <label class="form-check-label" for="star-all">all
+                                                    sao</label>
+                                            </div>
+                                            <%
+                                                for
+                                                (
+                                                        int
+                                                        i
+                                                        =
+                                                        1
+                                                        ;
+                                                        i
+                                                                <=
+                                                                5
+                                                        ;
+                                                        i
+                                                                ++
+                                                ) {
+                                            %>
+                                            <div class="form-check form-check-inline">
+                                                <input name="star" type="radio" class="form-check-input"
+                                                       value="<%=i%>"
+                                                       id="star-<%=i%>"
+                                                >
+                                                <label class="form-check-label" for="star-<%=i%>"><%=i %>
+                                                    sao</label>
+                                            </div>
+                                            <%}%>
+
+
+                                        </div>
+                                        <div class="modal fade show" id="modalStarRating" tabindex="-1" role="dialog"
+
+                                             aria-labelledby="myModalLabel" aria-modal="true"
+                                             style="padding-right: 17px; display: none;">
+                                            <div class="modal-dialog" role="document">
+                                                <div class="modal-content">
+
+                                                    <form id="form-rating">
+
+                                                        <div class="modal-header text-center pt-1 pb-1">
+                                                            <h4 class="modal-title w-100 font-weight-bold text-uppercase">
+                                                                Đánh
+                                                                giá
+                                                                sản phẩm</h4>
+                                                            <button type="button" class="close" data-dismiss="modal"
+                                                                    aria-label="Close">
+                                                                <span aria-hidden="true">×</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body mx-3 ">
+                                                            <div class="text-center">
+                                                                <img class="form_img-prod"
+                                                                     src="<%=p.getThumbnail()%>"
+                                                                     alt="alt">
+                                                                <div class="mt-2">
+                                                                    <span class="font-weight-bold"><%=p
+                                                                            .
+                                                                            getPhoneCap2
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            buildName
+                                                                                    (
+                                                                                    )%></span>
+                                                                </div>
+                                                                <div class="group-star">
+
+                                                                    <%
+                                                                        for
+                                                                        (
+                                                                                int
+                                                                                i
+                                                                                =
+                                                                                1
+                                                                                ;
+                                                                                i
+                                                                                        <=
+                                                                                        5
+                                                                                ;
+                                                                                i
+                                                                                        ++
+                                                                        ) {
+                                                                    %>
+
+                                                                    <div class="form-check form-check-inline">
+                                                                        <input type="radio" class="form-check-input"
+                                                                               id="ratting-<%=i%>"
+                                                                               required data-value-type="number"
+                                                                               value="<%=i%>"
+                                                                               name="star" <%=(i==5)?"checked":""%> >
+                                                                        <label class="form-check-label"
+                                                                               for="ratting-<%=i%>"><%=i%>
+                                                                        </label>
+                                                                    </div>
+                                                                    <%}%>
+                                                                </div>
+                                                                <hr>
+                                                            </div>
+                                                            <div class="md-form  pink-textarea active-pink-textarea mb-5">
+                                            													<textarea id="form18"
+                                                                                                          name="content"
+                                                                                                          class="md-textarea form-control validate mb-0 pb-0"
+                                                                                                          required
+                                                                                                          pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                                                                          title="ít nhất 2 từ trở lên"
+                                                                                                          style="padding-top: 30px;"
+                                                                                                          rows="3"></textarea>
+                                                                <label data-error="wrong"
+                                                                       data-success="right" for="form18">Cãm nhận của
+                                                                    bạn về sản phẩm</label>
+                                                            </div>
+                                                            <%
+
+
+                                                                if
+                                                                (
+                                                                        user
+                                                                                ==
+                                                                                null
+                                                                ) {%>
+                                                            <div class="pr-0">
+                                                                <div class="md-form col-12 pl-0 pr-0 mb-5">
+                                                                    <input id="name-horizontal" type="text" name="name"
+                                                                           class="validate form-control m-0" required
+
+                                                                           pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                                           title="tên phải 2 cụm trở lên">
+                                                                    <label id="name-label" class=""
+                                                                           data-error="wrong"
+                                                                           data-success="right" for="name-horizontal">Nhập
+                                                                        họ
+                                                                        tên</label>
+                                                                </div>
+                                                            </div>
+                                                            <div class=" pr-0">
+                                                                <div class="md-form col-12 pl-0 pr-0 mb-5">
+                                                                    <input id="phone-horizontal" type="text"
+                                                                           name="phone"
+                                                                           class="validate form-control m-0"
+                                                                           required pattern="^0\d{9}$"
+                                                                           title="số điện thoại phải bắt đầu là 0 và có 10 chữ số">
+                                                                    <label id="phone-label" class=""
+                                                                           data-error="wrong"
+                                                                           data-success="right" for="phone-horizontal">Nhập
+                                                                        số
+                                                                        điện thoại</label>
+                                                                </div>
+                                                            </div>
+                                                            <div class="md-form  mb-5">
+                                                                <input type="email" id="email-horizontal" name="email"
+                                                                       class="form-control validate m-0" required>
+                                                                <label data-error="Vui lòng kiểm tra lại thông tin"
+                                                                       data-success="right" for="email-horizontal">Nhập
+                                                                    email</label>
+                                                            </div>
+
+                                                            <%}%>
+                                                            <div class="g-recaptcha mx-auto text-center "
+                                                                 data-sitekey="6LeQZmskAAAAAIuJZWnku_qrQug47ka2h80Kbunl"></div>
+                                                            <span id="captcha" style="color:red"/>
+                                                        </div>
+
+
+                                                        <div class="modal-footer d-flex justify-content-center pt-1 pb-1">
+                                                            <button type="submit" class="btn btn-danger ">Gửi</button>
+                                                        </div>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
 
                                         <div class="cmt ">
 
-                                            <%
-
-                                                for (Review r : reviews
-                                                ) {
-
-                                            %>
-
-                                            <div class="d-flex  flex-row p-2 ">
-                                                <div class="d-flex justify-content-center align-items-center rounded-circle mr-3"
-                                                     style="background-color: #cbd1d6; color: #fff; width: 6%; height: 7%; align-items: center; justify-content: center; display: inline-block;">
-															<span
-                                                                    style="font-weight: 500; font-size: 20px; line-height: 47px; margin: 0 auto;">
-
-                                                                <%=((r.getUserId() != null) ? r._user().avatar() : r.getUserId())%>
-
-
-                                                            </span>
-                                                </div>
-                                                <div>
-                                                    <h6 class="font-weight-bold"><%=((r.getUserId() != null) ? ((user != null) ? (r.getUserId() == user.getId()) ? "ban" : r._user().getName() : r._user().getName()) : r.getReviewerId())%>
-                                                    </h6>
-                                                    <p class=" text-warning " style="font-size: 12px;">
-                                                        <%
-                                                            for (int i = 1; i <= 5; i++) {
-                                                                if (i <= r.getStar()) {
-                                                        %>
-                                                        <i class=" fa-solid fa-star "></i>
-                                                        <%} else {%>
-                                                        <i class="fa-regular fa-star "></i>
-                                                        <%
-                                                                }
-                                                            }
-                                                        %>
-                                                    </p>
-                                                    <p><%=r.getContent()%>
-                                                    </p>
-                                                    <style>
-                                                        .like::before,
-                                                        .rep::before {
-                                                            content: '●';
-                                                            margin-right: 2px;
-                                                            left: 0;
-                                                            top: 0;
-                                                            color: #333;
-                                                            font-size: 10px;
-                                                        }
-                                                    </style>
-                                                    <a class="text-light text-weight-500 "
-                                                       href="#"><%=FormatTime.format(r.getCreated_at(), true)%>
-                                                    </a>
-                                                    <a
-
-                                                            class=" <%=(user!=null&&user.like(r))?"text-primary":""%> like like5 pr-2 pl-2"
-                                                            val="<%=r.getId()%>"
-
-                                                    >thích
-                                                        <span>(<%=r._like().size()%>)</span>
-                                                    </a>
-
-
-                                                    </a>
-                                                    <a class="rep pr-2 pl-2">trả lời</a>
-                                                    <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
-                                                    <a class="rep pr-2 pl-2" href="">chinh sua
-                                                        <%--                                                                 <div class="modal fade show" id="modalUpdate"--%>
-                                                        <%--                                                                      tabindex="-1" role="dialog"--%>
-                                                        <%--                                                                      aria-labelledby="myModalLabel" aria-modal="true"--%>
-                                                        <%--                                                                      style="padding-right: 17px; display: none;">--%>
-                                                        <%--                            <div class="modal-dialog" role="document">--%>
-                                                        <%--                                <div class="modal-content">--%>
-                                                        <%--                                    <form action="/phone-detail" method="post">--%>
-                                                        <%--                                        <div class="modal-header text-center pt-1 pb-1">--%>
-                                                        <%--                                            <h4 class="modal-title w-100 font-weight-bold text-uppercase">chinh sua--%>
-                                                        <%--                                                sản phẩm</h4>--%>
-                                                        <%--                                            <button type="button" class="close" data-dismiss="modal"--%>
-                                                        <%--                                                    aria-label="Close">--%>
-                                                        <%--                                                <span aria-hidden="true">×</span>--%>
-                                                        <%--                                            </button>--%>
-                                                        <%--                                        </div>--%>
-                                                        <%--                                        <input hidden name="action" value="update">--%>
-                                                        <%--                                        <input hidden name="phoneId" value="<%=p.getId()%>">--%>
-                                                        <%--                        <div class="modal-body mx-3">--%>
-                                                        <%--                            <div class="md-form  pink-textarea active-pink-textarea mb-0">--%>
-                                                        <%--													<textarea name="content" --%>
-                                                        <%--                                                              class="md-textarea form-control validate mb-0 pb-0"--%>
-                                                        <%--                                                              style="padding-top: 30px;" rows="3">--%>
-                                                        <%--                                                        --%>
-                                                        <%--                                                        --%>
-                                                        <%--                                                    </textarea>--%>
-                                                        <%--                                                <label for="form18">chinh sua</label>--%>
-                                                        <%--                                            </div>--%>
-                                                        <%--                        </div>--%>
-                                                        <%--                                        <div class="modal-footer d-flex justify-content-center pt-1 pb-1">--%>
-                                                        <%--                                            <button type="submit" class="btn btn-danger ">Gửi</button>--%>
-                                                        <%--                                        </div>--%>
-                                                        <%--                                    </form>--%>
-                                                        <%--                                </div>--%>
-                                                        <%--                            </div>--%>
-                                                        <%--                        </div>--%>
-
-                                                    </a>
-
-                                                    <a
-                                                            class="rep delete5 pr-2 pl-2" val="<%=r.getId()%>"
-                                                    >
-                                                        xoa
-                                                    </a>
-
-                                                    <%}%>
-
-                                                </div>
-
-                                            </div>
-
-                                            <%}%>
+                                            <div id="commentsList"></div>
 
                                         </div>
 
-
                                         <div class="d-flex justify-content-center align-items-center mt-4">
                                             <nav>
-                                                <form action="/phone-detail">
-                                                    <input hidden name="id" value="<%=phoneP.getId()%>">
-                                                    <input hidden name="capId" value="<%=capId%>">
-                                                    <input hidden name="key" value="<%=(key!=null)?key:""%>">
-                                                    <input hidden name="page2" value="<%=paginationnum2%>">
-                                                    <input hidden name="star" value="<%=(star!=null)?star:0%>">
-                                                    <ul class="pagination pg-red m-0">
-                                                        <%if (total != 0 && paginationnum != 1) {%>
-                                                        <li class="page-item ">
-                                                            <a class="page-link" aria-label="Previous"
-                                                               onclick="document.getElementById('pagination<%=paginationnum-1%>').click()">
-                                                                <span aria-hidden="true">&laquo;</span>
-                                                                <span class="sr-only">Previous</span>
-                                                            </a>
-                                                        </li>
-                                                        <%}%>
-                                                        <%
-                                                            for (int i = 1; i < total + 1; i++) {
-                                                        %>
-                                                        <li class="page-item <%=(paginationnum==i)?"active":""%>">
-                                                            <a class="page-link"
-                                                               onclick="document.getElementById('pagination<%=i%>').click()">
-                                                                <%=i%>
-                                                                <input type="radio" class="form-check-input"
-                                                                       id="pagination<%=i%>"
-                                                                       value="<%=i%>" id="pagination<%=i%>" name="page"
-                                                                       onclick="this.form.submit()" <%=(paginationnum==i)?"checked":""%> >
-                                                            </a></li>
+                                                <ul class="pagination pg-red m-0" id="pagination">
 
-                                                        <%}%>
-                                                        <%if (total != 0 && paginationnum != total) {%>
-                                                        <li class="page-item">
-                                                            <a class="page-link" aria-label="Next"
-                                                               onclick="document.getElementById('pagination<%=paginationnum+1%>').click()">
-                                                                <span aria-hidden="true">&raquo;</span>
-                                                                <span class="sr-only">Next</span>
-                                                            </a>
-                                                        </li>
-                                                        <%}%>
-                                                    </ul>
-                                                </form>
+                                                </ul>
                                             </nav>
                                         </div>
 
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        </form>
-                        <%if (p.question() != null && !p.question().isEmpty()) {%>
-                        <div class="homecate d-none d-sm-block mb-4">
-                            <div class="card">
-                                <div class="card-header text-danger    text-center">
-                                    <h5 class="font-weight-500 my-1 text-uppercase align-middle">các câu hỏi
-                                        thường gặp</h5>
-                                </div>
-                                <div class="catebody ">
-                                    <div class="accordion md-accordion" id="accordionEx" role="tablist"
-                                         aria-multiselectable="true">
 
-                                        <%
-                                            for (Review re : p.question()
-                                            ) {
-
-                                        %>
-                                        <!-- Accordion card -->
-                                        <div class="card">
-
-                                            <!-- Card header -->
-                                            <div class="card-header" role="tab" id="headingOne1">
-                                                <a data-toggle="collapse" data-parent="#accordionEx"
-                                                   href="#question-<%=re.getId()%>" aria-expanded="true"
-                                                   aria-controls="collapseOne1">
-                                                    <h6 class="mb-0">
-                                                        #<%=re.getContent()%><i
-                                                            class="fas fa-angle-down rotate-icon"></i>
-                                                    </h6>
-                                                </a>
-                                            </div>
-
-                                            <!-- Card body -->
-                                            <div id="question-<%=re.getId()%>" class="collapse " role="tabpanel"
-                                                 aria-labelledby="headingOne1" data-parent="#accordionEx">
-                                                <div class="card-body">
-                                                    <%=re._reply().get(0)._reply().getContent()%>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <%}%>
-                                        <!-- Accordion card -->
-
-                                    </div>
-                                </div>
-                            </div>
 
                         </div>
-                        <%}%>
-                        <div class="card mb-4" id="question">
-                            <div class="card-header red-text  text-center">
-                                <h5 class="font-weight-500 my-1">Hỏi Đáp
-                                    về <%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>
+
+                        <div class="card mb-4">
+                            <div class="card-header text-danger text-center">
+                                <h5 class="font-weight-500 my-1">câu hỏi <%=p
+                                        .
+                                        getPhoneCap2
+                                                (
+                                                )
+                                                .
+                                        buildName
+                                                (
+                                                )%>
                                 </h5>
                             </div>
                             <div class="card-body">
                                 <div class="bg-white">
-                                    <div class="d-flex justify-content-between  align-items-center mt-4  ">
-                                        <input type="text" name=""
-                                               placeholder="Viết bình luận của bạn (Vui lòng viết tiếng việt có dấu)"
-                                               class="w-75 text-comment">
-                                        <input type="text" name="key" id="search-question"
-                                               placeholder="search" value="<%=(key!=null)?key:""%>"
-                                               class="w-100 text-comment">
-                                    </div>
-
-                                    <div class="d-flex justify-content-between  align-items-center mt-4  ">
-                                        <span class="bg-light px-2"><%=questions.size()%> hỏi đáp về “<%=p.getName() + p._cap().getCap() + p._cap().getUnit()%>”</span>
-
-
-                                        <a href="" data-toggle="modal"
-                                           data-target="#modalQuestion" class="badge badge-danger p-2">Gửi câu hỏi
-                                            của bạn</a>
-                                    </div>
-                                    <div class="cmt mt-4">
-
-                                        <%
-
-                                            for (Review r : questions
-                                            ) {
-
-                                        %>
-
-                                        <div class="d-flex  flex-row p-2 ">
-                                            <div class=" d-flex justify-content-center align-items-center  rounded-circle mr-3"
-                                                 style="background-color: #cbd1d6; color: #fff; width: 48px; height: 48px; align-items: center; justify-content: center; display: inline-block;">
-														<span
-                                                                style="font-weight: 500; font-size: 20px; line-height: 47px;"><%=(r.getUserId() != null) ? r._user().avatar() : r.getReviewerId()%></span>
-                                            </div>
-                                            <div>
-                                                <h6 class="font-weight-bold"><%=(r.getUserId() != null) ? r._user().getName() : r.getReviewerId()%>
-                                                </h6>
-                                                <p><%=r.getContent() %>
-                                                </p>
-                                                <style>
-                                                    .like::before,
-                                                    .rep::before {
-                                                        content: '●';
-                                                        margin-right: 2px;
-                                                        left: 0;
-                                                        top: 0;
-                                                        color: #333;
-                                                        font-size: 10px;
-                                                    }
-
-                                                </style>
-                                                <span class="text-light text-weight-500 "><%=FormatTime.format(r.getCreated_at(), false)%>
-                                                      </span>
-                                                <a val="<%=r.getId()%>"
-                                                   class="like <%=(user!=null&&user.like(r))?"text-primary":""%> like5 pr-2 pl-2"
-
-                                                >thích
-                                                    <span>(<%=r._like().size()%>)</span>
-                                                </a>
-
-                                                </a>
-                                                <a class="rep" href="">trả lời</a>
-                                                <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
-                                                <a class="rep pr-2 pl-2" href="">chinh sua
-                                                </a>
-                                                <a val="<%=r.getId()%>" class="rep delete5 pr-2 pl-2"
-                                                >
-                                                    xoa
-                                                </a>
-                                                <%}%>
-
-                                            </div>
-                                        </div>
-                                        <%
-                                            List<PhoneReview> reps = r._reply();
-                                            for (PhoneReview reply : reps) {
-
-
-                                        %>
-                                        <div class="d-flex  flex-row  ml-5">
-                                            <div class="d-flex justify-content-center align-items-center  rounded-circle mr-3"
-                                                 style="background-color: #cbd1d6; color: #fff; width:7%; height: 7%; align-items: center; justify-content: center; display: inline-block;">
-														<span style="font-weight: 500; font-size: 20px; line-height: 47px; margin-left: 3px;">
-                                                            <%=reply._reply()._user().avatar()%>
-                                                        </span>
-                                            </div>
-
-                                            <div class="  rounded p-3 w-100 border border-danger">
-                                                <h6 class="font-weight-bold"><%=reply._reply()._user().getName()%>
-                                                </h6>
-
-                                                <p>Chào <b><%=reply._comment()._user().getName()%>
-                                                </b>
-                                                </p>
-                                                <p>
-                                                    <%=reply._reply().getContent()%>
-                                                    <br/>
-                                                    Thân mến!
-                                                </p>
-
-                                                <style>
-                                                    .like::before,
-                                                    .rep::before {
-                                                        content: '●';
-                                                        margin-right: 2px;
-                                                        left: 0;
-                                                        top: 0;
-                                                        color: #333;
-                                                        font-size: 10px;
-                                                    }
-
-                                                </style>
-                                                <span class="text-danger text-weight-500 "><%=FormatTime.format(reply.getCreated_at(), false)%>
-                                                    <button
-                                                            class="like pr-2 pl-2"
-                                                            onclick="document.getElementById('like3-<%=reply.getReplyId()%>').submit()">thích
-                                                    <form action="/phone-detail" method="post"
-                                                          id="like3-<%=reply.getReplyId()%>">
-                                                    <input hidden name="reviewId" value="<%=reply.getReplyId()%>">
-                                                    <input hidden name="action" value="dislike">
-                                                    <input hidden name="phoneId" value="<%=p.getId()%>">
-
-                                                            </form>
-                                                    <span>(<%=reply._reply()._like().size()%>)</span>
-															</button>
-                                                    <button
-                                                            class="like pr-2 pl-2"
-                                                            onclick="document.getElementById('dislike3-<%=reply.getReplyId()%>').submit()">khong thich
-                                                        <form action="/phone-detail" method="post"
-                                                              id="dislike3-<%=reply.getReplyId()%>">
-                                                    <input hidden name="reviewId" value="<%=reply.getReplyId()%>">
-                                                    <input hidden name="action" value="dislike">
-                                                    <input hidden name="phoneId" value="<%=p.getId()%>">
-
-                                                            </form>
-                                                        <span>(<%=reply._reply()._dislike().size()%>)</span>
-															</button>
-                                                    <button class="rep"
-                                                            href="">trả lời</button> <%if (user != null && r.getUserId() != null && r.getUserId() == user.getId()) {%>
-                                                               <a class="rep pr-2 pl-2" href="">chinh sua
-                                                               </a>
-
-                                                              <button
-                                                                      class="rep pr-2 pl-2"
-                                                                      onclick="document.getElementById('delete-<%=r.getId()%>').submit()">
- <form action="/phone-detail" method="post" id="delete-<%=r.getId()%>">
-                                                    <input hidden name="reviewId" value="<%=reply.getReplyId()%>">
-                                                    <input hidden name="action" value="delete">
-                                                    <input hidden name="phoneId" value="<%=p.getId()%>">
-
-                        </form>
-                                                                   xoa
-                        </button>
-                                                    <%}%></span>
-                                            </div>
-                                        </div>
-                                        <%
-                                                }
-                                            }
-                                        %>
-                                        <div class="d-flex justify-content-center align-items-center mt-4">
-                                            <nav>
-                                                <form action="/phone-detail">
-                                                    <input hidden name="id" value="<%=phoneP.getId()%>">
-                                                    <input hidden name="capId" value="<%=capId%>">
-                                                    <input hidden name="key" value="<%=(key!=null)?key:""%>">
-                                                    <input hidden name="page" value="<%=paginationnum%>">
-                                                    <input hidden name="star" value="<%=star%>">
-                                                    <ul class="pagination pg-red m-0">
-                                                        <%if (total2 != 0 && paginationnum2 != 1) {%>
-                                                        <li class="page-item ">
-                                                            <a class="page-link" aria-label="Previous"
-                                                               onclick="document.getElementById('pagination2<%=paginationnum2-1%>').click()">
-                                                                <span aria-hidden="true">&laquo;</span>
-                                                                <span class="sr-only">Previous</span>
-                                                            </a>
-                                                        </li>
-                                                        <%}%>
-                                                        <%
-                                                            for (int i = 1; i < total2 + 1; i++) {
-                                                        %>
-                                                        <li class="page-item <%=(i==paginationnum2)?"active":""%>">
-                                                            <a class="page-link"
-                                                               onclick="document.getElementById('pagination2<%=i%>').click()">
-                                                                <%=i%>
-                                                                <input type="radio" class="form-check-input"
-                                                                       value="<%=i%>" id="pagination2<%=i%>"
-                                                                       name="page2"
-                                                                       onclick="this.form.submit()"  <%=(paginationnum2==i)?"checked":""%>>
-                                                            </a>
-                                                        </li>
-                                                        <%}%>
-                                                        <%if (total2 != 0 && paginationnum2 != total2) {%>
-                                                        <li class="page-item">
-                                                            <a class="page-link" aria-label="Next"
-                                                               onclick="document.getElementById('pagination2<%=paginationnum2+1%>').click()">
-                                                                <span aria-hidden="true">&raquo;</span>
-                                                                <span class="sr-only">Next</span>
-                                                            </a>
-                                                        </li>
-                                                        <%}%>
-                                                    </ul>
-                                                </form>
-                                            </nav>
-                                        </div>
-                                    </div>
+                                    <div class="fb-comments"
+                                         data-href="/product.jsp?id=<%=p.getId()%>&capId=<%=p.getPhoneCap2().getCapId()%>"
+                                         data-lazy="true" data-width="800" data-numposts="5"></div>
                                 </div>
                             </div>
+
+
                         </div>
 
+
                     </div>
+                    <!--end col-xl-3-->
+
                     <div class="col-xl-4 pl-0 ">
                         <div class="mb-4">
 
@@ -1707,17 +1153,54 @@
 
                                                 <tbody>
                                                 <%
-                                                    for (PhoneSpec ps : p._specs()
+                                                    if
+                                                    (
+                                                            !
+                                                                    p
+                                                                            .
+                                                                            _specs
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            isEmpty
+                                                                                    (
+                                                                                    )
                                                     ) {
+                                                        for
+                                                        (
+                                                                PhoneSpec
+                                                                        ps
+                                                                :
+                                                                p
+                                                                        .
+                                                                        _specs
+                                                                                (
+                                                                                )
+                                                        ) {
 
                                                 %>
                                                 <tr>
-                                                    <th scope="row"><%=ps._spec().getName()%>
+                                                    <th scope="row"><%=ps
+                                                            .
+                                                            _spec
+                                                                    (
+                                                                    )
+                                                                    .
+                                                            getName
+                                                                    (
+                                                                    )%>
                                                     </th>
-                                                    <td><%=ps.getValue()%>
+                                                    <td><%=ps
+                                                            .
+                                                            getValue
+                                                                    (
+                                                                    )%>
                                                     </td>
                                                 </tr>
-                                                <%}%>
+                                                <%
+                                                        }
+                                                    }
+                                                %>
                                                 </tbody>
                                             </table>
 
@@ -1732,10 +1215,8 @@
                                 </div>
                             </div>
                         </div>
-
-
-                        <div class="modal fade show" id="modalSpecifications" tabindex="-1" role="dialog"
-                             aria-labelledby="myModalLabel" style="display: none;" aria-hidden="true">
+                        <div class="modal fade show" id="modalSpecifications" tabindex="-1" role="dialog">
+                            aria-labelledby="myModalLabel" style="display: none;" aria-hidden="true">
                             <div class="modal-dialog" role="document">
                                 <div class="modal-content" style="width: 620px;">
                                     <div class="modal-header bg-danger text-white text-center pt-1 pb-1">
@@ -1748,7 +1229,117 @@
                                         </button>
                                     </div>
                                     <div class="modal-body p-0">
+                                        <div id="carouselSlideImg2" class="carousel slide pointer-event"
+                                             style="margin-bottom: 6rem;margin-top: 20px;"
+                                             data-ride="carousel">
+                                            <div class="carousel-inner" id="carouselSlideImg_inner">
 
+                                                <%
+                                                    if
+                                                    (
+                                                            !
+                                                                    ics
+                                                                            .
+                                                                            isEmpty
+                                                                                    (
+                                                                                    )
+                                                    ) {
+                                                        for
+                                                        (
+                                                                int
+                                                                i
+                                                                =
+                                                                0
+                                                                ;
+                                                                i
+                                                                        <
+                                                                        ics
+                                                                                .
+                                                                                size
+                                                                                        (
+                                                                                        )
+                                                                ;
+                                                                i
+                                                                        ++
+                                                        ) {
+                                                %>
+                                                <div class="carousel-item text-center <%=i==0?"active":""%> ">
+                                                    <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
+                                                         style="width: 300px;height:300px;">
+                                                </div>
+                                                <%
+                                                        }
+                                                    }%>
+
+                                            </div>
+                                            <a class="carousel-control-prev" href="#carouselSlideImg2" role="button"
+                                               data-slide="prev">
+                                                <i class="fa-solid fa-circle-chevron-left fa-lg text-black-50"></i>
+                                                <span class="sr-only">Previous</span>
+                                            </a>
+                                            <a class="carousel-control-next" href="#carouselSlideImg2" role="button"
+                                               data-slide="next">
+                                                <i class="fa-solid fa-circle-chevron-right fa-lg text-black-50"></i>
+                                                <span class="sr-only">Next</span>
+                                            </a>
+
+                                            <ol id="carouselSlideImg_indicator" class="carousel-indicators m-0   "
+                                                style="bottom: -100px !important;">
+                                                <%
+                                                    if
+                                                    (
+                                                            !
+                                                                    ics
+                                                                            .
+                                                                            isEmpty
+                                                                                    (
+                                                                                    )
+                                                    ) {
+                                                        for
+                                                        (
+                                                                int
+                                                                i
+                                                                =
+                                                                0
+                                                                ;
+                                                                i
+                                                                        <
+                                                                        ics
+                                                                                .
+                                                                                size
+                                                                                        (
+                                                                                        )
+                                                                ;
+                                                                i
+                                                                        ++
+                                                        ) {
+                                                %>
+                                                <li data-target="#carouselSlideImg2" data-slide-to="<%=i%>"
+                                                    class="w-100 h-100 text-center"<%=(
+                                                        i
+                                                                ==
+                                                                0
+                                                )
+                                                        ?
+                                                        "active"
+                                                        :
+                                                        ""%>
+                                                    style="background-color: transparent;">
+                                                    <div class="d-sm-block ">
+                                                        <br>
+                                                        <img class="object-fit border border-dark rounded"
+                                                             style="width: 55px;height: auto;"
+                                                             src="<%=ics.get(i).getLink()%>">
+                                                    </div>
+                                                </li>
+                                                <%
+                                                        }
+                                                    }
+                                                %>
+
+
+                                            </ol>
+                                        </div>
                                         <div class="card">
 
                                             <div class="card-body">
@@ -1756,104 +1347,407 @@
                                                     <table class="table table-bordered mb-0">
 
                                                         <tbody>
-                                                        <%
-                                                            for (SpecType st : p._specTypes()
-                                                            ) {
-                                                        %>
                                                         <tr>
-                                                            <th class="p-2 bg-light"><%=st.getName() %>
+                                                            <th class="p-2 bg-light">Thông tin hàng hóa
                                                             </th>
                                                         </tr>
-                                                        <% for (PhoneSpec sp : p._specs()
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Thương hiệu:
+                                                                    </div>
+                                                                    <div class="col-sm-7"><span
+                                                                            style="color: #495057; font-weight:400"> <%=p
+                                                                            .
+                                                                            _brand
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            getName
+                                                                                    (
+                                                                                    )%></span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Xuất xứ:
+                                                                    </div>
+                                                                    <div class="col-sm-7"><span
+                                                                            style="color: #495057; font-weight:400"> <%=p
+                                                                            .
+                                                                            _brand
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            getCountry
+                                                                                    (
+                                                                                    )%></span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Thời gian bảo hành (tháng):
+                                                                    </div>
+                                                                    <div class="col-sm-7"><span
+                                                                            style="color: #495057; font-weight:400"> 12</span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Hướng dẫn sử dụng:
+                                                                    </div>
+                                                                    <div class="col-sm-7"><span
+                                                                            style="color: #495057; font-weight:400"> Xem trong sách hướng dẫn sử dụng</span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Hướng dẫn bảo quản:
+                                                                    </div>
+                                                                    <div class="col-sm-7"><span
+                                                                            style="color: #495057; font-weight:400"> Để nơi khô ráo, nhẹ tay, dễ vỡ.</span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="p-2 bg-light">Thiết kế & Trọng lượng
+                                                            </th>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Kích thước:
+                                                                    </div>
+                                                                    <div class="col-sm-7"><span
+                                                                            style="color: #495057; font-weight:400"> <%=p
+                                                                            .
+                                                                            getLength
+                                                                                    (
+                                                                                    )%>x<%=p
+                                                                            .
+                                                                            getHeight
+                                                                                    (
+                                                                                    )%>x<%=p
+                                                                            .
+                                                                            getWidth
+                                                                                    (
+                                                                                    )%>cm</span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Trọng lượng sản phẩm:
+                                                                    </div>
+                                                                    <div class="col-sm-7"><span
+                                                                            style="color: #495057; font-weight:400"><%=p
+                                                                            .
+                                                                            getWeight
+                                                                                    (
+                                                                                    )%>g</span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="p-2 bg-light">RAM
+                                                            </th>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        RAM:
+                                                                    </div>
+                                                                    <div class="col-sm-7"><span
+                                                                            style="color: #495057; font-weight:400"><%=p
+                                                                            .
+                                                                            getPhoneCap2
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            _cap
+                                                                                    (
+                                                                                    )
+                                                                                    .
+                                                                            getName
+                                                                                    (
+                                                                                    )%></span>
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <%
+                                                            if
+                                                            (
+                                                                    !
+                                                                            p
+                                                                                    .
+                                                                                    _specTypes
+                                                                                            (
+                                                                                            )
+                                                                                            .
+                                                                                    isEmpty
+                                                                                            (
+                                                                                            )
+                                                            ) {
+                                                                for
+                                                                (
+                                                                        SpecType
+                                                                                st
+                                                                        :
+                                                                        p
+                                                                                .
+                                                                                _specTypes
+                                                                                        (
+                                                                                        )
+                                                                ) {
+                                                        %>
+                                                        <tr>
+                                                            <th class="p-2 bg-light"><%=st
+                                                                    .
+                                                                    getName
+                                                                            (
+                                                                            ) %>
+                                                            </th>
+                                                        </tr>
+                                                        <% if
+                                                        (
+                                                                !
+                                                                        p
+                                                                                .
+                                                                                _specs
+                                                                                        (
+                                                                                        )
+                                                                                        .
+                                                                                isEmpty
+                                                                                        (
+                                                                                        )
                                                         ) {
-                                                            if (sp._spec()._specType().getId() == st.getId()) {
+                                                            for
+                                                            (
+                                                                    PhoneSpec
+                                                                            sp
+                                                                    :
+                                                                    p
+                                                                            .
+                                                                            _specs
+                                                                                    (
+                                                                                    )
+                                                            ) {
+                                                                if
+                                                                (
+                                                                        Objects
+                                                                                .
+                                                                                equals
+                                                                                        (
+                                                                                                sp
+                                                                                                        .
+                                                                                                        _spec
+                                                                                                                (
+                                                                                                                )
+                                                                                                                .
+                                                                                                        getSpec_typeId
+                                                                                                                (
+                                                                                                                )
+                                                                                                ,
+                                                                                                st
+                                                                                                        .
+                                                                                                        getId
+                                                                                                                (
+                                                                                                                )
+                                                                                        )
+                                                                ) {
                                                         %>
                                                         <tr>
                                                             <td class="p-1">
                                                                 <div class="row ml-2 mr-2 pt-2 pb-2"
                                                                      style="border-bottom: 1px solid #edeeef;">
                                                                     <div class="col-sm-5 pl-1">
-                                                                        <%=sp._spec().getName()%>
+                                                                        <%=sp
+                                                                                .
+                                                                                _spec
+                                                                                        (
+                                                                                        )
+                                                                                        .
+                                                                                getName
+                                                                                        (
+                                                                                        )%>
                                                                     </div>
                                                                     <div class="col-sm-7"><span
-                                                                            style="color: #495057; font-weight:400"> <%=sp.getValue() %></span>
+                                                                            style="color: #495057; font-weight:400"> <%=sp
+                                                                            .
+                                                                            getValue
+                                                                                    (
+                                                                                    ) %></span>
                                                                     </div>
                                                                 </div>
                                                             </td>
                                                         </tr>
                                                         <%}%>
-                                                        <%}%>
-                                                        <%}%>
+                                                        <%
+                                                                }
+                                                            }
+                                                        %>
+                                                        <%
+                                                                }
+                                                            }
+                                                        %>
+                                                        <tr>
+                                                            <th class="p-2 bg-light">Phụ kiện trong hộp
+                                                            </th>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Sách HDSD
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Que lấy SIM
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td class="p-1">
+                                                                <div class="row ml-2 mr-2 pt-2 pb-2"
+                                                                     style="border-bottom: 1px solid #edeeef;">
+                                                                    <div class="col-sm-5 pl-1">
+                                                                        Cáp
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
                                                         </tbody>
                                                     </table>
 
                                                 </div>
                                             </div>
+                                            <%--                                        body--%>
                                         </div>
 
                                     </div>
-
+                                    <%--bodyj--%>
 
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Button trigger modal -->
-
-
-                        <!-- Modal -->
                         <%
-
-                            Set<Phone> phoneSet = (Set<Phone>) SessionUntil.get(request, Variable.Global.HISTORY_PHONE.toString());
-                            if (phoneSet != null) {
-                                List<Phone> phones = new ArrayList<>(phoneSet);
-
-                        %>
-                        <!--end thông số kĩ thuật-->
-                        <div class="mb-4">
-
-                            <div class="bg-white ">
-                                <div class="card">
-
-                                    <div class="card-header red-text  text-center">
-                                        <h5 class="font-weight-500 my-1">Sản phẩm đã xem gần đây</h5>
-                                    </div>
-                                    <div class="card-body">
-                                        <!-- <h4 class=" titles mb-0 mt-4" id="three"></h4> -->
-                                        <ul class="list-unstyled bg-white">
-                                            <%
-                                                for (Phone ps : phones
-                                                ) {
-
-                                            %>
-                                            <li class="media mt-2">
-                                                <a href="#" title=""><img style="width:80px;"
-                                                                          src="<%=ps.getThumbnail()%>" class="mr-3"
-                                                                          alt="..."></a>
-                                                <div class="media-body">
-                                                    <a href="/phone-detail?page=1&page2=1&id=<%=ps.getId()%>" title="">
-                                                        <h3 class="nameApple"><%=ps.getName()%>
-                                                        </h3>
-                                                        <b class="size text-dark"
-                                                           style="text-decoration: line-through;">
-                                                            ₫</b>
-                                                        <b class="text-danger size">232132 ₫</b>
-                                                    </a>
-                                                </div>
-                                            </li>
-                                            <%}%>
-                                        </ul>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <%}%>
-
-                        <%
-                            Set<Brand> phoneBrandSet = (Set<Brand>) SessionUntil.get(request, Variable.Global.HISTORY_BRAND.toString());
-                            Set<Model> phoneModelSet = (Set<Model>) SessionUntil.get(request, Variable.Global.HISTORY_MODEL.toString());
-                            if (phoneBrandSet != null) {
-                                List<Brand> phoneBrands = new ArrayList<>(phoneBrandSet);
+                            Set
+                                    <
+                                            Brand
+                                            >
+                                    phoneBrandSet
+                                    =
+                                    (
+                                            Set
+                                                    <
+                                                            Brand
+                                                            >
+                                            )
+                                            SessionUntil
+                                                    .
+                                                    get
+                                                            (
+                                                                    request
+                                                                    ,
+                                                                    Variable
+                                                                            .
+                                                                            Global
+                                                                                    .
+                                                                            HISTORY_BRAND
+                                                                                    .
+                                                                            toString
+                                                                                    (
+                                                                                    )
+                                                            );
+                            Set
+                                    <
+                                            Model
+                                            >
+                                    phoneModelSet
+                                    =
+                                    (
+                                            Set
+                                                    <
+                                                            Model
+                                                            >
+                                            )
+                                            SessionUntil
+                                                    .
+                                                    get
+                                                            (
+                                                                    request
+                                                                    ,
+                                                                    Variable
+                                                                            .
+                                                                            Global
+                                                                                    .
+                                                                            HISTORY_MODEL
+                                                                                    .
+                                                                            toString
+                                                                                    (
+                                                                                    )
+                                                            );
+                            if
+                            (
+                                    phoneBrandSet
+                                            !=
+                                            null
+                            ) {
+                                List
+                                        <
+                                                Brand
+                                                >
+                                        phoneBrands
+                                        =
+                                        new
+                                                ArrayList
+                                                        <
+                                                                >
+                                                (
+                                                        phoneBrandSet
+                                                );
 
                         %>
                         <div class="mb-4">
@@ -1861,30 +1755,74 @@
                             <div class="card ">
 
                                 <div class="card-header red-text  text-center">
-                                    <h5 class="font-weight-500 my-1">Các hãng phổ biến</h5>
+                                    <h5 class="font-weight-500 my-1">Các hãng và dòng đã xem</h5>
                                 </div>
                                 <div class="card-body ">
                                     <div class="mt-4">
                                         <%
-                                            for (Brand pe : phoneBrands
+                                            if
+                                            (
+                                                    !
+                                                            phoneBrands
+                                                                    .
+                                                                    isEmpty
+                                                                            (
+                                                                            )
                                             ) {
+                                                for
+                                                (
+                                                        Brand
+                                                                pe
+                                                        :
+                                                        phoneBrands
+                                                ) {
 
                                         %>
-                                        <a href="/phone-filter?page=1&sort=sap+xep+theo+A+-+Z&brandCheck=<%=pe.getId()%>">
+                                        <a href="/phone-filter?brandCheck=<%=pe.getId()%>">
                                             <div class="chip bg-danger  text-white">
-                                                <%=pe.getName()%>
+                                                <%=pe
+                                                        .
+                                                        getName
+                                                                (
+                                                                )%>
 
                                             </div>
                                         </a>
                                         <%}%>
-                                        <% if (phoneModelSet != null) {
-                                            List<Model> phoneModels = new ArrayList<>(phoneModelSet);
-                                            for (Model m : phoneModels
+                                        <% if
+                                        (
+                                                phoneModelSet
+                                                        !=
+                                                        null
+                                        ) {
+                                            List
+                                                    <
+                                                            Model
+                                                            >
+                                                    phoneModels
+                                                    =
+                                                    new
+                                                            ArrayList
+                                                                    <
+                                                                            >
+                                                            (
+                                                                    phoneModelSet
+                                                            );
+                                            for
+                                            (
+                                                    Model
+                                                            m
+                                                    :
+                                                    phoneModels
                                             ) {
                                         %>
-                                        <a href="/phone-filter?page=1&sort=sap+xep+theo+A+-+Z&modelCheck=<%=m.getId()%>&brandCheck=<%=m._brand().getId()%>">
+                                        <a href="${pageContext.request.contextPath}/phone-filter?modelCheck=<%=m.getId()%>&brandCheck=<%=m._brand().getId()%>">
                                             <div class="chip bg-danger  text-white">
-                                                <%=m.getName()%>
+                                                <%=m
+                                                        .
+                                                        getName
+                                                                (
+                                                                )%>
                                             </div>
                                         </a>
                                         <%
@@ -1898,640 +1836,761 @@
                                 </div>
                             </div>
                         </div>
+
                         <!--end phụ kiện-->
-                        <%}%>
-
-                        <div class="modal fade show" id="modalStarRating" tabindex="-1" role="dialog"
-                             aria-labelledby="myModalLabel" aria-modal="true"
-                             style="padding-right: 17px; display: none;">
-                            <div class="modal-dialog" role="document">
-                                <div class="modal-content">
-                                    <form action="/phone-detail" method="post">
-
-                                        <div class="modal-header text-center pt-1 pb-1">
-                                            <h4 class="modal-title w-100 font-weight-bold text-uppercase">Đánh giá
-                                                sản phẩm</h4>
-                                            <button type="button" class="close" data-dismiss="modal"
-                                                    aria-label="Close">
-                                                <span aria-hidden="true">×</span>
-                                            </button>
-                                        </div>
-                                        <input hidden name="action" value="review">
-                                        <input hidden name="phoneId" value="<%=p.getId()%>">
-                                        <div class="modal-body mx-3 ">
-                                            <div class="text-center">
-                                                <img class="form_img-prod"
-                                                     src="<%=p.getThumbnail()%>"
-                                                     alt="alt">
-                                                <div class="mt-2">
-                                                    <span class="font-weight-bold"><%=p.getName() + p._cap().getCap() + p._cap().getUnit()%></span>
-                                                </div>
-                                                <div class="group-star">
-
-                                                    <%
-                                                        for (int i = 1; i <= 5; i++) {
-                                                    %>
-
-                                                    <div class="form-check form-check-inline">
-                                                        <input type="radio" class="form-check-input"
-                                                               id="ratting-<%=i%>" value="<%=i%>"
-                                                               name="star" <%=(i==5)?"checked":""%> >
-                                                        <label class="form-check-label"
-                                                               for="ratting-<%=i%>"><%=i%>
-                                                        </label>
-                                                    </div>
-                                                    <%}%>
-                                                </div>
-                                                <hr>
-                                            </div>
-                                            <div class="md-form  pink-textarea active-pink-textarea mb-0">
-													<textarea id="form18" name="content"
-                                                              class="md-textarea form-control validate mb-0 pb-0"
-                                                              style="padding-top: 30px;" rows="3"></textarea>
-                                                <label for="form18">Cãm nhận của bạn về sản phẩm</label>
-                                            </div>
-                                            <%
-
-
-                                                if (user == null) {%>
-                                            <div class="pr-0">
-                                                <div class="md-form col-12 pl-0 pr-0">
-                                                    <input id="name-horizontal" type="text" name="name"
-                                                           class="validate form-control m-0" required="">
-                                                    <label id="name-label" class="" for="name-horizontal">Nhập họ
-                                                        tên</label>
-                                                </div>
-                                            </div>
-                                            <div class=" pr-0">
-                                                <div class="md-form col-12 pl-0 pr-0">
-                                                    <input id="phone-horizontal" type="text" name="phone"
-                                                           class="validate form-control m-0" required="">
-                                                    <label id="phone-label" class="" for="phone-horizontal">Nhập số
-                                                        điện thoại</label>
-                                                </div>
-                                            </div>
-                                            <div class="md-form mb-2 mt-2">
-                                                <input type="email" id="email-horizontal" name="email"
-                                                       class="form-control validate m-0">
-                                                <label data-error="Vui lòng kiểm tra lại thông tin"
-                                                       data-success="right" for="email-horizontal">Nhập email</label>
-                                            </div>
-                                            <%}%>
-                                        </div>
-                                        <div class="g-recaptcha"
-                                             data-sitekey="6LeQZmskAAAAAIuJZWnku_qrQug47ka2h80Kbunl"></div>
-                                        <div class="modal-footer d-flex justify-content-center pt-1 pb-1">
-                                            <button type="submit" class="btn btn-danger ">Gửi</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="modal fade show" id="modalQuestion" tabindex="-1" role="dialog"
-                             aria-labelledby="myModalLabel" aria-modal="true"
-                             style="padding-right: 17px; display: none;">
-                            <div class="modal-dialog" role="document">
-                                <div class="modal-content">
-                                    <form action="/phone-detail" method="post">
-
-                                        <div class="modal-header text-center pt-1 pb-1">
-                                            <h4 class="modal-title w-100 font-weight-bold text-uppercase">dat cau hoi
-                                                sản phẩm</h4>
-                                            <button type="button" class="close" data-dismiss="modal"
-                                                    aria-label="Close">
-                                                <span aria-hidden="true">×</span>
-                                            </button>
-                                        </div>
-                                        <input hidden name="action" value="question">
-                                        <input hidden name="phoneId" value="<%=p.getId()%>">
-                                        <div class="modal-body mx-3 ">
-                                            <div class="text-center">
-                                                <img class="form_img-prod"
-                                                     src="<%=p.getThumbnail()%>"
-                                                     alt="alt">
-                                                <div class="mt-2">
-                                                    <span class="font-weight-bold"><%=p.getName() + p._cap().getCap() + p._cap().getUnit()%></span>
-                                                </div>
-                                                <div class="group-star">
-                                                    <select class="mdb-select md-form" name="questionType">
-                                                        <%
-                                                            for (int i = 0; i < qs.size(); i++
-                                                            ) {
-                                                        %>
-                                                        <option value="<%=qs.get(i).getId()%>" <%=(i == 0) ? "selected" : ""%> ><%=qs.get(i).getName()%>
-                                                        </option>
-                                                        <%}%>
-                                                    </select>
-                                                </div>
-                                                <hr>
-                                            </div>
-                                            <div class="md-form  pink-textarea active-pink-textarea mb-0">
-													<textarea name="content"
-                                                              class="md-textarea form-control validate mb-0 pb-0"
-                                                              style="padding-top: 30px;" rows="3"></textarea>
-                                                <label for="form18">dat cau hoi</label>
-                                            </div>
-                                            <%
-
-
-                                                if (user == null) {%>
-                                            <div class="pr-0">
-                                                <div class="md-form col-12 pl-0 pr-0">
-                                                    <input id="name" type="text" name="name"
-                                                           class="validate form-control m-0" required="">
-                                                    <label class="" for="name">Nhập họ
-                                                        tên</label>
-                                                </div>
-                                            </div>
-                                            <div class=" pr-0">
-                                                <div class="md-form col-12 pl-0 pr-0">
-                                                    <input id="phone" type="text" name="phone"
-                                                           class="validate form-control m-0" required="">
-                                                    <label class="" for="phone">Nhập số
-                                                        điện thoại</label>
-                                                </div>
-                                            </div>
-                                            <div class="md-form mb-2 mt-2">
-                                                <input type="email" id="email" name="email"
-                                                       class="form-control validate m-0">
-                                                <label data-error="Vui lòng kiểm tra lại thông tin"
-                                                       data-success="right" for="email">Nhập email</label>
-                                            </div>
-                                            <%}%>
-                                        </div>
-                                        <div class="g-recaptcha"
-                                             data-sitekey="6LeQZmskAAAAAIuJZWnku_qrQug47ka2h80Kbunl"></div>
-                                        <div class="modal-footer d-flex justify-content-center pt-1 pb-1">
-                                            <button type="submit" class="btn btn-danger ">Gửi</button>
-                                        </div>
-                                    </form>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!--end news-->
+                        <%
+                                }
+                            }
+                        %>
                     </div>
-
                     <!--end col-xl-9-->
+                    <%--    </div>--%>
 
                     <!--end col-xl-3-->
                 </div>
-            </div>
+                <%--            </div>--%>
         </section>
 
-        <!--end details-product-->
+
         <section class="introduce-products  mb-4 ">
 
 
             <div class="row w-100 mx-auto">
                 <div class="col-12 p-0">
-
-
                     <div class="card">
-
                         <div class="card-header ">
                             <ul class="nav nav-tabs" id="myTabProduct" style="border:0;" role="tablist">
+                                <%
 
+                                    Set
+                                            <
+                                                    Phone
+                                                    >
+                                            phoneSet
+                                            =
+                                            (
+                                                    Set
+                                                            <
+                                                                    Phone
+                                                                    >
+                                                    )
+                                                    SessionUntil
+                                                            .
+                                                            get
+                                                                    (
+                                                                            request
+                                                                            ,
+                                                                            Variable
+                                                                                    .
+                                                                                    Global
+                                                                                            .
+                                                                                    HISTORY_PHONE
+                                                                                            .
+                                                                                    toString
+                                                                                            (
+                                                                                            )
+                                                                    );
+                                    if
+                                    (
+                                            phoneSet
+                                                    !=
+                                                    null
+                                    ) {
+
+                                %>
+                                <!--end thông số kĩ thuật-->
                                 <li class="nav-item ">
                                     <a class="nav-link active " style="font-size: 15px;"
-                                       id="brand-tab"
-                                       data-toggle="tab" href="#phone-brand" role="tab"
+                                       id="recent-tab"
+                                       data-toggle="tab" href="#phone-recent" role="tab"
                                        aria-controls="home"
-                                       aria-selected="true">san pham cung hang
-                                    </a>
-                                </li>
-                                <%
-                                    if (p.getModelId() != 0 && p.getModelId() != 0) {
-                                %>
-                                <li class="nav-item ">
-                                    <a class="nav-link  " style="font-size: 15px;"
-                                       id="model-tab"
-                                       data-toggle="tab" href="#phone-model" role="tab"
-                                       aria-controls="home"
-                                       aria-selected="true">san pham cung dong
+                                       aria-selected="true">sản phẩm đã xem
                                     </a>
                                 </li>
                                 <%}%>
+
+                                <%
+                                    List
+                                            <
+                                                    Phone
+                                                    >
+                                            list
+                                            =
+                                            new
+                                                    PhoneDAO
+                                                    (
+                                                    )
+                                                    .
+                                                    list
+                                                            (
+                                                                    " and brandId = "
+                                                                            +
+                                                                            p
+                                                                                    .
+                                                                                    getBrandId
+                                                                                            (
+                                                                                            )
+                                                                            +
+                                                                            " and id <>  "
+                                                                            +
+                                                                            p
+                                                                                    .
+                                                                                    getId
+                                                                                            (
+                                                                                            )
+                                                                    ,
+                                                                    Phone
+                                                                            .
+                                                                            class
+                                                                    ,
+                                                                    null
+                                                                    ,
+                                                                    null
+                                                                    ,
+                                                                    null
+                                                                    ,
+                                                                    null
+                                                            );
+
+                                    if
+                                    (
+                                            !
+                                                    list
+                                                            .
+                                                            isEmpty
+                                                                    (
+                                                                    )
+                                    ) {
+                                %>
+                                <li class="nav-item ">
+                                    <a class="nav-link  " style="font-size: 15px;"
+                                       id="brand-tab"
+                                       data-toggle="tab" href="#phone-brand" role="tab"
+                                       aria-controls="home"
+                                       aria-selected="true">sản phẩm cùng hãng
+                                    </a>
+                                </li>
+                                <%
+                                    }%>
+                                <%
+
+                                    if
+                                    (
+                                            p
+                                                    .
+                                                    getModelId
+                                                            (
+                                                            )
+                                                    !=
+                                                    null
+                                    ) {
+                                        List
+                                                <
+                                                        Phone
+                                                        >
+                                                phonemm
+                                                =
+                                                new
+                                                        PhoneDAO
+                                                        (
+                                                        )
+                                                        .
+                                                        list
+                                                                (
+                                                                        " and modelId = "
+                                                                                +
+                                                                                p
+                                                                                        .
+                                                                                        getModelId
+                                                                                                (
+                                                                                                )
+                                                                                +
+                                                                                " and id <>  "
+                                                                                +
+                                                                                p
+                                                                                        .
+                                                                                        getId
+                                                                                                (
+                                                                                                )
+                                                                        ,
+                                                                        Phone
+                                                                                .
+                                                                                class
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                );
+
+                                        if
+                                        (
+                                                !
+                                                        phonemm
+                                                                .
+                                                                isEmpty
+                                                                        (
+                                                                        )
+                                        ) {
+                                %>
+                                <li class="nav-item ">
+                                    <a class="nav-link %>  " style="font-size: 15px;"
+                                       id="model-tab"
+                                       data-toggle="tab" href="#phone-model" role="tab"
+                                       aria-controls="home"
+                                       aria-selected="true">sản phẩm cùng loại
+                                    </a>
+                                </li>
+                                <%
+                                        }
+                                    }%>
 
                             </ul>
                         </div>
 
                         <div class="card-body bg-light bg-gradient ">
                             <div class="tab-content p-0" style="padding: 0 !important;" id="pills-tabContent">
+                                <%
+                                    if
+                                    (
+                                            phoneSet
+                                                    !=
+                                                    null
+                                    ) {
+                                        List
+                                                <
+                                                        Phone
+                                                        >
+                                                phones
+                                                =
+                                                new
+                                                        ArrayList
+                                                                <
+                                                                        >
+                                                        (
+                                                                phoneSet
+                                                        );
+                                %>
+                                <div class="tab-pane fade show active" id="phone-recent" role="tabpanel"
+                                     aria-labelledby="pills-home-tab">
+                                    <div class="owl-carousel owl-theme ">
+
+                                        <%
+                                            for
+                                            (
+                                                    Phone
+                                                            phone
+                                                    :
+                                                    phones
+                                            ) {
+
+                                        %>
 
 
-                                <div class="tab-pane fade show active"
+                                        <div class="item">
+                                            <div class="card  ">
+
+                                                <div class="card-body rounded-0" style="padding: 0.75rem;">
+                                                    <jsp:include page="../../common/web/card.jsp">
+                                                        <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
+                                                        <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
+                                                        <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
+                                                        <jsp:param name="phoneName"
+                                                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                        <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
+                                                        <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
+                                                        <jsp:param name="priceOrigin"
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                        <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
+                                                        <jsp:param name="priceSale"
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                        <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
+                                                        <jsp:param name="count" value="<%=phone.count() %>"/>
+                                                        <jsp:param name="phoneColor"
+                                                                   value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                                        <jsp:param name="phoneCap"
+                                                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                        <jsp:param name="addcart"
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                        <jsp:param name="addwish"
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                                                    </jsp:include>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                        <%}%>
+                                    </div>
+                                </div>
+                                <%}%>
+                                <%
+                                    if
+                                    (
+                                            !
+                                                    list
+                                                            .
+                                                            isEmpty
+                                                                    (
+                                                                    )
+                                    ) {
+                                %>
+
+                                <div class="tab-pane fade "
                                      id="phone-brand" style="" role="tabpanel"
                                      aria-labelledby="pills-home-tab">
                                     <div class="owl-carousel owl-theme ">
 
                                         <%
-                                            for (Phone phone : p._brand()._phones()
+                                            for
+                                            (
+                                                    Phone
+                                                            phone
+                                                    :
+                                                    list
                                             ) {
 
                                         %>
 
 
                                         <div class="item">
+                                            <div class="card  ">
 
-                                            <div class="card   ">
-                                                <div class="card-body rounded-0" style="padding: 0.75rem; ">
-                                                    <div class=" d-block overflow-hidden   ">
-                                                        <style>
-                                                            p {
-                                                                margin: 0;
-
-                                                            }
-
-                                                            .quote::before {
-                                                                content: '●';
-                                                                margin-right: 2px;
-                                                                left: 0;
-                                                                top: 0;
-                                                                color: #333;
-                                                                font-size: 10px;
-                                                            }
-
-                                                        </style>
-                                                        <div class="d-flex flex-column h-100 w-100  ">
-
-                                                            <div class=" align-items-start" style="height: 18px;">
-                                                                <% for (PhonePromot promot : phone._promots()
-                                                                ) {
-                                                                    if ("TG0".equalsIgnoreCase(promot._promot().getKey())) {
-                                                                %>
-                                                                <span class="badge badge-danger mr-1"><%=promot._promot().getName()%></span>
-                                                                <%
-                                                                        }
-                                                                    }
-                                                                %>
-                                                            </div>
-
-                                                            <a href="/phone-detail?id=<%=phone.getId()%>"
-                                                               class="text-dark">
-                                                                <div
-                                                                        class="align-items-start cart-content  h-100">
-                                                                    <div
-                                                                            class="my-2 d-block overflow-hidden item hvr-float ">
-                                                                        <img class="object-cover mw-100 "
-                                                                             src="<%=phone.getThumbnail()%>"
-                                                                             alt="">
-                                                                    </div>
-                                                                    <h3 class="text-ellipsis product-title overflow-hidden  mb-1 fw-normal  text-break "
-                                                                        style="display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;font-size: 14px;">
-                                                                        <%=phone.getName()%>
-                                                                    </h3>
-
-                                                                    <div class="mb-1">
-                                                                        <%
-                                                                            for (PhoneSpec spec : phone._specs()
-                                                                            ) {
-                                                                                if ("LR".equalsIgnoreCase(spec._spec().getKey()) || "TDR".equalsIgnoreCase(spec._spec().getKey())) {
-                                                                        %>
-                                                                        <span class="mr-2 badge badge-light mb-1">
-																				<%=spec.getValue()%>
-																			</span>
-                                                                        <%
-                                                                                }
-                                                                            }
-                                                                        %>
-                                                                    </div>
-                                                                    <div class="mb-1">
-                                                                        <i class=" d-inline-block text-decoration-line-through price-old"
-                                                                           style="text-decoration: line-through">
-                                                                            243242đ</i>
-                                                                        <span
-                                                                                class="badge badge-default peach-gradient">-25%</span>
-                                                                        <b class="d-inline-block price-new "></b>
-                                                                    </div>
-                                                                    <strong
-                                                                            class="fw-bold d-block mb-1 text-danger">123213
-                                                                        đ</strong>
-
-                                                                    <div class=" mb-1 d-flex flex-end">
-                                                                        <p class=" text-warning "
-                                                                           style="font-size: 12px;">
-                                                                            <%
-                                                                                double avg = phone.avg();
-                                                                                for (int i = 1; i <= 5; i++) {
-                                                                                    if (i <= avg) {
-                                                                            %>
-                                                                            <i class=" fa-solid fa-star "></i>
-                                                                            <%
-                                                                            } else if (Math.ceil(avg) != Math.floor(avg)) {
-                                                                                avg = Math.ceil(avg);
-                                                                            %>
-                                                                            <i class="fa-solid fa-star-half-stroke "></i>
-                                                                            <%
-                                                                            } else {
-                                                                            %>
-                                                                            <i class=" fa-regular fa-star"></i>
-                                                                            <%
-                                                                                    }
-                                                                                }
-                                                                            %>
-                                                                        </p>
-                                                                        <p class="ms-1 fw-light d-inline-block align-middle "
-                                                                           style="font-size: 12px;"><%=phone.count()%>
-                                                                        </p>
-                                                                    </div>
-
-                                                                </div>
-                                                            </a>
-                                                            <div
-                                                                    class="mt-2  d-flex justify-content-between align-items-end">
-                                                                <a href="" class=" d-block  align-middle"
-                                                                   style="font-size:14px ;">
-                                                                    <i
-                                                                            class="fa-regular fa-square-plus fa-sm"></i>
-                                                                    so sánh
-                                                                </a>
-
-                                                                <a href="" class="d-block  align-middle"
-                                                                   style="font-size:14px ;">
-                                                                    <i class="fa-regular fa-heart fa-sm"></i>
-                                                                    yêu
-                                                                    thích
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                <div class="card-body rounded-0" style="padding: 0.75rem;">
+                                                    <jsp:include page="../../common/web/card.jsp">
+                                                        <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
+                                                        <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
+                                                        <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
+                                                        <jsp:param name="phoneName"
+                                                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                        <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
+                                                        <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
+                                                        <jsp:param name="priceOrigin"
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                        <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
+                                                        <jsp:param name="priceSale"
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                        <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
+                                                        <jsp:param name="count" value="<%=phone.count() %>"/>
+                                                        <jsp:param name="phoneColor"
+                                                                   value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                                        <jsp:param name="phoneCap"
+                                                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                        <jsp:param name="addcart"
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                        <jsp:param name="addwish"
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                                                    </jsp:include>
                                                 </div>
                                             </div>
+
                                         </div>
                                         <%}%>
                                     </div>
+
+                                    <div class="text-center my-2 ">
+                                        <a href="phone-filter?brandCheck=<%=p.getBrandId()%>"
+                                           class="btn btn-danger px-5 text-white hvr-grow btn-md">Xem tất
+                                            cả
+                                        </a>
+                                    </div>
                                 </div>
                                 <%
-                                    if (p.getModelId() != 0 && p.getModelId() != 0) {
+                                    }%>
+                                <%
+                                    if
+                                    (
+                                            p
+                                                    .
+                                                    getModelId
+                                                            (
+                                                            )
+                                                    !=
+                                                    null
+                                    ) {
+                                        List
+                                                <
+                                                        Phone
+                                                        >
+                                                list2
+                                                =
+                                                new
+                                                        PhoneDAO
+                                                        (
+                                                        )
+                                                        .
+                                                        list
+                                                                (
+                                                                        " and modelId = "
+                                                                                +
+                                                                                p
+                                                                                        .
+                                                                                        getModelId
+                                                                                                (
+                                                                                                )
+                                                                                +
+                                                                                " and id <>  "
+                                                                                +
+                                                                                p
+                                                                                        .
+                                                                                        getId
+                                                                                                (
+                                                                                                )
+                                                                        ,
+                                                                        Phone
+                                                                                .
+                                                                                class
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                        ,
+                                                                        null
+                                                                );
+                                        if
+                                        (
+                                                !
+                                                        list2
+                                                                .
+                                                                isEmpty
+                                                                        (
+                                                                        )
+                                        ) {
                                 %>
-                                <div class="tab-pane fade "
+                                <div class="tab-pane fade %>"
                                      id="phone-model" style="" role="tabpanel"
                                      aria-labelledby="pills-home-tab">
                                     <div class="owl-carousel owl-theme ">
 
                                         <%
-                                            for (Phone phone : p._model()._phones()
+                                            for
+                                            (
+                                                    Phone
+                                                            phone
+                                                    :
+                                                    list2
                                             ) {
 
                                         %>
 
 
                                         <div class="item">
+                                            <div class="card  ">
 
-                                            <div class="card   ">
-                                                <div class="card-body rounded-0" style="padding: 0.75rem; ">
-                                                    <div class=" d-block overflow-hidden   ">
-                                                        <style>
-                                                            p {
-                                                                margin: 0;
-
-                                                            }
-
-                                                            .quote::before {
-                                                                content: '●';
-                                                                margin-right: 2px;
-                                                                left: 0;
-                                                                top: 0;
-                                                                color: #333;
-                                                                font-size: 10px;
-                                                            }
-
-                                                        </style>
-                                                        <div class="d-flex flex-column h-100 w-100  ">
-
-                                                            <div class=" align-items-start" style="height: 18px;">
-                                                                <% for (PhonePromot promot : phone._promots()
-                                                                ) {
-                                                                    if ("TG0".equalsIgnoreCase(promot._promot().getKey())) {
-                                                                %>
-                                                                <span class="badge badge-danger mr-1"><%=promot._promot().getName()%></span>
-                                                                <%
-                                                                        }
-                                                                    }
-                                                                %>
-                                                            </div>
-
-                                                            <a href="/phone-detail?id=<%=phone.getId()%>"
-                                                               class="text-dark">
-                                                                <div
-                                                                        class="align-items-start cart-content  h-100">
-                                                                    <div
-                                                                            class="my-2 d-block overflow-hidden item hvr-float ">
-                                                                        <img class="object-cover mw-100 "
-                                                                             src="<%=phone.getThumbnail()%>"
-                                                                             alt="">
-                                                                    </div>
-                                                                    <h3 class="text-ellipsis product-title overflow-hidden  mb-1 fw-normal  text-break "
-                                                                        style="display: -webkit-box;
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;font-size: 14px;">
-                                                                        <%=phone.getName()%>
-                                                                    </h3>
-
-                                                                    <div class="mb-1">
-                                                                        <%
-                                                                            for (PhoneSpec spec : phone._specs()
-                                                                            ) {
-                                                                                if ("LR".equalsIgnoreCase(spec._spec().getKey()) || "TDR".equalsIgnoreCase(spec._spec().getKey())) {
-                                                                        %>
-                                                                        <span class="mr-2 badge badge-light mb-1">
-																				<%=spec.getValue()%>
-																			</span>
-                                                                        <%
-                                                                                }
-                                                                            }
-                                                                        %>
-                                                                    </div>
-                                                                    <strong
-                                                                            class="fw-bold d-block mb-1 text-danger">344324
-                                                                        đ</strong>
-
-                                                                    <div class=" mb-1 d-flex flex-end">
-                                                                        <p class=" text-warning "
-                                                                           style="font-size: 12px;">
-                                                                            <%
-                                                                                for (int i = 1; i <= p.avg(); i++) {
-                                                                            %>
-                                                                            <i class=" fa-solid fa-star "></i>
-                                                                            <%
-                                                                                }
-                                                                                if (p.avg() % 2 != 0 || p.avg() % 2 != 1) {
-                                                                            %>
-
-                                                                            <i class="fa-solid fa-star-half-stroke "></i>
-                                                                            <%
-                                                                                }
-                                                                                if (Math.ceil(p.avg()) < 5) {
-                                                                            %>
-                                                                            <i class=" fa-regular fa-star "></i>
-                                                                            <%}%>
-                                                                        </p>
-                                                                        <p class="ms-1 fw-light d-inline-block align-middle "
-                                                                           style="font-size: 12px;"><%=phone.count()%>
-                                                                        </p>
-                                                                    </div>
-
-                                                                </div>
-                                                            </a>
-                                                            <div
-                                                                    class="mt-2  d-flex justify-content-between align-items-end">
-                                                                <a href="" class=" d-block  align-middle"
-                                                                   style="font-size:14px ;">
-                                                                    <i
-                                                                            class="fa-regular fa-square-plus fa-sm"></i>
-                                                                    so sánh
-                                                                </a>
-
-                                                                <a href="" class="d-block  align-middle"
-                                                                   style="font-size:14px ;">
-                                                                    <i class="fa-regular fa-heart fa-sm"></i>
-                                                                    yêu
-                                                                    thích
-                                                                </a>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                                                <div class="card-body rounded-0" style="padding: 0.75rem;">
+                                                    <jsp:include page="../../common/web/card.jsp">
+                                                        <jsp:param name="thumbnail" value="<%=phone.getThumbnail() %>"/>
+                                                        <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
+                                                        <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
+                                                        <jsp:param name="phoneName"
+                                                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                        <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
+                                                        <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
+                                                        <jsp:param name="priceOrigin"
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                        <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
+                                                        <jsp:param name="priceSale"
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                        <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
+                                                        <jsp:param name="count" value="<%=phone.count() %>"/>
+                                                        <jsp:param name="phoneColor"
+                                                                   value="<%=phone.phoneColorDefault().getColorId() %>"/>
+                                                        <jsp:param name="phoneCap"
+                                                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                        <jsp:param name="addcart"
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
+                                                        <jsp:param name="addwish"
+                                                                   value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("tạm ngừng bán")%>'/>
+                                                    </jsp:include>
                                                 </div>
                                             </div>
                                         </div>
                                         <%}%>
                                     </div>
+
+                                    <div class="text-center my-2 ">
+                                        <a href="phone-filter?brandCheck=<%=p.getModelId()%>"
+                                           class="btn btn-danger px-5 text-white hvr-grow btn-md">Xem tất
+                                            cả
+                                        </a>
+                                    </div>
                                 </div>
                                 <%
+                                        }
                                     }
                                 %>
 
-                                <div class="text-center my-2 ">
-                                    <button class="btn btn-danger px-5 text-white hvr-grow btn-md">Xem tất
-                                        cả
-                                    </button>
-                                </div>
+
                             </div>
                         </div>
+
+                        <%--                        asdasd--%>
                     </div>
+
+
+                    <%--                    jihugh--%>
                 </div>
             </div>
 
 
         </section>
 
-
     </div>
+
 </div>
 <!--homeContent-->
 <content tag="local_script">
     <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    <script>
-        // Material Select Initialization
+
+
+    <script crossorigin="anonymous" type="text/javascript">
+
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
 
 
-            $('#search-question').on('input', function (e) {
-                event.preventDefault();
+            buildColorChange($('input[name="colorId"]:checked').val());
 
-                // Lấy từ khóa tìm kiếm từ form
-                var query = $(this).val();
-
-                $.getJSON("search", {query: query}, function (data) {
-                    // Xử lý kết quả trả về
-                    var results = $("#searchResults");
-                    results.empty();
-                    if (data.length > 0) {
-                        $.each(data, function (index, item) {
-                            results.append("<div>" + item + "</div>");
-                        });
-                    } else {
-                        results.append("<div>No results found.</div>");
-                    }
-                });
-            })
-
-            $('a.like5').click(function (e) {
-                e.preventDefault();
-                // Your code here
-                <%if(user==null){%>
-
-                $('#modalLoginForm').modal();
-                <%}else{%>
-                data = {
-
-                    userId: <%= user.getId()%>,
-                    commentId: $(this).attr('val'),
-
-                }
-
+            function buildColorChange(color) {
+                $('#add-cart').attr('val2', color)
+                $('#add-wish').attr('val2', color)
+                var size = <%=images.size()%>;
+                $("div.loading").show();
                 $.ajax({
-                    type: 'POST', url: "/api/vote",
+                    type: 'GET', url: 'image-color/list?colorId=' + color + '&phoneId=<%=p.getId()%>',
                     dataType: 'json',
-                    contentType: 'application/json',
-                    data: JSON.stringify(data)
                 }).done(function (responseText) {
-                    alert('thanh cong')
-                    console.log(responseText)
-                    $(this).textContent =responseText;
-
+                    if (responseText.length > 0) {
+                        data = ''
+                        data2 = ''
+                        data3 = ''
+                        data4 = ''
+                        $.each(responseText, function (i, ics) {
+                            var activeClass = i === 0 ? 'active' : '';
+                            var carouselItem = '<div class="carousel-item text-center ' + activeClass + '"><img src="' + ics.link + '" alt="" class="img-fluid" style="width: 300px;height:300px;"></div>';
+                            data += carouselItem;
+                            var li = '<li data-target="#carouselSlideImg2" data-slide-to="' + i + '" class="w-100 h-100 text-center ' + activeClass + '" style="background-color: transparent;"><div class="d-sm-block "><br><img class="object-fit border border-dark rounded" style="width: 55px;height: auto;" src="' + ics.link + '"></div></li>';
+                            data2 += li;
+                            data3 += '<div class="carousel-item text-center imagecolor ' + activeClass + '"><img src="' + ics.link + '" alt="" class="img-fluid" style="width: 300px;height:300px;"></div>';
+                            data4 += '<li data-target="#carouselSlideImg" data-slide-to="' + (i + size) + '"class="w-100 h-100 text-center imagecolor-cator ' + activeClass + '" style="background-color: transparent;"> <div class="d-sm-block "> <br><img class="object-fit border border-dark rounded"  style="width: 55px;height: auto;" src="' + ics.link + '"> </div></li>'
+                        });
+                        $('#carouselSlideImg_inner').html("")
+                        $('#carouselSlideImg_inner').html(data)
+                        $('#carouselSlideImg_indicator').html("")
+                        $('#carouselSlideImg_indicator').html(data2)
+                        $('.imagecolor').remove();
+                        $('.imagecolor-cator').remove();
+                        $('#carousel-inner1 .carousel-item').removeClass('active');
+                        $('#carousel-cator1 li').removeClass('active');
+                        $('#carousel-inner1').append(data3)
+                        $('#carousel-cator1').append(data4)
+                    } else {
+                        $('#carouselSlideImg_inner').html("")
+                        $('#carouselSlideImg_indicator').html("")
+                        $('.imagecolor').remove();
+                        $('.imagecolor-cator').remove();
+                        $('#carousel-inner1 .carousel-item').removeClass('active');
+                        $('#carousel-cator1 li').removeClass('active');
+                        $('#carousel-inner1 .carousel-item').first().addClass('active');
+                        $('#carousel-cator1 li').first().addClass('active');
+                    }
                 }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                })
+                }).always(function () {
+                    $("div.loading").hide();
+                });
+            }
 
-                <%}%>
+            $('input[name="colorId"]').on('change', function (e) {
+                buildColorChange($(this).val());
+            })
+            $('input[name="capId"]').on('change', function (e) {
+                window.location.href = '/phone-detail?id=<%=p.getId()%>&capId=' + $(this).val() + '&colorId=' + $('input[name="colorId"]:checked').val();
             })
 
+            function renderComment(comment) {
+                const avatar = comment.avatar;
+                const name = comment.name;
+                const star = comment.star;
+                const content = comment.content;
+                const createdAt = comment.createdAt;
+                const isBuy = comment.isBuy;
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= star) {
+                        starsHtml += '<i class="fa-solid fa-star"></i>';
+                    } else {
+                        starsHtml += '<i class="fa-regular fa-star"></i>';
+                    }
+                }
+                let buyBadgeHtml = '';
+                if (isBuy) {
+                    buyBadgeHtml = '<div class="alert alert-success alert-xs alert-single alert-no-fill">' +
+                        '<div class="label label-xs">' +
+                        '<i class="cm-ic-check cm-ic-circle cm-ic-xs m-r-4"></i>' +
+                        '<span class="alert-text label-text">Đã mua tại FPTShop</span>' +
+                        '</div>' +
+                        '</div>';
+                }
+                return '<div class="d-flex flex-row p-2">' +
+                    '<div class="d-flex justify-content-center align-items-center rounded-circle mr-3" style="background-color: #cbd1d6; color: #fff; width: 6%; height: 7%; align-items: center; justify-content: center; display: inline-block;">' +
+                    '<span style="font-weight: 500; font-size: 20px; line-height: 47px; margin: 0 auto;">' + avatar + '</span>' +
+                    '</div>' +
+                    '<div>' +
+                    '<h6 class="font-weight-bold">' + name + buyBadgeHtml + '</h6>' +
+                    '<p class="text-warning" style="font-size: 12px;">' + starsHtml + '</p>' +
+                    '<p>' + content + '</p>' +
+                    '<a class="text-light text-weight-500" href="#">' + createdAt + '</a>' +
+                    '</div>' +
+                    '</div>';
+            }
 
-            $('a#add-cart').click(function (e) {
+            function repairStar(star) {
+                $("div.loading").show();
+                $.ajax({
+                    type: 'GET', url: "/api/phone/review?star=" + star + "&phoneId=<%=p.getId()%>",
+                    dataType: 'json',
+                    contentType: 'application/json',
+                }).done(function (responseText) {
+                    var data = ""
+                    $('#avg').text(responseText.avg);
+                    $('#count_review').text(responseText.total + ' đánh giá và nhận xét');
+                    console.log(parseInt(parseFloat(responseText.avgStar) * 100))
+                    $('#progress_' + star).attr('aria-valuenow', parseInt(parseFloat(responseText.avgStar) * 100));
+                    $('#progress_' + star).attr('style', "width :" + parseInt(parseFloat(responseText.avgStar) * 100) + "%");
+                    // $('#progress_'+star).style.width= parseInt(parseFloat(responseText.avgStar) * 100)+"%"
+                    $('#totalStar_' + star).text(responseText.totalStar);
+                    $('#tit_review').text(responseText.total + 'Khách hàng đánh giá');
+                    for (let i = 1; i < responseText.avg; i++) {
+                        data += '<li class="nav-item"><i class="fa-solid fa-star" aria-hidden="true"></i></li>';
+                    }
+                    if (responseText.avg % 2 !== 0 || responseText.avg % 2 !== 1) {
+                        data += '<li class="nav-item"><i class="fa-solid fa-star-half-stroke" style="color: #ff7500;"></i></li>';
+                    }
+                    $('#star_avg').html("");
+                    $('#star_avg').html(data);
+                }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                }).always(function () {
+                    $("div.loading").hide();
+                });
+            }
+
+            $('form#form-rating').on('submit', function (e) {
+                e.preventDefault();
+                var v = grecaptcha.getResponse();
+                if (v.length == 0) {
+                    document.getElementById('captcha').innerHTML = "You can't leave Captcha Code empty";
+                }
+                if (v.length != 0) {
+                    var form = $(this);
+                    var data = {};
+                    data = form.serializeJSON();
+                    data['phoneId'] =  <%=p.getId()%>;
+                    data['userId'] = <%=user!=null?user.getId():null%>;
+                    $("div.loading").show();
+                    $.ajax({
+                        type: 'POST', url: "/api/review",
+                        dataType: 'json',
+                        contentType: 'application/json',
+                        data: JSON.stringify(data)
+                    }).done(function (responseText) {
+                        repairStar(responseText.star)
+                        repairReview(1)
+                        $('#form-rating').hide();
+                        $('.modal-backdrop').remove();
+                        $('form#form-rating').trigger('reset');
+
+                        alert("thành công", 'success');
+                    }).fail(function (jqXHR, status, error) {
+                        alert('thất bại', 'warning')
+                        if (jqXHR.status !== 500) {
+                            warningAlert('Lỗi liệu lỗi');
+                        } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                    }).always(function () {
+                        $("div.loading").hide();
+                    });
+                }
+
+            })
+
+            function renderPagination(total, paginationnum) {
+                var paginationHtml = ""
+                if (total !== 0 && paginationnum !== 1) {
+                    paginationHtml += '<li class="page-item">' +
+                        '<a class="page-link" aria-label="Previous" val="' + (paginationnum - 1) + '" >' +
+                        '<span aria-hidden="true">&laquo;</span>' +
+                        '<span class="sr-only">Previous</span>' +
+                        '</a>' +
+                        '</li>';
+                }
+
+                for (let i = 1; i < total + 1; i++) {
+                    paginationHtml += '<li class="page-item ' + (paginationnum === i ? 'active' : '') + '">' +
+                        '<a class="page-link" val="' + (i) + '" >' +
+                        i +
+                        '</a>' +
+                        '</li>';
+                }
+                if (total !== 0 && paginationnum !== total) {
+                    paginationHtml += '<li class="page-item">' +
+                        '<a class="page-link" aria-label="Next" val="' + (paginationnum + 1) + '" >' +
+                        '<span aria-hidden="true">&raquo;</span>' +
+                        '<span class="sr-only">Next</span>' +
+                        '</a>' +
+                        '</li>';
+                }
+                return paginationHtml;
+            }
+
+            repairReview(1)
+
+            function repairReview(page) {
+                $("div.loading").show();
+
+                $.ajax({
+                    type: 'GET', url: "/api/review?page=" + page + "&phoneId=<%=p.getId()%>",
+                    dataType: 'json',
+                    contentType: 'application/json',
+                }).done(function (responseText) {
+                    let commentsHtml = "";
+                    responseText.data.forEach(function (comment) {
+                        commentsHtml += renderComment(comment)
+                    });
+                    $("#commentsList").html("");
+                    $("#commentsList").html(commentsHtml);
+                    $('#pagination').html("");
+                    $('#pagination').html(renderPagination(responseText.totalPage, responseText.currentPage));
+
+                }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                }).always(function () {
+                    $("div.loading").hide();
+                });
+            }
+
+            $('#pagination').on('click', 'a.page-link', function (e) {
                 e.preventDefault();
                 // Your code here
-                data = {
-
-                    phoneId:<%=p.getId()%>,
-                    colorId: parseInt($('input[name="colorId"]:checked').val()),
-                    quantity: parseInt($('input[name=num]').val()),
-                    price: parseInt($('#price').attr('val')),
-                    isSave: false,
-
-                }
-                console.log(data)
-                add(data, "/api/cart");
-            })
-            $('a#add-wish').click(function (e) {
-                e.preventDefault();
-                // Your code here
-                data = {
-                    phoneId:<%=p.getId()%>,
-                    colorId: parseInt($('input[name="colorId"]:checked').val()),
-                    quantity: parseInt($('input[name=num]').val()),
-                    price: parseInt($('#price').attr('val')),
-                    isSave: true,
-
-                }
-                console.log(data)
-                add(data, "/api/cart");
-            })
-            $("a.delete5").click(function (e) {
-                // Your code here
-
-                data = {
-                    id: $(this).attr('val')
-                }
-                dele(data, "/api/review");
+                repairReview(parseInt($(this).attr('val')))
             })
 
         });
-
-
     </script>
-
 </content>
-
-<!--homeContent-->
-
 </body>
-
 </html>
+

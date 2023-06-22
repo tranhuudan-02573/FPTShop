@@ -1,19 +1,21 @@
 package vn.edu.hcmuaf.fit.filter;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.dao.impl.PhoneDAO;
-import vn.edu.hcmuaf.fit.model.phone.Brand;
-import vn.edu.hcmuaf.fit.model.phone.Model;
-import vn.edu.hcmuaf.fit.model.phone.Phone;
+import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
+import vn.edu.hcmuaf.fit.controller.api.models.Model;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.*;
 import javax.servlet.annotation.WebFilter;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.util.*;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
-@WebFilter(urlPatterns = {"/phone-detail"}, filterName = "HistoryFilter")
+@WebFilter(urlPatterns = {"/phone-detail"})
 public class HistoryFilter implements Filter {
     public void init(FilterConfig config) throws ServletException {
     }
@@ -23,49 +25,55 @@ public class HistoryFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
-        String id = request.getParameter("id");
-        if (id != null) {
-            Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).orElse(null);
-            if (phone != null) {
-                Set<Phone> phones = (Set<Phone>) SessionUntil.get((HttpServletRequest) request, Variable.Global.HISTORY_PHONE.toString());
-                Set<Brand> phoneBrand = (Set<Brand>) SessionUntil.get((HttpServletRequest) request, Variable.Global.HISTORY_BRAND.toString());
-                Set<Model> phoneModel = (Set<Model>) SessionUntil.get((HttpServletRequest) request, Variable.Global.HISTORY_MODEL.toString());
-                if (phones != null) {
-                    phones.add(phone);
-                    phoneModel.add(phone._model());
-                    phoneBrand.add(phone._brand());
-                    if (phones.size() >= 6) {
-                        phones.remove(phones.iterator().next());
-                    }
-                    SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_PHONE.toString(), phones);
-                    SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
-                    SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
-                    if (phoneBrand.size() >= 6) {
-                        phoneBrand.remove(phoneBrand.iterator().next());
-                    }
-                    if (phoneBrand.size() < 6 && phone.getModelId() != null) {
-                        phoneModel.remove(phoneModel.iterator().next());
-                    }
-                } else {
-                    phones = new LinkedHashSet<>();
-                    phoneBrand = new LinkedHashSet<>();
-                    phoneModel = new LinkedHashSet<>();
-                    phones.add(phone);
-                    phoneBrand.add(phone._brand());
-                    if (phone.getModelId() != null) {
-                        phoneModel.add(phone._model());
-                        SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
-                    }
-                    SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
-                    SessionUntil.set((HttpServletRequest) request, Variable.Global.HISTORY_PHONE.toString(), phones);
-                }
-                for (Phone p : phones
-                ) {
-                    System.out.println(p.getId());
 
+        HttpServletRequest rq = (HttpServletRequest) request;
+        HttpServletResponse rp = (HttpServletResponse) response;
+        String capId = rq.getParameter("capId");
+        String colorId = rq.getParameter("colorId");
+        String id = rq.getParameter("id");
+        Phone phone = new PhoneDAO().get(" and enable is true and (isDelete is false or isDelete is not null) and id=" + id, Phone.class, null).orElse(null);
+
+        if (capId == null) rp.sendRedirect("phone-detail?id=" + phone.getId() + "&capId=" + phone.getPhoneCap2().getCapId());
+        else {
+            Set<Phone> phones = (Set<Phone>) SessionUntil.get(rq, Variable.Global.HISTORY_PHONE.toString());
+            Set<Brand> phoneBrand = (Set<Brand>) SessionUntil.get(rq, Variable.Global.HISTORY_BRAND.toString());
+            Set<Model> phoneModel = (Set<Model>) SessionUntil.get(rq, Variable.Global.HISTORY_MODEL.toString());
+            if (phones != null && phoneBrand != null) {
+                phones.add(phone);
+                if (phone.getModelId() != null) {
+                    if (phoneModel == null)
+                        phoneModel = new LinkedHashSet<>();
+                    phoneModel.add(phone._model());
+                    if (phoneModel.size() >= 6)
+                        phoneModel.remove(phoneModel.iterator().next());
+                    SessionUntil.set(rq, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
                 }
+                phoneBrand.add(phone._brand());
+                if (phones.size() >= 6) {
+                    phones.remove(phones.iterator().next());
+                }
+
+                if (phoneBrand.size() >= 6) {
+                    phoneBrand.remove(phoneBrand.iterator().next());
+                }
+
+                SessionUntil.set(rq, Variable.Global.HISTORY_PHONE.toString(), phones);
+                SessionUntil.set(rq, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
+            } else {
+                phones = new LinkedHashSet<>();
+                phoneBrand = new LinkedHashSet<>();
+
+                phones.add(phone);
+                phoneBrand.add(phone._brand());
+                if (phone.getModelId() != null) {
+                    phoneModel = new LinkedHashSet<>();
+                    phoneModel.add(phone._model());
+                    SessionUntil.set(rq, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
+                }
+                SessionUntil.set(rq, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
+                SessionUntil.set(rq, Variable.Global.HISTORY_PHONE.toString(), phones);
             }
+            chain.doFilter(request, response);
         }
-        chain.doFilter(request, response);
     }
 }

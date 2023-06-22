@@ -1,29 +1,46 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
+<%@ page import="java.net.URISyntaxException" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
-<header>
+<header id="header">
     <%
-        String password = (String) request.getAttribute("password");
-        String username = (String) request.getAttribute("username");
-        User user = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+
+        String username = CookieUntil.get("username", request);
+        String password = CookieUntil.get("password", request);
+        String username2 = (String) SessionUntil.get(request, "username");
+        String remem = (String) SessionUntil.get(request, "remem");
+        User user = (User) SessionUntil.get(request, "USER");
+
         String n = CookieUntil.get("failedAttempts", request);
         if (n == null) n = "0";
+
     %>
-    <div class="modal fade" id="modalLoginForm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+
+    <div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <%
                     int nn = Integer.parseInt(n);
-                    if (nn == 5) {
-
+                    if (nn >= 5) {
                 %>
-                <span> bạn đã đăng nhập sai quá 5 lần. hãy trở lại sau 15 phút. </span>
-
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    Bạn đã đăng nhập sai quá 5 lần. hãy trở lại sau <strong>15 phút.</strong>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
                 <%
                 } else {
                 %>
-                <form action="/login" method="post" class="needs-validation2" novalidate>
+                <form action="/login" method="post">
 
                     <div class="modal-header text-center">
                         <h4 class="modal-title w-100 font-weight-bold text-uppercase">đăng nhập tài khoản</h4>
@@ -31,40 +48,53 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
-                    <c:if test="${requestScope.messErr != null}">
-                        <div id="mess-form">
-                            <p style="color: red;text-align: center;padding-top: 19px;margin: 0;font-size: 18px;">${requestScope.messErr}</p>
-                        </div>
-                    </c:if>
+                    <% if (errors != null && !errors.isEmpty()) { %>
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <% for (String error : errors) { %> <strong><%= error %>
+                    </strong> <br> <% } %>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <%
+
+                        }
+                        SessionUntil.delItem(request, "errors");
+                    %>
                     <div class="modal-body mx-3">
                         <div class="md-form mb-3">
                             <i class="fas fa-envelope prefix grey-text text-danger"></i>
-                            <input type="email" name="fEmail" value="<%=(username!=null)?username:""%>"
+                            <input type="email" name="fEmail"
+                                   value="<%=(username!=null)?username:((username2!=null)?username2:"")%>"
                                    id="defaultForm-email" class="form-control validate" required>
                             <label data-error="wrong" data-success="right" for="defaultForm-email"> Email</label>
                         </div>
-
+                        <input type="hidden" name="path" value="<%=currentUrl%>">
                         <div class="md-form mb-4">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
                             <input type="password" name="fPass" id="defaultForm-pass"
-                                   value="<%=(password!=null)?password:""%>" class="form-control validate" required>
+                                   pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                   title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+                                   class="form-control validate"
+                                   value="<%=password!=null ?password:""%>"
+                                   required>
                             <label data-error="wrong" data-success="right" for="defaultForm-pass">Mật khẩu</label>
 
                         </div>
 
                         <div class="d-flex justify-content-between">
                             <a href="https://accounts.google.com/o/oauth2/auth?scope=profile+email&redirect_uri=http://localhost:8088/login-google&response_type=code
-		&client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Login
-                                With Google</a>
-                            <a href="https://www.facebook.com/dialog/oauth?client_id=577448040948895&redirect_uri=http://localhost:8088/login-facebook">Login
-                                Facebook</a>
+		                            &client_id=381145232155-tava3m5g6i6haltcg301fbncpg1b44ks.apps.googleusercontent.com&approval_prompt=force">Đăng
+                                nhập bằng Google</a>
+                            <a href="https://www.facebook.com/dialog/oauth?client_id=232200559559049&redirect_uri=http://localhost:8088/login-facebook&scope=public_profile+email">Đăng
+                                nhập bằng Facebook</a>
                         </div>
                         <div class="d-flex justify-content-between">
                             <!-- Material checked -->
                             <div class="form-check p-0">
                                 <input type="checkbox" name="remember" class="form-check-input"
                                        id="remember"
-                                    <%=(username!=null&&password!=null)?"checked":""%>>
+                                    <%=remem!=null?remem: (username!=null&&password!=null)?"checked":""%>>
                                 <label class="form-check-label" for="remember">Nhớ mật khẩu</label>
                             </div>
                             <a href="/reset-pass" class="text-danger">Quên mật khẩu</a>
@@ -80,32 +110,42 @@
             </div>
         </div>
     </div>
-    <div class="modal fade show" id="city" tabindex="-1" role="dialog"
+    <div class="modal fade show" id="modal_city" tabindex="-1" role="dialog"
          aria-labelledby="myModalLabel" aria-modal="true"
          style="padding-right: 17px; display: none;">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-header text-center pt-1 pb-1">
-                    <h4 class="modal-title w-100 font-weight-bold text-uppercase">chon tinh thanh pho</h4>
+                    <h4 class="modal-title w-100 font-weight-bold text-uppercase">chọn tỉnh / thành phố</h4>
                     <button type="button" class="close" data-dismiss="modal"
                             aria-label="Close">
                         <span aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body mx-3 ">
-                    <select class="mdb-select md-form" searchable="Search here..">
-                        <option value="" disabled selected>Choose your country</option>
-                        <option value="1">USA</option>
-                        <option value="2">Germany</option>
-                        <option value="3">France</option>
-                        <option value="3">Poland</option>
-                        <option value="3">Japan</option>
-                    </select>
-                    <label class="mdb-main-label">Label example</label>
+                    <form id="form_city">
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="tinh2" data-value="number" name="location_tinh">
+                            </select>
+                        </div>
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="huyen2" data-value="number" name="location_huyen">
+                            </select>
+
+                        </div>
+                        <div class="md-form">
+                            <select class="mdb-select "
+                                    id="xa2" name="location_xa">
+                            </select>
+                        </div>
+
+                    </form>
                 </div>
 
                 <div class="modal-footer d-flex justify-content-center pt-1 pb-1">
-                    <button class="btn btn-danger ">Gửi</button>
+                    <button class="btn btn-danger" onclick="$('form#form_city').submit()">Gửi</button>
                 </div>
             </div>
         </div>
@@ -113,291 +153,38 @@
 
 
     <div class="d-head ">
-        <div class="head-top bg-danger">
+        <div class="head-top bg-danger" style="z-index: 99; position: relative ">
             <div class="container">
                 <div class="row align-items-center w-100 mx-auto ">
                     <div class="col-1 d-block d-sm-none d-flex align-items-center text-white"><i class="fa fa-bars"></i>
                     </div>
-                    <div class="col-9 position-absolute p-2 menu-multi-mobile">
-                        <div class="row row-md">
-                            <div class="col-8">
-                                <a href="${pageContext.request.contextPath}/home" title="" class=""><img
-                                        src="/assets/images/fptshop-logo.png" class="img-fluid"></a>
-                            </div>
-                            <div class="col-4 d-flex justify-content-end">
-                                <i class="fa fa-times text-white" aria-hidden="true"></i>
-                            </div>
-
-                            <div class="col-12">
-                                <hr class="bg-light">
-                            </div>
-                            <div class="col-12">
-                                <div class="accordion" id="accordionExample">
-                                    <div class="card border-0">
-                                        <div class=" p-2" id="headingOne">
-                                            <a href="#" title="" class="text-dark">
-                                                <i class="fa-solid fa-mobile"></i>
-                                                Điện thoại
-                                            </a>
-                                            <h2 class="mb-0 pull-right">
-                                                <button class="btn p-0" type="button" data-toggle="collapse"
-                                                        data-target="#collapseOne" aria-expanded="true"
-                                                        aria-controls="collapseOne">
-                                                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                                                </button>
-                                            </h2>
-                                        </div>
-                                        <div id="collapseOne" class="collapse show" aria-labelledby="headingOne"
-                                             data-parent="#accordionExample">
-                                            <div class="card-body">
-                                                <div class="row row-md">
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Iphone</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Samsung</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Huawei</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">OPPO</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Xixaomi</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">VSMart</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">NOKIA</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">HONOR</a>
-                                                    </div>
-                                                    <div class="col-12 text-center">
-                                                        <a href="#" title="" class="nav-link text-dark">Mobiistar</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card border-0">
-                                        <div class=" p-2" id="headingTwo">
-                                            <a href="#" title="" class="text-dark">
-                                                <i class="fa fa-mobile" aria-hidden="true"></i>
-                                                Laptop
-                                            </a>
-                                            <h2 class="mb-0 pull-right">
-                                                <button class="btn p-0  collapsed " type="button" data-toggle="collapse"
-                                                        data-target="#collapseTwo" aria-expanded="false"
-                                                        aria-controls="collapseTwo">
-                                                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                                                </button>
-                                            </h2>
-                                        </div>
-                                        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo"
-                                             data-parent="#accordionExample">
-                                            <div class="card-body">
-                                                <div class="row row-md">
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Iphone</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Samsung</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Huawei</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">OPPO</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Xixaomi</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">VSMart</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">NOKIA</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">HONOR</a>
-                                                    </div>
-                                                    <div class="col-12 text-center">
-                                                        <a href="#" title="" class="nav-link text-dark">Mobiistar</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card border-0">
-                                        <div class=" p-2" id="headingThree">
-                                            <a href="#" title="" class="text-dark">
-                                                <i class="fa fa-mobile" aria-hidden="true"></i>
-                                                Tablet
-                                            </a>
-                                            <h2 class="mb-0 pull-right">
-                                                <button class="btn p-0 collapsed " type="button" data-toggle="collapse"
-                                                        data-target="#collapseThree" aria-expanded="false"
-                                                        aria-controls="collapseThree">
-                                                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                                                </button>
-                                            </h2>
-                                        </div>
-                                        <div id="collapseThree" class="collapse" aria-labelledby="headingThree"
-                                             data-parent="#accordionExample">
-                                            <div class="row row-md">
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">Iphone</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">Samsung</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">Huawei</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">OPPO</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">Xixaomi</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">VSMart</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">NOKIA</a>
-                                                </div>
-                                                <div class="col-6">
-                                                    <a href="#" title="" class="nav-link text-dark">HONOR</a>
-                                                </div>
-                                                <div class="col-12 text-center">
-                                                    <a href="#" title="" class="nav-link text-dark">Mobiistar</a>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="card border-0">
-                                        <div class=" p-2" id="headingFour">
-                                            <a href="#" title="" class="text-dark">
-                                                <i class="fa fa-mobile" aria-hidden="true"></i>
-                                                Apple
-                                            </a>
-                                            <h2 class="mb-0 pull-right">
-                                                <button class="btn p-0  collapsed " type="button" data-toggle="collapse"
-                                                        data-target="#collapseFour" aria-expanded="false"
-                                                        aria-controls="collapseFour">
-                                                    <i class="fa fa-chevron-down" aria-hidden="true"></i>
-                                                </button>
-                                            </h2>
-                                        </div>
-                                        <div id="collapseFour" class="collapse" aria-labelledby="headingFour"
-                                             data-parent="#accordionExample">
-                                            <div class="card-body">
-                                                <div class="row row-md">
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Iphone</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Samsung</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Huawei</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">OPPO</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">Xixaomi</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">VSMart</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">NOKIA</a>
-                                                    </div>
-                                                    <div class="col-6">
-                                                        <a href="#" title="" class="nav-link text-dark">HONOR</a>
-                                                    </div>
-                                                    <div class="col-12 text-center">
-                                                        <a href="#" title="" class="nav-link text-dark">Mobiistar</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <ul class="nav flex-column">
-                                    <li class="p-2 nav-item">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Phụ kiện
-                                        </a>
-                                    </li>
-                                    <li class="p-2 nav-item">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Máy đổi trả</a>
-                                    </li>
-                                    <li class="p-2 nav-item">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Sim</a>
-                                    </li>
-                                    <li class="nav-item p-2">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Phần mềm</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <!--end col-12-->
-                            <div class="col-12">
-                                <hr class="bg-light">
-                            </div>
-                            <!--end col-12-->
-                            <div class="col-12">
-
-                                <ul class="nav flex-column">
-                                    <li class="nav-item p-2">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Khuyến mãi</a>
-                                    </li>
-                                    <li class="nav-item p-2">
-                                        <a class="text-dark" href="#">
-                                            <i class="fa fa-mobile" aria-hidden="true"></i>
-                                            Thông tin trao thưởng</a>
-                                    </li>
-                                </ul>
-                            </div>
-                            <!--end col-12-->
-                        </div>
-                        <!--end-row-->
-                    </div>
                     <!--end col-9-->
-                    <div class="col-2 position-absolute overplay"></div>
                     <div class="col-xl-2 col-lg-2 col-md-2 col-4 p-0 ">
-                        <a href="${pageContext.request.contextPath}/home?page=1&different=moi" title=""><img
+                        <a href="${pageContext.request.contextPath}/home" title=""><img
                                 src="/assets/images/fptshop-logo.png"
                                 class="img-fluid"></a>
                     </div>
                     <div class="col-7 pull-right d-flex justify-content-end align-items-center d-sm-none text-white"><i
                             class="fa fa-shopping-cart"></i></div>
-                    <div class="col-1 ">
-                        <a class="nav-link p-0 text-center text-white " href="/views/user.html" data-toggle="modal"
-                           data-target="#city"> <i class="fa-solid fa-location-dot fa-lg mr-2 "></i>xem giá
-                            tại</a>
+                    <div class=" " style="max-width: 11.666667% !important;flex:0 0 11.666667% !important;">
+                        <a class="nav-link text-center text-white  " id="btn_city">
+                            <div>
+                                <i class="fa-solid fa-location-dot fa-lg mr-2 fa-bounce "></i>
+                            </div>
+                            xem giá
+                            tại
+                            <div id="name_tinh">
+                                <%=TranportUntil.getNameTinhCurrent(CookieUntil.get("tinh", request))%>
+                            </div>
+                        </a>
                     </div>
                     <%String search = (String) request.getAttribute("search");%>
-                    <div class="col-xl-4 col-lg-4 col-md-4   col-12 p-0 ">
+                    <div class=" p-0 " style="max-width: 30% !important;flex: 0 0 30% !important;">
                         <div class="input-group ">
                             <form action="/phone-filter" id="search" style="width: 80%">
-                                <input hidden name="sort" value="sap xep theo A - Z">
-                                <input hidden name="page" value="1">
-                                <input type="text" class="form-control " value="<%=(search!=null)?search:"" %>"
-                                       placeholder="Tìm kiếm sản phẩm"
+                                <input type="text" class="form-control " id="search_ajax"
+                                       value="<%=(search!=null)?search:"" %>"
+                                       placeholder="Tìm kiếm sản phẩm" autocomplete="off"
                                        aria-label="Recipient's username" aria-describedby="basic-addon2" name="search">
                             </form>
                             <div class="input-group-append ">
@@ -405,31 +192,121 @@
                                    onclick="document.getElementById('search').submit()"><i
                                         class="fa fa-search"></i></a>
                             </div>
+                            <style>
+                                /*th {*/
+                                /*    padding: 0 !important;*/
+                                /*}*/
+
+                                td, th {
+                                    padding-top: 8px !important;
+                                    padding-bottom: 8px !important;
+                                    /*padding-left: 0 !important;*/
+                                }
+
+                            </style>
+                            <div id="search_box" class="pl-2 pb-2 " style=" visibility: hidden;
+    width: 160%;position: absolute;top: 100%;left: 0;
+    overflow: hidden;
+    border-radius: 1%;
+    border: none;
+    display: flex;
+    background: whitesmoke;
+">
+                                <div style=" width: 80%;
+    border-radius: 5%;
+">
+                                    <table class="table m-0" id="table_noresult">
+                                        <tbody id="noresult">
+                                        </tbody>
+                                    </table>
+                                    <table class="table " id="table_nospace">
+                                        <thead class="grey lighten-2 black-text">
+                                        <tr>
+                                            <th colspan="2" class="">từ khóa phổ biến</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="nospace">
+
+                                        </tbody>
+                                    </table>
+
+                                    <table id="str" class="table m-0">
+                                        <tbody>
+
+
+                                        </tbody>
+                                    </table>
+
+
+                                    <table class="table " id="table_hang">
+                                        <thead class="grey lighten-2 black-text">
+                                        <tr>
+                                            <th colspan="2" style="width: 500px;" class="">Hãng</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="brands">
+
+                                        </tbody>
+                                    </table>
+
+
+                                    <table class="table w-100" id="table_dong">
+                                        <thead class="grey lighten-2  black-text">
+                                        <tr>
+                                            <th colspan="2" style="width: 500px;" class="">Dòng</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody id="models">
+
+                                        </tbody>
+                                    </table>
+
+
+                                </div>
+                                <div style=" width: 80%;
+    border-radius: 5%;
+">
+                                    <table class="table" id="table_result">
+                                        <tbody id="search_result">
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <!--end col-6-->
-                    <div class="col-xl-5 col-lg-5 col-md-5 col-12 d-none d-sm-block p-0">
+                    <div class="col-xl-5 col-lg-5 col-md-5 col-12 d-none d-sm-block p-0 head ">
                         <ul class="nav justify-content-end">
                             <li class="nav-item ">
-                                <a class="nav-link text-center text-white " href="/user-profile#panel22">
+                                <a id="lsdh" class="nav-link text-center text-white ">
                                     <div>
-                                        <i class="fa-solid fa-clock-rotate-left fa-lg " style="line-height: 1;"></i>
+                                        <i class="fa-solid fa-clock-rotate-left fa-lg fa-spin fa-spin-reverse "
+                                           style="line-height: 1;"></i>
                                     </div>
 
                                     lịch sử mua hàng
                                 </a>
                             </li>
 
-                            <li class="nav-item">
+
+                            <li class=" nav-item dropdown  ">
                                 <a class="nav-link text-center text-white " href="/carts">
-                                    <div><i class="fa fa-shopping-cart fa-lg" style="line-height: 1;"
+                                    <div><i class="  fa fa-shopping-cart fa-lg" style="line-height: 1;"
                                             aria-hidden="true"></i></div>
                                     Giỏ hàng</a>
+                                <div id="cart">
+                                </div>
+                                <%--                                        <%}%>--%>
                             </li>
 
                             <li class="nav-item">
                                 <a class="nav-link text-center text-white " href="/user-profile#panel23">
-                                    <div><i class="fa fa-heart fa-lg" style="line-height: 1;" aria-hidden="true"></i>
+                                    <div>
+                                        <i class="fa fa-heart fa-lg" style="line-height: 1;" aria-hidden="true"></i>
+                                        <div id="wish" class="d-inline-block">
+
+                                        </div>
                                     </div>
                                     Sản phẩm đã thích</a>
                             </li>
@@ -439,19 +316,20 @@
                                     if (user == null) {
                                 %>
                                 <a class="nav-link text-center text-white" id="btn-login"
-                                   data-toggle="modal"
-                                   data-target="#modalLoginForm"
+
                                 >
-                                    <div><i class="fa fa-user fa-lg" aria-hidden="true" style="line-height: 1;"></i>
+                                    <div><i class="fa fa-user fa-lg fa-flip" aria-hidden="true"
+                                            style="line-height: 1;"></i>
                                     </div>
-                                    dang nhap
+                                    Đăng nhập
                                 </a>
                                 <%} else {%>
-                                <a class="nav-link text-center text-white" id="btn-login"
+                                <a class="nav-link text-center text-white"
                                    href=" /user-profile#panel21 ">
-                                    <div><i class="fa fa-user fa-lg" aria-hidden="true" style="line-height: 1;"></i>
+                                    <div><i class="fa fa-user fa-lg fa-flip" aria-hidden="true"
+                                            style="line-height: 1;"></i>
                                     </div>
-                                    tai khoan
+                                    Tài Khản
                                 </a>
                                 <%}%>
 
@@ -461,19 +339,45 @@
                 </div>
             </div>
         </div>
+
         <!--end head-top-->
         <div class="head-menu bg-dark nav-scroller">
             <div class="container">
                 <ul class="nav row row-sm">
-                    <c:forEach var="brand" items="${requestScope.brandList}">
-                        <li class="nav-item ol-md-4 hvr-grow_color">
-                            <a class="nav-link text-white text-uppercase"
-                               href="${pageContext.request.contextPath}/phone-filter?brandCheck=${brand.id}&sort=sap+xep+theo+A+-+Z&page=1">
-                                <i class="fa-solid fa-mobile-screen mr-2"></i>
-                                    ${brand.name}
+                    <%
+                        List<Brand> brandList = new BrandDAO().list("", Brand.class, null, 10, null, null);
+                        for (Brand brand : brandList
+                        ) {
+                    %>
+                    <li class="nav-item ol-md-4 dropdown hvr-grow_color dropdown-toggle" aria-haspopup="true"
+                        aria-expanded="false">
+                        <a href="/phone-filter?brandCheck=<%=brand.getId()%>"
+                           class="nav-link text-white text-uppercase">
+                            <i class="fa-solid fa-mobile-screen mr-2" class="dropdown-toggle" role="button">
+
+                            </i><%=brand.getName()%>
+                        </a>
+                        <%
+                            if (!brand._models().isEmpty()) {
+                                List<Model> models = brand._models();
+                        %>
+                        <div class="dropdown-menu">
+                            <%
+                                for (Model model : models
+                                ) {
+
+                            %>
+                            <a class="dropdown-item p-1"
+                               href="phone-filter?modelCheck=<%=model.getId()%>&brandCheck=<%=brand.getId()%>"><%=model.getName()%>
                             </a>
-                        </li>
-                    </c:forEach>
+                            <div class="dropdown-divider"></div>
+                            <%}%>
+                            <a class="dropdown-item p-1 " href="/phone-filter?brandCheck=<%=brand.getId()%>">Xem tất
+                                cả</a>
+                        </div>
+                        <%}%>
+                    </li>
+                    <%}%>
                 </ul>
             </div>
         </div>
@@ -483,3 +387,5 @@
 
     <div class="m-head d-block d-sm-none"></div>
 </header>
+
+

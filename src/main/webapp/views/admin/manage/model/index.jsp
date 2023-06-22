@@ -1,6 +1,8 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -15,13 +17,14 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Model> listModel = (List<Model>) request.getAttribute("models");
+    List<Model> listModel = new ModelDAO().list("", Model.class, null, null, null, null);
+
+    String brandId = (String) request.getAttribute("brandId");
+
+    List<String> errors = (List<String>) request.getAttribute("errors");
+
 %>
-<!--Double navigation-->
-
-
-<!--Double navigation-->
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -37,28 +40,57 @@
 
             <!--Body-->
             <div class="modal-body">
-                <form id="form">
+                <%
+
+                    if (errors != null && !errors.isEmpty()) { %>
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <% for (String error : errors) { %> <strong><%= error %>
+                </strong> <br> <% } %>
+                    <button type="button" class="close" data-dismiss="alert"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <%
+                    }
+
+                %>
+                <form id="form" action="/api/model" method="post" enctype="multipart/form-data">
                     <table class="table table-hover border">
                         <thead>
-
                         </thead>
                         <tbody>
                         <tr>
-                            <th>name</th>
-                            <td><input id="name" type="text" name="name" class="form-control">
-                                <label for="name"></label></td>
+                            <th>
+                                <label data-error="error" data-success="right" for="input-char-counter1"> name</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0">
+                                    <input id="input-char-counter1" type="text" name="name"
+                                           required
+                                           class="form-control validate m-0 ">
+                                </div>
+                            </td>
                         </tr>
                         <tr>
-                            <th>img</th>
-                            <td><input id="img" type="file" name="img" class="form-control">
-                                <label for="img"></label></td>
+                            <th>image</th>
+                            <td>
+
+                                <img width="50" height="50" id="image" src=""
+                                     class="w-full h-full align-middle"/>
+
+                                <input name="avatar" type="file" required
+                                       id="image-upload" accept=".png, .jpg, .jpeg"
+                                />
+                            </td>
                         </tr>
 
                         <tr>
                             <th>brandId</th>
                             <td>
                                 <%
-                                    List<Brand> brands = (List<Brand>) request.getAttribute("brands");
+                                    List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
+
                                 %>
                                 <select data-value-type="number" class="mdb-select md-form" name="brandId">
                                     <%
@@ -66,7 +98,8 @@
                                         for (Brand pc : brands
                                         ) {
                                     %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
+                                    <option <%=brandId != null ? Integer.parseInt(brandId) == pc.getId() ? "selected" : "" : ""%>
+                                            value="<%=pc.getId()%>"><%=pc.getName()%>
                                     </option>
                                     <%
                                         }
@@ -77,15 +110,16 @@
 
                         </tbody>
                     </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
                 </form>
             </div>
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -120,7 +154,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -221,9 +255,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     name
                                 </th>
@@ -231,8 +262,11 @@
                                     img
                                 </th>
                                 <th class="th-lg">
+                                    brand
+                                </th>
+                                <th class="th-lg">
 
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -255,17 +289,22 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=listModel.get(i).getId()%>
-                                </td>
                                 <td><%=listModel.get(i).getName()%>
                                 </td>
-                                <td><img style="height: 50px;" src="<%=listModel.get(i).getImg()%>"></td>
-                                <td><%=listModel.get(i).getUpdated_at()%>
+                                <td><a data-caption="<%=listModel.get(i).getName()%>" data-fancybox="gallery"
+                                       data-src="<%=listModel.get(i).getImg()%>">
+                                    <img style="height: 50px;"
+                                         src="<%=listModel.get(i).getImg()%>">
+                                </a></td>
+                                <td><%=listModel.get(i)._brand().getName()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=listModel.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/model/edit?id=<%=listModel.get(i).getId()%>"><i
+                                    <%=listModel.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=listModel.get(i).getUpdated_at()%>
+                                </td>
+                                <td>
+                                    <a href="/admin/manage/phone/model/edit?id=<%=listModel.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=listModel.get(i).getId()%>"
@@ -296,13 +335,6 @@
 
             $('.mdb-select').materialSelect({});
 
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                add(j, "/api/model");
-            });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
@@ -356,8 +388,26 @@
             });
             $('.dataTables_length').addClass('bs-select');
             // SideNav Initialization
+            var file;
+            $("#image-upload").on('change', function (e) {
+                if (file) {
+                    URL.revokeObjectURL(file.preview);
+                }
+                file = e.target.files[0];
+                file.preview = URL.createObjectURL(file);
+                $("#image").attr("src", file.preview);
+            })
 
 
+            // $('form#form').on('submit', function (event) {
+            //     event.preventDefault();
+            //     console.log($(this)[0])
+            //     var formData = new FormData($(this)[0]);
+            //     for (var pair of formData.entries()) {
+            //         console.log(pair[0] + ": " + pair[1]);
+            //     }
+            //     addFile(formData, "/api/model");
+            // });
         })
     </script>
 </content>

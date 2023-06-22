@@ -1,10 +1,9 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Type" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Cap" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Model" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.user.Action" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -23,63 +22,92 @@
 <%
     List<Action> actions = (List<Action>) request.getAttribute("actions");
 
-
+    List<String> errors = (List<String>) request.getAttribute("errors");
+    String group = (String) request.getAttribute("group");
 %>
 
 <!-- Central Modal Medium Success -->
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
         <div class="modal-content">
             <!--Header-->
             <div class="modal-header">
-                <p class="heading lead text-uppercase">thêm quyen</p>
+                <p class="heading lead text-uppercase">thêm quyền</p>
 
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="white-text">&times;</span>
                 </button>
             </div>
-            <form id="form">
-                <!--Body-->
-                <div class="modal-body">
+
+            <!--Body-->
+            <div class="modal-body">
+                <%
+
+                    if (errors != null && !errors.isEmpty()) { %>
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <% for (String error : errors) { %> <strong><%= error %>
+                </strong> <br> <% } %>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <%
+                    }
+                %>
+
+                <form id="form" action="/admin/manage/action" method="post">
                     <table class="table table-hover border">
                         <thead>
 
                         </thead>
                         <tbody>
 
+                        <tr>
+                            <th>
+                                <label data-error="error" data-success="right" for="code"> code</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0">
+                                    <input id="code" type="text" name="code"
+                                           required
+                                           class="form-control validate m-0 ">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label data-error="error" data-success="right" for="group"> group</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0">
+                                    <input id="group" type="text" name="group"
+                                           required value="<%=group!=null?group:""%>"
+                                           class="form-control validate m-0 ">
+                                </div>
+                            </td>
+                        </tr>
 
-                        <tr>
-                            <th>code</th>
-                            <td><input id="code" type="text" name="code"
-                                       class="form-control">
-                                <label for="code"></label></td>
-                        </tr>
-                        <tr>
-                            <th>group</th>
-                            <td><input id="group" name="group" type="text"
-                                       class="form-control">
-                                <label for="group"></label></td>
-                        </tr>
+
                         </tbody>
                     </table>
-                </div>
-            </form>
-            <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()"
-                   class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit"
+                                class="btn btn-warning text-uppercase  ">tạo
+                        </button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
+                </form>
             </div>
+
+            <!--Footer-->
+
         </div>
         <!--/.Content-->
     </div>
 </div>
-<!-- Central Modal Medium Success -->
-<!-- Central Modal Medium Success-->
-<!--Main Layout-->
 <main class="mt-1">
     <div class="container-fluid panel-scroll">
 
@@ -100,13 +128,13 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách người dùng</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách quyền</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -203,9 +231,6 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     code
                                 </th>
@@ -238,8 +263,6 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=actions.get(i).getId()%>
-                                </td>
                                 <td><%=actions.get(i).getCode()%>
                                 </td>
                                 <td><%=actions.get(i).getGroup()%>
@@ -254,6 +277,10 @@
                                             class="far fa-edit"></i></a>
                                     <a href=""><i val="<%=actions.get(i).getId()%>"
                                                   class="far fa-trash-alt"></i></a>
+                                    <a href=" /admin/manage/people/admin?actionId=<%=actions.get(i).getId()%>">
+                                        <i class="fa-solid fa-up-right-from-square mr-1">
+                                        </i>
+                                    </a>
                                 </td>
 
                             </tr>
@@ -278,13 +305,6 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect();
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                add(j, "/api/action");
-            });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {

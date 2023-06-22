@@ -1,5 +1,6 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -15,7 +16,8 @@
 <body class="fixed-sn mdb-skin">
 
 <%
-    Promot promot = (Promot) request.getAttribute("promot");
+    String ids = request.getParameter("id");
+    Promot promot = new PromotDAO().get(" and id = " + ids, Promot.class, null).get();
 %>
 
 <!--Double navigation-->
@@ -49,7 +51,8 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-repeat"></i>
                         </button>
-                        <button type="button" onclick="$('form#form').submit()" class="btn btn-outline-white btn-rounded btn-sm px-2">
+                        <button type="button" onclick="$('form#form').submit()"
+                                class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-regular fa-floppy-disk"></i>
                         </button>
                     </div>
@@ -70,16 +73,30 @@
 
                                 <tr>
                                     <th>name</th>
-                                    <td><!-- Material outline counter input -->
-                                        <input id="name" type="text" name="name" class="form-control"
-                                               value="<%=(promot.getName()!=null)?promot.getName():""%>">
+                                    <td>
+                                        <input id="name" type="text" name="name"
+                                               value="<%= (promot.getName() != null) ? promot.getName() : "" %>"
+                                               class="form-control">
                                         <label for="name"></label>
+                                    </td>
                                 </tr>
                                 <tr>
-                                    <th>key</th>
-                                    <td><input id="key" type="text" name="key" class="form-control"
-                                               value="<%=(promot.getKey()!=null)?promot.getKey():""%>">
-                                        <label for="key"></label></td>
+                                    <th>end_at</th>
+                                    <td>
+                                        <input id="end_at" type="text" name="end_at"
+                                               value="<%= (promot.getEnd_at() != null) ? promot.getEnd_at().toString() : "" %>"
+                                               class="form-control">
+                                        <label for="end_at"></label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>start_at</th>
+                                    <td>
+                                        <input id="start_at" type="text" name="start_at"
+                                               value="<%= (promot.getStart_at() != null) ? promot.getStart_at().toString() : "" %>"
+                                               class="form-control">
+                                        <label for="start_at"></label>
+                                    </td>
                                 </tr>
 
                                 </tbody>

@@ -1,7 +1,8 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.review.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.ReviewDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,8 +17,17 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Review> reviews = (List<Review>) request.getAttribute("reviews");
-    String question = (String) request.getAttribute("question");
+    String sql = "";
+    String id = request.getParameter("id");
+    String phoneId = request.getParameter("phoneId");
+    if (id != null) {
+        sql = "and reviewerId=" + id;
+    }
+    if (phoneId != null) {
+        sql = "and phoneId=" + phoneId;
+    }
+    List<Review> reviews = new ReviewDAO().list(sql, Review.class, null, null, null, null);
+
 %>
 <!--Double navigation-->
 
@@ -42,7 +52,7 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách người dùng</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách review</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -148,24 +158,21 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
+                                <th class="th-lg">
+                                    name
                                 </th>
                                 <th class="th-lg">
-                                    user name
-                                </th>
-                                <th class="th-lg">
-                                    phone name
+                                    phone
                                 </th>
                                 <th class="th-lg">
                                     star
                                 </th>
                                 <th class="th-lg">
-                                    status
+                                    content
                                 </th>
                                 <th class="th-lg">
 
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -184,26 +191,24 @@
                                 %>
                                 <td><%=i%>
                                 </td>
-                                <td><%=reviews.get(i).getId()%>
+                                <td><%=(reviews.get(i).getUserId() != null) ? reviews.get(i)._user().getName() : reviews.get(i)._reviewer().getName()%>
                                 </td>
-                                <td><%=(reviews.get(i).getUserId() != null) ? reviews.get(i)._user().getName() : reviews.get(i)._customer().getName()%>
-                                </td>
-                                <td><%=reviews.get(i)._phone().getName() + " " + reviews.get(i)._phone()._cap().getCap() + " " + reviews.get(i)._phone()._cap().getUnit()%>
+                                <td><%=reviews.get(i)._phone().getName()%>
                                 </td>
                                 <td><%=reviews.get(i).getStar()%>
                                 </td>
-                                <td><%=reviews.get(i).getStatus()%>
+                                <td><%=reviews.get(i).getContent()%>
                                 </td>
-                                <td><%=reviews.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=reviews.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=reviews.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
                                     <a><i val="<%=reviews.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
-
-                                    <%if (question != null) {%>
-                                    <a href="/admin/manage/question/reply?id=<%=reviews.get(i).getId()%>"> <i
-                                            class="fa-solid fa-reply"></i></a>
-                                    <%}%>
+                                    <a><i val="<%=reviews.get(i).getId()%>"
+                                          class="far fa-trash-alt"></i></a>
                                 </td>
 
                             </tr>

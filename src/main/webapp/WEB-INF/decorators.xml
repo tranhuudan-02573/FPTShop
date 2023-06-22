@@ -3,6 +3,11 @@
     <!-- Any urls that are excluded will never be decorated by Sitemesh -->
     <excludes>
         <pattern>/api/*</pattern>
+        <pattern>/lib/*</pattern>
+        <pattern>/login/*</pattern>
+        <pattern>/forgot-pass/*</pattern>
+        <pattern>/pay/*</pattern>
+
     </excludes>
     <!-- apply Sitemesh default template -->
     <decorator name="admin" page="admin.jsp">

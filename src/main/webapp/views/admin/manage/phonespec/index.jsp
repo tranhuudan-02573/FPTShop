@@ -1,5 +1,13 @@
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.Spec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpecDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -14,9 +22,22 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<PhoneSpec> phoneSpecs = (List<PhoneSpec>) request.getAttribute("pspec");
-    Phone phone = (Phone) request.getAttribute("phone");
+    String id = request.getParameter("id");
+
+    Map<String, List<Object>> map = new HashMap<>();
+    List<Object> obs = new ArrayList<>(new PhoneSpecDAO().listValue(" specId ", " and phoneId=" + id, Integer.class));
+   String sql ="";
+    if (!obs.isEmpty()) {
+        map.put("id", obs);
+        sql = " and id not in (<id>)";
+    }
+    List<Spec> actions1 = new SpecDAO().list(sql, Spec.class, null, null, map, null);
+    request.setAttribute("specs", actions1);
+
+    List<PhoneSpec> phoneSpecs = new PhoneSpecDAO().list(" and phoneId =" + id, PhoneSpec.class, null, null, null, null);
+    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
     List<Spec> specs = (List<Spec>) request.getAttribute("specs");
+
 
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -77,7 +98,7 @@
 
     </div>
 </div>
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -110,7 +131,8 @@
                         <tr>
                             <th>specId</th>
                             <td>
-                                <select data-value-type="number" searchable="Search and add here..." type="text" class="mdb-select md-form" name="specId">
+                                <select data-value-type="number" searchable="Search and add here..." type="text"
+                                        class="mdb-select md-form" name="specId">
                                     <%
                                         for (Spec pc : specs
                                         ) {
@@ -126,15 +148,16 @@
 
                         </tbody>
                     </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit"  class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
                 </form>
             </div>
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -160,13 +183,14 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3">DANH SÁCH THÔNG SỐ</a>
+                    <a href="" class="white-text mx-3">DANH SÁCH THÔNG SỐ <%=phone.getName()%>
+                    </a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -201,7 +225,7 @@
                                     Updated_at
                                 </th>
                                 <th class="th-lg">
-                                    spec type name
+                                    spec type
                                 </th>
                                 <th class="th-lg">
                                     Action
@@ -226,17 +250,16 @@
                                 </td>
                                 <td><%=phoneSpecs.get(i)._spec().getName()%>
                                 </td>
-                                <td><%=phoneSpecs.get(i).getUpdated_at()%>
+                                <td>
+                                    <%=phoneSpecs.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=phoneSpecs.get(i).getUpdated_at()%>
                                 </td>
-                                <td><%=phoneSpecs.get(i)._spec().getName()%>
+                                <td><%=phoneSpecs.get(i)._spec()._specType().getName()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=phoneSpecs.get(i).getPhoneId()%>"
-                                          val2="<%=phoneSpecs.get(i).getSpecId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/phonespec/edit?phoneId=<%=phoneSpecs.get(i).getPhoneId()%>&specId=<%=phoneSpecs.get(i).getSpecId()%>"><i
+                                    <a href="/admin/manage/phone/phonespec/edit?phoneId=<%=phoneSpecs.get(i).getPhoneId()%>&specId=<%=phoneSpecs.get(i).getSpecId()%>"><i
                                             class="far fa-edit"></i></a>
-
                                     <a><i val="<%=phoneSpecs.get(i).getPhoneId()%>"
                                           val2="<%=phoneSpecs.get(i).getSpecId()%>"
                                           class="far fa-trash-alt"></i></a>

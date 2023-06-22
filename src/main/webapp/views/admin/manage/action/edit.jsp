@@ -1,4 +1,5 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.Action" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,7 +17,9 @@
 <!--Double navigation-->
 <!--/.Double navigation-->
 <%
-    Action action = (Action) request.getAttribute("action");
+    String id = request.getParameter("id");
+
+    Action action = new ActionDAO().get(" and id = " + id, Action.class, null).get();
 %>
 <!--Main Layout-->
 <main class="mt-1">
@@ -71,12 +74,16 @@
                                 <tr>
                                     <th>code</th>
                                     <td><!-- Material outline counter input -->
-                                        <input id="code" type="text" name="code" value="<%=(action.getCode()!=null)?action.getCode():""%>" class="form-control">
+                                        <input id="code" type="text" name="code"
+                                               value="<%=(action.getCode()!=null)?action.getCode():""%>"
+                                               class="form-control">
                                         <label for="code"></label>
                                 </tr>
                                 <tr>
                                     <th>group</th>
-                                    <td><input id="group" type="text" value="<%=(action.getGroup()!=null)?action.getGroup():""%>" name="group" class="form-control">
+                                    <td><input id="group" type="text"
+                                               value="<%=(action.getGroup()!=null)?action.getGroup():""%>" name="group"
+                                               class="form-control">
                                         <label for="group"></label></td>
                                 </tr>
 

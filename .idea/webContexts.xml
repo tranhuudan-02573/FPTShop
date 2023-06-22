@@ -5,10 +5,16 @@
       <map>
         <entry key="file://$PROJECT_DIR$/src/main/webapp/common/web/header.jsp" value="file://$PROJECT_DIR$/src/main/webapp/common/web" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/common/web/js.jsp" value="file://$PROJECT_DIR$/src/main/webapp/common/web" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/decorators/web.jsp" value="file://$PROJECT_DIR$/src/main/webapp/decorators" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/brand/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/brand" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/color/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/color" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/model/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/model" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/phone/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/phone" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/phonecolor/image/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/phonecolor/image" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/sale/edit.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/sale" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/transport/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/transport" />
+        <entry key="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/user/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/admin/manage/user" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/index.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/layout/header.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views/layout" />
         <entry key="file://$PROJECT_DIR$/src/main/webapp/views/product.jsp" value="file://$PROJECT_DIR$/src/main/webapp/views" />

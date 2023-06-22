@@ -1,4 +1,4 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="java.util.Map" %>
@@ -18,11 +18,8 @@
 </head>
 <div class="container ">
     <%
-        String error1 = (String) request.getAttribute("error1");
-        String error2 = (String) request.getAttribute("error2");
 
-        Map<String, String> map = (Map<String, String>) request.getAttribute("error");
-
+        List<String> errors = (List<String>) request.getAttribute("errors");
 
         String name = (String) request.getAttribute("name");
         String address = (String) request.getAttribute("address");
@@ -36,37 +33,45 @@
             <div class="col-xl-6 p-4 ">
 
                 <div class="card" id="form-register">
-                    <form action="/register" method="post" id="form" class="needs-validation" novalidate>
+                    <form action="/register" method="post" onsubmit="return checkPasswordMatch()">
                         <div class="card-header text-white text-center bg-danger text-uppercase font-weight-bold ">
                             <h4 class="mt-2"> đăng ký tài khoản</h4>
                         </div>
-            <%if(map!=null){
-                List<String> s = new ArrayList<>(map.keySet());
-            }%>
+                        <%
+                            if (errors != null && !errors.isEmpty()) { %>
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <% for (String error : errors) { %> <strong><%= error %>
+                        </strong> <br> <% } %>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <%
+                            }
+                        %>
                         <div class="card-body">
                             <div class="md-form mb-5">
                                 <i class="fas fa-user prefix text-danger"></i>
                                 <input type="text" id="name" name="name" class="form-control validate "
-                                       value="<%=(name!=null)?name:""%>" required>
-                                <label data-success="right" for="name">Họ và tên</label>
+                                       style="text-transform: capitalize"
+                                       value="<%=(name!=null)?name:""%>" required
+                                       pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                       title="tên phải 2 cụm trở lên">
+                                <label data-error="wrong" data-success="right" for="name">Họ và tên</label>
                             </div>
 
                             <div class="md-form mb-5">
                                 <i class="fa-solid fa-phone prefix text-danger"></i>
                                 <input type="text" id="phone" name="phone" value="<%=(phone!=null)?phone:""%>"
-                                       class="form-control validate" required>
-                                <label data-success="right" for="phone">Số điện thoại</label>
-                                <%if (error1 != null) {%>
-                                <div class="invalid-feedback">
-                                    <%=error1%>
-                                </div>
-                                <%}%>
+                                       class="form-control validate" required pattern="^0\d{9}$"
+                                       title="số điện thoại phải bắt đầu là 0 và có 10 chữ số">
+                                <label data-error="error" data-success="right" for="phone">Số điện thoại</label>
                             </div>
                             <div class="md-form mb-5">
                                 <i class="fa-solid fa-address-card prefix text-danger"></i>
                                 <input type="text" id="address" name="address" value="<%=(address!=null)?address:""%>"
                                        class="form-control validate" required>
-                                <label data-success="right" for="address">Địa chỉ</label>
+                                <label data-error="error" data-success="right" for="address">Địa chỉ</label>
 
                             </div>
 
@@ -75,32 +80,33 @@
                                 <i class="fas fa-envelope prefix text-danger"></i>
                                 <input type="email" id="email" name="email" class="form-control validate"
                                        value="<%=(email!=null)?email:""%>"
-                                       pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" required>
+                                       required>
 
                                 <label type="email" for="email" data-error="wrong" data-success="right">Email</label>
-                                <%if (error2 != null) {%>
-                                <div class="invalid-feedback">
-                                    <%=error2%>
-                                </div>
-                                <%}%>
                             </div>
 
                             <div class="md-form mb-4">
                                 <i class="fas fa-lock prefix text-danger"></i>
-                                <input type="password" id="pass" name="pass" partner="0" class="form-control validate"
-                                       required>
-                                <label data-error="wrong" data-success="right" for="pass">Mật khẩu</label>
+                                <input id="password" type="password" name="pass" class="form-control validate"
+                                       required
+                                       pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                       title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+                                >
+                                <label data-error="wrong" data-success="right" for="password">Mật khẩu</label>
 
                             </div>
                             <div class="md-form mb-4">
                                 <i class="fa-solid fa-repeat prefix text-danger"></i>
-                                <input type="password" id="repass" name="repass" partner="0"
+                                <input id="repassword" type="password" name="repass"
                                        class="form-control validate "
+                                       pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$"
+                                       title="Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character (@$!%*?&)"
+                                       onblur="checkPasswordMatch()"
                                        required>
-                                <label data-error="Mật khẩu nhập lại không chính xác" data-success="right" for="repass">Nhập
+                                <label data-error="Mật khẩu nhập lại không chính xác" data-success="right"
+                                       for="repassword">Nhập
                                     lại mật
                                     khẩu</label>
-
                             </div>
 
 
@@ -109,17 +115,12 @@
                             <div class="d-flex justify-content-between">
                             </div>
                             <div class=" d-flex justify-content-between align-items-center">
-											<span>Bạn đã có tài khoản? <a href="/login"
+											<span>Bạn đã có tài khoản? <a href="/home#show"
                                                                           target="_parent"
                                                                           class="text-danger">Đăng nhập</a></span>
                                 <button type="submit" class="btn btn-danger waves-effect" id="btn-register">
                                     Đăng ký
                                 </button>
-                                <c:if test="${requestScope.messActive!=null}">
-                                    <script>
-                                        alert("${requestScope.messActive}")
-                                    </script>
-                                </c:if>
                             </div>
                         </div>
                     </form>
@@ -134,82 +135,25 @@
 
 </main>
 
+<<<<<<< Updated upstream
+=======
 <content tag="local_script">
     <script>
-        (function () {
-            'use strict';
-            window.addEventListener('load', function () {
-                // Fetch all the forms we want to apply custom Bootstrap validation styles to
-                var forms = document.getElementsByClassName('needs-validation');
-                // Loop over them and prevent submission
-                var ids = jQuery.unique($('[partner]').map(function () {
-                    return $(this).attr('partner');
-                }).get());
-                var validation = Array.prototype.filter.call(forms, function (form) {
-                    form.addEventListener('submit', function (event) {
-                        var i;
-                        var c = false;
+        function checkPasswordMatch() {
+            var password = document.getElementById("password").value;
+            var repassword = document.getElementById("repassword").value;
+            var errorDiv = document.getElementById("password-error");
+            if (password != repassword) {
+                errorDiv.innerHTML = "Passwords do not match";
+            } else {
+                errorDiv.innerHTML = "";
+            }
+        }
 
-                        // Handle the initial form
-                        for (i = 0; i < ids.length; ++i) {
-                            var p = $('[partner=' + ids[i] + ']');
-                            if ((p[0].value !== '' && p[1].value === '') ||
-                                (p[0].value === '' && p[1].value !== '') ||
-                                (p[0].value === '' && p[1].value === '') ||
-                                (p[0].value !== p[1].value)) {
-                                p[1].classList.remove('match');
-                                p[1].classList.add('no-match');
-                                c = false;
-                            } else {
-                                p[1].classList.remove('no-match');
-                                p[1].classList.add('match');
-                                c = true;
-                            }
-                        }
-
-                        // Handle changes in the form
-                        $('[partner]').on('keyup', function () {
-                            for (i = 0; i < ids.length; ++i) {
-                                var p = $('[partner=' + ids[i] + ']');
-                                c = false;
-                                if ((p[0].value !== '' && p[1].value === '') ||
-                                    (p[0].value === '' && p[1].value !== '') ||
-                                    (p[0].value === '' && p[1].value === '') ||
-                                    (p[0].value !== p[1].value)) {
-                                    c = false;
-                                    p[1].classList.remove('match');
-                                    p[1].classList.add('no-match');
-                                } else {
-                                    c = true;
-                                    p[1].classList.remove('no-match');
-                                    p[1].classList.add('match');
-                                }
-                            }
-                        });
-                        if (form.checkValidity() === false || c === false) {
-                            event.preventDefault();
-                            event.stopPropagation();
-                        }
-
-                        form.classList.add('was-compared');
-                        form.classList.add('was-validated');
-                    }, false);
-                });
-            }, false);
-        })();
-        $(document).ready(function () {
-            // $('#btn-register').click(function () {
-            //     if ($('#pass').val() !== $('#repass').val()) {
-            //         $('#repass').addClass('invalid');
-            //         $('#form-register form').attr('onsubmit', 'return false');
-            //     } else
-            //         $('#form-register form').attr('onsubmit', 'return true');
-            // });
-
-        });
     </script>
 
 </content>
+>>>>>>> Stashed changes
 </body>
 
 </html>

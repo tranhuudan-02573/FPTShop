@@ -8,31 +8,32 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.2/jspdf.debug.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.2.3/jspdf.plugin.autotable.js"></script>
 <script src="/lib/export-table-json-csv-txt-pdf/src/tableHTMLExport.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.17/dist/fancybox/fancybox.umd.js"></script>
+
 <script>
-    window.fbAsyncInit = function () {
-        FB.init({
-            appId: '{your-app-id}',
-            cookie: true,
-            xfbml: true,
-            version: '{api-version}'
-        });
-
-        FB.AppEvents.logPageView();
-
-    };
-
-    (function (d, s, id) {
-        var js, fjs = d.getElementsByTagName(s)[0];
-        if (d.getElementById(id)) {
-            return;
-        }
-        js = d.createElement(s);
-        js.id = id;
-        js.src = "https://connect.facebook.net/en_US/sdk.js";
-        fjs.parentNode.insertBefore(js, fjs);
-    }(document, 'script', 'facebook-jssdk'));
-
-    function dele(data, url) {
+    // window.fbAsyncInit = function () {
+    //     FB.init({
+    //         appId: '{your-app-id}',
+    //         cookie: true,
+    //         xfbml: true,
+    //         version: '{api-version}'
+    //     });
+    //
+    //     FB.AppEvents.logPageView();
+    //
+    // };
+    //
+    // (function (d, s, id) {
+    //     var js, fjs = d.getElementsByTagName(s)[0];
+    //     if (d.getElementById(id)) {
+    //         return;
+    //     }
+    //     js = d.createElement(s);
+    //     js.id = id;
+    //     js.src = "https://connect.facebook.net/en_US/sdk.js";
+    //     fjs.parentNode.insertBefore(js, fjs);
+    // }(document, 'script', 'facebook-jssdk'));
+    function dele(table, current, data, url) {
         Swal.fire({
             title: 'Are you sure?',
             text: "You won't be able to revert this!",
@@ -43,26 +44,42 @@
             confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
             if (result.value === true) {
+                $("div.loading").show();
+                var row = table.row(current.parents('tr'));
                 $.ajax({
                     type: 'DELETE', url: url,
                     dataType: 'json',
-                    contentType: 'application/json',
+                    contentType: 'application/json;charset=utf-8',
                     data: JSON.stringify(data)
                 }).done(function (responseText) {
-                    alert('Xóa Thành Công');
                     row.remove().draw();
+                    alert('Xóa Thành Công', 'success');
                 }).fail(function (jqXHR, status, error) {
+                    alert('thất bại', 'warning')
                     if (jqXHR.status !== 500) {
                         warningAlert(jqXHR.responseText);
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
-                })
-
+                }).always(function () {
+                    $("div.loading").hide();
+                });
             }
         })
-
     }
 
-    function restore(data, url) {
+    const Toast = Swal.mixin({
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        // timer: 7000,
+        timerProgressBar: true,
+        showCloseButton: true,
+        didOpen: (toast) => {
+            toast.addEventListener('mouseenter', Swal.stopTimer)
+            toast.addEventListener('mouseleave', Swal.resumeTimer)
+        }
+    })
+
+    function restore(table, current, data, url) {
         Swal.fire({
             title: 'Are you sure?',
             text: "You won't be able to revert this!",
@@ -73,13 +90,18 @@
             confirmButtonText: 'Yes, restore it!'
         }).then((result) => {
             if (result.value === true) {
+                var row = table.row(current.parents('tr'));
                 $.ajax({
                     type: 'PUT', url: url,
                     dataType: 'json',
                     contentType: 'application/json',
                     data: JSON.stringify(data)
                 }).done(function (responseText) {
-                    alert('khoi phuc Thành Công');
+
+                    Toast.fire({
+                        icon: 'success',
+                        title: '<p>khôi phục thành công</p>'
+                    })
                     row.remove().draw();
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {
@@ -100,6 +122,7 @@
         alert(mes, 'error');
     }
 
+
     function update(data, url) {
         $.ajax({
             type: 'PUT', url: url,
@@ -107,8 +130,12 @@
             contentType: 'application/json',
             data: JSON.stringify(data)
         }).done(function (responseText) {
-            alert('thanh cong')
-
+            data = JSON.parse(responseText);
+            if (data.type === 'success') {
+                if (data.url != null)
+                    window.location.href = '/admin/manager';
+                alert2
+            }
         }).fail(function (jqXHR, status, error) {
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
@@ -142,7 +169,55 @@
             contentType: 'application/json',
             data: JSON.stringify(data)
         }).done(function (responseText) {
-            alert('thanh cong')
+            $('#modal_show').hide()
+            Swal.fire({
+                title: ' add success',
+                icon: 'success',
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'OK',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                allowEnterKey: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var url = window.location.href;
+                    window.location.href = url.replace("#show", "");
+                }
+            })
+
+        }).fail(function (jqXHR, status, error) {
+            if (jqXHR.status !== 500) {
+                warningAlert('Lỗi liệu lỗi');
+            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+        })
+
+    }
+
+    function addFile(data, url) {
+        $.ajax({
+            type: 'POST', url: url,
+            data: data,
+            cache: false,
+            processData: false,
+            contentType: false,
+        }).done(function (responseText) {
+            $('#modal_show').hide()
+            Swal.fire({
+                title: ' add success',
+                icon: 'success',
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'OK',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                allowEnterKey: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var url = window.location.href;
+                    window.location.href = url.replace("#show", "");
+                }
+            })
 
         }).fail(function (jqXHR, status, error) {
             if (jqXHR.status !== 500) {
@@ -165,17 +240,17 @@
             showCancelButton: false,
             // confirmButtonText: 'Yes!'
         })
-        location.reload();
     }
 
     $('i.fa-arrow-left-long').on('click', function () {
-        location.reload()
+        window.history.back()
     })
     $('i.fa-rotate-left').on('click', function () {
-        history.back()
+        window.location.reload()
     })
     $('i.fa-xmark').on('click', function () {
-        location.pathname = '/admin/home';
+        var ur = $(this).attr("val");
+        location.href = ur;
     })
 
     $('#exportcsv').on('click', function () {

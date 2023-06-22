@@ -1,9 +1,10 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.review.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.order.Order" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.order.OrderDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -42,7 +43,7 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách người dùng</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách chi tiết đơn hàng</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
@@ -145,13 +146,10 @@
                                     #
                                 </th>
                                 <th class="th-sm">
-                                    phone name
+                                    name
                                 </th>
                                 <th class="th-lg">
-                                    color name
-                                </th>
-                                <th class="th-lg">
-                                    user name
+                                    image
                                 </th>
                                 <th class="th-lg">
                                     total
@@ -161,7 +159,7 @@
                                 </th>
                                 <th class="th-lg">
 
-                                    updated_at
+                                    create
                                 </th>
                                 <th class="th-lg">
 
@@ -172,37 +170,43 @@
                             <!--Table head-->
 
                             <!--Table body-->
-                            <tbody>
-                            <%
-                                List<OrderDetail> ods = (List<OrderDetail>) request.getAttribute("ods");
-                                for (int i = 0; i < ods.size(); i++) {
+                            <% String id = request.getParameter("id");
+                                System.out.println(id);
+                                List<OrderDetail> ods = new OrderDetailDAO().list(" and  orderId =" + id, OrderDetail.class, null, null, null, null);
+                                if (ods != null && !ods.isEmpty()) {
+                                    for (int i = 0; i < ods.size(); i++) {
 
                             %>
                             <tr>
 
                                 <td><%=i%>
                                 </td>
-                                <td><%=ods.get(i)._phone().getName()%>
+                                <td><%=ods.get(i)._phoneCap().buildName()%>
                                 </td>
-                                <td><%=ods.get(i)._color().getName()%>
+                                <td><img src="<%=ods.get(i)._phoneColor().getImg()%>" width="50px" height="50px"/>
                                 </td>
-                                <td><%=ods.get(i)._order()._user().getName()%>
-                                </td>
-                                <td><%=ods.get(i).getTotal()%>
-                                </td>
-                                <td><%=ods.get(i).getPrice()%>
-                                </td>
-                                <td><%=ods.get(i).getUpdated_at()%>
+                                <td><%=ods.get(i).getQuantity()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=ods.get(i).getPhoneId()%>"
-                                          val2="<%=ods.get(i).getColorId()%>"
-                                          val3="<%=ods.get(i).getOrderId()%>"
+                                    <p style="text-decoration: line-through">
+                                        <%=ods.get(i).getPriceOr()%>
+                                    </p>
+                                    <p>
+                                        <%=ods.get(i).getPriceSale()%>
+                                    </p></td>
+                                <td>
+                                    <%=ods.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=ods.get(i).getUpdated_at()%>
+                                </td>
+                                <td>
+                                    <a><i val="<%=ods.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
                                 </td>
 
                             </tr>
                             <%
+                                    }
                                 }
                             %>
 
@@ -228,15 +232,13 @@
 
 
             $(' tbody').on('click', 'i.fa-eye', function () {
-                view($(this).attr('val'), $(this).attr('val2'), $(this).attr('val3'));
+                view($(this).attr('val'));
             });
 
 
-            function view(id, colorId, orderId) {
+            function view(id) {
                 $.ajax({
-                    type: 'GET', url: "/api/order-detail?phoneId=" + id + "&colorId=" + colorId + "&orderId=" + orderId
-
-
+                    type: 'GET', url: "/api/order-detail?id=" + id,
                 }).done(function (responseText) {
                     $('#viewDetail').modal();
                     $('#viewDetail .detail-quantity').text(responseText.quantity);

@@ -1,0 +1,141 @@
+package vn.edu.hcmuaf.fit.controller.admin.manage.phone;
+
+import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColor;
+import vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColorDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor;
+import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColorDAO;
+import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
+import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.helper.s3.S3Uploader;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
+
+import javax.servlet.*;
+import javax.servlet.http.*;
+import javax.servlet.annotation.*;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@WebServlet(urlPatterns = {"/admin/manage/phone/create"})
+@MultipartConfig(fileSizeThreshold = 1024 * 1024 * 2, // 2MB
+        maxFileSize = 1024 * 1024 * 10,      // 10MB
+        maxRequestSize = 1024 * 1024 * 50)
+public class CreateHandle extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        request.getRequestDispatcher("/views/admin/manage/phone/create.jsp").forward(request, response);
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
+        String name = request.getParameter("name");
+        String desc = request.getParameter("desc");
+        String content = request.getParameter("content");
+        String weight = request.getParameter("weight");
+        String height = request.getParameter("height");
+        String length = request.getParameter("length");
+        String width = request.getParameter("width");
+        String brandId = request.getParameter("brandId");
+        String modelId = request.getParameter("modelId");
+        String capId = request.getParameter("capId");
+        String isnew = request.getParameter("isnew");
+        String installment = request.getParameter("installment");
+        String enable = request.getParameter("enable");
+        String colorId = request.getParameter("colorId");
+        String saleId = request.getParameter("saleId");
+        Part thumnail = request.getPart("thumbnail");
+        Part thumnail2 = request.getPart("thumbnail2");
+        // Tiếp tục xử lý các tham số khác theo yêu cầu của bạn
+
+
+        List<String> error = new ArrayList<>();
+
+
+        if (new PhoneDAO().get(" and name  = '" + name + "'", Phone.class, null).orElse(null) != null) {
+            request.setAttribute("desc", desc);
+            request.setAttribute("content", content);
+            request.setAttribute("weight", weight);
+            request.setAttribute("length", length);
+            request.setAttribute("height", height);
+            request.setAttribute("width", width);
+            request.setAttribute("brandId", brandId);
+            request.setAttribute("modelId", modelId);
+            request.setAttribute("capId", capId);
+            if (installment != null) request.setAttribute("installment", installment);
+            request.setAttribute("colorId", colorId);
+            request.setAttribute("saleId", saleId);
+            if (isnew != null) request.setAttribute("isnew", isnew);
+            error.add("tên điện thoại đã tồn tại");
+            request.setAttribute("errors2", error);
+            request.getRequestDispatcher("/views/admin/manage/phone/create.jsp").forward(request, response);
+        } else {
+            Phone phone = new Phone();
+            phone.setName(name);
+            phone.setDesc(desc);
+            phone.setContent(content);
+            phone.setWeight(Double.parseDouble(weight));
+            phone.setLength(Double.parseDouble(length));
+            phone.setWidth(Double.parseDouble(width));
+            phone.setHeight(Double.parseDouble(height));
+            phone.setBrandId(Integer.parseInt(brandId));
+            phone.setModelId(Integer.parseInt(modelId) != 0 ? Integer.parseInt(modelId) : null);
+            phone.setInstallment(installment != null ? Boolean.parseBoolean(installment) : false);
+            phone.setEnable(enable != null ? Boolean.parseBoolean(installment) : false);
+            phone.setIsNew(isnew != null ? Boolean.parseBoolean(isnew) : false);
+            phone.setSaleId(Integer.parseInt(saleId) != 0 ? Integer.parseInt(saleId) : null);
+            phone.setAvgstar(0.0);
+            Map<String, String> map = new HashMap<>();
+            map.put("acl", "public-read");
+            map.put("author", user.getName());
+            map.put("version", "1.0.0.0");
+            map.put("name", thumnail.getName());
+            map.put("filename", thumnail.getSubmittedFileName());
+            String path = S3Uploader.uploadFile(thumnail, "phone/thumbnail/" + thumnail.getSubmittedFileName(), thumnail.getContentType(), map);
+            phone.setThumbnail(path);
+            phone.setCreated_by(user.getId());
+            phone.setIsDelete(false);
+            int id = new PhoneDAO().savePhone(phone);
+
+            PhoneCap phoneCap = new PhoneCap();
+            phoneCap.setPhoneId(id);
+            phoneCap.setCapId(Integer.parseInt(capId));
+
+            PhoneColor phoneColor = new PhoneColor();
+            phoneColor.setPhoneId(id);
+            phoneColor.setColorId(Integer.parseInt(colorId));
+            Map<String, String> map2 = new HashMap<>();
+            map.put("acl", "public-read");
+            map.put("author", user.getName());
+            map.put("version", "1.0.0.0");
+            map.put("name", thumnail2.getName());
+            map.put("filename", thumnail2.getSubmittedFileName());
+            String path2 = S3Uploader.uploadFile(thumnail2, "phone/color/thumbnail/" + thumnail2.getSubmittedFileName(), thumnail2.getContentType(), map2);
+            int id2 = new PhoneColorDAO().savePhoneColor(phoneColor);
+
+            ImageColor imageColor = new ImageColor();
+            imageColor.setPhone_colorId(id2);
+            imageColor.setLink(path2);
+            imageColor.setName(thumnail2.getName());
+
+            new ImageColorDAO().save(imageColor);
+
+            new PhoneCapDAO().save(phoneCap);
+//            if(Integer.parseInt(saleId)!=0)new PhoneCapDAO().update("update phone_cap set priceSale = "++" where priceSale is not null and capId = "+capId,null);
+
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "message", "đã thêm thành công");
+
+            response.sendRedirect("/admin/manage/phone?id=" + id);
+            // thiếu bỏ attribute lỗi
+            // thiếu cho upload multifile trong phone color
+
+        }
+    }
+}

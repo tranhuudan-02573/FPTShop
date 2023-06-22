@@ -1,7 +1,7 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.user.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.common.State" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -20,8 +20,8 @@
 <!--/.Double navigation-->
 
 <%
-    User user = (User) request.getAttribute("u");
-    List<State> us = (List<State>) request.getAttribute("us");
+    String id = request.getParameter("id");
+    User user = new UserDAO().get(" and id = " + id, User.class, null).get();
 %>
 
 <!--Main Layout-->
@@ -156,25 +156,6 @@
                                                    value="ADMIN" <%=(user.getPermission().equals(Variable.Global.ADMIN.toString())) ? "checked" : ""%>>
                                             <label class="form-check-label" for="admin">ADMIN</label>
                                         </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>status</th>
-                                    <td>
-                                        <select data-value-type="number" class="mdb-select md-form" name="user_stateId">
-                                            <%
-
-                                                for (State pc : us
-                                                ) {
-                                            %>
-                                            <option <%=(user.getUser_stateId() != null && user.getUser_stateId() == pc.getId()) ? "selected" : ""%>
-                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
-                                            </option>
-                                            <%
-                                                }
-                                            %>
-                                        </select>
-
                                     </td>
                                 </tr>
 

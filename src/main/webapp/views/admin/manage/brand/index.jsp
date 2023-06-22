@@ -1,5 +1,6 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
 <%@ page import="java.util.List" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -14,13 +15,16 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Brand> listBrand = (List<Brand>) request.getAttribute("brands");
+    List<Brand> listBrand = new BrandDAO().list("", Brand.class, null, null, null, null);
+    String country = (String) request.getAttribute("country");
+
+    List<String> errors = (List<String>) request.getAttribute("errors");
 %>
 <!--Double navigation-->
 
 
 <!-- Central Modal Medium Success -->
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -36,7 +40,22 @@
 
             <!--Body-->
             <div class="modal-body">
-                <form id="form">
+                <%
+
+                    if (errors != null && !errors.isEmpty()) { %>
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <% for (String error : errors) { %> <strong><%= error %>
+                </strong> <br> <% } %>
+                    <button type="button" class="close" data-dismiss="alert"
+                            aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <%
+                    }
+
+                %>
+                <form id="form" action="/api/brand" method="post" enctype="multipart/form-data">
                     <table class="table table-hover border">
                         <thead>
 
@@ -45,33 +64,54 @@
 
 
                         <tr>
-                            <th>name</th>
-                            <td><input id="name" type="text" name="name" class="form-control">
-                                <label for="name"></label></td>
-                        </tr>
-                        <tr>
-                            <th>logo</th>
-                            <td><input id="logo" type="file" name="logo" class="form-control">
-                                <label for="logo"></label></td>
-                        </tr>
-                        <tr>
-                            <th>country</th>
+                            <th>
+                                <label data-error="error" data-success="right" for="input-char-counter1"> name</label>
+                            </th>
                             <td>
-                                <input id="country" type="text" name="country" class="form-control">
-                                <label for="country"></label>
+                                <div class="md-form m-0">
+                                    <input id="input-char-counter1" type="text" name="name"
+                                           required
+                                           class="form-control validate m-0 ">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>image</th>
+                            <td>
+
+                                <img width="50" height="50" id="image" src=""
+                                     class="w-full h-full align-middle"/>
+
+                                <input name="avatar" type="file" required
+                                       id="image-upload" accept=".png, .jpg, .jpeg"
+                                />
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>
+                                <label data-error="error" data-success="right" for="input-char-counter2">
+                                    country</label>
+                            </th>
+                            <td>
+                                <div class="md-form m-0">
+                                    <input id="input-char-counter2" type="text" name="country"
+                                           required value="<%=country!=null?country:""%>"
+                                           class="form-control validate m-0 ">
+                                </div>
                             </td>
                         </tr>
                         </tbody>
                     </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
                 </form>
             </div>
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -99,13 +139,13 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3 text-uppercase ">danh sách brnad</a>
+                    <a href="" class="white-text mx-3 text-uppercase ">danh sách hãng</a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -203,8 +243,9 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
+                                <th class="th-lg">
+
+                                    action
                                 </th>
                                 <th class="th-lg">
                                     name
@@ -213,13 +254,13 @@
                                     Logo
                                 </th>
                                 <th class="th-lg">
-
-                                    updated_at
+                                    country
                                 </th>
                                 <th class="th-lg">
 
-                                    action
+                                    date
                                 </th>
+
                             </tr>
                             </thead>
                             <!--Table head-->
@@ -235,26 +276,29 @@
                                     <input class="form-check-input" type="checkbox" id="checkbox1">
                                     <label class="form-check-label" for="checkbox1" class="label-table"></label>
                                 </th>
-                                <td><%= i%>
-                                </td>
-                                <td><%= listBrand.get(i).getId()%>
-                                </td>
-                                <td><%= listBrand.get(i).getName()%>
-                                </td>
-                                <td><img style=" height: 50px;" src="<%= listBrand.get(i).getLogo()%>"></td>
-                                <td><%= listBrand.get(i).getUpdated_at()%>
-                                </td>
                                 <td>
-                                <td>
-                                    <a><i val="<%=listBrand.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/brand/edit?id=<%=listBrand.get(i).getId()%>"><i
+                                    <a href="/admin/manage/phone/brand/edit?id=<%=listBrand.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
                                     <a><i val="<%=listBrand.get(i).getId()%>"
                                           class="far fa-trash-alt"></i></a>
                                 </td>
+                                <td><%= i%>
                                 </td>
-
+                                <td><%= listBrand.get(i).getName()%>
+                                </td>
+                                <td>
+                                    <a data-caption="<%=listBrand.get(i).getName()%>" data-fancybox="gallery"
+                                       data-src="<%=listBrand.get(i).getLogo()%>">
+                                        <img style=" height: 50px;" src="<%= listBrand.get(i).getLogo()%>"/>
+                                    </a>
+                                </td>
+                                <td><%= listBrand.get(i).getCountry()%>
+                                </td>
+                                <td>
+                                    <%= listBrand.get(i).getCreated_at()%>
+                                    </br>
+                                    <%= listBrand.get(i).getUpdated_at()%>
+                                </td>
                             </tr>
                             <%}%>
                             </tbody>
@@ -273,20 +317,18 @@
 </main>
 <content tag="local_script">
     <script src="/src/js/admin/form.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.2/jspdf.debug.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.2.3/jspdf.plugin.autotable.js"></script>
-    <script src="/src/lib/export-table-json-csv-txt-pdf/src/tableHTMLExport.js"></script>
 
     <script>
         $(document).ready(function () {
-
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                add(j, "/api/brand");
-            });
+            var file;
+            $("#image-upload").on('change', function (e) {
+                if (file) {
+                    URL.revokeObjectURL(file.preview);
+                }
+                file = e.target.files[0];
+                file.preview = URL.createObjectURL(file);
+                $("#image").attr("src", file.preview);
+            })
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
@@ -322,7 +364,7 @@
                     $('#viewDetail .detail-country').text(responseText.country);
                     $('#viewDetail .detail-created').text(responseText.created_at);
                     $('#viewDetail .detail-updated').text(responseText.updated_at);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/brand/edit?id=' + responseText.id);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/phone/brand/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {
@@ -332,14 +374,12 @@
             }
 
 
-            $('table#detail').DataTable({
+            $('table#detail').dataTable({
                 "scrollY": "100vh",
                 "scrollCollapse": true,
                 "paging": true,
                 "pagingType": "full_numbers"
             });
-            $('.dataTables_length').addClass('bs-select');
-            // SideNav Initialization
 
 
         })

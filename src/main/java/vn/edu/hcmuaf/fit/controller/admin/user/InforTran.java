@@ -1,0 +1,31 @@
+package vn.edu.hcmuaf.fit.controller.admin.user;
+
+import vn.edu.hcmuaf.fit.common.UTransport;
+import vn.edu.hcmuaf.fit.until.TranportUntil;
+
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+@WebServlet(urlPatterns = {"/admin/info/transport"})
+public class InforTran extends HttpServlet {
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+//        List<TransportModel> transport = new TransportDAO().list("", TransportModel.class, null, null, null, null);
+//        request.setAttribute("transport", transport);
+        UTransport transport = TranportUntil.getInfoTranport();
+        request.setAttribute("transport", transport);
+        request.getRequestDispatcher("/views/admin/infoTran.jsp").forward(request, response);
+
+
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+    }
+}

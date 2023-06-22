@@ -1,7 +1,9 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Spec" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.Spec" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.SpecType" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecTypeDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -16,11 +18,23 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Spec> listSpec = (List<Spec>) request.getAttribute("specs");
-    List<SpecType> specTypes = (List<SpecType>) request.getAttribute("specTs");
+
+    String specType = request.getParameter("type");
+
+    String sql = "";
+    if (specType != null) {
+        sql = "and spec_typeId=" + specType;
+    }
+
+    List<Spec> listSpec = new SpecDAO().list(sql, Spec.class, null, null, null, null);
+    List<SpecType> specTypes = new SpecTypeDAO().list("", SpecType.class, null, null, null, null);
+
+    List<String> errors = (List<String>) request.getAttribute("errors");
+    String type = request.getParameter("type");
+
 %>
 <!--Double navigation-->
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -36,35 +50,49 @@
 
             <!--Body-->
             <div class="modal-body">
-                <form id="form">
+                <%
+
+                    if (errors != null && !errors.isEmpty()) { %>
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <% for (String error : errors) { %> <strong><%= error %>
+                </strong> <br> <% } %>
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <%
+                    }
+                %>
+                <form id="form" action="/admin/manage/phone/spec" method="post">
                     <table class="table table-hover border">
                         <thead>
 
                         </thead>
                         <tbody>
 
-
                         <tr>
-                            <th>name</th>
-                            <td><input id="name" type="text" name="name" class="form-control">
-                                <label for="name"></label></td>
-                        </tr>
-                        <tr>
-                            <th>key</th>
-                            <td><input id="key" type="text" name="key" class="form-control">
-                                <label for="key"></label></td>
-                        </tr>
-
-                        <tr>
-                            <th>specTypeId</th>
+                            <th>
+                                <label data-error="error" data-success="right" for="input-char-counter1"> name</label>
+                            </th>
                             <td>
-                                <select data-value-type="number" class="mdb-select md-form" name="spec_typeId">
+                                <div class="md-form m-0">
+                                    <input id="input-char-counter1" type="text" name="name"
+                                           required
+                                           class="form-control validate m-0 ">
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>type</th>
+                            <td>
+                                <select data-value-type="number" class="mdb-select md-form" name="specTypeId">
                                     <%
 
                                         for (SpecType pc : specTypes
                                         ) {
                                     %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
+                                    <option <%=type != null ? Integer.parseInt(type) == pc.getId() ? "checked" : "" : ""%>
+                                            value="<%=pc.getId()%>"><%=pc.getName()%>
                                     </option>
                                     <%
                                         }
@@ -75,15 +103,15 @@
 
                         </tbody>
                     </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
                 </form>
             </div>
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
         </div>
         <!--/.Content-->
     </div>
@@ -117,7 +145,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -162,10 +190,6 @@
                                     <tr>
                                         <th>Name</th>
                                         <td class="font-weight-normal align-left-10 detail-name"></td>
-                                    </tr>
-                                    <tr>
-                                        <th>key</th>
-                                        <td class="font-weight-normal align-left-10 detail-key"></td>
                                     </tr>
                                     <tr>
                                         <th>spec type</th>
@@ -213,21 +237,15 @@
                                 <th class="th-sm">
                                     #
                                 </th>
-                                <th class="th-sm">
-                                    id
-                                </th>
                                 <th class="th-lg">
                                     name
-                                </th>
-                                <th class="th-lg">
-                                    Key
                                 </th>
                                 <th class="th-lg">
                                     spec type
                                 </th>
                                 <th class="th-lg">
 
-                                    updated_at
+                                    date
                                 </th>
                                 <th class="th-lg">
 
@@ -251,20 +269,17 @@
                                 </th>
                                 <td><%= i%>
                                 </td>
-                                <td><%=listSpec.get(i).getId()%>
-                                </td>
                                 <td><%=listSpec.get(i).getName()%>
                                 </td>
-                                <td><%=listSpec.get(i).getKey()%>
-                                </td>
-                                <td><%=listSpec.get(i).getSpec_typeId()%>
-                                </td>
-                                <td><%=listSpec.get(i).getUpdated_at()%>
+                                <td><%=listSpec.get(i)._specType().getName()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=listSpec.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/spec/edit?id=<%=listSpec.get(i).getId()%>"><i
+                                    <%=listSpec.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=listSpec.get(i).getUpdated_at()%>
+                                </td>
+                                <td>
+                                    <a href="/admin/manage/phone/spec/edit?id=<%=listSpec.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
                                     <a><i val="<%=listSpec.get(i).getId()%>"
@@ -293,13 +308,6 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect({});
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                add(j, "/api/spec");
-            });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
@@ -331,11 +339,10 @@
                     $('#viewDetail').modal();
                     $('#viewDetail .detail-id').text(responseText.id);
                     $('#viewDetail .detail-name').text(responseText.name);
-                    $('#viewDetail .detail-key').text(responseText.key);
                     $('#viewDetail .detail-specT').text(responseText.spec_typeId);
                     $('#viewDetail .detail-created').text(responseText.created_at);
                     $('#viewDetail .detail-updated').text(responseText.updated_at);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/spec/edit?id=' + responseText.id);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/phone/spec/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {

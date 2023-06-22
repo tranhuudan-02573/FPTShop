@@ -1,5 +1,15 @@
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.model.phone.*" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="java.util.Map" %>
+<%@ page import="java.util.HashMap" %>
+<%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -13,10 +23,28 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<PhoneCap> phoneCaps = (List<PhoneCap>) request.getAttribute("pcap");
-    Phone phone = (Phone) request.getAttribute("phone");
-    List<Cap> caps = (List<Cap>) request.getAttribute("caps");
-    List<Phone> phones = (List<Phone>) request.getAttribute("phones");
+
+    String id = request.getParameter("id");
+    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
+
+    Map<String, List<Object>> map = new HashMap<>();
+    List<Object> obs = new ArrayList<>(new PhoneCapDAO().listValue(" capId ", " and phoneId=" + id, Integer.class));
+    String sql = "";
+    if (!obs.isEmpty()) {
+        map.put("id", obs);
+        sql = " and id not in (<id>)";
+    }
+
+    Map<String, List<Object>> map2 = new HashMap<>();
+    List<Object> obs2 = new ArrayList<>(new PhoneCapDAO().listValue(" capId ", " and phoneId=" + id, Integer.class));
+    String sql2 = "";
+    if (!obs2.isEmpty()) {
+        map2.put("id", obs);
+        sql2 = " and id not in (<id>)";
+    }
+    List<PhoneCap> phoneCaps = new PhoneCapDAO().list(" and phoneId =" + id, PhoneCap.class, null, null, null, null);
+    List<Cap> caps = new CapDAO().list(sql, Cap.class, null, null, map, null);
+    List<Phone> phones = new PhoneDAO().list(sql2, Phone.class, null, null, map2, null);
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
      aria-hidden="true">
@@ -76,7 +104,7 @@
 
     </div>
 </div>
-<div class="modal fade" id="add" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+<div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-notify modal-warning" role="document">
         <!--Content-->
@@ -103,7 +131,8 @@
                         <tr>
                             <th>capId</th>
                             <td>
-                                <select data-value-type="number" searchable="Search and add here..." class="mdb-select md-form" name="capId">
+                                <select data-value-type="number" searchable="Search and add here..."
+                                        class="mdb-select md-form" name="capId">
                                     <%
                                         for (Cap pc : caps
                                         ) {
@@ -119,13 +148,14 @@
                         <tr>
                             <th>phone cap Id</th>
                             <td>
-                                <select data-value-type="number" searchable="Search and add here..." class="mdb-select md-form" name="phone_capId">
+                                <select data-value-type="number" searchable="Search and add here..."
+                                        class="mdb-select md-form" name="phone_capId">
                                     <%
                                         for (Phone pc : phones
                                         ) {
                                     %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName() + " " + pc._cap().getCap() + " " + pc._cap().getUnit()%>
-                                    </option>
+                                    <%--                                    <option value="<%=pc.getId()%>"><%=pc.getName() + " " + pc._cap().getCap() + " " + pc._cap().getUnit()%>--%>
+                                    <%--                                    </option>--%>
                                     <%
                                         }
                                     %>
@@ -135,15 +165,16 @@
 
                         </tbody>
                     </table>
+                    <div class="modal-footer justify-content-center">
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
+                        <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
+                           data-dismiss="modal">Hủy</a>
+                    </div>
                 </form>
             </div>
 
             <!--Footer-->
-            <div class="modal-footer justify-content-center">
-                <a type="button" onclick="$('#form').submit()" class="btn btn-warning text-uppercase  ">tạo</a>
-                <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
-                   data-dismiss="modal">Hủy</a>
-            </div>
+
         </div>
         <!--/.Content-->
     </div>
@@ -169,13 +200,14 @@
                         </button>
                     </div>
 
-                    <a href="" class="white-text mx-3">DANH SÁCH BỘ NHỚ</a>
+                    <a href="" class="white-text mx-3">DANH SÁCH BỘ NHỚ <%=phone.getName()%>
+                    </a>
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
-                        <button data-toggle="modal" data-target="#add" type="button"
+                        <button id="btn_show" type="button"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-plus"></i>
                         </button>
@@ -202,13 +234,22 @@
                                     #
                                 </th>
                                 <th class="th-sm">
-                                    cap name
+                                    cap
                                 </th>
                                 <th class="th-lg">
-                                    phone cap name
+                                    price
                                 </th>
                                 <th class="th-lg">
-                                    Updated_at
+                                    sl
+                                </th>
+                                <th class="th-lg">
+                                    status
+                                </th>
+                                <th class="th-lg">
+                                    agency
+                                </th>
+                                <th class="th-lg">
+                                    date
                                 </th>
                                 <th class="th-lg">
                                     Action
@@ -230,19 +271,29 @@
                                 </th>
                                 <td><%=i%>
                                 </td>
-                                <td><%=phoneCaps.get(i)._cap().getCap() + " " + phoneCaps.get(i)._cap().getUnit()%>
+                                <td><%=phoneCaps.get(i).buildName()%>
                                 </td>
-                                <td><%=phoneCaps.get(i)._phone().getName() + " " + phoneCaps.get(i)._phone()._cap().getCap() + " " + phoneCaps.get(i)._phone()._cap().getUnit()%>
-                                </td>
-                                <td><%=phoneCaps.get(i).getUpdated_at()%>
+                                <td><%=phoneCaps.get(i).getPriceOr()%>
+                                    </br>
+                                    <%=phoneCaps.get(i).getPriceSale()%>
                                 </td>
                                 <td>
-                                    <a><i val="<%=phoneCaps.get(i).getPhoneId()%>"
-                                          val2="<%=phoneCaps.get(i).getCapId()%>"
-                                          class="fa-regular fa-eye"></i></a>
-                                    <a href="/admin/manage/phonecap/edit?phoneId=<%=phoneCaps.get(i).getPhoneId()%>&capId=<%=phoneCaps.get(i).getCapId()%>"><i
+                                    <%=phoneCaps.get(i).getQuantity()%>
+                                </td>
+                                <td>
+                                    <%=phoneCaps.get(i).getStatus()%>
+                                </td>
+                                <td>
+                                    <%=phoneCaps.get(i)._agency().getName()%>
+                                </td>
+                                <td>
+                                    <%=phoneCaps.get(i).getCreated_at()%>
+                                    </br>
+                                    <%=phoneCaps.get(i).getUpdated_at()%>
+                                </td>
+                                <td>
+                                    <a href="/admin/manage/phone/phonecap/edit?phoneId=<%=phoneCaps.get(i).getPhoneId()%>&capId=<%=phoneCaps.get(i).getCapId()%>"><i
                                             class="far fa-edit"></i></a>
-
                                     <a><i val="<%=phoneCaps.get(i).getPhoneId()%>"
                                           val2="<%=phoneCaps.get(i).getCapId()%>"
                                           class="far fa-trash-alt"></i></a>
@@ -269,14 +320,6 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect({});
-            $('form#form').submit(function (event) {
-                event.preventDefault();
-                var form = $(this);
-                var j = {};
-                j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>
-                    add(j, "/api/phone-cap");
-            });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {

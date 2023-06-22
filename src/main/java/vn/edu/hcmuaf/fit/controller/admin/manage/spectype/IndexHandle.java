@@ -1,9 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.spectype;
 
-import vn.edu.hcmuaf.fit.dao.impl.SpecDAO;
-import vn.edu.hcmuaf.fit.dao.impl.SpecTypeDAO;
-import vn.edu.hcmuaf.fit.model.phone.Spec;
-import vn.edu.hcmuaf.fit.model.phone.SpecType;
+import vn.edu.hcmuaf.fit.controller.api.specType.SpecType;
+import vn.edu.hcmuaf.fit.controller.api.specType.SpecTypeDAO;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -12,35 +11,17 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
-@WebServlet(urlPatterns = {"/admin/manage/spectype"})
+@WebServlet(urlPatterns = {"/admin/manage/phone/spectype"})
 public class IndexHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String id = request.getParameter("id");
         String page = "";
-        int ids = 0;
         if (id != null) {
-            ids = Integer.parseInt(id);
-            if (ids != 0) {
-                List<Spec> actions = new SpecDAO().list(" and spec_typeId= " + ids, Spec.class, null, null, null, null);
-                request.setAttribute("specs", actions);
-                SpecType user = new SpecTypeDAO().get(" and id=" + ids, SpecType.class, null).get();
-                request.setAttribute("spectype", user);
-                Map<String, List<Object>> map = new HashMap<>();
-                List<Object> obs = new ArrayList<>(new SpecDAO().listValue(" id ", " and spec_typeId=" + user.getId(), Integer.class));
-                map.put("id", obs);
-                List<Spec> actions1 = new SpecDAO().list(" and id not in (<id>)", Spec.class, null, null, map, null);
-                request.setAttribute("specs2", actions1);
-                page = "/views/admin/manage/spectype2/index.jsp";
-
-            }
+            page = "/views/admin/manage/spectype2/index.jsp";
         } else {
-            List<SpecType> sp = new SpecTypeDAO().list("", SpecType.class, null, null, null, null);
-            request.setAttribute("specTs", sp);
             page = "/views/admin/manage/spectype/index.jsp";
         }
         request.getRequestDispatcher(page).forward(request, response);
@@ -50,6 +31,22 @@ public class IndexHandle extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String name = request.getParameter("name");
 
+        SpecType color = new SpecTypeDAO().get(" and name = '" + name + "'", SpecType.class, null).orElse(null);
+
+        if (color != null) {
+            List<String> errors = new ArrayList<>();
+            errors.add(" loại thông số đã tồn tại");
+            request.setAttribute("errors", errors);
+            request.getRequestDispatcher("/views/admin/manage/spectype/index.jsp").forward(request, response);
+        } else {
+            SpecType color1 = new SpecType();
+            color1.setName(name);
+            new SpecTypeDAO().insertSpecType(color1);
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "message", "Thêm loại thông số thành công");
+            response.sendRedirect("/admin/manage/phone/spectype");
+        }
     }
 }
