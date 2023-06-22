@@ -130,12 +130,25 @@
             contentType: 'application/json',
             data: JSON.stringify(data)
         }).done(function (responseText) {
-            data = JSON.parse(responseText);
-            if (data.type === 'success') {
-                if (data.url != null)
-                    window.location.href = '/admin/manager';
-                alert2
-            }
+            Swal.fire({
+                title: ' add success',
+                icon: 'success',
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'OK',
+                allowOutsideClick: false,
+                allowEscapeKey: false,
+                allowEnterKey: false
+            }).then((result) => {
+                if (result.isConfirmed) {
+
+                    var currentURL = window.location.pathname;
+                    var path = currentURL.replace("/edit", "")
+
+                    window.location.href = path;
+                }
+            })
+
         }).fail(function (jqXHR, status, error) {
             if (jqXHR.status !== 500) {
                 warningAlert('Lỗi liệu lỗi');
