@@ -3,6 +3,7 @@ package vn.edu.hcmuaf.fit.controller.web.cart;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.helper.MailReceipt;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
@@ -28,12 +29,12 @@ public class AcceptOrderController extends HttpServlet {
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "token đã được sử dụng vui lòng đăng nhập lại");
             } else {
-
                 if (action.equals("accept")) {
-                    Integer idtran = TranportUntil.registerTran(confirmationToken._order()._agency().getDistrictID(), confirmationToken._order()._agency().getWardCode(), confirmationToken._order().getDistrictID(), confirmationToken._order().getWardCode(),
+                    String idtran = TranportUntil.registerTran(confirmationToken._order()._agency().getDistrictID(), confirmationToken._order()._agency().getWardCode(), confirmationToken._order().getDistrictID(), confirmationToken._order().getWardCode(),
                             confirmationToken._order().getHeight(), confirmationToken._order().getLength(), confirmationToken._order().getWidth(), confirmationToken._order().getWeight()
                     );
                     confirmationToken._order().setTranportId(idtran);
+                    confirmationToken._order().setStatus("đang vận chuyển");
                     new OrderDAO().updateAccept(confirmationToken._order());
                     SessionUntil.set(request, "type", "success");
                     SessionUntil.set(request, "message", "Đã xác nhận đơn hàng");
@@ -48,7 +49,12 @@ public class AcceptOrderController extends HttpServlet {
                 new ConfirmationTokenDAO().active2(token, action);
             }
         }
-        response.sendRedirect("/user-profile");
+        User user = (User) SessionUntil.get(request, "USER");
+        if (user != null) {
+            response.sendRedirect("/user-profile");
+        } else {
+            response.sendRedirect("/home");
+        }
     }
 
     @Override
