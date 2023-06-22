@@ -31,13 +31,14 @@ public class ActiveEmail extends HttpServlet {
                 SessionUntil.set(request, "message", "token đã hết hạn vui lòng đăng nhập lại");
             } else if (confirmationToken.getConfirmed_at() != null) {
 
-                new LogDAO().saveLogInfo(request, "token đã được sử dụng vui lòng đăng nhập lại", ActiveEmail.class);
 
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "token đã được sử dụng vui lòng đăng nhập lại");
+                new LogDAO().saveLogInfo(request, "token đã hết hạn vui lòng đăng nhập lại", ActiveEmail.class);
+
             } else {
 
-                new LogDAO().saveLogInfo(request, "chúc mừng bạn đã kích hoạt tài khoản thành công", ActiveEmail.class);
+
 
                 Integer userId = confirmationToken.getUserId();
                 new ConfirmationTokenDAO().active(key);
@@ -48,6 +49,7 @@ public class ActiveEmail extends HttpServlet {
                 SessionUntil.set(request, Variable.Global.USER.toString(), new UserDAO().get("and id = " + userId, User.class, null, null).get());
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "chúc mừng bạn đã kích hoạt tài khoản thành công");
+                new LogDAO().saveLogInfo(request, "chúc mừng bạn đã kích hoạt tài khoản thành công", ActiveEmail.class);
                 page = "/user-profile";
             }
         }
@@ -63,9 +65,11 @@ public class ActiveEmail extends HttpServlet {
             if (confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "token đã hết hạn vui lòng đăng nhập lại");
+                new LogDAO().saveLogInfo(request, "token đã hết hạn vui lòng đăng nhập lại", ActiveEmail.class);
             } else if (confirmationToken.getConfirmed_at() != null) {
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "token đã được sử dụng vui lòng đăng nhập lại");
+                new LogDAO().saveLogInfo(request, "token đã hết hạn vui lòng đăng nhập lại", ActiveEmail.class);
             } else {
                 Integer userId = confirmationToken.getUserId();
                 new ConfirmationTokenDAO().active(key);
@@ -76,6 +80,7 @@ public class ActiveEmail extends HttpServlet {
                 SessionUntil.set(request, Variable.Global.USER.toString(), new UserDAO().get("and id = " + userId, User.class, null, null).get());
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "chúc mừng bạn đã kích hoạt tài khoản thành công");
+                new LogDAO().saveLogInfo(request, "chúc mừng bạn đã kích hoạt tài khoản thành công", ActiveEmail.class);
                 page = "/user-profile";
             }
         }

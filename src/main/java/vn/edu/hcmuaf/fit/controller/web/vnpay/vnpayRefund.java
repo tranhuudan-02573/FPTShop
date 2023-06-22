@@ -113,7 +113,7 @@ public class vnpayRefund extends HttpServlet {
         } catch (Exception e) {
             // Lưu log lỗi vào database
             LogDAO logDAO = new LogDAO();
-            logDAO.saveLogDANGER(req,"Error while processing refund request. Error message: " + e.getMessage(), vnpayRefund.class);
+            logDAO.saveLogInfo(req,"Error while processing refund request. Error message: " + e.getMessage(), vnpayRefund.class);
         }
     }
 }

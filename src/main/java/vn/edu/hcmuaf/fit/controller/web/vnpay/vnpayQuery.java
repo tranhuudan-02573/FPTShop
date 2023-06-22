@@ -97,7 +97,7 @@ public class vnpayQuery extends HttpServlet {
         } catch (Exception ex) {
             // Lưu log
             LogDAO logDAO = new LogDAO();
-            logDAO.saveLogWarning(req, "vnpayQuery doPost() method failed: " + ex.getMessage(), this.getClass());
+            logDAO.saveLogInfo(req, "vnpayQuery doPost() method failed: " + ex.getMessage(), this.getClass());
 
             throw new ServletException(ex);
         }
