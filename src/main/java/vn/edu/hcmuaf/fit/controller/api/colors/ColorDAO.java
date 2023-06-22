@@ -26,8 +26,6 @@ public class ColorDAO extends AbstractDAO<Color> {
 
     public void updateColor(Color c) {
         c.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        update("update colors set `name` = :t.name,`key`=:t.key,updated_at = :t.updated_at where id = :t.id", c);
-
-
+        update("update colors set `name` = :t.name,updated_at = :t.updated_at where id = :t.id", c);
     }
 }

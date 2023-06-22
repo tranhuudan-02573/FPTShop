@@ -25,6 +25,6 @@ public class SaleDAO extends AbstractDAO<Sale> {
     public void updateSale(Sale c) {
         c.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         update("update sales set `name` = :t.name,`desc`=:t.desc,img=:t.img,  updated_at = :t.updated_at, " +
-                "end_at = :t.end_at, start_at =:t.start_at,`value`=:t.value,unit=:t.unit  where id = :t.id", c);
+                "end_at = :t.end_at, start_at =:t.start_at,`value`=:t.value  where id = :t.id", c);
     }
 }

@@ -43,6 +43,7 @@ public class ColorAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Color color = HttpUtil.of(request.getReader()).toModel(Color.class);
+        System.out.println(color);
         new ColorDAO().updateColor(color);
         mapper.writeValue(response.getOutputStream(), color);
     }
