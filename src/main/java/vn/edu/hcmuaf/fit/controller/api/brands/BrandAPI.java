@@ -21,7 +21,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@WebServlet(value = "/api/brand")
+@WebServlet(value = "/admin/api/brand")
 @MultipartConfig(fileSizeThreshold = 1024 * 1024 * 2, // 2MB
         maxFileSize = 1024 * 1024 * 10,      // 10MB
         maxRequestSize = 1024 * 1024 * 50)
@@ -46,33 +46,69 @@ public class BrandAPI extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
+        String action = request.getParameter("action");
 
-        String name = request.getParameter("name");
-        String country = request.getParameter("country");
-        if (new BrandDAO().get(" and name='" + name + "'", Brand.class, null).orElse(null) != null) {
-            request.setAttribute("country", country);
-            List<String> errors = new ArrayList<>();
-            errors.add("Tên thương hiệu đã tồn tại");
-            request.setAttribute("errors", errors);
-            request.getRequestDispatcher("/views/admin/manage/brand/index.jsp").forward(request, response);
-        } else {
-            Part pa = request.getPart("avatar");
-            Brand model = new Brand();
-            Map<String, String> map = new HashMap<>();
-            map.put("acl", "public-read");
-            map.put("author", user.getName());
-            map.put("version", "1.0.0.0");
-            map.put("name", pa.getName());
-            map.put("filename", pa.getSubmittedFileName());
-            String path = S3Uploader.uploadFile(pa, "phone/brand/" + pa.getSubmittedFileName(), pa.getContentType(), map);
-            model.setLogo(path);
-            model.setName(name);
-            model.setCountry(country);
+        if (action.equals("create")) {
+            String name = request.getParameter("name");
+            String country = request.getParameter("country");
+            if (new BrandDAO().get(" and name='" + name + "'", Brand.class, null).orElse(null) != null) {
+                request.setAttribute("country", country);
+                List<String> errors = new ArrayList<>();
+                errors.add("Tên thương hiệu đã tồn tại");
+                request.setAttribute("errors", errors);
+                request.getRequestDispatcher("/views/admin/manage/brand/index.jsp").forward(request, response);
+            } else {
+                Part pa = request.getPart("avatar");
+                Brand model = new Brand();
+                Map<String, String> map = new HashMap<>();
+                map.put("acl", "public-read");
+                map.put("author", user.getName());
+                map.put("version", "1.0.0.0");
+                map.put("name", pa.getName());
+                map.put("filename", pa.getSubmittedFileName());
+                String path = S3Uploader.uploadFile(pa, "phone/brand/" + pa.getSubmittedFileName(), pa.getContentType(), map);
+                model.setLogo(path);
+                model.setName(name);
+                model.setCountry(country);
 
-            new BrandDAO().insertBrand(model);
-            SessionUntil.set(request, "message", "Thêm thành công");
-            SessionUntil.set(request, "type", "success");
-            response.sendRedirect("/admin/manage/phone/brand");
+                new BrandDAO().insertBrand(model);
+                SessionUntil.set(request, "message", "Thêm thành công");
+                SessionUntil.set(request, "type", "success");
+                response.sendRedirect("/admin/manage/phone/brand");
+            }
+        } else if (action.equals("edit")) {
+            String id = request.getParameter("id");
+            String name = request.getParameter("name");
+            String country = request.getParameter("country");
+            Brand model = new BrandDAO().get(" and id=" + id, Brand.class, null).get();
+            if (!model.getName().equals(name) && new BrandDAO().get(" and name='" + name + "'", Brand.class, null).orElse(null) != null) {
+                request.setAttribute("country", country);
+                List<String> errors = new ArrayList<>();
+                errors.add("Tên thương hiệu đã tồn tại");
+                request.setAttribute("errors", errors);
+                request.getRequestDispatcher("/views/admin/manage/brand/index.jsp").forward(request, response);
+            } else {
+                Part pa = request.getPart("avatar");
+                if (pa != null) {
+                    S3Uploader.deleteObject(S3Uploader.getObjectKeyName4(model.getLogo()));
+                    Map<String, String> map = new HashMap<>();
+                    map.put("acl", "public-read");
+                    map.put("author", user.getName());
+                    map.put("version", "1.0.0.0");
+                    map.put("name", pa.getName());
+                    map.put("filename", pa.getSubmittedFileName());
+                    String path = S3Uploader.uploadFile(pa, "phone/brand/" + pa.getSubmittedFileName(), pa.getContentType(), map);
+                    model.setLogo(path);
+                }
+
+                model.setName(name);
+                model.setCountry(country);
+
+                new BrandDAO().updateBrand(model);
+                SessionUntil.set(request, "message", "Thêm thành công");
+                SessionUntil.set(request, "type", "success");
+                response.sendRedirect("/admin/manage/phone/brand");
+            }
         }
     }
 

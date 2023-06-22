@@ -20,7 +20,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@WebServlet(value = "/api/model")
+@WebServlet(value = "/admin/api/model")
 @MultipartConfig(fileSizeThreshold = 1024 * 1024 * 2, // 2MB
         maxFileSize = 1024 * 1024 * 10,      // 10MB
         maxRequestSize = 1024 * 1024 * 50)
@@ -43,35 +43,71 @@ public class ModelAPI extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
+        String action = request.getParameter("action");
+        if (action.equals("create")) {
+            User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
-        String brandId = request.getParameter("brandId");
-        String name = request.getParameter("name");
-        if (new ModelDAO().get(" and name='" + name + "'", Model.class, null).orElse(null) != null) {
-            request.setAttribute("brandId", brandId);
-            List<String> errors = new ArrayList<>();
-            errors.add("Tên đã tồn tại");
-            request.setAttribute("errors", errors);
-            request.getRequestDispatcher("/views/admin/manage/model/index.jsp").forward(request, response);
-        } else {
-            Part pa = request.getPart("avatar");
-            Model model = new Model();
-            Map<String, String> map = new HashMap<>();
-            map.put("acl", "public-read");
-            map.put("author", user.getName());
-            map.put("version", "1.0.0.0");
-            map.put("name", pa.getName());
-            map.put("filename", pa.getSubmittedFileName());
-            String path = S3Uploader.uploadFile(pa, "phone/model/" + pa.getSubmittedFileName(), pa.getContentType(), map);
-            model.setImg(path);
-            model.setName(name);
-            model.setBrandId(Integer.parseInt(brandId));
+            String brandId = request.getParameter("brandId");
+            String name = request.getParameter("name");
+            if (new ModelDAO().get(" and name='" + name + "'", Model.class, null).orElse(null) != null) {
+                request.setAttribute("brandId", brandId);
+                List<String> errors = new ArrayList<>();
+                errors.add("Tên đã tồn tại");
+                request.setAttribute("errors", errors);
+                request.getRequestDispatcher("/views/admin/manage/model/index.jsp").forward(request, response);
+            } else {
+                Part pa = request.getPart("avatar");
+                Model model = new Model();
+                Map<String, String> map = new HashMap<>();
+                map.put("acl", "public-read");
+                map.put("author", user.getName());
+                map.put("version", "1.0.0.0");
+                map.put("name", pa.getName());
+                map.put("filename", pa.getSubmittedFileName());
+                String path = S3Uploader.uploadFile(pa, "phone/model/" + pa.getSubmittedFileName(), pa.getContentType(), map);
+                model.setImg(path);
+                model.setName(name);
+                model.setBrandId(Integer.parseInt(brandId));
 
-            new ModelDAO().insertModel(model);
-            SessionUntil.set(request, "message", "Thêm thành công");
-            SessionUntil.set(request, "type", "success");
-            response.sendRedirect("/admin/manage/phone/model");
+                new ModelDAO().insertModel(model);
+                SessionUntil.set(request, "message", "Thêm thành công");
+                SessionUntil.set(request, "type", "success");
+                response.sendRedirect("/admin/manage/phone/model");
+            }
+        } else if (action.equals("edit")) {
+            User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
+
+            String ids = request.getParameter("id");
+            Model model = new ModelDAO().get(" and id = " + ids, Model.class, null).get();
+
+            String brandId = request.getParameter("brandId");
+            String name = request.getParameter("name");
+            if (!name.equals(model.getName()) && new ModelDAO().get(" and name='" + name + "'", Model.class, null).orElse(null) != null) {
+                request.getRequestDispatcher("/views/admin/manage/model/index.jsp").forward(request, response);
+            } else {
+                Part pa = request.getPart("avatar");
+                if (pa != null) {
+                    S3Uploader.deleteObject(S3Uploader.getObjectKeyName3(model.getImg()));
+                    Map<String, String> map = new HashMap<>();
+                    map.put("acl", "public-read");
+                    map.put("author", user.getName());
+                    map.put("version", "1.0.0.0");
+                    map.put("name", pa.getName());
+                    map.put("filename", pa.getSubmittedFileName());
+                    String path = S3Uploader.uploadFile(pa, "phone/model/" + pa.getSubmittedFileName(), pa.getContentType(), map);
+                    model.setImg(path);
+
+                }
+                model.setName(name);
+                model.setBrandId(Integer.parseInt(brandId));
+
+                new ModelDAO().updateModel(model);
+                SessionUntil.set(request, "message", "Chỉnh sửa thành công");
+                SessionUntil.set(request, "type", "success");
+                response.sendRedirect("/admin/manage/phone/model");
+            }
         }
+
 
     }
 

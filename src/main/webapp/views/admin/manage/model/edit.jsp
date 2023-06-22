@@ -21,6 +21,9 @@
     Model model = new ModelDAO().get(" and id = " + ids, Model.class, null).get();
     List<Brand> listBrand = new BrandDAO().list("", Brand.class, null, null, null, null);
 
+    String brandId = (String) request.getAttribute("brandId");
+
+    List<String> errors = (List<String>) request.getAttribute("errors");
 %>
 <!--Double navigation-->
 <!--/.Double navigation-->
@@ -59,14 +62,29 @@
                 <!--/Card image-->
 
                 <div class="px-4">
+                    <%
 
-                    <form id="form" method="post" action="/admin/api/model2" enctype="multipart/form-data">
+                        if (errors != null && !errors.isEmpty()) { %>
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <% for (String error : errors) { %> <strong><%= error %>
+                    </strong> <br> <% } %>
+                        <button type="button" class="close" data-dismiss="alert"
+                                aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <%
+                        }
+
+                    %>
+                    <form id="form" method="post" action="/admin/api/model" enctype="multipart/form-data">
                         <table class="table table-hover border">
                             <thead>
 
                             </thead>
                             <tbody>
                             <input name="id" type="hidden" value="<%=model.getId()%>">
+                            <input name="action" type="hidden" value="edit">
                             <tr>
                                 <th>name</th>
                                 <td><!-- Material outline counter input -->
@@ -78,12 +96,14 @@
                                 <th>img</th>
                                 <td>
 
-                                <img width="50" height="50" id="image"src="<%= (model.getImg()!=null)?model.getImg():"" %>"
-                                     class="w-full h-full align-middle"/>
+                                    <img width="50" height="50" id="image"
+                                         src="<%= (model.getImg()!=null)?model.getImg():"" %>"
+                                         class="w-full h-full align-middle"/>
 
-                                <input name="avatar" type="file" required
-                                       value="<%=(model.getImg()!=null)?model.getImg():""%>"    id="image-upload" accept=".png, .jpg, .jpeg"
-                                />
+                                    <input name="avatar" type="file" required
+                                           value="<%=(model.getImg()!=null)?model.getImg():""%>" id="image-upload"
+                                           accept=".png, .jpg, .jpeg"
+                                    />
                             </tr>
 
                             <tr>
