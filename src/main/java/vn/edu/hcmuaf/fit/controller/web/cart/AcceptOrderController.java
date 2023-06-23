@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.web.cart;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
@@ -39,11 +40,13 @@ public class AcceptOrderController extends HttpServlet {
                     SessionUntil.set(request, "type", "success");
                     SessionUntil.set(request, "message", "Đã xác nhận đơn hàng");
                     MailReceipt.send2(request, confirmationToken._order().getEmail(), "Đã xác nhận thành công");
+                    new LogDAO().saveLogInfo(request, "Đã xác nhận đơn hàng",AcceptOrderController.class);
                 } else if (action.equals("cancel")) {
                     new OrderDAO().huyXacNhan(confirmationToken._order());
                     SessionUntil.set(request, "type", "error");
                     SessionUntil.set(request, "message", "Đã hủy đơn hàng");
                     MailReceipt.send2(request, confirmationToken._order().getEmail(), "Đã hủy thành công");
+                    new LogDAO().saveLogInfo(request, "Đã hủy thành công",AcceptOrderController.class);
                 }
 
                 new ConfirmationTokenDAO().active2(token, action);

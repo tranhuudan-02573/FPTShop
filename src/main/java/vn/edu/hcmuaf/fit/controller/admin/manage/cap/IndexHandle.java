@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.cap;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
 import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -30,6 +31,7 @@ public class IndexHandle extends HttpServlet {
         if (color != null) {
             List<String> errors = new ArrayList<>();
             errors.add("bộ nhớ đã tồn tại");
+            new LogDAO().saveLogInfo(request, "Bộ nhớ "+color.getName()+" đã tồn tại", IndexHandle.class);
             request.setAttribute("errors", errors);
             request.getRequestDispatcher("/views/admin/manage/cap/index.jsp").forward(request, response);
         } else {
@@ -39,6 +41,7 @@ public class IndexHandle extends HttpServlet {
             new CapDAO().insertCap(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm bộ nhớ thành công");
+            new LogDAO().saveLogInfo(request, "Bộ nhớ "+color1.getName()+" thêm thành công", IndexHandle.class);
             response.sendRedirect("/admin/manage/phone/cap");
         }
     }
