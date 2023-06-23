@@ -219,7 +219,7 @@
                                     Phí vận chuyển
                                 </dt>
                                 <dt class="col-sm-4 text-info" id="fee-ship">
-                                    <%=FormatMoney.format(carts.totalFeeDefault(request))%>
+<%--                                    <%=FormatMoney.format(carts.totalFeeDefault(request))%>--%>
                                 </dt>
                                 <dt class="col-sm-8 text-default">
                                     Thời gian vận chuyển

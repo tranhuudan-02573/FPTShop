@@ -130,8 +130,8 @@ public class CreateHandle extends HttpServlet {
             phoneCap.setPriceOr(0);
             phoneCap.setPriceSale(0);
             phoneCap.setQuantity(0);
-            phoneCap.setQuantity(1);
             phoneCap.setStatus("chưa nhập hàng");
+            phoneCap.setAgencyId(1);
 
 
             PhoneSpec ps = new PhoneSpec();

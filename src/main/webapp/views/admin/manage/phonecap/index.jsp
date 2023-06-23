@@ -145,23 +145,6 @@
                                 </select>
                             </td>
                         </tr>
-                        <tr>
-                            <th>phone cap Id</th>
-                            <td>
-                                <select data-value-type="number" searchable="Search and add here..."
-                                        class="mdb-select md-form" name="phone_capId">
-                                    <%
-                                        for (Phone pc : phones
-                                        ) {
-                                    %>
-                                    <%--                                    <option value="<%=pc.getId()%>"><%=pc.getName() + " " + pc._cap().getCap() + " " + pc._cap().getUnit()%>--%>
-                                    <%--                                    </option>--%>
-                                    <%
-                                        }
-                                    %>
-                                </select>
-                            </td>
-                        </tr>
 
                         </tbody>
                     </table>
@@ -273,18 +256,18 @@
                                 </td>
                                 <td><%=phoneCaps.get(i).buildName()%>
                                 </td>
-                                <td><%=phoneCaps.get(i).getPriceOr()%>
+                                <td><%=phoneCaps.get(i).getPriceOr() != null ? phoneCaps.get(i).getPriceOr() : ""%>
                                     </br>
-                                    <%=phoneCaps.get(i).getPriceSale()%>
+                                    <%=phoneCaps.get(i).getPriceSale() != null ? phoneCaps.get(i).getPriceSale() : ""%>
                                 </td>
                                 <td>
-                                    <%=phoneCaps.get(i).getQuantity()%>
+                                    <%=phoneCaps.get(i).getQuantity() != null ? phoneCaps.get(i).getQuantity() : ""%>
                                 </td>
                                 <td>
-                                    <%=phoneCaps.get(i).getStatus()%>
+                                    <%=phoneCaps.get(i).getStatus() != null ? phoneCaps.get(i).getStatus() : ""%>
                                 </td>
                                 <td>
-                                    <%=phoneCaps.get(i)._agency().getName()%>
+                                    <%=  phoneCaps.get(i).getAgencyId() != null ? phoneCaps.get(i)._agency().getName() : ""%>
                                 </td>
                                 <td>
                                     <%=phoneCaps.get(i).getCreated_at()%>
@@ -320,7 +303,14 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect({});
-
+            $('form#form').submit(function (event) {
+                event.preventDefault();
+                var form = $(this);
+                var j = {};
+                j = form.serializeJSON();
+                j['phoneId'] = <%=phone.getId()%>;
+                add(j, "/api/phone-cap");
+            });
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
 
