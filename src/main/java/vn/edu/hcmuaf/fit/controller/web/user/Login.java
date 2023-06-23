@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
 import org.mindrot.jbcrypt.BCrypt;
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
 import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
@@ -71,19 +72,24 @@ public class Login extends HttpServlet {
                         int n = Integer.parseInt(failedAttempts);
                         n++;
                         CookieUntil.addM("failedAttempts", n + "", 15, response);
+                        LogDAO l = new LogDAO();
+                        l.saveLogALERT(request, "Đăng nhập thất bại. Số lần đăng nhập thất bại: " + n,Login.class );
                     } else {
-
+                        new LogDAO().saveLogALERT(request, "Đăng nhập thất bại. Số lần đăng nhập thất bại: 1",Login.class );
                         CookieUntil.addM("failedAttempts", "1", 15, response);
 
                     }
+
                     errors.add("Sai mật khẩu vui lòng đăng nhập lại");
                 }
 
             } else {
                 errors.add("Email này chưa được đăng ký mật khẩu");
+                new LogDAO().saveLogInfo(request, "Email này chưa được đăng ký mật khẩu",Login.class);
             }
         } else {
             errors.add("Email này không tồn tại");
+            new LogDAO().saveLogInfo(request, "Email này không tồn tại",Login.class);
         }
         if (!errors.isEmpty()) {
             SessionUntil.set(request, "errors", errors);
@@ -92,6 +98,7 @@ public class Login extends HttpServlet {
         } else {
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Đăng nhập thành công");
+            new LogDAO().saveLogInfo(request, "Đăng nhập thành công",Login.class);
             SessionUntil.set(request, Variable.Global.USER.toString(), user);
             String name = (String) SessionUntil.get(request, "username");
             String re = (String) SessionUntil.get(request, "remem");

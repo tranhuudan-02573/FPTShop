@@ -58,6 +58,41 @@ public class LogDAO extends AbstractDAO<Log> {
         saveLog(request, log, "ALERT", content);
     }
 
+    public void saveLogAdmin(HttpServletRequest request, Log log, String level, String content) {
+        User user = (User) SessionUntil.get(request, "ADMIN");
+        log.setUserId(user == null ? null : user.getId());
+        log.setLevel(level);
+        log.setContent(content);
+        log.setIp(request.getRemoteAddr());
+        log.setUrl(request.getRequestURL().toString() + "?" + request.getQueryString());
+        log.setMethod(request.getMethod());
+        save(log);
+    }
+
+    public void saveLogInfoAdmin(HttpServletRequest request, String content, Class cl) {
+        Log log = new Log();
+        log.setSrc(cl.getName());
+        saveLogAdmin(request, log, "INFO", content);
+    }
+
+    public void saveLogWarningAdmin(HttpServletRequest request, String content, Class cl) {
+        Log log = new Log();
+        log.setSrc(cl.getName());
+        saveLogAdmin(request, log, "WARNING", content);
+    }
+
+    public void saveLogDANGERAdmin(HttpServletRequest request, String content, Class cl) {
+        Log log = new Log();
+        log.setSrc(cl.getName());
+        saveLogAdmin(request, log, "DANGER", content);
+    }
+
+
+    public void saveLogALERTAdmin(HttpServletRequest request, String content, Class cl) {
+        Log log = new Log();
+        log.setSrc(cl.getName());
+        saveLogAdmin(request, log, "ALERT", content);
+    }
 
     public void deleteLog(int id) {
 

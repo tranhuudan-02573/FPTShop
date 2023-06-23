@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.phone;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
 import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
@@ -93,6 +94,7 @@ public class CreateHandle extends HttpServlet {
             if (isnew != null) request.setAttribute("isnew", isnew);
             error.add("tên điện thoại đã tồn tại");
             request.setAttribute("errors2", error);
+            new LogDAO().saveLogInfoAdmin(request,String.format("Tên điện thoại %s đã tồn tại", name), CreateHandle.class);
             request.getRequestDispatcher("/views/admin/manage/phone/create.jsp").forward(request, response);
         } else {
             Phone phone = new Phone();
@@ -187,6 +189,7 @@ public class CreateHandle extends HttpServlet {
 
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "đã thêm thành công");
+            new LogDAO().saveLogInfoAdmin(request,String.format("Điện thoại %s đã cập nhật thành công", phone.getName()), CreateHandle.class);
 
             response.sendRedirect("/admin/manage/phone?id=" + id);
             // thiếu bỏ attribute lỗi
