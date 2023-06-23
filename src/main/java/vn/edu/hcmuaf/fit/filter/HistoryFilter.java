@@ -25,7 +25,6 @@ public class HistoryFilter implements Filter {
 
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws ServletException, IOException {
-
         HttpServletRequest rq = (HttpServletRequest) request;
         HttpServletResponse rp = (HttpServletResponse) response;
         String capId = rq.getParameter("capId");
@@ -33,46 +32,44 @@ public class HistoryFilter implements Filter {
         String id = rq.getParameter("id");
         Phone phone = new PhoneDAO().get(" and enable is true and (isDelete is false or isDelete is not null) and id=" + id, Phone.class, null).orElse(null);
 
-        if (capId == null) rp.sendRedirect("phone-detail?id=" + phone.getId() + "&capId=" + phone.getPhoneCap2().getCapId());
-        else {
+        if (capId == null)
+            rp.sendRedirect("phone-detail?id=" + phone.getId() + "&capId=" + phone.getPhoneCap2().getCapId());
+        else if (phone != null) {
             Set<Phone> phones = (Set<Phone>) SessionUntil.get(rq, Variable.Global.HISTORY_PHONE.toString());
             Set<Brand> phoneBrand = (Set<Brand>) SessionUntil.get(rq, Variable.Global.HISTORY_BRAND.toString());
             Set<Model> phoneModel = (Set<Model>) SessionUntil.get(rq, Variable.Global.HISTORY_MODEL.toString());
-            if (phones != null && phoneBrand != null) {
-                phones.add(phone);
-                if (phone.getModelId() != null) {
-                    if (phoneModel == null)
-                        phoneModel = new LinkedHashSet<>();
-                    phoneModel.add(phone._model());
-                    if (phoneModel.size() >= 6)
-                        phoneModel.remove(phoneModel.iterator().next());
-                    SessionUntil.set(rq, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
-                }
-                phoneBrand.add(phone._brand());
-                if (phones.size() >= 6) {
-                    phones.remove(phones.iterator().next());
-                }
 
-                if (phoneBrand.size() >= 6) {
-                    phoneBrand.remove(phoneBrand.iterator().next());
-                }
-
-                SessionUntil.set(rq, Variable.Global.HISTORY_PHONE.toString(), phones);
-                SessionUntil.set(rq, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
-            } else {
+            if (phones == null) {
                 phones = new LinkedHashSet<>();
-                phoneBrand = new LinkedHashSet<>();
-
-                phones.add(phone);
-                phoneBrand.add(phone._brand());
-                if (phone.getModelId() != null) {
-                    phoneModel = new LinkedHashSet<>();
-                    phoneModel.add(phone._model());
-                    SessionUntil.set(rq, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
-                }
-                SessionUntil.set(rq, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
-                SessionUntil.set(rq, Variable.Global.HISTORY_PHONE.toString(), phones);
             }
+            if (phoneBrand == null) {
+                phoneBrand = new LinkedHashSet<>();
+            }
+            if (phoneModel == null) {
+                phoneModel = new LinkedHashSet<>();
+            }
+
+            phones.add(phone);
+            phoneBrand.add(phone._brand());
+
+            if (phone.getModelId() != null) {
+                phoneModel.add(phone._model());
+                if (phoneModel.size() >= 6) {
+                    phoneModel.remove(phoneModel.iterator().next());
+                }
+                SessionUntil.set(rq, Variable.Global.HISTORY_MODEL.toString(), phoneModel);
+            }
+
+            if (phones.size() >= 6) {
+                phones.remove(phones.iterator().next());
+            }
+            if (phoneBrand.size() >= 6) {
+                phoneBrand.remove(phoneBrand.iterator().next());
+            }
+
+            SessionUntil.set(rq, Variable.Global.HISTORY_PHONE.toString(), phones);
+            SessionUntil.set(rq, Variable.Global.HISTORY_BRAND.toString(), phoneBrand);
+
             chain.doFilter(request, response);
         }
     }

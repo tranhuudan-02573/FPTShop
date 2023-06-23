@@ -148,7 +148,7 @@
                             <th>endowID</th>
                             <td>
                                 <select data-value-type="number" searchable="Search and add here..."
-                                        class="mdb-select md-form" name="promotId">
+                                        class="mdb-select md-form" name="endowId">
                                     <%
                                         for (Endow pc : promots
                                         ) {
@@ -309,8 +309,8 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>
-                    add(j, "/api/phone-promot");
+                j['phoneId'] = <%=phone.getId()%>;
+                    add(j, "/api/phone-endow");
             });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {

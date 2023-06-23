@@ -188,57 +188,6 @@
         </section>
 
         <!-- Modal: modalCart -->
-        <div class="modal fade" id="modalCart" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-             aria-hidden="true">
-            <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                    <!--Header-->
-                    <div class="modal-header">
-                        <h4 class="modal-title" id="myModalLabel">danh sách yêu thích của bạn</h4>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">×</span>
-                        </button>
-                    </div>
-                    <!--Body-->
-                    <div class="modal-body">
-
-                        <table class="table table-hover">
-                            <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>tên</th>
-                                <th>giá</th>
-                                <th>số lượng</th>
-                                <th>Remove</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <th scope="row">1</th>
-                                <td>iphone 14</td>
-                                <td>34000000$</td>
-                                <td>2</td>
-                                <td><a><i class="fas fa-times"></i></a></td>
-                            </tr>
-
-                            <tr class="total">
-                                <th scope="row">5</th>
-                                <td>Total</td>
-                                <td>400$</td>
-                                <td></td>
-                            </tr>
-                            </tbody>
-                        </table>
-
-                    </div>
-                    <!--Footer-->
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-danger" data-dismiss="modal">Close</button>
-                        <button class="btn btn-danger">đến</button>
-                    </div>
-                </div>
-            </div>
-        </div>
         <!-- Modal: modalCart -->
 
         <%

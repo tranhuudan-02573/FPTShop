@@ -34,7 +34,8 @@ public class PhoneSpecAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhoneSpec permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneSpec.class);
-        new PhoneSpecDAO().updateSpec(permissionAction);
+        System.out.println(permissionAction);
+        new PhoneSpecDAO().insertPhoneSpec(permissionAction);
         mapper.writeValue(response.getOutputStream(), permissionAction);
     }
 

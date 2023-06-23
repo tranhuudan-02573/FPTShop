@@ -45,10 +45,11 @@ public class Carts {
         double h = totalTran("H");
 
         int fromhuyen = Integer.parseInt(Objects.requireNonNull(CookieUntil.get("huyen", request)));
+        System.out.println(fromhuyen);
         String fromXa = CookieUntil.get("xa", request);
-
-
+        System.out.println(fromXa);
         Integer fee = TranportUntil.getCalculateFee(fromhuyen, fromXa, fromhuyen, fromXa, h, l, wi, we);
+        System.out.println(fee);
         return fee;
 
     }

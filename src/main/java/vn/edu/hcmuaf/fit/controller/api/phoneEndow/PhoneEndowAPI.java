@@ -34,8 +34,9 @@ public class PhoneEndowAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhoneEndow permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneEndow.class);
-//        new PhonePromotDAO().insertPhonePromot(permissionAction);
-        mapper.writeValue(response.getOutputStream(), permissionAction);
+        System.out.println(permissionAction);
+        new PhoneEndowDAO().insertPhonePromot(permissionAction);
+        mapper.writeValue(response.getOutputStream(), "");
     }
 
     @Override
