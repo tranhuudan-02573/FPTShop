@@ -43,6 +43,7 @@ public class SpecAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Spec spec = HttpUtil.of(request.getReader()).toModel(Spec.class);
+        System.out.println(spec);
         new SpecDAO().updateSpec(spec);
         mapper.writeValue(response.getOutputStream(), spec);
     }

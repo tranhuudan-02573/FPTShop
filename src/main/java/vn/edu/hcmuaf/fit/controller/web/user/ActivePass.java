@@ -65,11 +65,13 @@ public class ActivePass extends HttpServlet {
         if (confirmationToken != null && confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "token da het han vui long ban dang nhap lai");
+            new LogDAO().saveLogInfo(request, "token da het han vui long ban dang nhap lai", ActivePass.class);
             page = "/user-profile";
 
         } else if (confirmationToken != null && confirmationToken.getConfirmed_at() != null) {
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "token da sd vui long ban dang nhap lai");
+            new LogDAO().saveLogInfo(request, "token da sd vui long ban dang nhap lai", ActivePass.class);
             page = "/user-profile";
 
         } else {

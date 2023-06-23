@@ -1,7 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.web.vnpay;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.controller.api.orders.Order;
 import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -25,6 +27,8 @@ public class VnpayController extends HttpServlet {
 
         } else {
             SessionUntil.set(request, "type", "error");
+
+            new LogDAO().saveLogALERT(request, "Lỗi thanh toán ở người dùng", VnpayController.class);
             SessionUntil.set(request, "message", "lỗi thanh toán");
 
             response.sendRedirect("/home");
