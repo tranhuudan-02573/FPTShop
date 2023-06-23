@@ -150,7 +150,7 @@ public class User implements Serializable, HttpSessionBindingListener {
         if (attributeName.equals(Variable.Global.USER.toString())) {
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
             event.getSession().setAttribute(Variable.Global.CART.toString(), cart.merge(user._carts()));
-
+            Statics.user0.add(((User) event.getValue()).getId());
         } else if (attributeName.equals("ADMIN")) {
             Statics.adminO.add(((User) event.getValue()).getId());
             HttpServletRequest request = RequestUtil.getRequest();
@@ -178,6 +178,7 @@ public class User implements Serializable, HttpSessionBindingListener {
         String attributeName = event.getName();
         User user = (User) event.getValue();
         if (attributeName.equals(Variable.Global.USER.toString())) {
+            Statics.user0.remove(((User) event.getValue()).getId());
             Carts cart = (Carts) event.getSession().getAttribute(Variable.Global.CART.toString());
 
             List<CartItem> cartItems = cart.getCartItems();
