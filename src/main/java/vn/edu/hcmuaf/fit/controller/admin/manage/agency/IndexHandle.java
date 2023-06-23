@@ -59,7 +59,7 @@ public class IndexHandle extends HttpServlet {
             new AgencyDAO().save(agency1);
             SessionUntil.set(request, "message", "Thêm chi nhánh thành công");
             SessionUntil.set(request, "type", "success");
-            new LogDAO().saveLogInfo(request, "Thêm thành công chi nhánh "+agency1.getName(), IndexHandle.class);
+            new LogDAO().saveLogInfoAdmin(request, "Thêm thành công chi nhánh "+agency1.getName(), IndexHandle.class);
             response.sendRedirect("/admin/manage/agency");
 
         } else {
@@ -72,7 +72,7 @@ public class IndexHandle extends HttpServlet {
             request.setAttribute("location_huyen", location_huyen);
             request.setAttribute("location_xa", location_xa);
             errors.add("chi nhánh đã tồn tại");
-            new LogDAO().saveLogInfo(request,"Chi nhánh "+agency.getName()+" đã tồn tại", IndexHandle.class);
+            new LogDAO().saveLogInfoAdmin(request,"Chi nhánh "+agency.getName()+" đã tồn tại", IndexHandle.class);
             request.setAttribute("errors", errors);
             request.getRequestDispatcher("/views/admin/manage/agency/index.jsp").forward(request, response);
 

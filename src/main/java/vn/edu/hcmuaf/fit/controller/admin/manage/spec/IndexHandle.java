@@ -32,7 +32,7 @@ public class IndexHandle extends HttpServlet {
         if (color != null) {
             List<String> errors = new ArrayList<>();
             errors.add(" thông số đã tồn tại");
-            new LogDAO().saveLogInfo(request,String.format("Thông số %s ở loại thông số id %s đã tồn tại", color.getName(), specTypeId), IndexHandle.class);
+            new LogDAO().saveLogInfoAdmin(request,String.format("Thông số %s ở loại thông số id %s đã tồn tại", color.getName(), specTypeId), IndexHandle.class);
 
             request.setAttribute("errors", errors);
             request.setAttribute("type", specTypeId);
@@ -44,7 +44,7 @@ public class IndexHandle extends HttpServlet {
             new SpecDAO().insertSpec(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm thông số thành công");
-            new LogDAO().saveLogInfo(request,String.format("Thông số %s ở loại thông số id %s đã thêm", color.getName(), specTypeId),IndexHandle.class);
+            new LogDAO().saveLogInfoAdmin(request,String.format("Thông số %s ở loại thông số id %s đã thêm", color1.getName(), specTypeId),IndexHandle.class);
 
             response.sendRedirect("/admin/manage/phone/spec");
         }

@@ -65,7 +65,7 @@ public class EditHandle extends HttpServlet {
             if (isnew != null) request.setAttribute("isnew", isnew);
             error.add("tên điện thoại đã tồn tại");
             request.setAttribute("errors2", error);
-            new LogDAO().saveLogInfo(request,String.format("Tên điện thoại %s đã tồn tại", name), EditHandle.class);
+            new LogDAO().saveLogInfoAdmin(request,String.format("Tên điện thoại %s đã tồn tại", name), EditHandle.class);
             request.getRequestDispatcher("/views/admin/manage/phone/edit.jsp").forward(request, response);
         } else {
 
@@ -102,7 +102,7 @@ public class EditHandle extends HttpServlet {
 
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "đã cập nhật thành công");
-            new LogDAO().saveLogInfo(request,String.format("Điện thoại %s đã cập nhật thành công", phone.getName()),EditHandle.class);
+            new LogDAO().saveLogInfoAdmin(request,String.format("Điện thoại %s đã cập nhật thành công", phone.getName()),EditHandle.class);
             response.sendRedirect("/admin/manage/phone?id=" + idd);
 
         }

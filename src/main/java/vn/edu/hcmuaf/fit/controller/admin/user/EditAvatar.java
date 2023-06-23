@@ -53,7 +53,7 @@ public class EditAvatar extends HttpServlet {
             String path = S3Uploader.uploadFile(part, "user/" + part.getSubmittedFileName(), part.getContentType(), map);
             user.setAvatar(path);
             new UserDAO().updateAvatar(user);
-            new LogDAO().saveLogInfo(request,"Cập nhật ảnh đại diện cá nhân", EditAvatar.class);
+            new LogDAO().saveLogInfoAdmin(request,"Cập nhật ảnh đại diện cá nhân", EditAvatar.class);
             SessionUntil.set(request, Variable.Global.ADMIN.toString(), user);
             String json = new Gson().toJson(path);
             response.setContentType("application/json");

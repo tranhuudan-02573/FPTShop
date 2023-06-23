@@ -59,7 +59,7 @@ public class UpdateInfo extends HttpServlet {
             if (new UserDAO().update(u)) {
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đã cập nhật thành công");
-                new LogDAO().saveLogInfo(request, "Đã cập nhật thành công", UpdateInfo.class);
+                new LogDAO().saveLogInfoAdmin(request, "Đã cập nhật thành công", UpdateInfo.class);
                 SessionUntil.set(request, Variable.Global.ADMIN.toString(), u);
             }
         }

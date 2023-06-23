@@ -51,7 +51,7 @@ public class IndexHandle extends HttpServlet {
                 new PromotDAO().insertPromot(color1);
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Thêm khuyến mãi thành công");
-                new LogDAO().saveLogInfo(request,String.format("Khuyến mãi %s đã thêm thành công", color1.getName()), IndexHandle.class);
+                new LogDAO().saveLogInfoAdmin(request,String.format("Khuyến mãi %s đã thêm thành công", color1.getName()), IndexHandle.class);
 
             }
 

@@ -43,10 +43,10 @@ public class ForgotPass extends HttpServlet {
             new ConfirmationTokenDAO().save(code1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xác nhận đổi mật khẩu");
-            new LogDAO().saveLogInfo(request,"Nhận email xác nhận quên mật khẩu", ForgotPass.class);
+            new LogDAO().saveLogInfoAdmin(request,"Nhận email xác nhận quên mật khẩu", ForgotPass.class);
         } else {
             errors.add("Email không tồn tại");
-            new LogDAO().saveLogInfo(request,"Email xác nhận không tồn tại", ForgotPass.class);
+            new LogDAO().saveLogInfoAdmin(request,"Email xác nhận không tồn tại", ForgotPass.class);
 
         }
 

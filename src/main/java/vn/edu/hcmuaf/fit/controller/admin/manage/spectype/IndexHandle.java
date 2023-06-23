@@ -39,7 +39,7 @@ public class IndexHandle extends HttpServlet {
         if (color != null) {
             List<String> errors = new ArrayList<>();
             errors.add(" loại thông số đã tồn tại");
-            new LogDAO().saveLogInfo(request,String.format("Loại thông số %s đã tồn tại", color.getName()), IndexHandle.class);
+            new LogDAO().saveLogInfoAdmin(request,String.format("Loại thông số %s đã tồn tại", color.getName()), IndexHandle.class);
 
             request.setAttribute("errors", errors);
             request.getRequestDispatcher("/views/admin/manage/spectype/index.jsp").forward(request, response);
@@ -49,7 +49,7 @@ public class IndexHandle extends HttpServlet {
             new SpecTypeDAO().insertSpecType(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm loại thông số thành công");
-            new LogDAO().saveLogInfo(request,String.format("Loại thông số %s đã thêm thành công", color.getName()), IndexHandle.class);
+            new LogDAO().saveLogInfoAdmin(request,String.format("Loại thông số %s đã thêm thành công", color1.getName()), IndexHandle.class);
 
             response.sendRedirect("/admin/manage/phone/spectype");
         }

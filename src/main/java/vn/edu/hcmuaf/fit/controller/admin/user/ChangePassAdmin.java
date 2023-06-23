@@ -34,19 +34,19 @@ public class ChangePassAdmin extends HttpServlet {
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đổi mật khẩu thành công");
                 SessionUntil.set(request, "ADMIN", u);
-                new LogDAO().saveLogInfo(request, "Đổi mật khẩu thành công", ChangePassAdmin.class);
+                new LogDAO().saveLogInfoAdmin(request, "Đổi mật khẩu thành công", ChangePassAdmin.class);
                 if (CookieUntil.get("password2", request) != null)
                     CookieUntil.add("password2", passN, 3, response);
 
 
             } else {
                 errors.add("Mật khẩu mới không được trùng với mật khẩu cũ");
-                new LogDAO().saveLogInfo(request, "Mật khẩu mới không được trùng với mật khẩu cũ", ChangePassAdmin.class);
+                new LogDAO().saveLogInfoAdmin(request, "Mật khẩu mới không được trùng với mật khẩu cũ", ChangePassAdmin.class);
                 request.setAttribute("password", passOld);
             }
         } else {
             errors.add("Mật khẩu cũ không đúng");
-            new LogDAO().saveLogInfo(request, "Đổi mật khẩu thất bại", ChangePassAdmin.class);
+            new LogDAO().saveLogInfoAdmin(request, "Đổi mật khẩu thất bại", ChangePassAdmin.class);
         }
         if (errors.isEmpty()) {
             response.sendRedirect("/admin/info/change-pass");

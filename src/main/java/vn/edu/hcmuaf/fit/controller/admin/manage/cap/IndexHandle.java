@@ -41,7 +41,7 @@ public class IndexHandle extends HttpServlet {
             new CapDAO().insertCap(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm bộ nhớ thành công");
-            new LogDAO().saveLogInfo(request, "Bộ nhớ "+color1.getName()+" thêm thành công", IndexHandle.class);
+            new LogDAO().saveLogInfoAdmin(request, "Bộ nhớ "+color1.getName()+" thêm thành công", IndexHandle.class);
             response.sendRedirect("/admin/manage/phone/cap");
         }
     }
