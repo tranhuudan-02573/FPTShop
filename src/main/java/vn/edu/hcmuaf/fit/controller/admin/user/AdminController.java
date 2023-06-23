@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.user;
 
 import org.mindrot.jbcrypt.BCrypt;
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
@@ -66,10 +67,12 @@ public class AdminController extends HttpServlet {
                         int n = Integer.parseInt(failedAttempts);
                         n++;
                         CookieUntil.addM("failedAttempts2", n + "", 15, response);
+                        LogDAO l = new LogDAO();
+                        l.saveLogALERT(request, "Sai mật khẩu, lần thử lại thứ " + n, AdminController.class);
                     } else {
 
                         CookieUntil.addM("failedAttempts2", "1", 15, response);
-
+                        new LogDAO().saveLogInfo(request, "Sai mật khẩu, lần thử lại thứ 1", AdminController.class);
                     }
                     errors.add("Sai mật khẩu vui lòng đăng nhập lại");
                     request.setAttribute("username", userName);
@@ -79,9 +82,11 @@ public class AdminController extends HttpServlet {
 
             } else {
                 errors.add("Email này chưa được đăng ký mật khẩu");
+                new LogDAO().saveLogInfo(request, "Email này chưa được đăng ký mật khẩu", AdminController.class);
             }
         } else {
             errors.add("Email này không tồn tại");
+            new LogDAO().saveLogInfo(request, "Email này không tồn tại", AdminController.class);
         }
         if (!errors.isEmpty()) {
 
@@ -91,6 +96,7 @@ public class AdminController extends HttpServlet {
         } else {
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Đăng nhập thành công");
+            new LogDAO().saveLogInfo(request, "Đăng nhập thành công", AdminController.class);
             SessionUntil.set(request, Variable.Global.ADMIN.toString(), user);
             CookieUntil.addM("failedAttempts2", "0", 0, response);
             response.sendRedirect("/admin/home");
