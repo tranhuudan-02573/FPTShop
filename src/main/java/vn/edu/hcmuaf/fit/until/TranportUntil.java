@@ -177,12 +177,25 @@ public class TranportUntil {
 
 
     public static Timestamp getLeadTime(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
-        HttpClient httpClient = HttpClients.createDefault();
 
+        System.out.println(from_district_id);
+        System.out.println(from_ward_id);
+        System.out.println(to_district_id);
+        System.out.println(to_ward_id);
+
+        HttpClient httpClient = HttpClients.createDefault();
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/leadTime");
         httpPost.setHeader("Authorization", getAccessToken());
-
-        StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
+        JSONObject requestBody = new JSONObject();
+        requestBody.put("from_district_id", from_district_id);
+        requestBody.put("from_ward_id", from_ward_id);
+        requestBody.put("to_district_id", to_district_id);
+        requestBody.put("to_ward_id", to_ward_id);
+        requestBody.put("height", height);
+        requestBody.put("length", length);
+        requestBody.put("width", width);
+        requestBody.put("weight", weight);
+        StringEntity requestEntity = new StringEntity(requestBody.toString(), ContentType.APPLICATION_JSON);
 
         httpPost.setEntity(requestEntity);
 
@@ -201,6 +214,9 @@ public class TranportUntil {
     }
 
     public static Integer getCalculateFee(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
+
+
+
         HttpClient httpClient = HttpClients.createDefault();
 
         HttpPost httpPost = new HttpPost("http://140.238.54.136/api/calculateFee");
@@ -427,7 +443,6 @@ public class TranportUntil {
 
         return transportList;
     }
-
 
 
     public static String getNameXa2(Integer parseInt, String xa) {

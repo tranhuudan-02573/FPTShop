@@ -9,6 +9,7 @@ import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
+import java.sql.Timestamp;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -19,7 +20,8 @@ public class PhonePromot extends Base<PhonePromot> implements Serializable {
     private Integer phoneId;
 
     private Integer promotId;
-    private Promot promot;
+    private Timestamp end_at;
+    private Timestamp start_at;
 
     public Promot getPromot() {
         return _promot();

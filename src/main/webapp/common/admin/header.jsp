@@ -18,7 +18,7 @@
             <li>
                 <div class="logo-wrapper sn-ad-avatar-wrapper">
                     <a href="/admin/info"><img
-                            src="<%=user.getAvatar()!=null?user.getAvatar():"/assests/images/user/avatar1.png"%>"
+                          id="logo-head"  src="<%=user.getAvatar()!=null?user.getAvatar():"/assests/images/user/avatar1.png"%>"
                             class="img-fluid" width="70px" height="70px"
                             alt="avatar"><span><%=user.getName()%></span></a>
                 </div>

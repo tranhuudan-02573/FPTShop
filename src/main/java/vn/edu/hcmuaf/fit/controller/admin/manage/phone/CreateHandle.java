@@ -1,21 +1,29 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.phone;
 
 import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
+import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
 import vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColor;
 import vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColorDAO;
 import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
 import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor;
 import vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColorDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec;
+import vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpecDAO;
 import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.helper.s3.S3Uploader;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
-import javax.servlet.*;
-import javax.servlet.http.*;
-import javax.servlet.annotation.*;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.MultipartConfig;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.Part;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -46,6 +54,10 @@ public class CreateHandle extends HttpServlet {
         String modelId = request.getParameter("modelId");
         String capId = request.getParameter("capId");
         String isnew = request.getParameter("isnew");
+        String screen = request.getParameter("screen");
+        String chip = request.getParameter("chip");
+        String pin = request.getParameter("pin");
+        String storage = request.getParameter("storage");
         String installment = request.getParameter("installment");
         String enable = request.getParameter("enable");
         String colorId = request.getParameter("colorId");
@@ -61,6 +73,13 @@ public class CreateHandle extends HttpServlet {
         if (new PhoneDAO().get(" and name  = '" + name + "'", Phone.class, null).orElse(null) != null) {
             request.setAttribute("desc", desc);
             request.setAttribute("content", content);
+            request.setAttribute("weight", weight);
+            request.setAttribute("weight", weight);
+            request.setAttribute("weight", weight);
+            request.setAttribute("chip", chip);
+            request.setAttribute("screen", screen);
+            request.setAttribute("storage", storage);
+            request.setAttribute("pin", pin);
             request.setAttribute("weight", weight);
             request.setAttribute("length", length);
             request.setAttribute("height", height);
@@ -106,6 +125,43 @@ public class CreateHandle extends HttpServlet {
             PhoneCap phoneCap = new PhoneCap();
             phoneCap.setPhoneId(id);
             phoneCap.setCapId(Integer.parseInt(capId));
+            phoneCap.setPriceOr(0);
+            phoneCap.setPriceSale(0);
+            phoneCap.setQuantity(0);
+            phoneCap.setQuantity(1);
+            phoneCap.setStatus("chưa nhập hàng");
+
+
+            PhoneSpec ps = new PhoneSpec();
+            ps.setPhoneId(id);
+            ps.setValue(chip);
+            ps.setSpecId(1);
+
+            new PhoneSpecDAO().insertPhoneSpec(ps);
+
+            PhoneSpec ps2 = new PhoneSpec();
+            ps2.setPhoneId(id);
+            ps2.setValue(screen);
+            ps2.setSpecId(2);
+            new PhoneSpecDAO().insertPhoneSpec(ps2);
+
+            PhoneSpec ps3 = new PhoneSpec();
+            ps3.setPhoneId(id);
+            ps3.setValue(pin);
+            ps3.setSpecId(3);
+            new PhoneSpecDAO().insertPhoneSpec(ps3);
+            PhoneSpec ps4 = new PhoneSpec();
+            ps4.setPhoneId(id);
+            ps4.setValue(storage);
+            ps4.setSpecId(4);
+            new PhoneSpecDAO().insertPhoneSpec(ps4);
+
+            PhoneSpec ps5 = new PhoneSpec();
+            ps5.setPhoneId(id);
+            ps5.setValue(new CapDAO().get(" and id = " + capId, Cap.class, null).get().getName());
+            ps5.setSpecId(8);
+            new PhoneSpecDAO().insertPhoneSpec(ps5);
+
 
             PhoneColor phoneColor = new PhoneColor();
             phoneColor.setPhoneId(id);

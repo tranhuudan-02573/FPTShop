@@ -23,7 +23,7 @@ public class PhoneColorDAO extends AbstractDAO<PhoneColor> {
     public int savePhoneColor(PhoneColor color) {
         color.setCreated_at(new Timestamp(System.currentTimeMillis()));
         color.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        return insertWithId("insert into phone_color (phoneId,colorId,img,created_at,updated_at) values(:t.phoneId,:t.colorId,:t.img,:t.created_at,:t.updated_at)",
+        return insertWithId("insert into phone_color (phoneId,colorId,created_at,updated_at) values(:t.phoneId,:t.colorId,:t.created_at,:t.updated_at)",
                 color);
     }
 

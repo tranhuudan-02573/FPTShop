@@ -52,7 +52,7 @@ public class Home extends HttpServlet {
     }
 
     public static void main(String[] args) {
-        System.out.println( new AbstractDAO<Sale>("sales").list(" and (  (CURRENT_TIMESTAMP() between start_at and end_at)OR(CURRENT_TIMESTAMP() < DATE_SUB(start_at, INTERVAL 5 HOUR)) OR (CURRENT_TIMESTAMP() < DATE_ADD(end_at,INTERVAL  5 HOUR)) )", Sale.class, null, null, null, null));
+        System.out.println(new AbstractDAO<Sale>("sales").list(" and (  (CURRENT_TIMESTAMP() between start_at and end_at)OR(CURRENT_TIMESTAMP() < DATE_SUB(start_at, INTERVAL 5 HOUR)) OR (CURRENT_TIMESTAMP() < DATE_ADD(end_at,INTERVAL  5 HOUR)) )", Sale.class, null, null, null, null));
         System.out.println(new AbstractDAO<Sale>("sales").list(" and CURRENT_TIMESTAMP() between start_at and end_at ", Sale.class, null, 6, null, null));
     }
 

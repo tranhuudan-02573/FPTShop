@@ -79,7 +79,11 @@ public class Phone extends Base<Phone> implements Serializable {
         return new UserDAO().get(" and id=" + this.deleted_by, User.class, null).orElse(null);
     }
 
-
+    public static void main(String[] args) {
+        Phone phone = new Phone();
+        phone.setBrandId(1);
+        System.out.println(phone._brand().getCountry());
+    }
     public boolean getNew() {
         return this.isNew;
     }
@@ -147,7 +151,7 @@ public class Phone extends Base<Phone> implements Serializable {
     }
 
     public List<ImageColor> _imageColors() {
-        return new ImageColorDAO().list(" and phone_colorId =" + phoneColorDefault().getId(), ImageColor.class, null, null, null, null);
+        return new ImageColorDAO().list(" and phone_colorId =" + getPhoneColor2().getColorId(), ImageColor.class, null, null, null, null);
     }
 
     public List<PhoneSpec> _specs() {
