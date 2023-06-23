@@ -184,6 +184,7 @@
 
                             <!--Table body-->
                             <tbody>
+                            <%if(!reviews.isEmpty()){%>
                             <tr>
                                 <%
                                     for (int i = 0; i < reviews.size(); i++) {
@@ -212,7 +213,8 @@
                                 </td>
 
                             </tr>
-                            <%}%>
+                            <%}
+                            }%>
 
                             </tbody>
                             <!--Table body-->

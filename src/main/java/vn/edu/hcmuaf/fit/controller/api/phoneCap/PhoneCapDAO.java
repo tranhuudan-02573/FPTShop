@@ -140,7 +140,7 @@ public class PhoneCapDAO extends AbstractDAO<PhoneCap> {
         phoneCap.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         phoneCap.setCreated_at(new Timestamp(System.currentTimeMillis()));
 
-        insert(" insert into phone_cap(created_at,updated_at,phoneId, capId) values(:t.created_at,:t.updated_at,:t.phoneId,:t.capId) ", phoneCap);
+        insert(" insert into phone_cap(created_at,updated_at,phoneId, capId,priceOr,priceSale,agencyId,status) values(:t.created_at,:t.updated_at,:t.phoneId,:t.capId,:t.priceOr,:t.priceSale,:t.agencyId,:t.status) ", phoneCap);
 
     }
 }

@@ -285,8 +285,8 @@
                                         <div class="carousel-item text-center <%=(ics.isEmpty()&&i==0)?"active":""%> ">
                                             <a data-caption="<%=images.get(i).getName()%>" data-fancybox="gallery"
                                                data-src="<%=images.get(i).getLink()%>">
-                                            <img src="<%=images.get(i).getLink()%>" alt="" class="img-fluid"
-                                                 style="width: 300px;height:300px;">
+                                                <img src="<%=images.get(i).getLink()%>" alt="" class="img-fluid"
+                                                     style="width: 300px;height:300px;">
                                             </a>
                                         </div>
                                         <%
@@ -300,8 +300,8 @@
                                         <div class="carousel-item text-center imagecolor <%=(i==0)?"active":""%> ">
                                             <a data-caption="<%=ics.get(i).getName()%>" data-fancybox="gallery"
                                                data-src="<%=ics.get(i).getLink()%>">
-                                            <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
-                                                 style="width: 300px;height:300px;">
+                                                <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
+                                                     style="width: 300px;height:300px;">
                                             </a>
                                         </div>
                                         <%
@@ -331,9 +331,9 @@
                                             <div class="d-sm-block ">
                                                 <br>
 
-                                                    <img class="object-fit border border-dark rounded"
-                                                         style="width: 55px;height: auto;"
-                                                         src="<%=images.get(i).getLink()%>">
+                                                <img class="object-fit border border-dark rounded"
+                                                     style="width: 55px;height: auto;"
+                                                     src="<%=images.get(i).getLink()%>">
                                             </div>
                                         </li>
                                         <%
@@ -348,9 +348,9 @@
                                             style="background-color: transparent;">
                                             <div class="d-sm-block ">
                                                 <br>
-                                                    <img class="object-fit border border-dark rounded"
-                                                         style="width: 55px;height: auto;"
-                                                         src="<%=ics.get(i).getLink()%>">
+                                                <img class="object-fit border border-dark rounded"
+                                                     style="width: 55px;height: auto;"
+                                                     src="<%=ics.get(i).getLink()%>">
                                             </div>
                                         </li>
                                         <%
@@ -671,7 +671,7 @@
 
 
                                             %>
-                                            <option value="<%=agencies2.get(i).getDistrictID()%>"><%=TranportUntil.getNameHuyen(agencies2.get(i).getProvinceID(),agencies2.get(i).getDistrictID())%>
+                                            <option value="<%=agencies2.get(i).getDistrictID()%>"><%=TranportUntil.getNameHuyen(agencies2.get(i).getProvinceID(), agencies2.get(i).getDistrictID())%>
                                             </option>
                                             <% }
                                             }%>
@@ -742,14 +742,48 @@
                             </div>
                             <div class="card-body">
                                 <div class="bg-white">
-                                    <%=p
-                                            .
-                                            getContent
-                                                    (
-                                                    )%>
+                                    <h4 id="fat" class="bg-white"></h4>
+                                    <div class="bg-white">
+
+                                        <div class="evaluate-product">
+
+                                            <h3 class="text-center"></h3>
+                                            <div class="">
+                                                <h3 class="size-text p-0" style="padding: 25px;">
+
+                                                    <%=p.getDesc()%>
+
+                                                </h3>
+                                            </div>
+                                            <div class="info-show mb-4">
+                                                <div class="   information-seeMore">
+
+                                                    <%=p
+                                                            .
+                                                            getContent
+                                                                    (
+                                                                    )%>
+                                                </div>
+                                                <div class="text-center mt-4 btn-hide knot">
+                                                    <button type="button" class="bg-white size">Rút gọn <i
+                                                            class="fa fa-caret-down"
+                                                            aria-hidden="true"></i></button>
+                                                </div>
+                                            </div>
+                                            <div class="info-hide mb-4">
+                                                <div class="background-seeMore"></div>
+                                                <div class="btn-show text-center mt-4 knot">
+                                                    <button type="button" class="bg-white size">Xem thêm <i
+                                                            class="fa fa-caret-up"
+                                                            aria-hidden="true"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <%--                            aaaaaa--%>
                                 </div>
                             </div>
-                            <%--                            aaaaaa--%>
                         </div>
 
 

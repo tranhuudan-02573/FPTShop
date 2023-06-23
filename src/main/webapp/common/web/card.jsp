@@ -64,7 +64,9 @@
                        style="text-decoration: line-through">
                         <%=request.getParameter("priceOrigin")%>
                     </i>
+                    <%if (request.getParameter("sale") != null) {%>
                     <span class="badge badge-default peach-gradient">-<%=request.getParameter("sale")%>%</span>
+                    <%}%>
                     <b class="d-inline-block price-new "></b>
                 </div>
                 <strong class="fw-bold d-block mb-1 text-danger"><%=request.getParameter("priceSale")%>

@@ -10,6 +10,7 @@ import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Base;
 
 import java.io.Serializable;
+import java.sql.Timestamp;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -20,7 +21,8 @@ public class PhoneEndow extends Base<PhoneEndow> implements Serializable {
     private Integer phoneId;
 
     private Integer endowId;
-
+    private Timestamp end_at;
+    private Timestamp start_at;
 
     public Endow _endow() {
         return new EndowDAO().get(" and id = " + this.getEndowId(), Endow.class, null).get();

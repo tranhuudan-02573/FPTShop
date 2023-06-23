@@ -22,7 +22,6 @@ public class CheckoutController extends HttpServlet {
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "bạn chưa có sản phẩm nào trong giỏ hàng");
             new LogDAO().saveLogInfo(request, "không có sản phẩm khi Vào trang carts", CheckoutController.class);
-
             response.sendRedirect("/carts");
 
         } else {

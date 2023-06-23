@@ -26,7 +26,7 @@
 
     Map<String, List<Object>> map = new HashMap<>();
     List<Object> obs = new ArrayList<>(new PhoneSpecDAO().listValue(" specId ", " and phoneId=" + id, Integer.class));
-   String sql ="";
+    String sql = "";
     if (!obs.isEmpty()) {
         map.put("id", obs);
         sql = " and id not in (<id>)";
@@ -149,7 +149,7 @@
                         </tbody>
                     </table>
                     <div class="modal-footer justify-content-center">
-                        <button type="submit"  class="btn btn-warning text-uppercase  ">tạo</button>
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
                         <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
                            data-dismiss="modal">Hủy</a>
                     </div>
@@ -236,6 +236,7 @@
 
                             <!--Table body-->
                             <tbody>
+                            <%if (!phoneSpecs.isEmpty()) {%>
                             <tr>
                                 <% for (int i = 0; i < phoneSpecs.size(); i++
                                 ) {
@@ -266,7 +267,10 @@
                                 </td>
 
                             </tr>
-                            <%}%>
+                            <%
+                                    }
+                                }
+                            %>
                             </tbody>
                             <!--Table body-->
                         </table>
@@ -292,10 +296,9 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>
-                    add(j, "/api/phone-spec");
+                j['phoneId'] = <%=phone.getId()%>;
+                add(j, "/api/phone-spec");
             });
-
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
 
@@ -347,7 +350,6 @@
             });
             $('.dataTables_length').addClass('bs-select');
             // SideNav Initialization
-
         })
 
     </script>

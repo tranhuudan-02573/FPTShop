@@ -47,6 +47,10 @@
     String installment = (String) request.getAttribute("installment");
     String enable = (String) request.getAttribute("enable");
     String colorId = (String) request.getAttribute("colorId");
+    String chip = (String) request.getAttribute("chip");
+    String storage = (String) request.getAttribute("storage");
+    String pin = (String) request.getAttribute("pin");
+    String screen = (String) request.getAttribute("screen");
     String saleId = (String) request.getAttribute("saleId");
     String isnew = (String) request.getAttribute("isnew");
     List<String> errors2 = (List<String>) request.getAttribute("errors2");
@@ -131,6 +135,56 @@
 
                                 </tr>
                                 <tr>
+                                    <th><label data-error="error" data-success="right" for="chip">
+                                        chip</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input name="chip" id="chip" type="text"
+                                                   required value="<%= chip !=null?chip:"" %>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+
+                                </tr>
+                                <tr>
+                                    <th><label data-error="error" data-success="right" for="screen">
+                                        screen</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input name="screen" id="screen" type="text"
+                                                   required value="<%= screen !=null?screen:"" %>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+
+                                </tr>
+
+                                <tr>
+                                    <th><label data-error="error" data-success="right" for="storage">
+                                        storage</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input name="storage" id="storage" type="text"
+                                                   required value="<%=storage !=null ? storage :""%>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+
+                                </tr>
+                                <tr>
+                                    <th><label data-error="error" data-success="right" for="pin">
+                                        pin</label>
+                                    </th>
+                                    <td>
+                                        <div class="md-form m-0">
+                                            <input name="pin" id="pin" type="text"
+                                                   required value="<%=pin !=null ? pin :""%>"
+                                                   class="form-control validate m-0 ">
+                                        </div>
+
+                                </tr>
+
+                                <tr>
                                     <th><label data-error="error" data-success="right" for="desc"> desc</label>
                                     </th>
                                     <td>
@@ -196,7 +250,7 @@
                                     <td>
                                         <div class="md-form m-0">
                                             <input name="width" step="0.01" id="width" min="0" type="number"
-                                                   required <%=width !=null ? width :""%>
+                                                   required value=" <%=width !=null ? width :""%>"
                                                    class="form-control validate m-0 ">
                                         </div>
                                     </td>
