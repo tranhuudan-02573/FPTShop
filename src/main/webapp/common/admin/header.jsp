@@ -259,6 +259,18 @@
                                     </a>
                                 </li>
                                 <li>
+                                    <a href="${pageContext.request.contextPath}/admin/system/login-fail" class="waves-effect">
+                                        <span class="sv-slim"> L </span>
+                                        <span class="sv-normal">Login fail</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="${pageContext.request.contextPath}/admin/system/login-out-system" class="waves-effect">
+                                        <span class="sv-slim"> L </span>
+                                        <span class="sv-normal">Login out system</span>
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="${pageContext.request.contextPath}/admin/system/token"
                                        class="waves-effect">
                                         <span class="sv-slim"> T </span>
