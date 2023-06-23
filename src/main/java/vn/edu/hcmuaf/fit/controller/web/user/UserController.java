@@ -46,6 +46,7 @@ public class UserController extends HttpServlet {
         }
         if (new UserDAO().hasEmail2(email, u.getId())) {
             errors.add("email đã tồn tại vui lòng nhập email khác");
+
         }
         if (!new UserDAO().hasPhone2(phone, u.getId()) && !new UserDAO().hasEmail2(email, u.getId())) {
 
@@ -62,6 +63,7 @@ public class UserController extends HttpServlet {
             if (new UserDAO().update(u)) {
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đã cập nhật thành công");
+                new LogDAO().saveLogInfo(request, " Cập nhật thông tin user", UserController.class);
                 SessionUntil.set(request, Variable.Global.USER.toString(), u);
                 CookieUntil.add("tinh", u.getProvinceID() + "", 3, response);
                 CookieUntil.add("huyen", u.getDistrictID() + "", 3, response);

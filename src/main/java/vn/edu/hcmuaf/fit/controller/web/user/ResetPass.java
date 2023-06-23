@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
 import org.mindrot.jbcrypt.BCrypt;
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
@@ -22,7 +23,7 @@ import java.util.UUID;
 public class ResetPass extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
+        new LogDAO().saveLogInfo(request,"Vào trang reset pass", ResetPass.class);
         request.getRequestDispatcher("/views/web/resetpass.jsp").forward(request, response);
     }
 
@@ -45,8 +46,10 @@ public class ResetPass extends HttpServlet {
             new ConfirmationTokenDAO().save(code1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xác nhận đổi mật khẩu");
+            new LogDAO().saveLogInfo(request,"Đã gửi email đổi mật khẩu", ResetPass.class);
         } else {
             errors.add("Email không tồn tại");
+
 
         }
 

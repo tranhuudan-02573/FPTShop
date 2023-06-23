@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
 import com.restfb.types.User;
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.common.RestFB;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
@@ -64,6 +65,7 @@ public class LoginFacebook extends HttpServlet {
                 int id2 = new SocialAccountDAO().save(socialAccount);
                 request.setAttribute("id", id2);
                 request.getRequestDispatcher("/signup-google").forward(request, response);
+
             } else {
                 SocialAccount sa = new SocialAccountDAO().get(" and userId=" + user.getId() + " and provider='FACEBOOK'  ", SocialAccount.class, null).orElse(null);
                 if (sa == null) {
