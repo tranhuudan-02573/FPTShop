@@ -16,8 +16,8 @@ public class PhoneEndowDAO extends AbstractDAO<PhoneEndow> {
     public void insertPhonePromot(PhoneEndow pp) {
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pp.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        insert("insert into phone_endow(created_at,updated_at,start_at,end_at,phoneId, endowId) " +
-                "values(:t.created_at,:t.updated_at,:t.start_at,:t.end_at,:t.phoneId, :t.endowId)", pp);
+        insert("insert into phone_endow(created_at,updated_at,phoneId, endowId) " +
+                "values(:t.created_at,:t.updated_at,:t.phoneId, :t.endowId)", pp);
     }
 
     public void deletePhonePromot(PhoneEndow pp) {
