@@ -1008,6 +1008,10 @@
                 inputs[i].checked = false;
             }
             $('#brandId-all').checked = true;
+            for (let i = 0; i < inputs3.length; i++) {
+                inputs3[i].checked = false;
+            }
+            $('#modelId-all').checked = true;
             document.getElementById("form1").submit();
         });
         $("#modelId-all").click(function (e) {

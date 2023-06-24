@@ -40,7 +40,7 @@ public class IndexHandle extends HttpServlet {
             new ColorDAO().insertColor(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm màu thành công");
-            new LogDAO().saveLogInfoAdmin(request, String.format("Màu %s đã thành công", color.getName()), IndexHandle.class);
+            new LogDAO().saveLogInfoAdmin(request, String.format("Màu %s đã thành công", color1.getName()), IndexHandle.class);
             response.sendRedirect("/admin/manage/phone/color");
         }
 

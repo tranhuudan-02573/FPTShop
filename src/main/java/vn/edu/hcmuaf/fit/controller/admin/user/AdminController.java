@@ -25,11 +25,17 @@ import java.util.UUID;
 public class AdminController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.getRequestDispatcher("/views/admin/login.jsp").forward(request, response);
+
+        User user = (User) SessionUntil.get(request, "ADMIN");
+        if (user != null)
+            response.sendRedirect("/admin/home");
+        else
+            request.getRequestDispatcher("/views/admin/login.jsp").forward(request, response);
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
+            ServletException, IOException {
         String userName = request.getParameter("email");
         String userPass = request.getParameter("pass");
         String remember = request.getParameter("remem");
