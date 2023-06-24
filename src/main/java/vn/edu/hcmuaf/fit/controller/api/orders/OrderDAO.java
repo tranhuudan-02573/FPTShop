@@ -50,4 +50,10 @@ public class OrderDAO extends AbstractDAO<Order> {
 
     }
 
+    public void dagiao(int id) {
+
+        update("update orders set status='đã giao',updated_at=" + new Timestamp(System.currentTimeMillis()) + " where id=" + id, null);
+
+
+    }
 }

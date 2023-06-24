@@ -21,12 +21,12 @@
 <%
 
     String sql = "";
-    String id  = request.getParameter("id");
-    if(id != null){
-        sql = "and userId = "+id;
+    String id = request.getParameter("id");
+    if (id != null) {
+        sql = "and userId = " + id;
     }
 
-    List<Order> orders = new OrderDAO().list( sql, Order.class, null, null, null, null);
+    List<Order> orders = new OrderDAO().list(sql, Order.class, null, null, null, null);
 %>
 <!--Double navigation-->
 
@@ -198,6 +198,10 @@
                                 <td>
                                     <a><i val="<%=orders.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
+
+                                    <%if (orders.get(i).getStatus().equalsIgnoreCase("đang vận chuyển")) {%>
+                                    <a> <i val="<%=orders.get(i).getId()%>" class="fa-solid fa-check"></i> </a>
+                                    <%}%>
                                     <a href="/admin/manage/order?id=<%=orders.get(i).getId()%>">
                                         <i class="fa-solid fa-up-right-from-square mr-1">
                                         </i>
@@ -232,6 +236,52 @@
                 view($(this).attr('val'));
             });
 
+
+            $(' tbody').on('click', 'i.fa-check', function () {
+                let data2 = {
+                    id: $(this).attr('val')
+                }
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, update it!'
+                }).then((result) => {
+                    if (result.value === true) {
+                        $.ajax({
+                            type: 'PUT', url: "/api/order",
+                            dataType: 'json',
+                            contentType: 'application/json',
+                            data: JSON.stringify(data2),
+
+                        }).done(function (responseText) {
+                            Swal.fire({
+                                title: ' add success',
+                                icon: 'success',
+                                confirmButtonColor: '#3085d6',
+                                cancelButtonColor: '#d33',
+                                confirmButtonText: 'OK',
+                                allowOutsideClick: false,
+                                allowEscapeKey: false,
+                                allowEnterKey: false
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    window.location.reload()
+                                }
+                            })
+
+                        }).fail(function (jqXHR, status, error) {
+                            if (jqXHR.status !== 500) {
+                                warningAlert(jqXHR.responseText);
+                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                        })
+
+                    }
+                })
+            });
 
             function view(id) {
                 $.ajax({

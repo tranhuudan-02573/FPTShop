@@ -76,10 +76,6 @@
                         <td class="font-weight-normal align-left-10 detail-capId"></td>
                     </tr>
                     <tr>
-                        <th>phone cap Id</th>
-                        <td class="font-weight-normal align-left-10 detail-phoneCapId"></td>
-                    </tr>
-                    <tr>
 
                         <th>created_at</th>
                         <td class="font-weight-normal align-left-10 detail-created"></td>
@@ -137,25 +133,8 @@
                                         for (Cap pc : caps
                                         ) {
                                     %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getCap() + " " + pc.getUnit()%>
+                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
                                     </option>
-                                    <%
-                                        }
-                                    %>
-                                </select>
-                            </td>
-                        </tr>
-                        <tr>
-                            <th>phone cap Id</th>
-                            <td>
-                                <select data-value-type="number" searchable="Search and add here..."
-                                        class="mdb-select md-form" name="phone_capId">
-                                    <%
-                                        for (Phone pc : phones
-                                        ) {
-                                    %>
-                                    <%--                                    <option value="<%=pc.getId()%>"><%=pc.getName() + " " + pc._cap().getCap() + " " + pc._cap().getUnit()%>--%>
-                                    <%--                                    </option>--%>
                                     <%
                                         }
                                     %>
@@ -297,6 +276,10 @@
                                     <a><i val="<%=phoneCaps.get(i).getPhoneId()%>"
                                           val2="<%=phoneCaps.get(i).getCapId()%>"
                                           class="far fa-trash-alt"></i></a>
+
+                                    <%if (phoneCaps.get(i).getStatus().equalsIgnoreCase("đã hết hàng")) {%>
+                                    <a> <i val="<%=phoneCaps.get(i).getId()%>" class="fa-solid fa-xmark"></i> </a>
+                                    <%}%>
                                 </td>
 
                             </tr>
@@ -320,7 +303,14 @@
     <script>
         $(document).ready(function () {
             $('.mdb-select').materialSelect({});
-
+            $('form#form').submit(function (event) {
+                event.preventDefault();
+                var form = $(this);
+                var j = {};
+                j = form.serializeJSON();
+                j['phoneId'] = <%=phone.getId()%>;
+                add(j, "/api/phone-cap");
+            });
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
 
@@ -328,6 +318,52 @@
                     capId: $(this).attr('val2')
                 }
                 dele(data, "/api/phone-cap");
+            });
+
+            $(' tbody').on('click', 'i.fa-xmark', function () {
+                let data2 = {
+                    id: $(this).attr('val')
+                }
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, update it!'
+                }).then((result) => {
+                    if (result.value === true) {
+                        $.ajax({
+                            type: 'PUT', url: "/api/phone-cap2",
+                            dataType: 'json',
+                            contentType: 'application/json',
+                            data: JSON.stringify(data2),
+
+                        }).done(function (responseText) {
+                            Swal.fire({
+                                title: ' add success',
+                                icon: 'success',
+                                confirmButtonColor: '#3085d6',
+                                cancelButtonColor: '#d33',
+                                confirmButtonText: 'OK',
+                                allowOutsideClick: false,
+                                allowEscapeKey: false,
+                                allowEnterKey: false
+                            }).then((result) => {
+                                if (result.isConfirmed) {
+                                    window.location.reload()
+                                }
+                            })
+
+                        }).fail(function (jqXHR, status, error) {
+                            if (jqXHR.status !== 500) {
+                                warningAlert(jqXHR.responseText);
+                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                        })
+
+                    }
+                })
             });
             $('#delete').on('click', function () {
                 data = {
@@ -351,7 +387,6 @@
                     $('#viewDetail').modal();
                     $('#viewDetail .detail-phoneId').text(responseText.phoneId);
                     $('#viewDetail .detail-capId').text(responseText.capId);
-                    $('#viewDetail .detail-phoneCapId').text(responseText.phone_capId);
                     $('#viewDetail .detail-created').text(responseText.created_at);
                     $('#viewDetail .detail-updated').text(responseText.updated_at);
                     $('#viewDetail #edit').attr('href', '/admin/manage/phonecap/edit?phoneId=' + responseText.phoneId + '&capId=' + responseText.capId);
