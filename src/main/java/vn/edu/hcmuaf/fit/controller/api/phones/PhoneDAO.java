@@ -48,9 +48,9 @@ public class PhoneDAO extends AbstractDAO<Phone> {
         update(" delete from phones where id=:t.id", phone);
     }
 
-    public void updateAvgStar(double avg) {
+    public void updateAvgStar(double avg, int id) {
 
-        update("update phones set avgStar=" + avg, null);
+        update("update phones set avgStar=" + avg + " where id=" + id, null);
 
     }
 }

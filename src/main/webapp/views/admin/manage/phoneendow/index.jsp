@@ -30,7 +30,7 @@
     String id = request.getParameter("id");
     Map<String, List<Object>> map = new HashMap<>();
     List<Object> obs = new ArrayList<>(new PhoneEndowDAO().listValue(" endowId ", " and phoneId=" + id, Integer.class));
-    String sql="";
+    String sql = "";
     if (!obs.isEmpty()) {
         map.put("id", obs);
         sql = " and id not in (<id>)";
@@ -79,15 +79,6 @@
                         <td class="font-weight-normal align-left-10 detail-updated"></td>
                     </tr>
                     <tr>
-
-                        <th>end at</th>
-                        <td class="font-weight-normal align-left-10 detail-end"></td>
-                    </tr>
-                    <tr>
-                        <th> start at</th>
-                        <td class="font-weight-normal align-left-10 detail-start"></td>
-                    </tr>
-                    <tr>
                     </tbody>
                 </table>
 
@@ -126,23 +117,6 @@
                         </thead>
                         <tbody>
 
-
-                        <tr>
-                            <th>start</th>
-                            <td><input
-                                    id="start"
-                                    type="datetime-local"
-                                    name="start_at"
-                            /></td>
-                        </tr>
-                        <tr>
-                            <th>end</th>
-                            <td><input
-                                    id="end"
-                                    type="datetime-local"
-                                    name="end_at"
-                            /></td>
-                        </tr>
 
                         <tr>
                             <th>endowID</th>
@@ -238,9 +212,6 @@
                                     name
                                 </th>
                                 <th class="th-lg">
-                                    Start-at
-                                </th>
-                                <th class="th-lg">
                                     date
                                 </th>
                                 <th class="th-lg">
@@ -264,10 +235,6 @@
                                 <td><%=i%>
                                 </td>
                                 <td><%=phonePromots.get(i)._endow().getName()%>
-                                </td>
-                                <td><%=phonePromots.get(i)._endow().getStart_at()%>
-                                    </br>
-                                    <%=phonePromots.get(i)._endow().getEnd_at()%>
                                 </td>
                                 <td><%=phonePromots.get(i).getCreated_at()%>
                                     </br>
@@ -310,7 +277,7 @@
                 var j = {};
                 j = form.serializeJSON();
                 j['phoneId'] = <%=phone.getId()%>;
-                    add(j, "/api/phone-endow");
+                add(j, "/api/phone-endow");
             });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
@@ -319,7 +286,7 @@
                     phoneId: $(this).attr('val'),
                     promotId: $(this).attr('val2')
                 }
-                dele(data, "/api/phone-promot");
+                dele(data, "/api/phone-endow");
             });
             $('#delete').on('click', function () {
                 data = {
@@ -338,16 +305,14 @@
 
             function view(phoneId, promotId) {
                 $.ajax({
-                    type: 'GET', url: "/api/phone-promot" + "?phoneId=" + phoneId + "&promotId=" + promotId
+                    type: 'GET', url: "/api/phone-endow" + "?phoneId=" + phoneId + "&endowId=" + promotId
                 }).done(function (responseText) {
                     $('#viewDetail').modal();
                     $('#viewDetail .detail-phoneId').text(responseText.phoneId);
                     $('#viewDetail .detail-promotId').text(responseText.promotId);
                     $('#viewDetail .detail-end').text(responseText.end_at);
                     $('#viewDetail .detail-start').text(responseText.start_at);
-                    $('#viewDetail .detail-created').text(responseText.created_at);
-                    $('#viewDetail .detail-updated').text(responseText.updated_at);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/phonepromot/edit?phoneId=' + responseText.phoneId + '&promotId=' + responseText.promotId);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/phoneendow/edit?phoneId=' + responseText.phoneId + '&endowId=' + responseText.promotId);
                     $('#viewDetail #delete').attr('val', responseText.phoneId);
                     $('#viewDetail #delete').attr('val2', responseText.promotId);
                 }).fail(function (jqXHR, status, error) {

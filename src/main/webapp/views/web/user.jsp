@@ -502,7 +502,7 @@
                                         </p>
 
                                     </td>
-                                    <td><%=FormatTime.format(orderDetails.get(j).getCreated_at(), false)%>
+                                    <td><%=orderDetails.get(j).getCreated_at()%>
                                     </td>
                                     <td class="text-danger">
                                         <%=orders.get(i).getStatus()%>
@@ -1149,7 +1149,6 @@
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
                 })
             })
-
 
 
             $(window).on('load', function () {

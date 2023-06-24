@@ -258,7 +258,7 @@
                                     Tổng Phải Thanh Toán
                                 </dt>
                                 <dt class="col-sm-4 text-danger " id="total-buy">
-<%--                                    <%=FormatMoney.format(carts.totalSale() + carts.totalFeeDefault(request))%>--%>
+                                    <%=FormatMoney.format(carts.totalSale() + carts.totalFeeDefault(request))%>
                                 </dt>
                             </dl>
                             <div class="input-group input-group-md mb-4 input-group-lg">

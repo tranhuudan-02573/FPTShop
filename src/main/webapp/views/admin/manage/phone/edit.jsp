@@ -255,7 +255,7 @@
                                         <img width="50" height="50" id="image" src="<%=phone.getThumbnail()%>"
                                              class="w-full h-full align-middle"/>
 
-                                        <input name="thumbnail" type="file" value=""
+                                        <input name="thumbnail" type="file"
                                                id="image-upload" accept=".png, .jpg, .jpeg"
                                         />
 

@@ -13,7 +13,7 @@ public class ReviewDAO extends AbstractDAO<Review> {
 
     public int save(Review r) {
 
-        new PhoneDAO().updateAvgStar(new PhoneDAO().get(" and id=" + r.getPhoneId(), Phone.class, null).get().avg());
+        new PhoneDAO().updateAvgStar(new PhoneDAO().get(" and id=" + r.getPhoneId(), Phone.class, null).get().avg(),r.getPhoneId());
 
         r.setCreated_at(new Timestamp(System.currentTimeMillis()));
         r.setUpdated_at(new Timestamp(System.currentTimeMillis()));
