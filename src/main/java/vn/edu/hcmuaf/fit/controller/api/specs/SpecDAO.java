@@ -25,7 +25,7 @@ public class SpecDAO extends AbstractDAO<Spec> {
 
     public void updateSpec(Spec c) {
         c.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        update("update specs set `name` = :t.name,`key`=:t.key,updated_at = :t.updated_at, spec_typeId = :t.spec_typeId where id = :t.id", c);
+        update("update specs set `name` = :t.name,updated_at = :t.updated_at, spec_typeId = :t.spec_typeId where id = :t.id", c);
     }
 
 }

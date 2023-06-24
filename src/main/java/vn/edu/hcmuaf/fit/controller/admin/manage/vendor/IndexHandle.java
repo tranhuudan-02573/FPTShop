@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.vendor;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.controller.api.vendor.Vendor;
 import vn.edu.hcmuaf.fit.controller.api.vendor.VendorDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -32,6 +33,7 @@ public class IndexHandle extends HttpServlet {
         if (color != null) {
             List<String> errors = new ArrayList<>();
             errors.add(" nhà cung cấp đã tồn tại");
+            new LogDAO().saveLogInfoAdmin(request, "nhà cung cấp đã tồn tại", IndexHandle.class);
             request.setAttribute("errors", errors);
             request.setAttribute("address", address);
             request.setAttribute("phone", phone);
@@ -46,6 +48,8 @@ public class IndexHandle extends HttpServlet {
             new VendorDAO().save(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm nhà cung cấp thành công");
+            new LogDAO().saveLogInfoAdmin(request, "Thêm nhà cung cấp thành công", IndexHandle.class);
+
             response.sendRedirect("/admin/manage/phone/vendor");
         }
     }

@@ -21,7 +21,6 @@ public class PhoneEndow extends Base<PhoneEndow> implements Serializable {
 
     private Integer endowId;
 
-
     public Endow _endow() {
         return new EndowDAO().get(" and id = " + this.getEndowId(), Endow.class, null).get();
     }

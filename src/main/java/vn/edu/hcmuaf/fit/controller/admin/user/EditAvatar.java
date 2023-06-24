@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.user;
 
 import com.google.gson.Gson;
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
@@ -52,6 +53,7 @@ public class EditAvatar extends HttpServlet {
             String path = S3Uploader.uploadFile(part, "user/" + part.getSubmittedFileName(), part.getContentType(), map);
             user.setAvatar(path);
             new UserDAO().updateAvatar(user);
+            new LogDAO().saveLogInfoAdmin(request,"Cập nhật ảnh đại diện cá nhân", EditAvatar.class);
             SessionUntil.set(request, Variable.Global.ADMIN.toString(), user);
             String json = new Gson().toJson(path);
             response.setContentType("application/json");

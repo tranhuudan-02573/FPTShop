@@ -19,7 +19,6 @@ public class PhonePromot extends Base<PhonePromot> implements Serializable {
     private Integer phoneId;
 
     private Integer promotId;
-    private Promot promot;
 
     public Promot getPromot() {
         return _promot();

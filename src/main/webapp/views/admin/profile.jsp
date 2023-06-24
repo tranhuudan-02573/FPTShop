@@ -42,7 +42,8 @@
                                 <div class="col-12">
                                     <div class="rounded-full border-solid border-4 border-blue-400 w-[200px] h-[200px] overflow-hidden mb-5 ">
                                         <img width="150" height="150" src='<%=(user.getAvatar()!=null && !user.getAvatar().equals(
-                                                ""))?user.getAvatar():"https://dt9ll72pcjxgj.cloudfront.net/common/avatar1.png"%>' id="avatar"
+                                                ""))?user.getAvatar():"https://dt9ll72pcjxgj.cloudfront.net/common/avatar1.png"%>'
+                                             id="avatar"
                                              class="w-full h-full align-middle img-fluid"/>
                                         <form class="md-form" enctype="multipart/form-data" id="form-avatar">
                                             <div class="file-field">
@@ -251,6 +252,11 @@
                     URL.revokeObjectURL(file.preview);
                     previewImage.src = data;
 
+                    $('#logo-head').attr('src', data);
+                    Toast.fire({
+                        icon: 'success',
+                        title: '<p>đổi avatar thành công</p>'
+                    })
                     buttonHandleAvatarContainer.addClass("hidden");
                 });
             });

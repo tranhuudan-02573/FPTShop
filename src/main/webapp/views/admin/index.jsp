@@ -53,6 +53,7 @@
         Queue<String> keyw = Statics.keyWords;
 
         int adminOn = Statics.adminO.size();
+        int userOn = Statics.user0.size();
         Map<String, Integer> vis = Statics.visits;
 
         Integer pass = (Integer) request.getAttribute("pass");
@@ -950,14 +951,38 @@
                                             <!-- Facebook -->
                                             <a class="p-2 m-2 fa-lg fb-ic">
 
-                                                <i class="fa-solid fa-user-gear  fa-2x red-text"></i></a>
-
+                                                <i class="fa-solid fa-user-gear  fa-2x red-text"></i>
+                                            </a>
                                         </div>
 
                                         <div class="col-md-9 col-9 text-right pr-5">
 
                                             <p class="font-small grey-text mb-1">admin</p>
                                             <h5 class="ml-4 mb-2 font-weight-bold"><%=adminOn%>
+                                            </h5>
+
+                                        </div>
+                                    </div>
+                                    <!-- Card Data -->
+
+                                </div>
+                                <div class="card mt-4">
+
+                                    <!-- Card Data -->
+                                    <div class="row mt-4 mb-3">
+
+                                        <div class="col-md-3 col-3 text-left pl-4">
+
+                                            <!-- Facebook -->
+                                            <a class="p-2 m-2 fa-lg fb-ic">
+                                                <i class="fa-solid fa-user-check fa-2x red-text"></i>
+                                            </a>
+
+                                        </div>
+                                        <div class="col-md-9 col-9 text-right pr-5">
+
+                                            <p class="font-small grey-text mb-1">user</p>
+                                            <h5 class="ml-4 mb-2 font-weight-bold"><%=userOn%>
                                             </h5>
 
                                         </div>

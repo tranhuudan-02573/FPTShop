@@ -32,9 +32,7 @@
         String tinh2 = CookieUntil.get("tinh", request);
         String huyen2 = CookieUntil.get("huyen", request);
         String xa2 = CookieUntil.get("xa", request);
-//        int idTinh2 = user != null ? user.getProvinceID() : Integer.parseInt(tinh2);
-//        int idHuyen2 = user != null ? user.getDistrictID() : Integer.parseInt(huyen2);
-//        String idXa2 = user != null ? user.getWardCode() : xa2;
+
 
     %>
 
@@ -48,7 +46,7 @@
                         </div>
                         <div class="card-body">
                             <form id="checkout-form" action="/payment" method="post">
-                                <div class="mb-2 d-flex justify-content-around "  >
+                                <div class="mb-2 d-flex justify-content-around ">
                                     <div class="my-2">
                                         <div class="form-check form-check-inline ">
                                             <input type="radio" class="form-check-input validate"

@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.color;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.controller.api.colors.Color;
 import vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -30,6 +31,7 @@ public class IndexHandle extends HttpServlet {
         if (color != null) {
             List<String> errors = new ArrayList<>();
             errors.add(" Màu đã tồn tại");
+            new LogDAO().saveLogInfo(request, String.format("Màu %s đã tồn tại", color.getName()), IndexHandle.class);
             request.setAttribute("errors", errors);
             request.getRequestDispatcher("/views/admin/manage/color/index.jsp").forward(request, response);
         } else {
@@ -38,6 +40,7 @@ public class IndexHandle extends HttpServlet {
             new ColorDAO().insertColor(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm màu thành công");
+            new LogDAO().saveLogInfoAdmin(request, String.format("Màu %s đã thành công", color.getName()), IndexHandle.class);
             response.sendRedirect("/admin/manage/phone/color");
         }
 

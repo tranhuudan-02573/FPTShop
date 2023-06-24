@@ -27,7 +27,7 @@ public class Logout extends HttpServlet {
             CookieUntil.add("password", "", 0, response);
 
         }
-        new LogDAO().saveLogInfo(request, " thoát", Logout.class);
+        new LogDAO().saveLogInfo(request, " Đăng xuất", Logout.class);
         response.sendRedirect("/home");
     }
 

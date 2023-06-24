@@ -18,7 +18,7 @@
             <li>
                 <div class="logo-wrapper sn-ad-avatar-wrapper">
                     <a href="/admin/info"><img
-                            src="<%=user.getAvatar()!=null?user.getAvatar():"/assests/images/user/avatar1.png"%>"
+                          id="logo-head"  src="<%=user.getAvatar()!=null?user.getAvatar():"/assests/images/user/avatar1.png"%>"
                             class="img-fluid" width="70px" height="70px"
                             alt="avatar"><span><%=user.getName()%></span></a>
                 </div>
@@ -256,6 +256,18 @@
                                     <a href="${pageContext.request.contextPath}/admin/system/log" class="waves-effect">
                                         <span class="sv-slim"> L </span>
                                         <span class="sv-normal">Log</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="${pageContext.request.contextPath}/admin/system/login-fail" class="waves-effect">
+                                        <span class="sv-slim"> L </span>
+                                        <span class="sv-normal">Login fail</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="${pageContext.request.contextPath}/admin/system/login-out-system" class="waves-effect">
+                                        <span class="sv-slim"> L </span>
+                                        <span class="sv-normal">Login out system</span>
                                     </a>
                                 </li>
                                 <li>

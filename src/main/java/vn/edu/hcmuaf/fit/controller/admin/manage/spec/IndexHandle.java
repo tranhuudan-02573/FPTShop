@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.spec;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.controller.api.specs.Spec;
 import vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -31,6 +32,8 @@ public class IndexHandle extends HttpServlet {
         if (color != null) {
             List<String> errors = new ArrayList<>();
             errors.add(" thông số đã tồn tại");
+            new LogDAO().saveLogInfoAdmin(request,String.format("Thông số %s ở loại thông số id %s đã tồn tại", color.getName(), specTypeId), IndexHandle.class);
+
             request.setAttribute("errors", errors);
             request.setAttribute("type", specTypeId);
             request.getRequestDispatcher("/views/admin/manage/spec/index.jsp").forward(request, response);
@@ -41,6 +44,8 @@ public class IndexHandle extends HttpServlet {
             new SpecDAO().insertSpec(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm thông số thành công");
+            new LogDAO().saveLogInfoAdmin(request,String.format("Thông số %s ở loại thông số id %s đã thêm", color1.getName(), specTypeId),IndexHandle.class);
+
             response.sendRedirect("/admin/manage/phone/spec");
         }
     }

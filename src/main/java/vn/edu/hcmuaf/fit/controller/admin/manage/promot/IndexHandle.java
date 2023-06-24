@@ -1,5 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.promot;
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
+import vn.edu.hcmuaf.fit.controller.admin.manage.phone.EditHandle;
 import vn.edu.hcmuaf.fit.controller.api.promots.Promot;
 import vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -32,6 +34,8 @@ public class IndexHandle extends HttpServlet {
         if (color != null) {
 
             errors.add(" khuyến mãi đã tồn tại");
+            new LogDAO().saveLogInfo(request,String.format("Khuyến mãi %s đã tồn tại", color.getName()), IndexHandle.class);
+
 
         } else {
 
@@ -47,6 +51,8 @@ public class IndexHandle extends HttpServlet {
                 new PromotDAO().insertPromot(color1);
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Thêm khuyến mãi thành công");
+                new LogDAO().saveLogInfoAdmin(request,String.format("Khuyến mãi %s đã thêm thành công", color1.getName()), IndexHandle.class);
+
             }
 
             if (!errors.isEmpty()) {

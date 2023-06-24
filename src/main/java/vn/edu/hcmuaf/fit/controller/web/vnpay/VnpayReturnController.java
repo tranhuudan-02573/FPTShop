@@ -1,6 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.web.vnpay;
 
 
+import vn.edu.hcmuaf.fit.common.LogDAO;
+import vn.edu.hcmuaf.fit.common.Transport;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.cartItems.Carts;
 import vn.edu.hcmuaf.fit.controller.api.orders.Order;
@@ -75,16 +77,17 @@ public class VnpayReturnController extends HttpServlet {
             if ("00".equals(vnp_TransactionStatus)) {
                 check = true;
                 pay.setStatus("đã thanh toán thành công");
-
-                String idtran = TranportUntil.registerTran(oder._agency().getDistrictID(), oder._agency().getWardCode(), oder.getDistrictID(), oder.getWardCode(),
+                new LogDAO().saveLogInfo(request, "Thanh toán đơn hàng " + oder.getId() + " thành công", VnpayReturnController.class);
+                Transport idtran = TranportUntil.registerTran(oder._agency().getDistrictID(), oder._agency().getWardCode(), oder.getDistrictID(), oder.getWardCode(),
                         oder.getHeight(), oder.getLength(), oder.getWidth(), oder.getWeight()
                 );
-                oder.setTranportId(idtran);
+                oder.setTranportId(idtran.getId());
                 oder.setStatus("đang vận chuyển");
                 new OrderDAO().updateAccept(oder);
 
             } else {
                 check = false;
+                new LogDAO().saveLogInfo(request, "Thanh toán đơn hàng " + oder.getId() + " thất bại", VnpayReturnController.class);
                 pay.setStatus("đã thanh toán thất bại");
             }
 
@@ -99,12 +102,15 @@ public class VnpayReturnController extends HttpServlet {
             } else {
                 request.setAttribute("id", vnp_TxnRef);
                 errors.add("Có lỗi xảy ra, vui lòng thử lại");
+                new LogDAO().saveLogInfo(request, "Thanh toán đơn hàng " + oder.getId() + " thất bại", VnpayReturnController.class);
                 request.setAttribute("errors", errors);
                 request.getRequestDispatcher("/views/web/vnpay/vnpay_pay.jsp").include(request, response);
             }
 
         } else {
             SessionUntil.set(request, "message", "Có lỗi xảy ra, vui lòng thử lại");
+            new LogDAO().saveLogInfo(request, "Thanh toán đơn hàng " + oder.getId() + " thất bại", VnpayReturnController.class);
+
             SessionUntil.set(request, "type", "error");
             response.sendRedirect("/home");
         }

@@ -1,6 +1,10 @@
 package vn.edu.hcmuaf.fit.controller.api.orders;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.gson.Gson;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -25,4 +29,21 @@ public class OrderAPI extends HttpServlet {
             mapper.writeValue(response.getOutputStream(), "{}");
     }
 
+    @Override
+    protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+
+
+        req.setCharacterEncoding("UTF-8");
+        resp.setContentType("application/json");
+
+        String jsonRequestBody = req.getReader().readLine();
+        JsonElement jsonElement = JsonParser.parseString(jsonRequestBody);
+        JsonObject jsonObject = jsonElement.getAsJsonObject();
+        int id = jsonObject.get("id").getAsInt();
+        new OrderDAO().dagiao(id);
+        Gson gson = new Gson();
+        resp.getWriter().write(gson.toJson("success"));
+
+
+    }
 }

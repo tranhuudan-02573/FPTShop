@@ -350,12 +350,11 @@
 
 
                 }).done(function (responseText) {
-                    $('#viewDetail').modal();
+                    responseText = responseText.phone
                     $('#viewDetail .detail-id').text(responseText.id);
                     $('#viewDetail .detail-name').text(responseText.name);
                     $('#viewDetail .detail-typeId').text(responseText.typeId);
                     $('#viewDetail .detail-price').text(responseText.price);
-                    $('#viewDetail .detail-content').text(responseText.content);
                     $('#viewDetail .detail-created_at').text(responseText.created_at);
                     $('#viewDetail .detail-updated_at').text(responseText.updated_at);
                     $('#viewDetail .detail-total').text(responseText.total);
@@ -373,6 +372,7 @@
                     $('#viewDetail .detail-isnew').text(responseText.isNew);
                     $('#viewDetail #edit').attr('href', '/admin/manage/phone/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);
+                    $('#viewDetail').modal();
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');

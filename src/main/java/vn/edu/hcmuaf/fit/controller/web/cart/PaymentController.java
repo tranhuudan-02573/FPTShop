@@ -2,6 +2,7 @@ package vn.edu.hcmuaf.fit.controller.web.cart;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
+import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
 import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
@@ -155,6 +156,7 @@ public class PaymentController extends HttpServlet {
             carts.clear();
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
+            new LogDAO().saveLogInfo(request, "Đã nhận email để xem chi tiết đơn hàng và xác nhận đặt hàng", PaymentController.class);
             response.sendRedirect(page);
         }
     }
@@ -170,16 +172,13 @@ public class PaymentController extends HttpServlet {
 
         // Lấy giá trị thuộc tính "id"
         int id = jsonObject.get("orderId").getAsInt();
-
         Order order = new OrderDAO().get(" and id = " + id, Order.class, null).get();
 
         new OrderDAO().huy(order);
-
+        new LogDAO().saveLogInfo(req, "Đã hủy đơn " + order, PaymentController.class);
 
         PrintWriter out = resp.getWriter();
-        out.print(jsonObject);
-        out.flush();
-
+        out.write("Đã hủy đơn hàng");
 
     }
 }
