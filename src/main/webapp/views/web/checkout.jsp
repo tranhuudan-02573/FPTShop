@@ -187,7 +187,7 @@
                             %>
                             <dl class="row">
                                 <dd class="col-sm-2">
-                                    <img src="<%=phoneColor.getImage()%>" width="50px" height="50px"/>
+                                    <img src="<%=phoneColor.getImg()%>" width="50px" height="50px"/>
                                 </dd>
                                 <dd class="col-sm-3">
                                     <%=phoneCap.buildName()%>

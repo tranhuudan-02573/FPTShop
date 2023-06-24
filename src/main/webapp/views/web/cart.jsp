@@ -177,7 +177,7 @@
                                         <%=phoneCap.buildName()  %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=phoneColor.getImage()%>"
+                                             src="<%=phoneColor.getImg()%>"
                                              alt=""></td>
                                     <td class="align-middle justify-content-center">
                                         <select class="colorIdU" val="<%=cartItems.get(i).getPhoneId()%>"

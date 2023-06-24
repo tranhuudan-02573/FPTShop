@@ -3,71 +3,7 @@
 
 
     <div class="container ">
-        <div class="row row-md ">
-            <div class="col-sm-3 mb-0">
-                <div class="  ">
-                    <a href="/src/views/policy.html" title="">Chính sách bảo mật</a>
-                </div>
-                <div class=" ">
-                    <a href="#" title="">Thông tin về cửa hàng</a>
-                </div>
-                <div class=" ">
-                    <a href="#" title="">Hệ thống cửa hàng</a>
-                </div>
-            </div>
-            <div class="col-sm-3 mb-0">
-                <div class=" ">
-                    <a href="#" title="">Chính sách bảo hành</a>
-                </div>
-                <div class="">
-                    <a href="#" title="">Hướng dẫn mua trả góp</a>
-                </div>
-                <div class=" ">
-                    <a href="#" title="">Chính sách đổi trả</a>
-                </div>
-            </div>
-            <div class="col-sm-3 mb-0">
-                <div class="col mb-0 p-0">
-                    <a href="#" title="">Tư vấn mua hàng (Miễn phí)
-                        <br>
-                        <span>18006601</span>
-                    </a>
-                </div>
-                <div class="col p-0">
-                    <a href="#" title="">
-                        Góp ý , khiếu nại dịch vụ(8h00 - 22h00)
-                        <span>-Liên hệ ngay 18006616</span>
-                    </a>
-                </div>
-            </div>
-            <div class="col-sm-3 mb-0">
-                <div class="channels">
-                    <a href="https://www.facebook.com/" class="link-fb">
-                        <i class="fa-brands fa-facebook" style="color:rgb(47, 53, 246)"></i>
-                        1T Fan
-                    </a>
-                    <a href="https://www.youtube.com/user/" class="link-ytb ml-3">
-                        <i class="fa-brands fa-youtube"></i>
-                        200k Đăng ký
-                    </a>
-                </div>
-                <div class="">
-                    <a href="#" title="">
-                        Chứng nhận :
-                        <br>
-                        <img src="/src/images/notification1.PNG" alt="" class="img-fluid w-100">
-                    </a>
-                </div>
-                <div class=" ">
-                    <a href="#" title="">
-                        Hỗ trợ thanh toán :
-                        <br>
-                        <img src="/src/images/company.PNG" alt="">
-                    </a>
-                </div>
-            </div>
-
-        </div>
+        <jsp:include page="/views/web/policy.jsp" />
     </div>
     <div class="footer-mobile d-block d-sm-none">
         <table class="table table-bordered">

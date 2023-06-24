@@ -206,8 +206,8 @@
                                 <td>
 
                                     <a data-caption="<%=phoneColors.get(i)._color().getName()%>" data-fancybox="gallery"
-                                       data-src="<%=phoneColors.get(i).getImage()%>">
-                                        <img src="<%=phoneColors.get(i).getImage()%>" alt="" width="50px" height="50px">
+                                       data-src="<%=phoneColors.get(i).getImg()%>">
+                                        <img src="<%=phoneColors.get(i).getImg()%>" alt="" width="50px" height="50px">
                                     </a>
                                 </td>
                                 <td><%=phoneColors.get(i)._color().getName()%>

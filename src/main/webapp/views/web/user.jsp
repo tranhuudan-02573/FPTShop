@@ -480,7 +480,7 @@
                                     <td style="width: 30%;">
                                         <a href="" style="width: 50px;" class="float-left">
                                             <img class="object-fit d-block w-100"
-                                                 src="<%=pc.getImage()%>"
+                                                 src="<%=pc.getImg()%>"
                                                  alt="">
                                         </a>
                                         <div style="margin-left: 60px;">
@@ -747,7 +747,7 @@
                                     %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=phoneColor.getImage()%>"
+                                             src="<%=phoneColor.getImg()%>"
                                              alt=""></td>
                                     <td class="align-middle justify-content-center"><%=phoneColor
                                             .
