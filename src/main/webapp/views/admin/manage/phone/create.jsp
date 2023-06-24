@@ -389,7 +389,7 @@
                                                 ) {
                                             %>
                                             <option <%=capId != null ? Integer.parseInt(capId) == pc.getId() ? "selected" : "" : ""%>
-                                                    value="<%=pc.getId()%>"><%=pc.getName() + " " + pc.getUnit()%>
+                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
                                             </option>
                                             <%
                                                 }

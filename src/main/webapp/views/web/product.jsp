@@ -1224,11 +1224,12 @@
                                                                     (
                                                                     )%>
                                                     </th>
-                                                    <td><%=ps
-                                                            .
-                                                            getValue
-                                                                    (
-                                                                    )%>
+                                                    <td><%if (ps._spec().getName().equalsIgnoreCase("RAM")) {%>
+                                                        <%=p.getPhoneCap2()._cap().getName() %>
+                                                        <%} else {%>
+                                                        <%=ps.getValue()%>
+
+                                                        <%}%>
                                                     </td>
                                                 </tr>
                                                 <%
@@ -1628,6 +1629,7 @@
                                                                 <div class="row ml-2 mr-2 pt-2 pb-2"
                                                                      style="border-bottom: 1px solid #edeeef;">
                                                                     <div class="col-sm-5 pl-1">
+
                                                                         <%=sp
                                                                                 .
                                                                                 _spec
@@ -1639,11 +1641,12 @@
                                                                                         )%>
                                                                     </div>
                                                                     <div class="col-sm-7"><span
-                                                                            style="color: #495057; font-weight:400"> <%=sp
-                                                                            .
-                                                                            getValue
-                                                                                    (
-                                                                                    ) %></span>
+                                                                            style="color: #495057; font-weight:400">  <%if (sp._spec().getName().equalsIgnoreCase("RAM")) {%>
+                                                                        <%=p.getPhoneCap2()._cap().getName() %></span>
+                                                                        <%} else {%>
+                                                                        <%=sp.getValue()%>
+
+                                                                        <%}%>
                                                                     </div>
                                                                 </div>
                                                             </td>
