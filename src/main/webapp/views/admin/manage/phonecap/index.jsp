@@ -252,18 +252,18 @@
                                 </td>
                                 <td><%=phoneCaps.get(i).buildName()%>
                                 </td>
-                                <td><%=phoneCaps.get(i).getPriceOr()%>
+                                <td><%=phoneCaps.get(i).getPriceOr() != null ? phoneCaps.get(i).getPriceOr() : ""%>
                                     </br>
-                                    <%=phoneCaps.get(i).getPriceSale()%>
+                                    <%=phoneCaps.get(i).getPriceSale() != null ? phoneCaps.get(i).getPriceSale() : ""%>
                                 </td>
                                 <td>
-                                    <%=phoneCaps.get(i).getQuantity()%>
+                                    <%=phoneCaps.get(i).getQuantity() != null ? phoneCaps.get(i).getQuantity() : ""%>
                                 </td>
                                 <td>
-                                    <%=phoneCaps.get(i).getStatus()%>
+                                    <%=phoneCaps.get(i).getStatus() != null ? phoneCaps.get(i).getStatus() : ""%>
                                 </td>
                                 <td>
-                                    <%=phoneCaps.get(i)._agency().getName()%>
+                                    <%=  phoneCaps.get(i).getAgencyId() != null ? phoneCaps.get(i)._agency().getName() : ""%>
                                 </td>
                                 <td>
                                     <%=phoneCaps.get(i).getCreated_at()%>
