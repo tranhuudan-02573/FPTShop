@@ -755,6 +755,11 @@
 
                                                 </h3>
                                             </div>
+                                            <style>
+                                                .information-seeMore img{
+                                                    width: 100%;
+                                                }
+                                            </style>
                                             <div class="info-show mb-4">
                                                 <div class="   information-seeMore">
 
