@@ -180,8 +180,10 @@
 
                             <!--Table body-->
                             <tbody>
+                            <%if(!orders.isEmpty()){%>
                             <tr>
                                 <%
+
                                     for (int i = 0; i < orders.size(); i++) {
 
                                 %>
@@ -209,7 +211,8 @@
                                 </td>
 
                             </tr>
-                            <%}%>
+                            <%}
+                            }%>
 
                             </tbody>
                             <!--Table body-->

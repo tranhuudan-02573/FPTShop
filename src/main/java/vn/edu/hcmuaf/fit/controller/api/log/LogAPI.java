@@ -33,11 +33,33 @@ public class LogAPI extends HttpServlet {
         String jsonRequestBody = req.getReader().readLine();
         JsonElement jsonElement = JsonParser.parseString(jsonRequestBody);
         JsonObject jsonObject = jsonElement.getAsJsonObject();
+
         if (jsonObject.has("id")) {
             int id = jsonObject.get("id").getAsInt();
+            if (jsonObject.has("type")) {
+                int type = jsonObject.get("type").getAsInt();
+                if (type == 1) {
+                    new LogDAO().deleteLog1(id);
+                } else if (type == 2) {
+                    new LogDAO().deleteLog2(id);
+                }
+            } else {
 
-            new LogDAO().deleteLog(id);
-        } else new LogDAO().deleteAll();
+
+                new LogDAO().deleteLog(id);
+            }
+        } else {
+            if (jsonObject.has("type")) {
+                int type = jsonObject.get("type").getAsInt();
+                if (type == 1) {
+                    new LogDAO().deleteAll1();
+                } else if (type == 2) {
+                    new LogDAO().deleteAll2();
+                }
+            } else
+                new LogDAO().deleteAll();
+        }
+
         Gson gson = new Gson();
         resp.getWriter().write(gson.toJson("success"));
     }

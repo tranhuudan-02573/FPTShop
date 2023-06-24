@@ -26,6 +26,7 @@ public class PhoneCapAPI2 extends HttpServlet {
         JsonElement jsonElement = JsonParser.parseString(jsonRequestBody);
         JsonObject jsonObject = jsonElement.getAsJsonObject();
         int id = jsonObject.get("id").getAsInt();
+        System.out.println(id);
         new PhoneCapDAO().stopSell(id);
         Gson gson = new Gson();
         resp.getWriter().write(gson.toJson("success"));

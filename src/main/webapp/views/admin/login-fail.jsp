@@ -197,7 +197,7 @@
                             type: 'DELETE', url: "/api/log",
                             dataType: 'json',
                             contentType: 'application/json',
-                            data: JSON.stringify({}),
+                            data: JSON.stringify({type:2}),
 
                         }).done(function (responseText) {
                             Swal.fire({
@@ -226,7 +226,7 @@
             });
             $('tbody').on('click', 'i.fa-trash-alt ', function () {
                 let data2 = {
-                    id: $(this).attr('val')
+                    id: $(this).attr('val'),type:2
                 }
                 let current = $(this);
                 Swal.fire({

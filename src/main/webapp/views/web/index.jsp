@@ -197,7 +197,6 @@
                 for (Sale s : saleList
                 ) {
                     if (!s._phones().isEmpty()) {
-                        System.out.println("da");
         %>
 
         <section class="my-5 select-event">

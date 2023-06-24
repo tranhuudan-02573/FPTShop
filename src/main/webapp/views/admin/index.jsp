@@ -862,7 +862,8 @@
                                         <div class="col-md-3 col-3 text-left pl-4">
 
                                             <!-- Facebook -->
-                                            <a class="p-2 m-2 fa-lg fb-ic"> <i class="fa-solid fa-key fa-2x red-text"></i></a>
+                                            <a class="p-2 m-2 fa-lg fb-ic"> <i
+                                                    class="fa-solid fa-key fa-2x red-text"></i></a>
 
                                         </div>
 
@@ -1076,11 +1077,12 @@
         var data6 = [];
 
         <%
-
+if(!map4.isEmpty()){
         for (Map.Entry<String, Integer> entry : map4.entrySet()) { %>
         label6.push(" <%= entry.getKey() %> ");
         data6.push(<%= entry.getValue() %>);
-        <% } %>
+        <% }
+        }%>
 
         var ctxP = document.getElementById("pieChart").getContext('2d');
         var myPieChart = new Chart(ctxP, {
@@ -1101,10 +1103,11 @@
         var labels = [];
         var data = [];
 
-        <% for (Map.Entry<String, Integer> entry : map.entrySet()) { %>
+        <%
+         if(!map.isEmpty()){ for (Map.Entry<String, Integer> entry : map.entrySet()) { %>
         labels.push("<%= entry.getKey() %>");
         data.push(<%= entry.getValue() %>);
-        <% } %>
+        <% } }%>
         //doughnut
         var ctxD = document.getElementById("doughnutChart").getContext('2d');
         var myLineChart = new Chart(ctxD, {
@@ -1126,11 +1129,15 @@
         var data2 = [];
         var data3 = [];
 
-        <% for (Map.Entry<String, List<String>> entry : map2.entrySet()) { %>
+        <%
+
+         if(!map2.isEmpty()){
+         for (Map.Entry<String, List<String>> entry : map2.entrySet()) { %>
         labels2.push("Tháng <%= entry.getKey() %> ");
         data2.push(<%= entry.getValue().get(0) %>);
         data3.push(<%= entry.getValue().get(1)%>);
-        <% } %>
+        <% }
+         }%>
 
         var ctxL = document.getElementById("lineChart").getContext('2d');
         var myLineChart = new Chart(ctxL, {
@@ -1170,11 +1177,12 @@
         var data5 = [];
 
         <%
-
+if(!map3.isEmpty()){
         for (Map.Entry<String, Integer> entry : map3.entrySet()) { %>
         label5.push(" <%= entry.getKey() %> ");
         data5.push(<%= entry.getValue() %>);
-        <% } %>
+        <% }
+        }%>
         var ctxPA = document.getElementById("polarChart").getContext('2d');
         var myPolarChart = new Chart(ctxPA, {
             type: 'polarArea',
