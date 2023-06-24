@@ -38,7 +38,7 @@ import java.util.List;
 import java.util.UUID;
 
 @WebServlet(urlPatterns = {"/payment"})
-public class    PaymentController extends HttpServlet {
+public class PaymentController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
@@ -156,7 +156,7 @@ public class    PaymentController extends HttpServlet {
             carts.clear();
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
-            new LogDAO().saveLogInfo(request,"Đã nhận email để xem chi tiết đơn hàng và xác nhận đặt hàng", PaymentController.class);
+            new LogDAO().saveLogInfo(request, "Đã nhận email để xem chi tiết đơn hàng và xác nhận đặt hàng", PaymentController.class);
             response.sendRedirect(page);
         }
     }
@@ -172,16 +172,13 @@ public class    PaymentController extends HttpServlet {
 
         // Lấy giá trị thuộc tính "id"
         int id = jsonObject.get("orderId").getAsInt();
-
         Order order = new OrderDAO().get(" and id = " + id, Order.class, null).get();
 
         new OrderDAO().huy(order);
-        new LogDAO().saveLogInfo(req,"Đã hủy đơn "+ order, PaymentController.class);
+        new LogDAO().saveLogInfo(req, "Đã hủy đơn " + order, PaymentController.class);
 
         PrintWriter out = resp.getWriter();
-        out.print(jsonObject);
-        out.flush();
-
+        out.write("Đã hủy đơn hàng");
 
     }
 }

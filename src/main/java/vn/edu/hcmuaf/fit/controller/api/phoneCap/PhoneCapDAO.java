@@ -25,7 +25,7 @@ public class PhoneCapDAO extends AbstractDAO<PhoneCap> {
     public void insertPhoneCap(PhoneCap pcap) {
         pcap.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pcap.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        insert("insert into phone_cap(created_at,updated_at,phoneId, capId) " + "values(:t.created_at," + ":t.updated_at,:t.phoneId, :t.capId)", pcap);
+        insert("insert into phone_cap(created_at,updated_at,phoneId, capId,quantity, agencyId,status) " + "values(:t.created_at," + ":t.updated_at,:t.phoneId, :t.capId,:t.quantity,:t.agencyId,:t.status)", pcap);
     }
 
     public void updateCapList(List<PhoneCap> old, List<PhoneCap> colors) {
@@ -140,7 +140,14 @@ public class PhoneCapDAO extends AbstractDAO<PhoneCap> {
         phoneCap.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         phoneCap.setCreated_at(new Timestamp(System.currentTimeMillis()));
 
-        insert(" insert into phone_cap(created_at,updated_at,phoneId, capId,priceOr,priceSale,agencyId,status,quantity) values(:t.created_at,:t.updated_at,:t.phoneId,:t.capId,:t.priceOr,:t.priceSale,:t.agencyId,:t.status,quantity) ", phoneCap);
+        insert(" insert into phone_cap(created_at,updated_at,phoneId, capId,priceOr,priceSale,agencyId,status,quantity) values(:t.created_at,:t.updated_at,:t.phoneId,:t.capId,:t.priceOr,:t.priceSale,:t.agencyId,:t.status,:t.quantity) ", phoneCap);
+
+    }
+
+    public void stopSell(int id) {
+
+
+        update("update phone_cap set status = 'ngừng kinh doanh' , updated_at=" + new Timestamp(System.currentTimeMillis()) + " where id = " + id, null);
 
     }
 }

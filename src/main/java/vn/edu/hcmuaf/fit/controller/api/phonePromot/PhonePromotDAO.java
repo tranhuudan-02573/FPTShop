@@ -24,9 +24,9 @@ public class PhonePromotDAO extends AbstractDAO<PhonePromot> {
     public void insertPhonePromot(PhonePromot pp) {
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pp.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        insert("insert into phone_promot(created_at,updated_at,start_at,end_at,phoneId, promotId) " +
+        insert("insert into phone_promot(created_at,updated_at,phoneId, promotId) " +
                 "values(:t.created_at," +
-                ":t.updated_at,:t.start_at,end_at,:t.phoneId, :t.promotId)", pp);
+                ":t.updated_at,:t.phoneId, :t.promotId)", pp);
     }
 
     public void deletePhonePromot(PhonePromot pp) {

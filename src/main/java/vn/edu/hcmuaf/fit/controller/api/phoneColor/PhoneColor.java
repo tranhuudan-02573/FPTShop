@@ -26,9 +26,9 @@ public class PhoneColor extends Base<PhoneColor> implements Serializable {
         return new AbstractDAO<Color>("colors").get(" and id = " + this.getColorId(), Color.class, null).get();
     }
 
-    public String getImage() {
+    public String getImg() {
 
-        return new ImageColorDAO().get(" and phone_colorId = " + this.getId(), ImageColor.class, null).get().getLink();
+        return new ImageColorDAO().list(" and phone_colorId = " + this.getId(), ImageColor.class, null, null, null, null).get(0).getLink();
     }
 
     public Phone _phone() {

@@ -36,6 +36,7 @@
     }
 
     List<Phone> phones = new PhoneDAO().list(sql, Phone.class, null, null, null, null);
+    System.out.println(phones.size());
 
 %>
 

@@ -1,8 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.api.phoneCap;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
-import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
+import vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietnhap.ImportInvoiceDetail;
+import vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietnhap.ImportInvoiceDetailDAO;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.ServletException;
@@ -36,7 +36,18 @@ public class PhoneCapAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhoneCap permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneCap.class);
+        permissionAction.setAgencyId(1);
+        permissionAction.setQuantity(1);
+        permissionAction.setStatus("đã hết hàng");
         new PhoneCapDAO().insertPhoneCap(permissionAction);
+        ImportInvoiceDetail ii = new ImportInvoiceDetail();
+        ii.setPhoneId(permissionAction.getPhoneId());
+        ii.setTotal(50);
+        ii.setImport_invoiceId(4);
+        ii.setPrice(5000000);
+        ii.setCapId(permissionAction.getCapId());
+        new ImportInvoiceDetailDAO().save(ii);
+
         mapper.writeValue(response.getOutputStream(), permissionAction);
     }
 
