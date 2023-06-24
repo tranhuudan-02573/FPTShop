@@ -757,7 +757,7 @@
                                             </div>
                                             <style>
                                                 .information-seeMore img{
-                                                    width: 100%;
+                                                    width: ;
                                                 }
                                             </style>
                                             <div class="info-show mb-4">
