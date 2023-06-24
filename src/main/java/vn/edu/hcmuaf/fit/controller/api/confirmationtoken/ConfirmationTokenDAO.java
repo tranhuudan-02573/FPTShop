@@ -28,8 +28,8 @@ public class ConfirmationTokenDAO extends AbstractDAO<ConfirmationToken> {
     public void deleteLog(int id) {
         delete("DELETE FROM confirmationtoken  WHERE id=" + id, null);
     }
-
     public void deleteAll() {
         delete("DELETE FROM confirmationtoken", null);
     }
+
 }
