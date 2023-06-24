@@ -130,10 +130,10 @@
                                 <select data-value-type="number" searchable="Search and add here..."
                                         class="mdb-select md-form" name="capId">
                                     <%
-                                        for (Cap pc : caps
-                                        ) {
+                                        for (int i = 0; i < caps.size(); i++) {
+                                            Cap pc = caps.get(i);
                                     %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
+                                    <option <%=i == 0 ? "selected" : ""%> value="<%=pc.getId()%>"><%=pc.getName()%>
                                     </option>
                                     <%
                                         }
