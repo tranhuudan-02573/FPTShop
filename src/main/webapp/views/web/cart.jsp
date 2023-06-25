@@ -10,6 +10,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -177,7 +178,7 @@
                                         <%=phoneCap.buildName()  %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=phoneColor.getImage()%>"
+                                             src="<%=phoneColor.getImg()%>"
                                              alt=""></td>
                                     <td class="align-middle justify-content-center">
                                         <select class="colorIdU" val="<%=cartItems.get(i).getPhoneId()%>"
@@ -213,7 +214,7 @@
                                             <label for="mount_<%=i%>">Số lượng</label>
                                         </div>
                                     </td>
-                                    <td class="align-middle justify-content-center"><%=phone.getPhoneCap2().getStatus()%>
+                                    <td class="align-middle justify-content-center"><%=phone.getPhoneCap2(CookieUntil.get("tinh",request)).getStatus()%>
                                     </td>
                                     <td class="justify-content-center align-middle group-selectBTN">
                                         <a val="<%=cartItems.get(i).getPhoneId()%>"

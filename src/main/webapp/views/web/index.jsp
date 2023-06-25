@@ -250,20 +250,20 @@
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                             <jsp:param name="phoneName"
-                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                       value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).buildName() %>'/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceSale()) %>"/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
-                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                       value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).getCapId() %>'/>
                                             <jsp:param name="addcart"
                                                        value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                             <jsp:param name="addwish"
@@ -359,20 +359,20 @@
                                             <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                             <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                             <jsp:param name="phoneName"
-                                                       value="<%=phone.phoneCapDefault().buildName() %>"/>
+                                                       value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).buildName() %>'/>
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceOr()) %>"/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
+                                                       value="<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceSale()) %>"/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
                                                        value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                             <jsp:param name="phoneCap"
-                                                       value="<%=phone.phoneCapDefault().getCapId() %>"/>
+                                                       value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).getCapId() %>'/>
                                             <jsp:param name="addcart"
                                                        value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                             <jsp:param name="addwish"

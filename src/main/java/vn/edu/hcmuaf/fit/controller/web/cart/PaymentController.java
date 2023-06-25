@@ -34,6 +34,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.net.URISyntaxException;
+import java.sql.Timestamp;
 import java.util.List;
 import java.util.UUID;
 
@@ -175,10 +176,11 @@ public class PaymentController extends HttpServlet {
         Order order = new OrderDAO().get(" and id = " + id, Order.class, null).get();
 
         new OrderDAO().huy(order);
-        new LogDAO().saveLogInfo(req, "Đã hủy đơn " + order, PaymentController.class);
+        new LogDAO().saveLogInfo(req, "Đã hủy đơn " + order.getId(), PaymentController.class);
+        MailReceipt.send2(req, order.getEmail(), "Đã hủy thành công vào ngày " + new Timestamp(System.currentTimeMillis()));
 
         PrintWriter out = resp.getWriter();
-        out.write("Đã hủy đơn hàng");
+        out.write(gson.toJson("Đã hủy đơn hàng"));
 
     }
 }

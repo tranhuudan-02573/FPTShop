@@ -5,6 +5,7 @@ import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
 import vn.edu.hcmuaf.fit.controller.api.models.Model;
 import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.*;
@@ -33,7 +34,7 @@ public class HistoryFilter implements Filter {
         Phone phone = new PhoneDAO().get(" and enable is true and (isDelete is false or isDelete is not null) and id=" + id, Phone.class, null).orElse(null);
 
         if (capId == null)
-            rp.sendRedirect("phone-detail?id=" + phone.getId() + "&capId=" + phone.getPhoneCap2().getCapId());
+            rp.sendRedirect("phone-detail?id=" + phone.getId() + "&capId=" + phone.getPhoneCap2(CookieUntil.get("tinh",rq)).getCapId());
         else if (phone != null) {
             Set<Phone> phones = (Set<Phone>) SessionUntil.get(rq, Variable.Global.HISTORY_PHONE.toString());
             Set<Brand> phoneBrand = (Set<Brand>) SessionUntil.get(rq, Variable.Global.HISTORY_BRAND.toString());
