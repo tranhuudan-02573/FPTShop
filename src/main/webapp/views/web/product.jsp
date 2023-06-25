@@ -1060,7 +1060,7 @@
                                                                                                           name="content"
                                                                                                           class="md-textarea form-control validate mb-0 pb-0"
                                                                                                           required
-                                                                                                          pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                                                                            pattern="^([\p{L}\s]){1,}[\p{L}]$"
                                                                                                           title="ít nhất 2 từ trở lên"
                                                                                                           style="padding-top: 30px;"
                                                                                                           rows="3"></textarea>

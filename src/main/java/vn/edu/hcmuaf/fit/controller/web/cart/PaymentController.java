@@ -85,9 +85,9 @@ public class PaymentController extends HttpServlet {
 
         try {
             if (TranportUntil.check(Integer.parseInt(ProvinceID), Integer.parseInt(DistrictID), WardID)) {
-                CookieUntil.add("tinh", ProvinceID, 3, response);
-                CookieUntil.add("huyen", DistrictID, 3, response);
-                CookieUntil.add("xa", WardID, 3, response);
+                CookieUntil.add("tinh", agency.getProvinceID() + "", 3, response);
+                CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);
+                CookieUntil.add("xa", agency.getWardCode(), 3, response);
             }
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);

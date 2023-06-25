@@ -55,7 +55,7 @@
                                 <input type="text" id="name" name="name" class="form-control validate "
                                        style="text-transform: capitalize"
                                        value="<%=(name!=null)?name:""%>" required
-                                       pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                         pattern="^([\p{L}\s]){1,}[\p{L}]$"
                                        title="tên phải 2 cụm trở lên">
                                 <label data-error="wrong" data-success="right" for="name">Họ và tên</label>
                             </div>

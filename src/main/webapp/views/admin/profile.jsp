@@ -110,7 +110,7 @@
                                                 <div class="md-form form-group">
                                                     <input type="text" class="form-control validate"
                                                            required
-                                                           pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                             pattern="^([\p{L}\s]){1,}[\p{L}]$"
                                                            title="tên phải 2 cụm trở lên"
                                                            value="<%=(user.getName()!=null)?user.getName():""%>"
                                                            name="name" id="name">

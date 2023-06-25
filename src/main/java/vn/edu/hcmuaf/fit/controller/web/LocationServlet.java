@@ -13,7 +13,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.net.URISyntaxException;
 
 @WebServlet(urlPatterns = {"/save-location"})
 public class LocationServlet extends HttpServlet {
@@ -36,12 +35,12 @@ public class LocationServlet extends HttpServlet {
 
             // Lưu log vào database
             LogDAO logDAO = new LogDAO();
-            logDAO.saveLogInfo(request,"Get request received at LocationServlet. Tinh: " + tinh + ", Huyen: " + huyen + ", Xa: " + xa, LocationServlet.class);
+            logDAO.saveLogInfo(request, "Get request received at LocationServlet. Tinh: " + tinh + ", Huyen: " + huyen + ", Xa: " + xa, LocationServlet.class);
 
         } catch (Exception e) {
             // Lưu log lỗi vào database
             LogDAO logDAO = new LogDAO();
-            logDAO.saveLogInfo(request,"Error while processing get request at LocationServlet. Error message: " + e.getMessage(), LocationServlet.class);
+            logDAO.saveLogInfo(request, "Error while processing get request at LocationServlet. Error message: " + e.getMessage(), LocationServlet.class);
         }
     }
 
@@ -66,12 +65,12 @@ public class LocationServlet extends HttpServlet {
 
             // Lưu log vào database
             LogDAO logDAO = new LogDAO();
-            logDAO.saveLogInfo(request,"Post request received at LocationServlet. Tinh: " + tinh + ", Huyen: " + huyen + ", Xa: " + xa, LocationServlet.class);
+            logDAO.saveLogInfo(request, "Post request received at LocationServlet. Tinh: " + tinh + ", Huyen: " + huyen + ", Xa: " + xa, LocationServlet.class);
 
         } catch (Exception e) {
             // Lưu log lỗi vào database
             LogDAO logDAO = new LogDAO();
-            logDAO.saveLogInfo(request,"Error while processing post request at LocationServlet. Error message: " + e.getMessage(), LocationServlet.class);
+            logDAO.saveLogInfo(request, "Error while processing post request at LocationServlet. Error message: " + e.getMessage(), LocationServlet.class);
         }
     }
 }

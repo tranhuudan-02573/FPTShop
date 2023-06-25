@@ -351,7 +351,7 @@
                                             <i class="fas fa-user prefix text-danger"></i>
                                             <input type="text" name="name" id="name" class="form-control" required
                                                    style="text-transform: capitalize"
-                                                   pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                     pattern="^([\p{L}\s]){1,}[\p{L}]$"
                                                    title="tên phải 2 cụm trở lên"
                                                    value="<%=(user.getName()!=null)?user.getName():""%>">
                                             <label data-error="wrong" data-success="right" for="name">Tên đầy đủ</label>
