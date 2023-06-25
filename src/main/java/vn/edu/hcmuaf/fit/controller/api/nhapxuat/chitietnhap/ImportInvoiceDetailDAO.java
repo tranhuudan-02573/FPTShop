@@ -20,7 +20,7 @@ public class ImportInvoiceDetailDAO extends AbstractDAO<ImportInvoiceDetail> {
             insert("insert into import_invoice_detail(import_invoiceId, phoneId, total, `price`, capId, `created_at`, updated_at) " +
                     "values (:t.import_invoiceId, :t.phoneId, :t.total, :t.price, :t.capId, :t.created_at, :t.updated_at)", i);
         });
-
+        System.out.println("update phone_cap set priceImp=" + i.getPrice() + ", priceOr = CASE WHEN priceImp is not null and priceImp > " + i.getPrice() + " THEN " + i.getPrice() + " ELSE " + (i.getPrice() + i.getPrice() * 0.2) + " END , updated_at='" + new Timestamp(System.currentTimeMillis()) + "', quantity=" + (i._phoneCap().getQuantity() + i.getTotal()) + " where phoneId=" + i.getPhoneId() + " and capId=" + i.getCapId() + " and agencyId=" + i._importInvoice().getAgencyId());
         CompletableFuture<Void> updatePhoneCapFuture = CompletableFuture.runAsync(() -> {
             new PhoneCapDAO().update("update phone_cap set priceImp=" + i.getPrice() + ", priceOr = CASE WHEN priceImp is not null and priceImp > " + i.getPrice() + " THEN " + i.getPrice() + " ELSE " + (i.getPrice() + i.getPrice() * 0.2) + " END , updated_at='" + new Timestamp(System.currentTimeMillis()) + "', quantity=" + (i._phoneCap().getQuantity() + i.getTotal()) + ", status='còn hàng'  where phoneId=" + i.getPhoneId() + " and capId=" + i.getCapId() + " and agencyId=" + i._importInvoice().getAgencyId(), null);
 

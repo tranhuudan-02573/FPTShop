@@ -72,8 +72,8 @@ public class PhoneFilterController extends HttpServlet {
         Map<String, String[]> sortList = new HashMap<>();
         Map<String, String[]> differentList = new HashMap<>();
         differentList.put(" and phones.saleId is not null ", new String[]{"sale", "giảm giá"});
-        differentList.put(" and phones.installment is true ", new String[]{"installment", "trả góp"});
         differentList.put(" and phones.isNew is true ", new String[]{"new", "mới"});
+        differentList.put(" and phones.installment is true ", new String[]{"installment", "trả góp"});
 
         priceList.put("<2000000", new String[]{"0-2", "dưới 2 triệu"});
         priceList.put("between 4000000 and 10000000", new String[]{"4-10", "từ 4 triệu đến 10 triệu",});

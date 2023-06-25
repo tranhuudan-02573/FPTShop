@@ -381,13 +381,6 @@
             }
 
 
-            $('table#detail').DataTable({
-                "scrollY": "100vh",
-                "scrollCollapse": true,
-                "paging": true,
-                "pagingType": "full_numbers"
-            });
-            $('.dataTables_length').addClass('bs-select');
             // SideNav Initialization   var file;
             $("#image-upload").on('change', function (e) {
                 if (file) {
@@ -399,17 +392,60 @@
             })
 
 
+            var table = $('#example').DataTable({
+                dom: 'Pfrtip',
+            });
 
-            // $('form#form').on('submit', function (event) {
-            //     event.preventDefault();
-            //     console.log($(this)[0])
-            //     var formData = new FormData($(this)[0]);
-            //     for (var pair of formData.entries()) {
-            //         console.log(pair[0] + ": " + pair[1]);
-            //     }
-            //     addFile(formData, "/api/model");
-            // });
-        })
+            // Create the chart with initial data
+            var container = $('<div/>').insertBefore(table.table().container());
+
+            var chart = Highcharts.chart(container[0], {
+                chart: {
+                    type: 'pie',
+                },
+                title: {
+                    text: 'Staff Count Per Position',
+                },
+                xAxis: {
+                    categories: chartData(table),
+                },
+                series: [
+                    {
+                        data: chartData(table),
+                    },
+                ],
+            });
+
+            // On each draw, update the data in the chart
+            table.on('draw', function () {
+                chart.xAxis[0].setCategories(chartData(table));
+                chart.series[0].setData(chartData(table));
+            });
+        });
+
+        function chartData(table) {
+            var counts = {};
+
+            // Count the number of entries for each position
+            table
+                .column('updated:name', {search: 'applied'}) // Sử dụng cột 'updated'
+                .data()
+                .each(function (val) {
+                    if (counts[val]) {
+                        counts[val] += 1;
+                    } else {
+                        counts[val] = 1;
+                    }
+                });
+
+            // And map it to the format highcharts uses
+            return $.map(counts, function (val, key) {
+                return {
+                    name: key,
+                    y: val,
+                };
+            });
+            }
     </script>
 </content>
 </body>

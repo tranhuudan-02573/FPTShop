@@ -738,7 +738,7 @@
                             </div>
                             <div>
                                 <a class="btn blue darken-3 btn-sm"><i class="fas fa-th mr-2"
-                                                                       aria-hidden="true"></i><strong> Grid</strong></a>
+                                                                           aria-hidden="true"></i><strong> Grid</strong></a>
 
                                 <a class="btn blue darken-3 btn-sm"><i class="fas fa-th-list mr-2"
                                                                        aria-hidden="true"></i><strong>
