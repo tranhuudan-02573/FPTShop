@@ -373,13 +373,63 @@
                 })
             }
 
+            //
+            // $('table#detail').dataTable({
+            //     "scrollY": "100vh",
+            //     "scrollCollapse": true,
+            //     "paging": true,
+            //     "pagingType": "full_numbers"
+            // });
 
-            $('table#detail').dataTable({
-                "scrollY": "100vh",
-                "scrollCollapse": true,
-                "paging": true,
-                "pagingType": "full_numbers"
+            // Khởi tạo datatable
+            var table = $('#detail').DataTable({
+                dom: 'Pfrtip',
             });
+
+// Tạo vùng chứa cho biểu đồ
+            var container = $('<div/>').insertBefore(table.table().container());
+
+// Khởi tạo biểu đồ treemap với dữ liệu ban đầu
+            var chart = Highcharts.chart(container[0], {
+                colorAxis: {
+                    minColor: '#FFFFFF',
+                    maxColor: Highcharts.getOptions().colors[0],
+                },
+                series: [
+                    {
+                        type: 'treemap',
+                        layoutAlgorithm: 'squarified',
+                        clip: false,
+                        data: chartData(table),
+                    },
+                ],
+                title: {
+                    text: 'Highcharts Treemap',
+                },
+            });
+
+// Khi datatable được vẽ lại, cập nhật dữ liệu trong biểu đồ
+            table.on('draw', function () {
+                chart.series[0].setData(chartData(table));
+            });
+
+// Hàm lấy dữ liệu cho biểu đồ từ datatable
+            function chartData(table) {
+                var data = [];
+
+                // Lấy tên và giá trị cho mỗi mục
+                table.rows({ search: 'applied' }).data().each(function (row) {
+                    var name = row[3]; // Giả sử cột tên là cột thứ 4
+                    var value = parseInt(row[2]); // Giả sử cột giá trị là cột thứ 2
+                    data.push({
+                        name: name,
+                        value: value,
+                        colorValue: data.length + 1,
+                    });
+                });
+
+                return data;
+            }
 
 
         })
