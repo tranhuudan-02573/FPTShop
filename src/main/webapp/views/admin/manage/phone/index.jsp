@@ -254,7 +254,7 @@
                                 <td><img
                                         src="<%=phones.get(i).getThumbnail()%>"
                                         width="70px" height="70px" class="img-fluid " alt=""></td>
-                                <td><%=phones.get(i).getPhoneCap2().buildName()%>
+                                <td><%=phones.get(i).getPhoneCap2(CookieUntil.get("tinh",request)).buildName()%>
                                 </td>
                                 <td><%=phones.get(i)._createdBy().getEmail()%>
                                 </td>

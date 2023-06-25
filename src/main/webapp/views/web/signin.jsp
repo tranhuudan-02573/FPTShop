@@ -17,7 +17,7 @@
 </head>
 <div class="container ">
     <%
-        String id = (String) request.getAttribute("id");
+        int id = (int) request.getAttribute("id");
         List<String> errors = (List<String>) request.getAttribute("errors");
         String address = (String) request.getAttribute("address");
         String phone = (String) request.getAttribute("phone");

@@ -24,8 +24,8 @@ import java.util.List;
 public class SignUp extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        new LogDAO().saveLogInfo(request,"Vào trang signin", SignUp.class);
-        Integer id = (Integer) request.getAttribute("id");
+        new LogDAO().saveLogInfo(request, "Vào trang signin", SignUp.class);
+        int id = (int) request.getAttribute("id");
         request.setAttribute("id", id);
 
         request.getRequestDispatcher("/views/web/signin.jsp").forward(request, response);
@@ -39,7 +39,7 @@ public class SignUp extends HttpServlet {
         String address = request.getParameter("address");
         List<String> errors = new ArrayList<>();
         if (new UserDAO().hasPhone(numberPhone)) {
-            new LogDAO().saveLogInfo(request,"Số điện thoại đã tồn tại", SignUp.class);
+            new LogDAO().saveLogInfo(request, "Số điện thoại đã tồn tại", SignUp.class);
             errors.add("sdt đã tồn tại vui lòng nhập sdt khác");
         } else {
             SocialAccount socialAccount = new SocialAccountDAO().get(" and id=" + id, SocialAccount.class, null).orElse(null);
@@ -57,7 +57,7 @@ public class SignUp extends HttpServlet {
                 CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);
                 CookieUntil.add("xa", agency.getWardCode(), 3, response);
                 SessionUntil.set(request, "type", "success");
-                new LogDAO().saveLogInfo(request,"Đăng nhập thành công", SignUp.class);
+                new LogDAO().saveLogInfo(request, "Đăng nhập thành công", SignUp.class);
                 SessionUntil.set(request, "message", "Đăng nhập thành công");
 
             }

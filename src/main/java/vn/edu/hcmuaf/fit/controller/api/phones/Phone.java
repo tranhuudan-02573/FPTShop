@@ -186,19 +186,19 @@ public class Phone extends Base<Phone> implements Serializable {
     }
 
 
-    public List<PhoneCap> _caps() {
-        return new PhoneCapDAO().list(" and priceOr is not null and phoneId =" + this.id, PhoneCap.class, null, null, null, null);
+    public List<PhoneCap> _caps(String tinh) {
+        return new PhoneCapDAO().list(" and priceOr is not null and phoneId =" + this.id+" and agencyId= "+new AgencyDAO().get(" and provinceID="+ tinh,Agency.class,null).get().getId(), PhoneCap.class, null, null, null, null);
     }
 
-    public PhoneCap phoneCapDefault() {
-        return _caps().get(0);
+    public PhoneCap phoneCapDefault( String re) {
+        return _caps(re).get(0);
     }
 
     private String capId;
     private String colorId;
 
-    public PhoneCap getPhoneCap2() {
-        if (capId == null) return phoneCapDefault();
+    public PhoneCap getPhoneCap2(String tinh) {
+        if (capId == null) return phoneCapDefault(tinh);
         return new PhoneCapDAO().get(" and phoneId = " + this.id + " and capId =" + capId, PhoneCap.class, null).orElse(null);
     }
 
@@ -210,7 +210,7 @@ public class Phone extends Base<Phone> implements Serializable {
 
     public PhoneCap checkPhoneCap(@NonNull String tinh) {
         PhoneCap pc = null;
-        PhoneCap phoneCap1 = getPhoneCap2();
+        PhoneCap phoneCap1 = getPhoneCap2(tinh);
         for (Agency a : getAgencyAll(tinh)
         ) {
             pc = new PhoneCapDAO().get(" and phoneId =" + phoneCap1.getPhoneId() + " and capId =" + phoneCap1.getCapId() + " and agencyId =" + a.getId(), PhoneCap.class, null).orElse(null);
