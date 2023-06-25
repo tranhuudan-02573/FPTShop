@@ -91,7 +91,7 @@
 
                                             <input type="text" id="name" style="text-transform: capitalize"
                                                    class="form-control validate" name="cus-name"
-                                                   pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                     pattern="^([\p{L}\s]){1,}[\p{L}]$"
                                                    title="tên phải 2 cụm trở lên" required
                                                    value="<%=(user!=null)?user.getName():""%>">
                                             <label for="name">Tên khách hàng</label>
