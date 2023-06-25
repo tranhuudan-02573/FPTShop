@@ -97,6 +97,8 @@ public class AbstractDAO<T> {
             return query.mapToBean(t).list();
         });
     }
+
+
     public List<T> list2(String sql, Class<T> t, T t2, Integer num, Map<String, List<Object>> map, Variable.Global gl) {
 
         String j = "";
@@ -145,6 +147,7 @@ public class AbstractDAO<T> {
             return query.mapToBean(t).list();
         });
     }
+
     public List<T> list0(String sql, Class<T> t, T t2, Map<String, List<Object>> map, Variable.Global gl, String orderby, Integer limit, Integer offset) {
         String j = "";
         if (gl != null) {

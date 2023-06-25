@@ -52,6 +52,7 @@ public class SearchAPI extends HttpServlet {
                 result3.put("name", pc.buildName());
                 result3.put("priceOr", pc.getPriceOr());
                 result3.put("priceSale", pc.getPriceSale());
+                result3.put("id", pc.getPhoneId());
                 jsonPhone.put(result3);
 
             }
