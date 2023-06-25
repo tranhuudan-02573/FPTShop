@@ -25,7 +25,7 @@ public class SignUp extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         new LogDAO().saveLogInfo(request,"Vào trang signin", SignUp.class);
-        Integer id = (Integer) request.getAttribute("id");
+        int id = (int) request.getAttribute("id");
         request.setAttribute("id", id);
 
         request.getRequestDispatcher("/views/web/signin.jsp").forward(request, response);
