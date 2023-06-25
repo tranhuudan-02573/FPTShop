@@ -96,10 +96,10 @@
                             </td>
                         </tr>
                         <tr>
-                            <img width="50" height="50" id="image" src=""
+                            <img width="50" height="50" id="image"
                                  class="w-full h-full align-middle"/>
 
-                            <input name="avatar" type="file" required
+                            <input name="avatar" type="file"
                                    id="image-upload" accept=".png, .jpg, .jpeg"
                             />
                         </tr>

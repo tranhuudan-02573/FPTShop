@@ -4,6 +4,7 @@ import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.model.common.Breadcrumb;
 import vn.edu.hcmuaf.fit.until.BreadCrumbUntil;
+import vn.edu.hcmuaf.fit.until.CookieUntil;
 
 import javax.servlet.*;
 import javax.servlet.annotation.WebFilter;
@@ -62,7 +63,7 @@ public class BreadcrumbFilter implements Filter {
                 bread.add(new Breadcrumb(p._brand().getName(), "/phone-filter?brandCheck=" + p.getBrandId()));
                 if (p.getModelId() != null)
                     bread.add(new Breadcrumb(p._model().getName(), "/phone-filter?modelCheck=" + p.getModelId()));
-                bread.add(new Breadcrumb(p.getPhoneCap2().buildName(), null));
+                bread.add(new Breadcrumb(p.getPhoneCap2(CookieUntil.get("tinh",httpRequest)).buildName(), null));
                 request.setAttribute("breadcrumb", bread);
                 break;
             case "/user-profile":

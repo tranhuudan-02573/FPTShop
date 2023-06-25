@@ -17,6 +17,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.sql.Timestamp;
 
 @WebServlet(urlPatterns = {"/accept-order"})
 public class AcceptOrderController extends HttpServlet {
@@ -49,7 +50,7 @@ public class AcceptOrderController extends HttpServlet {
                     new OrderDAO().huyXacNhan(confirmationToken._order());
                     SessionUntil.set(request, "type", "error");
                     SessionUntil.set(request, "message", "Đã hủy đơn hàng");
-                    MailReceipt.send2(request, confirmationToken._order().getEmail(), "Đã hủy thành công");
+                    MailReceipt.send2(request, confirmationToken._order().getEmail(), "Đã hủy thành công vào ngày " + new Timestamp(System.currentTimeMillis()));
                     new LogDAO().saveLogInfo(request, "Đã hủy thành công", AcceptOrderController.class);
                 }
 

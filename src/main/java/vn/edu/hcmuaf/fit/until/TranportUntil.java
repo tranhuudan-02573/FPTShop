@@ -185,35 +185,39 @@ public class TranportUntil {
 
 
     public static Timestamp getLeadTime(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
+        try {
+            HttpClient httpClient = HttpClients.createDefault();
+            HttpPost httpPost = new HttpPost("http://140.238.54.136/api/leadTime");
+            httpPost.setHeader("Authorization", getAccessToken());
+            JSONObject requestBody = new JSONObject();
+            requestBody.put("from_district_id", from_district_id);
+            requestBody.put("from_ward_id", from_ward_id);
+            requestBody.put("to_district_id", to_district_id);
+            requestBody.put("to_ward_id", to_ward_id);
+            requestBody.put("height", height);
+            requestBody.put("length", length);
+            requestBody.put("width", width);
+            requestBody.put("weight", weight);
+            StringEntity requestEntity = new StringEntity(requestBody.toString(), ContentType.APPLICATION_JSON);
 
-        HttpClient httpClient = HttpClients.createDefault();
-        HttpPost httpPost = new HttpPost("http://140.238.54.136/api/leadTime");
-        httpPost.setHeader("Authorization", getAccessToken());
-        JSONObject requestBody = new JSONObject();
-        requestBody.put("from_district_id", from_district_id);
-        requestBody.put("from_ward_id", from_ward_id);
-        requestBody.put("to_district_id", to_district_id);
-        requestBody.put("to_ward_id", to_ward_id);
-        requestBody.put("height", height);
-        requestBody.put("length", length);
-        requestBody.put("width", width);
-        requestBody.put("weight", weight);
-        StringEntity requestEntity = new StringEntity(requestBody.toString(), ContentType.APPLICATION_JSON);
+            httpPost.setEntity(requestEntity);
 
-        httpPost.setEntity(requestEntity);
+            HttpResponse httpResponse = httpClient.execute(httpPost);
 
-        HttpResponse httpResponse = httpClient.execute(httpPost);
-
-        HttpEntity responseEntity = httpResponse.getEntity();
-        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
-        JSONObject loginJson = new JSONObject(responseString);
-        int status = loginJson.getInt("status");
-        if (status != 200) {
-            return null;
+            HttpEntity responseEntity = httpResponse.getEntity();
+            String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+            JSONObject loginJson = new JSONObject(responseString);
+            int status = loginJson.getInt("status");
+            if (status != 200) {
+                return null;
+            }
+            JSONArray ja = loginJson.getJSONArray("data");
+            Integer timestamp = ja.getJSONObject(0).getInt("timestamp");
+            return new Timestamp(timestamp * 1000L);
+        } catch (IOException | JSONException e) {
+            e.printStackTrace(); // Handle or log the exception
         }
-        JSONArray ja = loginJson.getJSONArray("data");
-        Integer timestamp = ja.getJSONObject(0).getInt("timestamp");
-        return new Timestamp(timestamp * 1000L);
+        return new Timestamp(System.currentTimeMillis());
     }
 
     public static Integer getCalculateFee(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {

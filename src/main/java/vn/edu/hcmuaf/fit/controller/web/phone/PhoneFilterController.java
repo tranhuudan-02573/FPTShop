@@ -66,7 +66,7 @@ public class PhoneFilterController extends HttpServlet {
         Map<String, List<Object>> map = new HashMap<>();
         List<Cap> capList = new AbstractDAO<Cap>("caps").list("", Cap.class, null, null, null, null);
         List<Promot> promotList = new AbstractDAO<Promot>("promots").list("", Promot.class, null, null, null, null);
-        List<PhoneSpec> specRamList = new PhoneSpecDAO().list(" and specId =" + new SpecDAO().get(" and name = 'RAM'", Spec.class, null).get().getId(), PhoneSpec.class, null, null, null, null);
+        List<PhoneSpec> specRamList = new PhoneSpecDAO().list2(" and specId =" + new SpecDAO().get(" and name = 'RAM'", Spec.class, null).get().getId(), PhoneSpec.class, null, null, null, null);
         List<Brand> brandList = new AbstractDAO<Brand>("brands").list("", Brand.class, null, null, null, null);
         Map<String, String[]> priceList = new HashMap<>();
         Map<String, String[]> sortList = new HashMap<>();

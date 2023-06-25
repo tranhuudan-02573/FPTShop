@@ -147,7 +147,7 @@ public class PhoneCapDAO extends AbstractDAO<PhoneCap> {
     public void stopSell(int id) {
 
 
-        update("update phone_cap set status = 'ngừng kinh doanh' , updated_at=" + new Timestamp(System.currentTimeMillis()) + " where id = " + id, null);
+        update("update phone_cap set `status` = 'ngừng kinh doanh' , updated_at='" + new Timestamp(System.currentTimeMillis()) + "' where id = " + id, null);
 
     }
 }

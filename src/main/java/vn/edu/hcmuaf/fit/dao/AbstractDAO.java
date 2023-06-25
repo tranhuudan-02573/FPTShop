@@ -2,7 +2,6 @@ package vn.edu.hcmuaf.fit.dao;
 
 import org.jdbi.v3.core.statement.Query;
 import org.jdbi.v3.core.statement.Update;
-import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.db.JDBiConnector;
 
@@ -98,7 +97,54 @@ public class AbstractDAO<T> {
             return query.mapToBean(t).list();
         });
     }
+    public List<T> list2(String sql, Class<T> t, T t2, Integer num, Map<String, List<Object>> map, Variable.Global gl) {
 
+        String j = "";
+        if (gl != null) {
+            if (gl.equals(Variable.Global.JOIN_PHONE)) {
+                j = " LEFT JOIN types  on phones.typeId = types.id LEFT JOIN sales on phones.saleId = sales.id  LEFT JOIN models  on phones.modelId = models.id LEFT JOIN brands on phones.brandId = brands.id LEFT JOIN phone_promot  on phones.id = phone_promot.phoneId LEFT JOIN phone_color  on phones.id = phone_color.phoneId LEFT JOIN images  on phones.id = images.phoneId left join phone_spec  on phones.id = phone_spec.phoneId ";
+            }
+            if (gl.equals(Variable.Global.JOIN_ORDER)) {
+            }
+            if (gl.equals(Variable.Global.JOIN_USER)) {
+                j = " LEFT JOIN users on users.id = history_login.userId ";
+            }
+            if (gl.equals(Variable.Global.PERMISSION_ACTION)) {
+                j = " LEFT JOIN permission_action on permission_action.actionId = actions.id ";
+            }
+            if (gl.equals(Variable.Global.USER_PERMISSION)) {
+                j = " LEFT JOIN permission_action on users.id = permission_action.userId ";
+            }
+            if (gl.equals(Variable.Global.SPEC_TYPE)) {
+                j = " LEFT JOIN spec_type on spec_type.id = specs.spec_typeId ";
+            }
+            if (gl.equals(Variable.Global.AGENCY)) {
+                j = " LEFT JOIN phone_cap on phone_cap.agencyId = agencys.id ";
+            }
+            if (gl.equals(Variable.Global.PHONE_CAP)) {
+                j = " LEFT JOIN phones on phone_cap.phoneId = phones.id LEFT JOIN caps on caps.id = phone_cap.capId ";
+            }
+        }
+
+
+        String q = "select distinct " + this.table + ".value from <TABLE>" + j + " where true " + sql;
+
+        if (num != null) q += " limit " + num;
+        String finalQ = q;
+        return JDBiConnector.get().withHandle(handle -> {
+            Query query = handle.createQuery(finalQ).define("TABLE", this.table);
+            if (map != null && !map.isEmpty()) {
+                List<String> keys = new ArrayList<>(map.keySet());
+                for (String key : keys
+                ) {
+                    query.bindList(key, map.get(key));
+                }
+            }
+            if (t2 != null) query.bindBean("t", t2);
+
+            return query.mapToBean(t).list();
+        });
+    }
     public List<T> list0(String sql, Class<T> t, T t2, Map<String, List<Object>> map, Variable.Global gl, String orderby, Integer limit, Integer offset) {
         String j = "";
         if (gl != null) {

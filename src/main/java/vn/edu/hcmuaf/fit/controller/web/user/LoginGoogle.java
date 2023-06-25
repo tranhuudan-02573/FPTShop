@@ -36,6 +36,7 @@ public class LoginGoogle extends HttpServlet {
         else {
             String accessToken = GoogleUtils.getToken(code);
             GooglePojo googlePojo = GoogleUtils.getUserInfo(accessToken);
+            System.out.println(googlePojo);
 
             User user = new UserDAO().get(" and email='" + googlePojo.getEmail() + "' and permission='USER'", User.class, null).orElse(null);
 

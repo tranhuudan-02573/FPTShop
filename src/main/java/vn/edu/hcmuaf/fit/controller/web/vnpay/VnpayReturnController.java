@@ -9,6 +9,7 @@ import vn.edu.hcmuaf.fit.controller.api.orders.Order;
 import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.controller.api.pay.Pay;
 import vn.edu.hcmuaf.fit.controller.api.pay.PayDAO;
+import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.helper.MailReceipt;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
@@ -57,7 +58,6 @@ public class VnpayReturnController extends HttpServlet {
         String vnp_BankCode = request.getParameter("vnp_BankCode");
         String vnp_PayDate = request.getParameter("vnp_PayDate");
         String vnp_TmnCode = request.getParameter("vnp_TmnCode");
-        Enumeration<String> parameterNames = request.getParameterNames();
         String vnp_TransactionStatus = request.getParameter("vnp_TransactionStatus");
         Order oder = new OrderDAO().get(" and id = " + vnp_TxnRef, Order.class, null).get();
         if (signValue.equals(vnp_SecureHash)) {
@@ -81,8 +81,8 @@ public class VnpayReturnController extends HttpServlet {
                 Transport idtran = TranportUntil.registerTran(oder._agency().getDistrictID(), oder._agency().getWardCode(), oder.getDistrictID(), oder.getWardCode(),
                         oder.getHeight(), oder.getLength(), oder.getWidth(), oder.getWeight()
                 );
-                oder.setTranportId(idtran.getId());
-                oder.setStatus("đang vận chuyển");
+                oder.setTranportId(idtran != null ? idtran.getId() : "0");
+                oder.setStatus("đang vận chuyển" );
                 new OrderDAO().updateAccept(oder);
 
             } else {
@@ -98,7 +98,11 @@ public class VnpayReturnController extends HttpServlet {
                 SessionUntil.set(request, "message", "Thanh toán thành công vui lòng kiểm tra email để xem thông tin đơn hàng");
                 SessionUntil.set(request, "type", "success");
                 carts.clear();
-                response.sendRedirect("/carts");
+                User u = (User) SessionUntil.get(request, "USER");
+                if (u != null)
+                    response.sendRedirect("/user-profile#panel22");
+                else
+                    response.sendRedirect("/carts");
             } else {
                 request.setAttribute("id", vnp_TxnRef);
                 errors.add("Có lỗi xảy ra, vui lòng thử lại");

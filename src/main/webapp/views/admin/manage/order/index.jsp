@@ -180,8 +180,10 @@
 
                             <!--Table body-->
                             <tbody>
+                            <%if (!orders.isEmpty()) {%>
                             <tr>
                                 <%
+
                                     for (int i = 0; i < orders.size(); i++) {
 
                                 %>
@@ -209,7 +211,10 @@
                                 </td>
 
                             </tr>
-                            <%}%>
+                            <%
+                                    }
+                                }
+                            %>
 
                             </tbody>
                             <!--Table body-->
@@ -227,7 +232,7 @@
 </main>
 <content tag="local_script">
     <script src="/js/admin/form.js"></script>
-
+    <!-- Nhúng thư viện DataTables SearchPanes -->
     <script>
         $(document).ready(function () {
 
@@ -306,17 +311,69 @@
                 })
             }
 
-            $('table#detail').DataTable({
-                "scrollY": "100vh",
-                "scrollCollapse": true,
-                "paging": true,
-                "pagingType": "full_numbers"
-            });
-            $('.dataTables_length').addClass('bs-select');
+            //
+            // $('table#detail').DataTable({
+            //     "scrollY": "100vh",
+            //     "scrollCollapse": true,
+            //     "paging": true,
+            //     "pagingType": "full_numbers"
+            // });
+            // $('.dataTables_length').addClass('bs-select');
             // SideNav Initialization
 
 
-        })
+            var table = $('#detail').DataTable({
+                dom: 'Pfrtip',
+            });
+
+// Create the chart with initial data
+            var container = $('<div/>').insertBefore(table.table().container());
+
+            var chart = Highcharts.chart(container[0], {
+                chart: {
+                    type: 'area',
+                },
+                title: {
+                    text: 'statistical'
+                },
+                series: chartData(table),
+            });
+
+// On each draw, update the data in the chart
+            table.on('draw', function () {
+                chart.update({
+                    series: chartData(table),
+                });
+            });
+
+            function chartData(table) {
+                var seriesData = {};
+                var categories = [];
+
+                // Count the number of entries for each name
+                table
+                    .column(3, { search: 'applied' }) // Assuming the name column is the first column (index 0)
+                    .data()
+                    .each(function (val) {
+                        if (!seriesData[val]) {
+                            seriesData[val] = [];
+                            categories.push(val);
+                        }
+                        seriesData[val].push(1);
+                    });
+
+                // Generate series based on the data
+                var series = categories.map(function (name) {
+                    return {
+                        name: name,
+                        data: seriesData[name],
+                        stacking: 'normal',
+                    };
+                });
+
+                return series;
+            }
+        });
     </script>
 </content>
 </body>

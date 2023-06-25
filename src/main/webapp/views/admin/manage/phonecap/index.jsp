@@ -130,10 +130,10 @@
                                 <select data-value-type="number" searchable="Search and add here..."
                                         class="mdb-select md-form" name="capId">
                                     <%
-                                        for (Cap pc : caps
-                                        ) {
+                                        for (int i = 0; i < caps.size(); i++) {
+                                            Cap pc = caps.get(i);
                                     %>
-                                    <option value="<%=pc.getId()%>"><%=pc.getName()%>
+                                    <option <%=i == 0 ? "selected" : ""%> value="<%=pc.getId()%>"><%=pc.getName()%>
                                     </option>
                                     <%
                                         }
@@ -278,7 +278,7 @@
                                           class="far fa-trash-alt"></i></a>
 
                                     <%if (phoneCaps.get(i).getStatus().equalsIgnoreCase("đã hết hàng")) {%>
-                                    <a> <i val="<%=phoneCaps.get(i).getId()%>" class="fa-solid fa-xmark"></i> </a>
+                                    <a> <i  val="<%=phoneCaps.get(i).getId()%>"  class="fa-solid fa-x"></i> </a>
                                     <%}%>
                                 </td>
 
@@ -308,7 +308,6 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>;
                 add(j, "/api/phone-cap");
             });
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
@@ -320,7 +319,7 @@
                 dele(data, "/api/phone-cap");
             });
 
-            $(' tbody').on('click', 'i.fa-xmark', function () {
+            $(' tbody').on('click', 'i.fa-x', function () {
                 let data2 = {
                     id: $(this).attr('val')
                 }

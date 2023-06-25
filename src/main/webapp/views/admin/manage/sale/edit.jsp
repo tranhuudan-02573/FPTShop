@@ -118,7 +118,7 @@
                                              src="<%= (sale.getImg()!=null)?sale.getImg():"" %>"
                                              class="w-full h-full align-middle"/>
 
-                                        <input name="avatar" type="file" required
+                                        <input name="avatar" type="file"
                                                value="<%=(sale.getImg()!=null)?sale.getImg():""%>" id="image-upload"
                                                accept=".png, .jpg, .jpeg"
                                         />

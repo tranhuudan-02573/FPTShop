@@ -254,7 +254,7 @@
                                 <td><img
                                         src="<%=phones.get(i).getThumbnail()%>"
                                         width="70px" height="70px" class="img-fluid " alt=""></td>
-                                <td><%=phones.get(i).getPhoneCap2().buildName()%>
+                                <td><%=phones.get(i).getPhoneCap2(CookieUntil.get("tinh",request)).buildName()%>
                                 </td>
                                 <td><%=phones.get(i)._createdBy().getEmail()%>
                                 </td>
@@ -380,12 +380,31 @@
                 })
             }
 
-            $('table#detail').DataTable({
-                "scrollY": "100vh",
-                "scrollCollapse": true,
-                "paging": true,
-                "pagingType": "full_numbers"
-            });
+            // $('table#detail').DataTable({
+            //     dom: 'Bfrtip',
+            //     buttons: [
+            //         'copy', 'csv', 'excel', 'pdf', 'print', {
+            //             text: 'JSON',
+            //             action: function (e, dt, button, config) {
+            //                 var data = dt.buttons.exportData();
+            //
+            //                 $.fn.dataTable.fileSave(
+            //                     new Blob([JSON.stringify(data)]),
+            //                     'Export.json'
+            //                 );
+            //             }
+            //         }, {
+            //             extend: 'colvis',
+            //             collectionLayout: 'fixed columns',
+            //             collectionTitle: 'Column visibility control'
+            //         }
+            //     ],
+            //     "scrollY": "100vh",
+            //     "scrollCollapse": true,
+            //     "paging": true,
+            //     "pagingType": "full_numbers",
+            //
+            // });
             $('.dataTables_length').addClass('bs-select');
             // SideNav Initialization
 

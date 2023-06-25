@@ -1,5 +1,9 @@
 package vn.edu.hcmuaf.fit.common;
 
+import vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietnhap.ImportInvoiceDetail;
+import vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietnhap.ImportInvoiceDetailDAO;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
+import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.controller.api.users.User;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.model.common.Log;
@@ -7,6 +11,7 @@ import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.http.HttpServletRequest;
 import java.sql.Timestamp;
+import java.util.List;
 
 public class LogDAO extends AbstractDAO<Log> {
 
@@ -95,12 +100,46 @@ public class LogDAO extends AbstractDAO<Log> {
     }
 
     public void deleteLog(int id) {
+        delete("DELETE FROM confirmationtoken  WHERE id=" + id, null);
+    }
 
-        delete("delete from logs where id = " + id, null);
+    public void deleteLog1(int id) {
+        delete("DELETE FROM confirmationtoken  WHERE id=" + id + "  and level = 'ALERT' and src = 'vn.edu.hcmuaf.fit.controller.web.user.Login' and method='POST' and url='http://localhost:8088/login?null' and content like 'Tài khoản ngoài hệ thống%'", null);
+    }
 
+    public void deleteLog2(int id) {
+        delete("DELETE FROM confirmationtoken  WHERE id=" + id + "  and level = 'ALERT' and src = 'vn.edu.hcmuaf.fit.controller.web.user.Login' and method='POST' and url='http://localhost:8088/login?null' and content like 'Đăng nhập thất bại%'", null);
     }
 
     public void deleteAll() {
-        delete("delete from logs", null);
+        delete("DELETE FROM confirmationtoken", null);
     }
+
+    public void deleteAll1() {
+        delete("DELETE FROM confirmationtoken where   level = 'ALERT' and src = 'vn.edu.hcmuaf.fit.controller.web.user.Login' and method='POST' and url='http://localhost:8088/login?null' and content like 'Tài khoản ngoài hệ thống%' ", null);
+    }
+
+    public void deleteAll2() {
+        delete("delete from logs where   level = 'ALERT' and src = 'vn.edu.hcmuaf.fit.controller.web.user.Login' and method='POST' and url='http://localhost:8088/login?null' and content like 'Đăng nhập thất bại%'", null);
+    }
+
+    public static void main(String[] args) {
+
+        List<PhoneCap> pp = new PhoneCapDAO().list("", PhoneCap.class, null, null, null, null);
+
+
+        for (int i = 0; i < pp.size(); i++) {
+            ImportInvoiceDetail ip = new ImportInvoiceDetail();
+            ip.setImport_invoiceId(6);
+            ip.setPhoneId(pp.get(i).getPhoneId());
+            ip.setCapId(pp.get(i).getCapId());
+            ip.setPrice(5000000);
+            ip.setTotal(50);
+            new ImportInvoiceDetailDAO().save(ip);
+            System.out.println("dan");
+        }
+
+
+    }
+
 }
