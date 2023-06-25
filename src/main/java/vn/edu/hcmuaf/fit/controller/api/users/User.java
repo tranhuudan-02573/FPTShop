@@ -86,6 +86,12 @@ public class User implements Serializable, HttpSessionBindingListener {
 //        return new StateDAO().get(" and id=" + this.user_stateId, State.class, null).get();
 //    }
 
+    public List<Order> tranning() {
+
+        List<Order> os = new OrderDAO().list(" and userId= " + this.id + " and status='đang vận chuyển'", Order.class, null, null, null, null);
+        return os;
+
+    }
 
     public List<PermissionAction> _actions() {
         return new AbstractDAO<PermissionAction>("permission_action").list(" and userId =" + this.id, PermissionAction.class, null, null, null, null);

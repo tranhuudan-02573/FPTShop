@@ -191,11 +191,12 @@
                                 </td>
                                 <td><%=(orders.get(i).getUserId() != null) ? orders.get(i)._user().getName() : orders.get(i)._customer().getName()%>
                                 </td>
-                                <td><%=FormatMoney.format(orders.get(i).getTotal())%>
+                                <td><%=orders.get(i).getTotal()%>
                                 </td>
                                 <td><%=orders.get(i).getStatus()%>
                                 </td>
-                                <td><%=orders.get(i).getUpdated_at()%>
+                                <td><%=orders.get(i).getUpdated_at().toLocalDateTime().getMonthValue() + "/" + orders.get(i).getUpdated_at().toLocalDateTime().getYear()%>
+
                                 </td>
                                 <td>
                                     <a><i val="<%=orders.get(i).getId()%>"
@@ -311,17 +312,6 @@
                 })
             }
 
-            //
-            // $('table#detail').DataTable({
-            //     "scrollY": "100vh",
-            //     "scrollCollapse": true,
-            //     "paging": true,
-            //     "pagingType": "full_numbers"
-            // });
-            // $('.dataTables_length').addClass('bs-select');
-            // SideNav Initialization
-
-
             var table = $('#detail').DataTable({
                 dom: 'Pfrtip',
             });
@@ -331,47 +321,173 @@
 
             var chart = Highcharts.chart(container[0], {
                 chart: {
-                    type: 'area',
+                    type: 'spline'
                 },
+
+                legend: {
+                    symbolWidth: 40
+                },
+
                 title: {
-                    text: 'statistical'
+                    text: 'Most common desktop screen readers',
+                    align: 'left'
                 },
-                series: chartData(table),
+
+
+                yAxis: {
+                    title: {
+                        text: 'Percentage usage'
+                    },
+                    accessibility: {
+                        description: 'Percentage usage'
+                    }
+                },
+
+                xAxis: {
+                    title: {
+                        text: 'Time'
+                    },
+                    accessibility: {
+                        description: 'Time from December 2010 to September 2019'
+                    },
+                    categories: chartData(table)['cate']
+                },
+
+                tooltip: {
+                    valueSuffix: '',
+                    stickOnContact: true
+                },
+
+                plotOptions: {
+                    series: {
+                        point: {
+                            events: {
+                                click: function () {
+                                    window.location.href = this.series.options.website;
+                                }
+                            }
+                        },
+                        cursor: 'pointer',
+                        lineWidth: 2
+                    }
+                },
+
+                series: chartData(table)['series'],
+
             });
 
 // On each draw, update the data in the chart
             table.on('draw', function () {
                 chart.update({
-                    series: chartData(table),
+                    series: chartData(table)['series'],
                 });
             });
 
             function chartData(table) {
-                var seriesData = {};
                 var categories = [];
 
-                // Count the number of entries for each name
+                var money = {}
+                var totall = {}
+                var totall2 = {}
+                var totall3 = {}
+                var totall4 = {}
+                var totall5 = {}
+
                 table
-                    .column(3, { search: 'applied' }) // Assuming the name column is the first column (index 0)
+                    .rows({search: 'applied'})
                     .data()
-                    .each(function (val) {
-                        if (!seriesData[val]) {
-                            seriesData[val] = [];
+                    .each(function (row, index) {
+                        // var totalValue = row[5];
+                        var val = row[4];
+
+                        if (!money[val]) {
+                            money[val] = [0]
+
                             categories.push(val);
                         }
-                        seriesData[val].push(1);
+                        if (!totall[val]) {
+                            totall[val] = [0]
+
+                            categories.push(val);
+                        }
+                        if (!totall2[val]) {
+                            totall2[val] = [0]
+
+                            categories.push(val);
+                        }
+                        if (!totall3[val]) {
+                            totall3[val] = [0]
+
+                            categories.push(val);
+                        }
+                        if (!totall4[val]) {
+                            totall4[val] = [0]
+
+                            categories.push(val);
+                        }
+                        if (!totall5[val]) {
+                            totall5[val] = [0]
+
+                            categories.push(val);
+                        }
+                        if (row[3] === "Chờ xác nhận")
+                            money[val].push(parseInt(row[2]));
+                        if (row[3] === "đang vận chuyển")
+                            totall[val].push(parseInt(row[2]));
+                        if (row[3] === "đã vận chuyển")
+                            totall2[val].push(parseInt(row[2]));
+                        if (row[3] === "đã xác nhận")
+                            totall3[val].push(parseInt(row[2]));
+
+                        if (row[3] === "đã hủy vận chuyển")
+                            totall4[val].push(parseInt(row[2]));
+                        if (row[3] === "đã hủy xác nhận")
+                            totall5[val].push(parseInt(row[2]));
+
+
                     });
+                var rs = {};
+                var money2 = []
+                var total = []
+                var total2 = []
+                var total3 = []
+                var total4 = []
+                var total5 = []
 
-                // Generate series based on the data
+                console.log(money2)
+                console.log(total)
+
                 var series = categories.map(function (name) {
-                    return {
-                        name: name,
-                        data: seriesData[name],
-                        stacking: 'normal',
-                    };
-                });
-
-                return series;
+                    money2.push(money[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
+                    total.push(totall[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
+                    total2.push(totall2[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
+                    total3.push(totall3[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
+                    total4.push(totall4[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
+                    total5.push(totall5[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
+                    return [{
+                        name: "Chờ xác nhận",
+                        data: money2
+                    }, {
+                        name: "đang vận chuyển",
+                        data: total
+                    }, {
+                        name: "đã vận chuyển",
+                        data: total2
+                    }, {
+                        name: "đã xác nhận",
+                        data: total3
+                    }, {
+                        name: "đã hủy vận chuyển",
+                        data: total4
+                    }, {
+                        name: "đã hủy xác nhận",
+                        data: total5
+                    }];
+                })
+                console.log(rs)
+                rs['series'] = series[0];
+                rs['cate'] = categories;
+                return rs;
             }
         });
     </script>
