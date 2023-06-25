@@ -44,9 +44,6 @@
             width: 400%;
         }
 
-        .dropdown-item:hover {
-            background-color: #dc3545 !important;
-        }
         .over-suggest {
             position: fixed;
             right: 0;

@@ -114,7 +114,7 @@
                                 <!--Username-->
                                 <div class="md-form">
                                     <i class="fa-solid fa-envelope prefix text-danger"></i>
-                                    <input type="text" id="email" required
+                                    <input type="email" id="email" required
                                            class="form-control validate" name="cus-email"
                                            value="<%=(user!=null)?user.getEmail():""%>">
                                     <label data-error="wrong" data-success="right" for="email">Email</label>

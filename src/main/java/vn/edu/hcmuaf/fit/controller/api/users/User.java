@@ -122,6 +122,11 @@ public class User implements Serializable, HttpSessionBindingListener {
         return (order != null) ? order.getCreated_at() : null;
     }
 
+    public Timestamp nearTran() {
+        Order order = new OrderDAO().get("and  userId =" + this.id + " and status='đã vận chuyển' order by updated_at desc limit 1", Order.class, null).orElse(null);
+        return (order != null) ? order.getUpdated_at() : null;
+    }
+
     public Timestamp nearLogin() {
         HistoryLogin historyLogin = new HistoryDAO().get(" and userId = " + this.id + " and updated_at is null order by created_at desc limit 1", HistoryLogin.class, null).orElse(null);
 

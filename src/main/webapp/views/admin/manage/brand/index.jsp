@@ -374,7 +374,6 @@
             }
 
 
-            // Khởi tạo datatable
             var table = $('#detail').DataTable({
                 dom: 'Pfrtip',
             });

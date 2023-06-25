@@ -50,7 +50,7 @@ public class UserDAO extends AbstractDAO<User> {
         u.setCreated_at(new Timestamp(System.currentTimeMillis()));
         u.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         u.setPassword(BCrypt.hashpw(u.getPassword(), BCrypt.gensalt(10)));
-        return insertWithId(" insert into users(enable,phone,password,`name`,address,gender,email,created_at,updated_at,active,permission,isDelete,method_pass)" + " values(1,:t.phone,:t.password,:t.name,:t.address,:t.gender,:t.email,:t.created_at,:t.updated_at,0,'USER',0,:t.method_pass)  ", u);
+        return insertWithId(" insert into users(enable,phone,password,`name`,address,gender,email,created_at,updated_at,active,permission,isDelete,method_pass,ProvinceID,DistrictID,WardCode)" + " values(1,:t.phone,:t.password,:t.name,:t.address,:t.gender,:t.email,:t.created_at,:t.updated_at,0,'USER',0,:t.method_pass,:t.provinceID,:t.districtID,:t.wardCode)  ", u);
     }
 
     public int save2(User u) {

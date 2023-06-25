@@ -38,7 +38,7 @@ public class SearchAPI extends HttpServlet {
         JSONObject result2 = new JSONObject();
 
         JSONArray jsonArray = new JSONArray();
-        JSONArray jsonPhone= new JSONArray();
+        JSONArray jsonPhone = new JSONArray();
         JSONArray jsonArrayBrand = new JSONArray();
         JSONArray jsonArrayModel = new JSONArray();
         if (!phones.isEmpty()) {

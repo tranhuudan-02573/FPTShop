@@ -639,7 +639,7 @@
                                     (
                                             user
                                                     .
-                                                    nearWish
+                                                    nearTran
                                                             (
                                                             )
                                                     !=
@@ -653,7 +653,7 @@
                                                 (
                                                         user
                                                                 .
-                                                                nearWish
+                                                                nearTran
                                                                         (
                                                                         )
                                                         ,
@@ -663,8 +663,8 @@
                             <%
                                     }
                                 }%>
-                            <h5 class="my-2 h5 text-danger d-inline-block" id="mount_wish">Số lượng yêu
-                                thích: <
+                            <h5 class="my-2 h5 text-danger d-inline-block" id="mount_wish">Số lượng vận
+                                chuyển <%=user.tranning().size()%>
                             </h5>
                         </div>
                         <div class="card-body">
@@ -1345,8 +1345,6 @@
             });
             <%}%>
             <%}%>
-
-
         });
         <%}%>
         $(document).ready(function () {

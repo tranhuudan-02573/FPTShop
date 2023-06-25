@@ -477,8 +477,7 @@
                         name: "đã xác nhận",
                         data: total3
                     }, {
-                        name: "đã hủy vận chuyển",
-                        data: total4
+                        name: "đã hủy vận chuyển", data: total4
                     }, {
                         name: "đã hủy xác nhận",
                         data: total5

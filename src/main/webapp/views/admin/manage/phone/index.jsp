@@ -392,7 +392,13 @@
             }
 
             var table = $('#detail').DataTable({
-                dom: 'Pfrtip',
+                dom: 'Plfrtip',
+                columnDefs: [{
+                    targets: [2,3],
+                    searchPanes: {
+                        show: true
+                    }
+                }]
             });
 
             var container2 = $('<div/>').insertBefore(table.table().container());
