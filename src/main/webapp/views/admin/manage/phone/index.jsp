@@ -12,6 +12,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -227,6 +228,12 @@
                                     name
                                 </th>
                                 <th class="th-lg">
+                                    brand
+                                </th>
+                                <th class="th-lg">
+                                    model
+                                </th>
+                                <th class="th-lg">
                                     author
                                 </th>
                                 <th class="th-lg">
@@ -254,7 +261,11 @@
                                 <td><img
                                         src="<%=phones.get(i).getThumbnail()%>"
                                         width="70px" height="70px" class="img-fluid " alt=""></td>
-                                <td><%=phones.get(i).getPhoneCap2(CookieUntil.get("tinh",request)).buildName()%>
+                                <td><%=phones.get(i).getPhoneCap2(CookieUntil.get("tinh", request)).buildName()%>
+                                </td>
+                                <td><%=phones.get(i)._brand().getName()%>
+                                </td>
+                                <td><%=phones.get(i).getModelId() != null ? phones.get(i)._model().getName() : ""%>
                                 </td>
                                 <td><%=phones.get(i)._createdBy().getEmail()%>
                                 </td>
@@ -380,35 +391,97 @@
                 })
             }
 
-            // $('table#detail').DataTable({
-            //     dom: 'Bfrtip',
-            //     buttons: [
-            //         'copy', 'csv', 'excel', 'pdf', 'print', {
-            //             text: 'JSON',
-            //             action: function (e, dt, button, config) {
-            //                 var data = dt.buttons.exportData();
-            //
-            //                 $.fn.dataTable.fileSave(
-            //                     new Blob([JSON.stringify(data)]),
-            //                     'Export.json'
-            //                 );
-            //             }
-            //         }, {
-            //             extend: 'colvis',
-            //             collectionLayout: 'fixed columns',
-            //             collectionTitle: 'Column visibility control'
-            //         }
-            //     ],
-            //     "scrollY": "100vh",
-            //     "scrollCollapse": true,
-            //     "paging": true,
-            //     "pagingType": "full_numbers",
-            //
-            // });
-            $('.dataTables_length').addClass('bs-select');
-            // SideNav Initialization
+            var table = $('#detail').DataTable({
+                dom: 'Pfrtip',
+            });
 
-        })
+            var container2 = $('<div/>').insertBefore(table.table().container());
+
+            var chart2 = Highcharts.chart(container2[0], {
+                chart: {
+                    type: 'pie',
+                },
+                title: {
+                    text: 'Staff Count Per Position',
+                },
+                series: [
+                    {
+                        data: chartData2(table),
+                    },
+                ],
+            });
+            table.on('draw', function () {
+                chart2.series[0].setData(chartData2(table));
+            });
+
+
+            function chartData2(table) {
+                var counts = {};
+
+                table
+                    .column(4, {search: 'applied'})
+                    .data()
+                    .each(function (val) {
+                        if (counts[val]) {
+                            counts[val] += 1;
+                        } else {
+                            counts[val] = 1;
+                        }
+                    });
+
+                return $.map(counts, function (val, key) {
+                    return {
+                        name: key,
+                        y: val,
+                    };
+
+                });
+            }
+
+            var container = $('<div/>').insertBefore(table.table().container());
+
+            var chart = Highcharts.chart(container[0], {
+                chart: {
+                    type: 'pie',
+                },
+                title: {
+                    text: 'Staff Count Per Position',
+                },
+                series: [
+                    {
+                        data: chartData(table),
+                    },
+                ],
+            });
+            table.on('draw', function () {
+                chart.series[0].setData(chartData(table));
+            });
+
+            function chartData(table) {
+                var counts = {};
+
+                table
+                    .column(5, {search: 'applied'})
+                    .data()
+                    .each(function (val) {
+                        if (counts[val]) {
+                            counts[val] += 1;
+                        } else {
+                            counts[val] = 1;
+                        }
+                    });
+
+                return $.map(counts, function (val, key) {
+                    return {
+                        name: key,
+                        y: val,
+                    };
+
+                });
+            }
+
+
+        });
     </script>
 </content>
 </body>
