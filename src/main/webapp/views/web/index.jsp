@@ -254,10 +254,10 @@
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceOr()) %>"/>
+                                                       value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceOr()) %>'/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceSale()) %>"/>
+                                                       value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceSale()) %>'/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
@@ -363,10 +363,10 @@
                                             <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                             <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                             <jsp:param name="priceOrigin"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceOr()) %>"/>
+                                                       value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceOr()) %>'/>
                                             <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                             <jsp:param name="priceSale"
-                                                       value="<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceSale()) %>"/>
+                                                       value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceSale()) %>'/>
                                             <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                             <jsp:param name="count" value="<%=phone.count() %>"/>
                                             <jsp:param name="phoneColor"
