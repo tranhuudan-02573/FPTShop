@@ -292,7 +292,12 @@
                            href="#panel24"
                            role="tab" aria-controls="panel24-tab" aria-selected="false">Lịch sử đăng nhập</a>
                     </li>
-
+                    <li class="nav-item mr-2">
+                        <a class="nav-link text-dark bg-light  "
+                           style="font-size: 15px;" id="abc" data-toggle="tab"
+                           href="#panel27"
+                           role="tab" aria-controls="panel23-tab" aria-selected="false">Danh sách đang vận chuyển</a>
+                    </li>
                     <%}%>
 
                     <li class="nav-item mr-2">
@@ -301,6 +306,7 @@
                            href="#panel23"
                            role="tab" aria-controls="panel23-tab" aria-selected="false">Danh sách yêu thích</a>
                     </li>
+
                 </ul>
                 <%
                     if (user != null) {%>
@@ -351,7 +357,7 @@
                                             <i class="fas fa-user prefix text-danger"></i>
                                             <input type="text" name="name" id="name" class="form-control" required
                                                    style="text-transform: capitalize"
-                                                     pattern="^([\p{L}\s]){1,}[\p{L}]$"
+                                                   pattern="^([\p{L}\s]){1,}[\p{L}]$"
                                                    title="tên phải 2 cụm trở lên"
                                                    value="<%=(user.getName()!=null)?user.getName():""%>">
                                             <label data-error="wrong" data-success="right" for="name">Tên đầy đủ</label>
@@ -616,6 +622,56 @@
                         </div>
                     </div>
                 </div>
+                <div class="tab-pane fade " id="panel27" role="panel27"
+                     aria-labelledby="panel27-tab">
+                    <div class="card">
+
+
+                        <div class="card-header d-flex justify-content-between align-items-center ">
+                            <%
+                                if
+                                (
+                                        user
+                                                !=
+                                                null
+                                ) {
+                                    if
+                                    (
+                                            user
+                                                    .
+                                                    nearWish
+                                                            (
+                                                            )
+                                                    !=
+                                                    null
+                                    ) {
+                            %>
+                            <h5 class="my-2 h5 text-danger d-inline-block">Ngày yêu thích cuối
+                                cùng:<%=FormatTime
+                                        .
+                                        format
+                                                (
+                                                        user
+                                                                .
+                                                                nearWish
+                                                                        (
+                                                                        )
+                                                        ,
+                                                        false
+                                                )%>
+                            </h5>
+                            <%
+                                    }
+                                }%>
+                            <h5 class="my-2 h5 text-danger d-inline-block" id="mount_wish">Số lượng yêu
+                                thích: <
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="timeline"></div>
+                        </div>
+                    </div>
+                </div>
                 <%}%>
                 <div class="tab-pane fade  <%=(user==null)?"show active":""%>" id="panel23" role="panel23"
                      aria-labelledby="panel23-tab">
@@ -859,6 +915,12 @@
         let table;
 
         <%if(user!=null){
+
+
+
+
+
+
             int idTinh2 = user.getProvinceID();
             int idHuyen2 = user.getDistrictID();
             String idXa2 = user.getWardCode();
@@ -1034,7 +1096,6 @@
 
 
         $(document).ready(function () {
-            // $('.mdb-select').materialSelect();
 
             $(' tbody').on('click', 'i.fa-trash-can ', function () {
                 let data2 = {
@@ -1233,6 +1294,57 @@
             $('#dtMaterialDesignExample_wrapper .mdb-select').materialSelect();
             $('#dtMaterialDesignExample_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample_paginate .pagination').addClass('pg-red');
+
+            <%
+            List<Order> os = user.tranning();
+            if(!os.isEmpty()){
+            for (Order ooo:os){%>
+            $('<div>').attr('id', 'timeline<%=ooo.getId()%>').appendTo('#timeline');
+            Highcharts.chart('timeline<%=ooo.getId()%>', {
+                chart: {
+                    type: 'timeline'
+                },
+                accessibility: {
+                    screenReaderSection: {
+                        beforeChartFormat: '<h5>{chartTitle}</h5>' +
+                            '<div>{typeDescription}</div>' +
+                            '<div>{chartSubtitle}</div>' +
+                            '<div>{chartLongdesc}</div>' +
+                            '<div>{viewTableButton}</div>'
+                    },
+                    point: {
+                        valueDescriptionFormat: '{index}. {point.label}. {point.description}.'
+                    }
+                },
+                xAxis: {
+                    visible: false
+                },
+                yAxis: {
+                    visible: false
+                },
+                title: {
+                    text: 'Order <%=ooo.getId()%> '
+                },
+                colors: [
+                    '#4185F3',
+                    '#427CDD',
+                    '#406AB2',
+                ],
+                series: [{
+                    data: [{
+                        name: '<%=ooo.getCreated_at()%> ngày tạo',
+                        description: '<%=ooo.getTotalMount()%> cái'
+                    }, {
+                        name: '<%=ooo.getUpdated_at()%> ngày xác nhận',
+                        description: '<%=ooo.getTotal()%> đ '
+                    }, {
+                        name: '<%=ooo.getTimeTran()%> ngày đến',
+                        description: '<%=ooo.getFeeship()%> đ '
+                    }]
+                }]
+            });
+            <%}%>
+            <%}%>
 
 
         });
