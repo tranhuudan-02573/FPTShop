@@ -6,24 +6,24 @@
         <div class="row row-md ">
             <div class="col-sm-3 mb-0">
                 <div class="  ">
-                    <a href="/src/views/policy.html" title="">Chính sách bảo mật</a>
+                    <a href="${pageContext.request.contextPath}/views/web/policy.jsp" title="">Chính sách bảo mật</a>
                 </div>
                 <div class=" ">
-                    <a href="#" title="">Thông tin về cửa hàng</a>
+                    <a href="${pageContext.request.contextPath}/views/web/policy.jsp" title="">Thông tin về cửa hàng</a>
                 </div>
                 <div class=" ">
-                    <a href="#" title="">Hệ thống cửa hàng</a>
+                    <a href="${pageContext.request.contextPath}/views/web/policy.jsp" title="">Hệ thống cửa hàng</a>
                 </div>
             </div>
             <div class="col-sm-3 mb-0">
                 <div class=" ">
-                    <a href="#" title="">Chính sách bảo hành</a>
+                    <a href="${pageContext.request.contextPath}/views/web/policy.jsp" title="">Chính sách bảo hành</a>
                 </div>
                 <div class="">
-                    <a href="#" title="">Hướng dẫn mua trả góp</a>
+                    <a href="${pageContext.request.contextPath}/views/web/policy.jsp" title="">Hướng dẫn mua trả góp</a>
                 </div>
                 <div class=" ">
-                    <a href="#" title="">Chính sách đổi trả</a>
+                    <a href="/views/web/policy.jsp" title="">Chính sách đổi trả</a>
                 </div>
             </div>
             <div class="col-sm-3 mb-0">
@@ -59,7 +59,7 @@
                     </a>
                 </div>
                 <div class=" ">
-                    <a href="#" title="">
+                    <a href="/views/web/policy.jsp" title="">
                         Hỗ trợ thanh toán :
                         <br>
                         <img src="/src/images/company.PNG" alt="">
