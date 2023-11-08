@@ -1,13 +1,13 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.historyLogin.HistoryLogin" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

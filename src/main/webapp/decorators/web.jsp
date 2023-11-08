@@ -25,12 +25,12 @@
             content: unset !important;
         }
 
-        .head-menu .dropdown:hover .dropdown-menu {
+        .head .dropdown:hover .dropdown-menu {
             display: block;
             z-index: 999;
         }
 
-       .head-menu .dropdown-item:hover {
+        .dropdown-item:hover {
             background-color: #dc3545 !important;
         }
 
@@ -44,6 +44,9 @@
             width: 400%;
         }
 
+        .dropdown-item:hover {
+            background-color: #dc3545 !important;
+        }
         .over-suggest {
             position: fixed;
             right: 0;
@@ -568,7 +571,7 @@
             // $('#table_result').css('display','block')
             var body = '';
             responseText.data.phones.forEach(e => {
-                body += '<tr style="border-radius: 5%;"><td style="vertical-align: middle; width: 30%;"><a href="/phone-detail?id='+e.id+'" ><img style="width: 80px; height: 80px;" src="' + e.img + '" class="img-thumbnail"></a></td><td style="vertical-align: middle; max-width: 150px; overflow-wrap: break-word;"><a style="font-size: large; font-weight: 800;" href="/phone-detail?id='+e.id+'">' + e.name + '</a><br><span class="text-danger" style="font-size: large;">' + e.priceOr + ' ₫</span><span class="ml-2" style="text-decoration: line-through;">' + e.priceSale + ' ₫</span></td></tr>';
+                body += '<tr style="border-radius: 5%;"><td style="vertical-align: middle; width: 30%;"><a href="/phone-detail?id='+e.id+'" ><img style="width: 80px; height: 80px;" src="' + e.img + '" class="img-thumbnail"></a></td><td style="vertical-align: middle; max-width: 150px; overflow-wrap: break-word;"><a style="font-size: large; font-weight: 800;" href="/phone-detail?id=1">' + e.name + '</a><br><span class="text-danger" style="font-size: large;">' + e.priceOr + ' ₫</span><span class="ml-2" style="text-decoration: line-through;">' + e.priceSale + ' ₫</span></td></tr>';
 
             });
             $('#search_result').html(body);

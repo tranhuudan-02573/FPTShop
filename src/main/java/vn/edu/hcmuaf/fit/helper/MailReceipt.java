@@ -1,10 +1,11 @@
 package vn.edu.hcmuaf.fit.helper;
 
-import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
-import vn.edu.hcmuaf.fit.controller.api.orders.Order;
-import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
-import vn.edu.hcmuaf.fit.controller.api.pay.Pay;
-import vn.edu.hcmuaf.fit.controller.api.pay.PayDAO;
+import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail;
+import vn.edu.hcmuaf.fit.api.orders.Order;
+import vn.edu.hcmuaf.fit.api.orders.OrderDAO;
+import vn.edu.hcmuaf.fit.api.pay.Pay;
+import vn.edu.hcmuaf.fit.api.pay.PayDAO;
+import vn.edu.hcmuaf.fit.db.DBProperties;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
 
 import javax.mail.*;
@@ -17,13 +18,11 @@ import java.util.Properties;
 public class MailReceipt {
 
     public static void send(String to, int order, String token) {
-        String fromEmail = "20130218@st.hcmuaf.edu.vn";
-        String password = "mymeslmspxoogvoo";
 
         try {
             Properties pr = System.getProperties();
-            pr.put("mail.smtp.host", "smtp.gmail.com");
-            pr.put("mail.smtp.port", "465");
+            pr.put("mail.smtp.host", DBProperties.getMailHost());
+            pr.put("mail.smtp.port", DBProperties.getMailPort());
             pr.put("mail.smtp.auth", "true");
             pr.put("mail.smtp.ssl.enable", "true");
 //        pr.put("mail.smtp.socketFactory.port","465");
@@ -34,7 +33,7 @@ public class MailReceipt {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
 
-                    return new PasswordAuthentication(fromEmail, password);
+                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
                 }
             });
             session.setDebug(true);
@@ -44,7 +43,7 @@ public class MailReceipt {
             Multipart multipart = new MimeMultipart();
             MimePart textPart = new MimeBodyPart();
 
-            mess.setFrom(new InternetAddress(fromEmail));
+            mess.setFrom(new InternetAddress(DBProperties.getMailFrom()));
             mess.addRecipient(Message.RecipientType.TO, new InternetAddress(to));
 
             mess.setSubject("Hóa đơn mua hàng");
@@ -62,24 +61,19 @@ public class MailReceipt {
     }
 
     public static void send3(String to, int order) {
-        String fromEmail = "20130218@st.hcmuaf.edu.vn";
-        String password = "mymeslmspxoogvoo";
 
         try {
             Properties pr = System.getProperties();
-            pr.put("mail.smtp.host", "smtp.gmail.com");
-            pr.put("mail.smtp.port", "465");
+            pr.put("mail.smtp.host", DBProperties.getMailHost());
+            pr.put("mail.smtp.port", DBProperties.getMailPort());
             pr.put("mail.smtp.auth", "true");
             pr.put("mail.smtp.ssl.enable", "true");
-//        pr.put("mail.smtp.socketFactory.port","465");
-//        pr.put("mail.smtp.socketFactory.class","javax.net.ssl.SSLSocketFactory");
-
 
             Session session = Session.getInstance(pr, new Authenticator() {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
 
-                    return new PasswordAuthentication(fromEmail, password);
+                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
                 }
             });
             session.setDebug(true);
@@ -89,7 +83,7 @@ public class MailReceipt {
             Multipart multipart = new MimeMultipart();
             MimePart textPart = new MimeBodyPart();
 
-            mess.setFrom(new InternetAddress(fromEmail));
+            mess.setFrom(new InternetAddress(DBProperties.getMailFrom()));
             mess.addRecipient(Message.RecipientType.TO, new InternetAddress(to));
 
             mess.setSubject("Hóa đơn mua hàng");
@@ -107,13 +101,11 @@ public class MailReceipt {
     }
 
     public static void send2(HttpServletRequest request, String to, String action) {
-        String fromEmail = "20130218@st.hcmuaf.edu.vn";
-        String password = "mymeslmspxoogvoo";
 
         try {
             Properties pr = System.getProperties();
-            pr.put("mail.smtp.host", "smtp.gmail.com");
-            pr.put("mail.smtp.port", "465");
+            pr.put("mail.smtp.host", DBProperties.getMailHost());
+            pr.put("mail.smtp.port", DBProperties.getMailPort());
             pr.put("mail.smtp.auth", "true");
             pr.put("mail.smtp.ssl.enable", "true");
 //        pr.put("mail.smtp.socketFactory.port","465");
@@ -124,7 +116,7 @@ public class MailReceipt {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
 
-                    return new PasswordAuthentication(fromEmail, password);
+                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
                 }
             });
             session.setDebug(true);
@@ -134,7 +126,7 @@ public class MailReceipt {
             Multipart multipart = new MimeMultipart();
             MimePart textPart = new MimeBodyPart();
 
-            mess.setFrom(new InternetAddress(fromEmail));
+            mess.setFrom(new InternetAddress(DBProperties.getMailFrom()));
             mess.addRecipient(Message.RecipientType.TO, new InternetAddress(to));
 
             mess.setSubject("Hóa đơn mua hàng");

@@ -2,14 +2,14 @@ package vn.edu.hcmuaf.fit.controller.web.phone;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
-import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
-import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
-import vn.edu.hcmuaf.fit.controller.api.models.Model;
-import vn.edu.hcmuaf.fit.controller.api.models.ModelDAO;
-import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
-import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
-import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.api.brands.Brand;
+import vn.edu.hcmuaf.fit.api.brands.BrandDAO;
+import vn.edu.hcmuaf.fit.api.models.Model;
+import vn.edu.hcmuaf.fit.api.models.ModelDAO;
+import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap;
+import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -38,7 +38,7 @@ public class SearchAPI extends HttpServlet {
         JSONObject result2 = new JSONObject();
 
         JSONArray jsonArray = new JSONArray();
-        JSONArray jsonPhone = new JSONArray();
+        JSONArray jsonPhone= new JSONArray();
         JSONArray jsonArrayBrand = new JSONArray();
         JSONArray jsonArrayModel = new JSONArray();
         if (!phones.isEmpty()) {
@@ -52,7 +52,6 @@ public class SearchAPI extends HttpServlet {
                 result3.put("name", pc.buildName());
                 result3.put("priceOr", pc.getPriceOr());
                 result3.put("priceSale", pc.getPriceSale());
-                result3.put("id", pc.getPhoneId());
                 jsonPhone.put(result3);
 
             }

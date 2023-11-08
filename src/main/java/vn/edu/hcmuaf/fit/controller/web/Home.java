@@ -1,9 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.web;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
-import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
-import vn.edu.hcmuaf.fit.controller.api.sales.Sale;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
+import vn.edu.hcmuaf.fit.api.brands.Brand;
+import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.sales.Sale;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.helper.Statics;
 
@@ -28,13 +28,9 @@ public class Home extends HttpServlet {
         Statics.visits.putIfAbsent("Trang chủ", Statics.visits.getOrDefault("Trang chủ", 0) + 1);
         List<Phone> phones = new AbstractDAO<Phone>("phones").list0(" and enable is true and (isDelete is false or isDelete is not null) and isNew is true ", Phone.class, null, null, null, null, 5, 0);
 
-        List<Phone> phones2 = new AbstractDAO<Phone>("phones").list0(
-                " and enable is true and (isDelete is false or isDelete is  null)  and installment is true "
-                , Phone.class, null, null, null, null, 5, 0);
+        List<Phone> phones2 = new AbstractDAO<Phone>("phones").list0(" and enable is true and (isDelete is false or isDelete is  null)  and installment is true ", Phone.class, null, null, null, null, 5, 0);
 
-        List<Phone> phones3 = new AbstractDAO<Phone>("phones").list0(
-                " and enable is true and (isDelete is false or isDelete is  null) and saleId is not null"
-                , Phone.class, null, null, null, null, 5, 0);
+        List<Phone> phones3 = new AbstractDAO<Phone>("phones").list0(" and enable is true and (isDelete is false or isDelete is  null) and saleId is not null", Phone.class, null, null, null, null, 5, 0);
 
         request.setAttribute("phones", phones);
         request.setAttribute("phones2", phones2);

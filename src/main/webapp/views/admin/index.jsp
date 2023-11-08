@@ -1,10 +1,10 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cartItems.CartItem" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.Statics" %>
 <%@ page import="java.util.Queue" %>
@@ -53,7 +53,6 @@
         Queue<String> keyw = Statics.keyWords;
 
         int adminOn = Statics.adminO.size();
-        int userOn = Statics.user0.size();
         Map<String, Integer> vis = Statics.visits;
 
         Integer pass = (Integer) request.getAttribute("pass");
@@ -862,8 +861,7 @@
                                         <div class="col-md-3 col-3 text-left pl-4">
 
                                             <!-- Facebook -->
-                                            <a class="p-2 m-2 fa-lg fb-ic"> <i
-                                                    class="fa-solid fa-key fa-2x red-text"></i></a>
+                                            <a class="p-2 m-2 fa-lg fb-ic"> <i class="fa-solid fa-key fa-2x red-text"></i></a>
 
                                         </div>
 
@@ -952,38 +950,14 @@
                                             <!-- Facebook -->
                                             <a class="p-2 m-2 fa-lg fb-ic">
 
-                                                <i class="fa-solid fa-user-gear  fa-2x red-text"></i>
-                                            </a>
+                                                <i class="fa-solid fa-user-gear  fa-2x red-text"></i></a>
+
                                         </div>
 
                                         <div class="col-md-9 col-9 text-right pr-5">
 
                                             <p class="font-small grey-text mb-1">admin</p>
                                             <h5 class="ml-4 mb-2 font-weight-bold"><%=adminOn%>
-                                            </h5>
-
-                                        </div>
-                                    </div>
-                                    <!-- Card Data -->
-
-                                </div>
-                                <div class="card mt-4">
-
-                                    <!-- Card Data -->
-                                    <div class="row mt-4 mb-3">
-
-                                        <div class="col-md-3 col-3 text-left pl-4">
-
-                                            <!-- Facebook -->
-                                            <a class="p-2 m-2 fa-lg fb-ic">
-                                                <i class="fa-solid fa-user-check fa-2x red-text"></i>
-                                            </a>
-
-                                        </div>
-                                        <div class="col-md-9 col-9 text-right pr-5">
-
-                                            <p class="font-small grey-text mb-1">user</p>
-                                            <h5 class="ml-4 mb-2 font-weight-bold"><%=userOn%>
                                             </h5>
 
                                         </div>
@@ -1077,12 +1051,11 @@
         var data6 = [];
 
         <%
-if(!map4.isEmpty()){
+
         for (Map.Entry<String, Integer> entry : map4.entrySet()) { %>
         label6.push(" <%= entry.getKey() %> ");
         data6.push(<%= entry.getValue() %>);
-        <% }
-        }%>
+        <% } %>
 
         var ctxP = document.getElementById("pieChart").getContext('2d');
         var myPieChart = new Chart(ctxP, {
@@ -1103,11 +1076,10 @@ if(!map4.isEmpty()){
         var labels = [];
         var data = [];
 
-        <%
-         if(!map.isEmpty()){ for (Map.Entry<String, Integer> entry : map.entrySet()) { %>
+        <% for (Map.Entry<String, Integer> entry : map.entrySet()) { %>
         labels.push("<%= entry.getKey() %>");
         data.push(<%= entry.getValue() %>);
-        <% } }%>
+        <% } %>
         //doughnut
         var ctxD = document.getElementById("doughnutChart").getContext('2d');
         var myLineChart = new Chart(ctxD, {
@@ -1129,15 +1101,11 @@ if(!map4.isEmpty()){
         var data2 = [];
         var data3 = [];
 
-        <%
-
-         if(!map2.isEmpty()){
-         for (Map.Entry<String, List<String>> entry : map2.entrySet()) { %>
+        <% for (Map.Entry<String, List<String>> entry : map2.entrySet()) { %>
         labels2.push("Tháng <%= entry.getKey() %> ");
         data2.push(<%= entry.getValue().get(0) %>);
         data3.push(<%= entry.getValue().get(1)%>);
-        <% }
-         }%>
+        <% } %>
 
         var ctxL = document.getElementById("lineChart").getContext('2d');
         var myLineChart = new Chart(ctxL, {
@@ -1177,12 +1145,11 @@ if(!map4.isEmpty()){
         var data5 = [];
 
         <%
-if(!map3.isEmpty()){
+
         for (Map.Entry<String, Integer> entry : map3.entrySet()) { %>
         label5.push(" <%= entry.getKey() %> ");
         data5.push(<%= entry.getValue() %>);
-        <% }
-        }%>
+        <% } %>
         var ctxPA = document.getElementById("polarChart").getContext('2d');
         var myPolarChart = new Chart(ctxPA, {
             type: 'polarArea',

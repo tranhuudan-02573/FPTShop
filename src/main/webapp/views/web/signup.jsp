@@ -1,4 +1,4 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="java.util.Map" %>
@@ -55,7 +55,7 @@
                                 <input type="text" id="name" name="name" class="form-control validate "
                                        style="text-transform: capitalize"
                                        value="<%=(name!=null)?name:""%>" required
-                                         pattern="^([\p{L}\s]){1,}[\p{L}]$"
+                                       pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                        title="tên phải 2 cụm trở lên">
                                 <label data-error="wrong" data-success="right" for="name">Họ và tên</label>
                             </div>

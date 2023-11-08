@@ -2,14 +2,10 @@ package vn.edu.hcmuaf.fit.until;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.gson.Gson;
 import lombok.NonNull;
 import org.apache.http.HttpEntity;
-import org.apache.http.HttpHeaders;
 import org.apache.http.HttpResponse;
-import org.apache.http.NameValuePair;
 import org.apache.http.client.HttpClient;
-import org.apache.http.client.entity.UrlEncodedFormEntity;
 import org.apache.http.client.methods.CloseableHttpResponse;
 import org.apache.http.client.methods.HttpGet;
 import org.apache.http.client.methods.HttpPost;
@@ -17,21 +13,22 @@ import org.apache.http.entity.ContentType;
 import org.apache.http.entity.StringEntity;
 import org.apache.http.impl.client.CloseableHttpClient;
 import org.apache.http.impl.client.HttpClients;
-import org.apache.http.message.BasicNameValuePair;
 import org.apache.http.util.EntityUtils;
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
-import vn.edu.hcmuaf.fit.common.Transport;
-import vn.edu.hcmuaf.fit.common.UTransport;
-import vn.edu.hcmuaf.fit.controller.api.transport.TransportDAO;
-import vn.edu.hcmuaf.fit.controller.api.transport.TransportModel;
+import vn.edu.hcmuaf.fit.config.transport.Transport;
+import vn.edu.hcmuaf.fit.config.transport.UTransport;
+import vn.edu.hcmuaf.fit.api.transport.TransportDAO;
+import vn.edu.hcmuaf.fit.api.transport.TransportModel;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.charset.StandardCharsets;
 import java.sql.Timestamp;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 public class TranportUntil {
 
@@ -41,20 +38,28 @@ public class TranportUntil {
     public static String getAccessToken(String email, String password) throws IOException {
         // Tạo HTTP client
         CloseableHttpClient httpclient = HttpClients.createDefault();
-
-        // Tạo request đăng nhập
         HttpPost loginRequest = new HttpPost("http://140.238.54.136/api/auth/login");
-        loginRequest.addHeader(HttpHeaders.CONTENT_TYPE, "application/x-www-form-urlencoded");
+        // Tạo request đăng nhập
 
-        // Thêm thông tin đăng nhập vào request body
-        NameValuePair[] loginParams = new NameValuePair[]{new BasicNameValuePair("email", email), new BasicNameValuePair("password", password)};
-        loginRequest.setEntity(new UrlEncodedFormEntity(Arrays.asList(loginParams), StandardCharsets.UTF_8));
+// Tạo một đối tượng JSONObject từ các biến riêng lẻ
+        JSONObject requestBody = new JSONObject();
+        requestBody.put("email", email);
+        requestBody.put("password", password);
+        StringEntity requestEntity = new StringEntity(requestBody.toString(), ContentType.APPLICATION_JSON);
+
+// Bây giờ bạn có một đối tượng JSONObject chứa các trường dữ liệu
+
+
+        loginRequest.setEntity(requestEntity);
+
+// Bây giờ bạn có một đối tượng JSONObject chứa các trường dữ liệu
 
         // Gửi request đăng nhập và lấy access token từ response
         HttpResponse loginResponse = httpclient.execute(loginRequest);
         HttpEntity loginEntity = loginResponse.getEntity();
         String loginResult = EntityUtils.toString(loginEntity);
         JSONObject loginJson = new JSONObject(loginResult);
+        System.out.println(loginJson);
         String accessToken = loginJson.getString("access_token");
         String type = loginJson.getString("token_type");
         httpclient.close();
@@ -66,10 +71,8 @@ public class TranportUntil {
         try {
             for (Map.Entry<Integer, String> entry : getProvinceAPI().entrySet()) {
                 Integer key = entry.getKey();
-                String value = entry.getValue();
                 for (Map.Entry<Integer, String> entry2 : getDistrictsByProvinceID(key).entrySet()) {
                     Integer key2 = entry2.getKey();
-                    String value2 = entry2.getValue();
                     if (key2 == dic) {
                         return key;
                     }
@@ -105,35 +108,43 @@ public class TranportUntil {
         return false;
     }
 
-    public static Transport registerTran(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
-        try {
-            HttpClient httpClient = HttpClients.createDefault();
+    public static String registerTran(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
+        HttpClient httpClient = HttpClients.createDefault();
 
-            HttpPost httpPost = new HttpPost("http://140.238.54.136/api/registerTransport");
-            httpPost.setHeader("Authorization", getAccessToken());
+        HttpPost httpPost = new HttpPost("http://140.238.54.136/api/registerTransport");
+        httpPost.setHeader("Authorization", getAccessToken());
 
-            StringEntity requestEntity = new StringEntity("{\"from_district_id\":" + from_district_id + ",\"from_ward_id\":\"" + from_ward_id + "\",\"to_district_id\":" + to_district_id + ",\"to_ward_id\":\"" + to_ward_id + "\",\"height\":" + height + ",\"length\":" + length + ",\"width\":" + width + ",\"weight\":" + weight + "}", ContentType.APPLICATION_JSON);
 
-            httpPost.setEntity(requestEntity);
+// Tạo một đối tượng JSONObject từ các biến riêng lẻ
+        JSONObject requestBody = new JSONObject();
+        requestBody.put("from_district_id", from_district_id);
+        requestBody.put("from_ward_id", from_ward_id);
+        requestBody.put("to_district_id", to_district_id);
+        requestBody.put("to_ward_id", to_ward_id);
+        requestBody.put("height", height);
+        requestBody.put("length", length);
+        requestBody.put("width", width);
+        requestBody.put("weight", weight);
+        StringEntity requestEntity = new StringEntity(requestBody.toString(), ContentType.APPLICATION_JSON);
 
-            HttpResponse httpResponse = httpClient.execute(httpPost);
+// Bây giờ bạn có một đối tượng JSONObject chứa các trường dữ liệu
 
-            HttpEntity responseEntity = httpResponse.getEntity();
-            String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
-            JSONObject loginJson = new JSONObject(responseString);
-            String status = loginJson.getString("message");
-            if (!status.equals("Registered Transport successfully")) {
-                return null;
-            }
-            JSONObject ja = loginJson.getJSONObject("Transport");
-            Gson gson = new Gson();
-            Transport myModel = gson.fromJson(ja.toString(), Transport.class);
-            return myModel;
-        } catch (IOException | JSONException e) {
-            e.printStackTrace(); // Handle or log the exception
+
+        httpPost.setEntity(requestEntity);
+
+        HttpResponse httpResponse = httpClient.execute(httpPost);
+
+        HttpEntity responseEntity = httpResponse.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+        JSONObject loginJson = new JSONObject(responseString);
+        String status = loginJson.getString("message");
+        if (!status.equals("Registered Transport successfully")) {
+            return null;
         }
-        return null;
+        JSONObject ja = loginJson.getJSONObject("Transport");
 
+
+        return ja.getString("id");
     }
 
     public static Boolean registerAccount(String name, String email, String pass, String repass) throws IOException {
@@ -185,28 +196,30 @@ public class TranportUntil {
 
 
     public static Timestamp getLeadTime(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
-        try {
-            HttpClient httpClient = HttpClients.createDefault();
-            HttpPost httpPost = new HttpPost("http://140.238.54.136/api/leadTime");
-            httpPost.setHeader("Authorization", getAccessToken());
-            JSONObject requestBody = new JSONObject();
-            requestBody.put("from_district_id", from_district_id);
-            requestBody.put("from_ward_id", from_ward_id);
-            requestBody.put("to_district_id", to_district_id);
-            requestBody.put("to_ward_id", to_ward_id);
-            requestBody.put("height", height);
-            requestBody.put("length", length);
-            requestBody.put("width", width);
-            requestBody.put("weight", weight);
-            StringEntity requestEntity = new StringEntity(requestBody.toString(), ContentType.APPLICATION_JSON);
+        HttpClient httpClient = HttpClients.createDefault();
 
-            httpPost.setEntity(requestEntity);
+        HttpPost httpPost = new HttpPost("http://140.238.54.136/api/leadTime");
+        httpPost.setHeader("Authorization", getAccessToken());
 
-            HttpResponse httpResponse = httpClient.execute(httpPost);
+        JSONObject jsonRequest = new JSONObject();
+        jsonRequest.put("from_district_id", from_district_id);
+        jsonRequest.put("from_ward_id", from_ward_id);
+        jsonRequest.put("to_district_id", to_district_id);
+        jsonRequest.put("to_ward_id", to_ward_id);
+        jsonRequest.put("height", height);
+        jsonRequest.put("length", length);
+        jsonRequest.put("width", width);
+        jsonRequest.put("weight", weight);
 
-            HttpEntity responseEntity = httpResponse.getEntity();
-            String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
-            JSONObject loginJson = new JSONObject(responseString);
+        StringEntity requestEntity = new StringEntity(jsonRequest.toString(), ContentType.APPLICATION_JSON);
+        httpPost.setEntity(requestEntity);
+
+        HttpResponse httpResponse = httpClient.execute(httpPost);
+
+        HttpEntity responseEntity = httpResponse.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+        JSONObject loginJson = new JSONObject(responseString);
+        if (loginJson.has("status")) {
             int status = loginJson.getInt("status");
             if (status != 200) {
                 return null;
@@ -214,49 +227,59 @@ public class TranportUntil {
             JSONArray ja = loginJson.getJSONArray("data");
             Integer timestamp = ja.getJSONObject(0).getInt("timestamp");
             return new Timestamp(timestamp * 1000L);
-        } catch (IOException | JSONException e) {
-            e.printStackTrace(); // Handle or log the exception
         }
-        return new Timestamp(System.currentTimeMillis());
+        return new Timestamp(-1);
     }
 
-    public static Integer getCalculateFee(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
-
-
+    public static boolean isJSONValid(String jsonString) {
         try {
-            HttpClient httpClient = HttpClients.createDefault();
-
-            HttpPost httpPost = new HttpPost("http://140.238.54.136/api/calculateFee");
-            httpPost.setHeader("Authorization", getAccessToken());
-
-            JSONObject requestBody = new JSONObject();
-            requestBody.put("from_district_id", from_district_id);
-            requestBody.put("from_ward_id", from_ward_id);
-            requestBody.put("to_district_id", to_district_id);
-            requestBody.put("to_ward_id", to_ward_id);
-            requestBody.put("height", height);
-            requestBody.put("length", length);
-            requestBody.put("width", width);
-            requestBody.put("weight", weight);
-            StringEntity requestEntity = new StringEntity(requestBody.toString(), ContentType.APPLICATION_JSON);
-
-            httpPost.setEntity(requestEntity);
-
-            HttpResponse httpResponse = httpClient.execute(httpPost);
-
-            HttpEntity responseEntity = httpResponse.getEntity();
-            String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
-            JSONObject loginJson = new JSONObject(responseString);
-            int status = loginJson.getInt("status");
-            if (status == 200) {
-                JSONArray ja = loginJson.getJSONArray("data");
-                Integer timestamp = ja.getJSONObject(0).getInt("service_fee");
-                return timestamp;
-            }
-        } catch (IOException | JSONException e) {
-            e.printStackTrace(); // Handle or log the exception
+            new JSONObject(jsonString);
+            return true;
+        } catch (org.json.JSONException e) {
+            return false;
         }
-        return 0;
+    }
+
+
+    public static Integer getCalculateFee(int from_district_id, String from_ward_id, int to_district_id, String to_ward_id, double height, double length, double width, double weight) throws IOException {
+        HttpClient httpClient = HttpClients.createDefault();
+
+        HttpPost httpPost = new HttpPost("http://140.238.54.136/api/calculateFee");
+        httpPost.setHeader("Authorization", getAccessToken());
+
+        JSONObject jsonRequest = new JSONObject();
+        jsonRequest.put("from_district_id", from_district_id);
+        jsonRequest.put("from_ward_id", from_ward_id);
+        jsonRequest.put("to_district_id", to_district_id);
+        jsonRequest.put("to_ward_id", to_ward_id);
+        jsonRequest.put("height", height);
+        jsonRequest.put("length", length);
+        jsonRequest.put("width", width);
+        jsonRequest.put("weight", weight);
+
+        StringEntity requestEntity = new StringEntity(jsonRequest.toString(), ContentType.APPLICATION_JSON);
+        httpPost.setEntity(requestEntity);
+
+        HttpResponse httpResponse = httpClient.execute(httpPost);
+
+        HttpEntity responseEntity = httpResponse.getEntity();
+        String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
+        // Thử phân tích chuỗi JSON
+
+        boolean isJSON = isJSONValid(responseString);
+        if (isJSON) {
+            JSONObject loginJson = new JSONObject(responseString);
+            if (loginJson.has("status")) {
+                int status = loginJson.getInt("status");
+                if (status == 200) {
+                    JSONArray ja = loginJson.getJSONArray("data");
+                    return ja.getJSONObject(0).getInt("service_fee");
+                }
+            }
+        }
+
+
+        return -1;
     }
 
     public static Map<Integer, String> getProvinceAPI() throws IOException, URISyntaxException {
@@ -288,7 +311,8 @@ public class TranportUntil {
         return provinceMap;
     }
 
-    public static Map<Integer, String> getDistrictsByProvinceID(int provinceID) throws IOException, URISyntaxException {
+    public static Map<Integer, String> getDistrictsByProvinceID(int provinceID) throws
+            IOException, URISyntaxException {
 
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/district?provinceID=" + provinceID);
@@ -300,7 +324,6 @@ public class TranportUntil {
         HttpEntity entity = response.getEntity();
 
         String result = EntityUtils.toString(entity, StandardCharsets.UTF_8);
-        System.out.println(result);
         JSONObject all = new JSONObject(result);
         JSONObject original = all.getJSONObject("original");
 
@@ -374,7 +397,6 @@ public class TranportUntil {
         try {
             for (Map.Entry<Integer, String> entry : getDistrictsByProvinceID(tinh).entrySet()) {
                 Integer key = entry.getKey();
-                String value = entry.getValue();
                 if (key == huyen) {
                     for (Map.Entry<String, String> entry2 : getWardsByDistricID(huyen).entrySet()) {
                         String key2 = entry2.getKey();
@@ -393,7 +415,7 @@ public class TranportUntil {
     }
 
 
-    public static Map<String, String> getWardsByDistricID(@NonNull int districID) throws IOException, URISyntaxException {
+    public static Map<String, String> getWardsByDistricID(@NonNull int districID) throws IOException {
 
         CloseableHttpClient client = HttpClients.createDefault();
         HttpGet httpGet = new HttpGet("http://140.238.54.136/api/ward?districtID=" + districID);
@@ -434,10 +456,8 @@ public class TranportUntil {
 
         HttpEntity responseEntity = response.getEntity();
         String responseString = EntityUtils.toString(responseEntity, StandardCharsets.UTF_8);
-        List<Transport> transportList = objectMapper.readValue(responseString, new TypeReference<List<Transport>>() {
+        return objectMapper.readValue(responseString, new TypeReference<List<Transport>>() {
         });
-
-        return transportList;
     }
 
 
@@ -474,11 +494,18 @@ public class TranportUntil {
                     return value3;
                 }
             }
-        } catch (IOException | URISyntaxException e) {
+        } catch (IOException e) {
             throw new RuntimeException(e);
         }
 
         return null;
+    }
+
+    public static void main(String[] args) throws IOException {
+        System.out.println(
+                TranportUntil.getLeadTime(1663, "390103", 1663, "390103", 5, 5, 5, 5)
+        );
+
     }
 
 }

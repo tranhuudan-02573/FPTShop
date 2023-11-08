@@ -1,9 +1,9 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.actions.Action" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

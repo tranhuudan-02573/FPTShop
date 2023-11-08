@@ -1,13 +1,13 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.BrandDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
 <%@ page import="java.net.URISyntaxException" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.agency.AgencyDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <header id="header">
     <%

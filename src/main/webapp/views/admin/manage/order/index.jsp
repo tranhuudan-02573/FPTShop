@@ -1,10 +1,10 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.OrderDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -21,12 +21,12 @@
 <%
 
     String sql = "";
-    String id = request.getParameter("id");
-    if (id != null) {
-        sql = "and userId = " + id;
+    String id  = request.getParameter("id");
+    if(id != null){
+        sql = "and userId = "+id;
     }
 
-    List<Order> orders = new OrderDAO().list(sql, Order.class, null, null, null, null);
+    List<Order> orders = new OrderDAO().list( sql, Order.class, null, null, null, null);
 %>
 <!--Double navigation-->
 
@@ -180,10 +180,8 @@
 
                             <!--Table body-->
                             <tbody>
-                            <%if (!orders.isEmpty()) {%>
                             <tr>
                                 <%
-
                                     for (int i = 0; i < orders.size(); i++) {
 
                                 %>
@@ -191,20 +189,15 @@
                                 </td>
                                 <td><%=(orders.get(i).getUserId() != null) ? orders.get(i)._user().getName() : orders.get(i)._customer().getName()%>
                                 </td>
-                                <td><%=orders.get(i).getTotal()%>
+                                <td><%=FormatMoney.format(orders.get(i).getTotal())%>
                                 </td>
                                 <td><%=orders.get(i).getStatus()%>
                                 </td>
-                                <td><%=orders.get(i).getUpdated_at().toLocalDateTime().getMonthValue() + "/" + orders.get(i).getUpdated_at().toLocalDateTime().getYear()%>
-
+                                <td><%=orders.get(i).getUpdated_at()%>
                                 </td>
                                 <td>
                                     <a><i val="<%=orders.get(i).getId()%>"
                                           class="fa-regular fa-eye"></i></a>
-
-                                    <%if (orders.get(i).getStatus().equalsIgnoreCase("đang vận chuyển")) {%>
-                                    <a> <i val="<%=orders.get(i).getId()%>" class="fa-solid fa-check"></i> </a>
-                                    <%}%>
                                     <a href="/admin/manage/order?id=<%=orders.get(i).getId()%>">
                                         <i class="fa-solid fa-up-right-from-square mr-1">
                                         </i>
@@ -212,10 +205,7 @@
                                 </td>
 
                             </tr>
-                            <%
-                                    }
-                                }
-                            %>
+                            <%}%>
 
                             </tbody>
                             <!--Table body-->
@@ -233,7 +223,7 @@
 </main>
 <content tag="local_script">
     <script src="/js/admin/form.js"></script>
-    <!-- Nhúng thư viện DataTables SearchPanes -->
+
     <script>
         $(document).ready(function () {
 
@@ -242,52 +232,6 @@
                 view($(this).attr('val'));
             });
 
-
-            $(' tbody').on('click', 'i.fa-check', function () {
-                let data2 = {
-                    id: $(this).attr('val')
-                }
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, update it!'
-                }).then((result) => {
-                    if (result.value === true) {
-                        $.ajax({
-                            type: 'PUT', url: "/api/order",
-                            dataType: 'json',
-                            contentType: 'application/json',
-                            data: JSON.stringify(data2),
-
-                        }).done(function (responseText) {
-                            Swal.fire({
-                                title: ' add success',
-                                icon: 'success',
-                                confirmButtonColor: '#3085d6',
-                                cancelButtonColor: '#d33',
-                                confirmButtonText: 'OK',
-                                allowOutsideClick: false,
-                                allowEscapeKey: false,
-                                allowEnterKey: false
-                            }).then((result) => {
-                                if (result.isConfirmed) {
-                                    window.location.reload()
-                                }
-                            })
-
-                        }).fail(function (jqXHR, status, error) {
-                            if (jqXHR.status !== 500) {
-                                warningAlert(jqXHR.responseText);
-                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
-                        })
-
-                    }
-                })
-            });
 
             function view(id) {
                 $.ajax({
@@ -312,183 +256,17 @@
                 })
             }
 
-            var table = $('#detail').DataTable({
-                dom: 'Pfrtip',
+            $('table#detail').DataTable({
+                "scrollY": "100vh",
+                "scrollCollapse": true,
+                "paging": true,
+                "pagingType": "full_numbers"
             });
-
-// Create the chart with initial data
-            var container = $('<div/>').insertBefore(table.table().container());
-
-            var chart = Highcharts.chart(container[0], {
-                chart: {
-                    type: 'spline'
-                },
-
-                legend: {
-                    symbolWidth: 40
-                },
-
-                title: {
-                    text: 'Most common desktop screen readers',
-                    align: 'left'
-                },
+            $('.dataTables_length').addClass('bs-select');
+            // SideNav Initialization
 
 
-                yAxis: {
-                    title: {
-                        text: 'Percentage usage'
-                    },
-                    accessibility: {
-                        description: 'Percentage usage'
-                    }
-                },
-
-                xAxis: {
-                    title: {
-                        text: 'Time'
-                    },
-                    accessibility: {
-                        description: 'Time from December 2010 to September 2019'
-                    },
-                    categories: chartData(table)['cate']
-                },
-
-                tooltip: {
-                    valueSuffix: '',
-                    stickOnContact: true
-                },
-
-                plotOptions: {
-                    series: {
-                        point: {
-                            events: {
-                                click: function () {
-                                    window.location.href = this.series.options.website;
-                                }
-                            }
-                        },
-                        cursor: 'pointer',
-                        lineWidth: 2
-                    }
-                },
-
-                series: chartData(table)['series'],
-
-            });
-
-// On each draw, update the data in the chart
-            table.on('draw', function () {
-                chart.update({
-                    series: chartData(table)['series'],
-                });
-            });
-
-            function chartData(table) {
-                var categories = [];
-
-                var money = {}
-                var totall = {}
-                var totall2 = {}
-                var totall3 = {}
-                var totall4 = {}
-                var totall5 = {}
-
-                table
-                    .rows({search: 'applied'})
-                    .data()
-                    .each(function (row, index) {
-                        // var totalValue = row[5];
-                        var val = row[4];
-
-                        if (!money[val]) {
-                            money[val] = [0]
-
-                            categories.push(val);
-                        }
-                        if (!totall[val]) {
-                            totall[val] = [0]
-
-                            categories.push(val);
-                        }
-                        if (!totall2[val]) {
-                            totall2[val] = [0]
-
-                            categories.push(val);
-                        }
-                        if (!totall3[val]) {
-                            totall3[val] = [0]
-
-                            categories.push(val);
-                        }
-                        if (!totall4[val]) {
-                            totall4[val] = [0]
-
-                            categories.push(val);
-                        }
-                        if (!totall5[val]) {
-                            totall5[val] = [0]
-
-                            categories.push(val);
-                        }
-                        if (row[3] === "Chờ xác nhận")
-                            money[val].push(parseInt(row[2]));
-                        if (row[3] === "đang vận chuyển")
-                            totall[val].push(parseInt(row[2]));
-                        if (row[3] === "đã vận chuyển")
-                            totall2[val].push(parseInt(row[2]));
-                        if (row[3] === "đã xác nhận")
-                            totall3[val].push(parseInt(row[2]));
-
-                        if (row[3] === "đã hủy vận chuyển")
-                            totall4[val].push(parseInt(row[2]));
-                        if (row[3] === "đã hủy xác nhận")
-                            totall5[val].push(parseInt(row[2]));
-
-
-                    });
-                var rs = {};
-                var money2 = []
-                var total = []
-                var total2 = []
-                var total3 = []
-                var total4 = []
-                var total5 = []
-
-                console.log(money2)
-                console.log(total)
-
-                var series = categories.map(function (name) {
-                    money2.push(money[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
-                    total.push(totall[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
-                    total2.push(totall2[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
-                    total3.push(totall3[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
-                    total4.push(totall4[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
-                    total5.push(totall5[name].reduce((accumulator, currentValue) => accumulator + currentValue, 0))
-                    return [{
-                        name: "Chờ xác nhận",
-                        data: money2
-                    }, {
-                        name: "đang vận chuyển",
-                        data: total
-                    }, {
-                        name: "đã vận chuyển",
-                        data: total2
-                    }, {
-                        name: "đã xác nhận",
-                        data: total3
-                    }, {
-                        name: "đã hủy vận chuyển", data: total4
-                    }, {
-                        name: "đã hủy xác nhận",
-                        data: total5
-                    }];
-                })
-                console.log(rs)
-                rs['series'] = series[0];
-                rs['cate'] = categories;
-                return rs;
-            }
-        });
+        })
     </script>
 </content>
 </body>

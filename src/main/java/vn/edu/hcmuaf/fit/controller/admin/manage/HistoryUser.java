@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage;
 
-import vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryDAO;
-import vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin;
+import vn.edu.hcmuaf.fit.api.historyLogin.HistoryDAO;
+import vn.edu.hcmuaf.fit.api.historyLogin.HistoryLogin;
 
 import javax.servlet.*;
 import javax.servlet.http.*;

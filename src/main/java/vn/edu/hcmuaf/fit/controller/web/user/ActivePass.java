@@ -1,11 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -65,13 +65,11 @@ public class ActivePass extends HttpServlet {
         if (confirmationToken != null && confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "token da het han vui long ban dang nhap lai");
-            new LogDAO().saveLogInfo(request, "token da het han vui long ban dang nhap lai", ActivePass.class);
             page = "/user-profile";
 
         } else if (confirmationToken != null && confirmationToken.getConfirmed_at() != null) {
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "token da sd vui long ban dang nhap lai");
-            new LogDAO().saveLogInfo(request, "token da sd vui long ban dang nhap lai", ActivePass.class);
             page = "/user-profile";
 
         } else {

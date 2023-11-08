@@ -2,24 +2,23 @@ package vn.edu.hcmuaf.fit.controller.web.cart;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
-import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
-import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem;
-import vn.edu.hcmuaf.fit.controller.api.cartItems.CartItemDAO;
-import vn.edu.hcmuaf.fit.controller.api.cartItems.Carts;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
-import vn.edu.hcmuaf.fit.controller.api.customer.Customer;
-import vn.edu.hcmuaf.fit.controller.api.customer.CustomerDAO;
-import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail;
-import vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO;
-import vn.edu.hcmuaf.fit.controller.api.orders.Order;
-import vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO;
-import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.agency.Agency;
+import vn.edu.hcmuaf.fit.api.agency.AgencyDAO;
+import vn.edu.hcmuaf.fit.api.cartItems.CartItem;
+import vn.edu.hcmuaf.fit.api.cartItems.CartItemDAO;
+import vn.edu.hcmuaf.fit.api.cartItems.Carts;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
+import vn.edu.hcmuaf.fit.api.customer.Customer;
+import vn.edu.hcmuaf.fit.api.customer.CustomerDAO;
+import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail;
+import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetailDAO;
+import vn.edu.hcmuaf.fit.api.orders.Order;
+import vn.edu.hcmuaf.fit.api.orders.OrderDAO;
+import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.helper.MailReceipt;
 import vn.edu.hcmuaf.fit.helper.Statics;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
@@ -34,7 +33,6 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.net.URISyntaxException;
-import java.sql.Timestamp;
 import java.util.List;
 import java.util.UUID;
 
@@ -43,6 +41,8 @@ public class PaymentController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+        response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+        request.getRequestDispatcher("/views/web/_404.jsp").forward(request, response);
     }
 
     @Override
@@ -87,7 +87,7 @@ public class PaymentController extends HttpServlet {
             if (TranportUntil.check(Integer.parseInt(ProvinceID), Integer.parseInt(DistrictID), WardID)) {
                 CookieUntil.add("tinh", agency.getProvinceID() + "", 3, response);
                 CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);
-                CookieUntil.add("xa", agency.getWardCode(), 3, response);
+                CookieUntil.add("xa", agency.getWardCode() + "", 3, response);
             }
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
@@ -157,7 +157,6 @@ public class PaymentController extends HttpServlet {
             carts.clear();
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
-            new LogDAO().saveLogInfo(request, "Đã nhận email để xem chi tiết đơn hàng và xác nhận đặt hàng", PaymentController.class);
             response.sendRedirect(page);
         }
     }
@@ -173,14 +172,16 @@ public class PaymentController extends HttpServlet {
 
         // Lấy giá trị thuộc tính "id"
         int id = jsonObject.get("orderId").getAsInt();
+
         Order order = new OrderDAO().get(" and id = " + id, Order.class, null).get();
 
         new OrderDAO().huy(order);
-        new LogDAO().saveLogInfo(req, "Đã hủy đơn " + order.getId(), PaymentController.class);
-        MailReceipt.send2(req, order.getEmail(), "Đã hủy thành công vào ngày " + new Timestamp(System.currentTimeMillis()));
+
 
         PrintWriter out = resp.getWriter();
-        out.write(gson.toJson("Đã hủy đơn hàng"));
+        out.print(jsonObject);
+        out.flush();
+
 
     }
 }

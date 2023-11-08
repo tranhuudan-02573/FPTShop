@@ -27,10 +27,9 @@ public class Upload {
                 .withRegion(Regions.US_EAST_1)
                 .build();
 
-//
         String bucketName = "huudan-bucket";
 
-        if(s3client.doesBucketExist(bucketName)) {
+        if (s3client.doesBucketExist(bucketName)) {
             System.out.println("name exits");
             return;
         }
@@ -38,7 +37,7 @@ public class Upload {
         s3client.createBucket(bucketName);
 
         List<Bucket> buckets = s3client.listBuckets();
-        for(Bucket bucket : buckets) {
+        for (Bucket bucket : buckets) {
             System.out.println(bucket.getName());
         }
 
@@ -56,7 +55,7 @@ public class Upload {
         );
 
         ObjectListing objectListing = s3client.listObjects(bucketName);
-        for(S3ObjectSummary os : objectListing.getObjectSummaries()) {
+        for (S3ObjectSummary os : objectListing.getObjectSummaries()) {
             System.out.println(os.getKey());
         }
 

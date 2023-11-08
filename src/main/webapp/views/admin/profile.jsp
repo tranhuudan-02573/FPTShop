@@ -1,8 +1,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -42,8 +42,7 @@
                                 <div class="col-12">
                                     <div class="rounded-full border-solid border-4 border-blue-400 w-[200px] h-[200px] overflow-hidden mb-5 ">
                                         <img width="150" height="150" src='<%=(user.getAvatar()!=null && !user.getAvatar().equals(
-                                                ""))?user.getAvatar():"https://dt9ll72pcjxgj.cloudfront.net/common/avatar1.png"%>'
-                                             id="avatar"
+                                                ""))?user.getAvatar():"https://dt9ll72pcjxgj.cloudfront.net/common/avatar1.png"%>' id="avatar"
                                              class="w-full h-full align-middle img-fluid"/>
                                         <form class="md-form" enctype="multipart/form-data" id="form-avatar">
                                             <div class="file-field">
@@ -110,7 +109,7 @@
                                                 <div class="md-form form-group">
                                                     <input type="text" class="form-control validate"
                                                            required
-                                                             pattern="^([\p{L}\s]){1,}[\p{L}]$"
+                                                           pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                                            title="tên phải 2 cụm trở lên"
                                                            value="<%=(user.getName()!=null)?user.getName():""%>"
                                                            name="name" id="name">
@@ -252,11 +251,6 @@
                     URL.revokeObjectURL(file.preview);
                     previewImage.src = data;
 
-                    $('#logo-head').attr('src', data);
-                    Toast.fire({
-                        icon: 'success',
-                        title: '<p>đổi avatar thành công</p>'
-                    })
                     buttonHandleAvatarContainer.addClass("hidden");
                 });
             });

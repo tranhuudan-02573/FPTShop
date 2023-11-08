@@ -1,14 +1,14 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
-import vn.edu.hcmuaf.fit.common.GooglePojo;
-import vn.edu.hcmuaf.fit.common.GoogleUtils;
+import vn.edu.hcmuaf.fit.config.google.GooglePojo;
+import vn.edu.hcmuaf.fit.config.google.GoogleUtils;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
-import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
-import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccount;
-import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccountDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.agency.Agency;
+import vn.edu.hcmuaf.fit.api.agency.AgencyDAO;
+import vn.edu.hcmuaf.fit.api.socialAccount.SocialAccount;
+import vn.edu.hcmuaf.fit.api.socialAccount.SocialAccountDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -36,7 +36,6 @@ public class LoginGoogle extends HttpServlet {
         else {
             String accessToken = GoogleUtils.getToken(code);
             GooglePojo googlePojo = GoogleUtils.getUserInfo(accessToken);
-            System.out.println(googlePojo);
 
             User user = new UserDAO().get(" and email='" + googlePojo.getEmail() + "' and permission='USER'", User.class, null).orElse(null);
 

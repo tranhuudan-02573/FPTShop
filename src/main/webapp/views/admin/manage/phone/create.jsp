@@ -1,18 +1,18 @@
 <%@ taglib prefix="ckeditor" uri="http://ckeditor.com" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.sales.Sale" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.ModelDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.caps.CapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.sales.SaleDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -32,8 +32,6 @@
     List<Model> models = new ModelDAO().list("", Model.class, null, null, null, null);
     List<Cap> caps = new CapDAO().list("", Cap.class, null, null, null, null);
     List<Sale> sales = new SaleDAO().list("", Sale.class, null, null, null, null);
-    List<Promot> promots = new PromotDAO().list("", Promot.class, null, null, null, null);
-    List<Endow> endows = new EndowDAO().list("", Endow.class, null, null, null, null);
     List<Color> colors = new ColorDAO().list("", Color.class, null, null, null, null);
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
@@ -49,13 +47,7 @@
     String installment = (String) request.getAttribute("installment");
     String enable = (String) request.getAttribute("enable");
     String colorId = (String) request.getAttribute("colorId");
-    String chip = (String) request.getAttribute("chip");
-    String storage = (String) request.getAttribute("storage");
-    String pin = (String) request.getAttribute("pin");
-    String screen = (String) request.getAttribute("screen");
     String saleId = (String) request.getAttribute("saleId");
-    String promotId = (String) request.getAttribute("promotId");
-    String endowId = (String) request.getAttribute("endowId");
     String isnew = (String) request.getAttribute("isnew");
     List<String> errors2 = (List<String>) request.getAttribute("errors2");
 
@@ -139,56 +131,6 @@
 
                                 </tr>
                                 <tr>
-                                    <th><label data-error="error" data-success="right" for="chip">
-                                        chip</label>
-                                    </th>
-                                    <td>
-                                        <div class="md-form m-0">
-                                            <input name="chip" id="chip" type="text"
-                                                   required value="<%= chip !=null?chip:"" %>"
-                                                   class="form-control validate m-0 ">
-                                        </div>
-
-                                </tr>
-                                <tr>
-                                    <th><label data-error="error" data-success="right" for="screen">
-                                        screen</label>
-                                    </th>
-                                    <td>
-                                        <div class="md-form m-0">
-                                            <input name="screen" id="screen" type="text"
-                                                   required value="<%= screen !=null?screen:"" %>"
-                                                   class="form-control validate m-0 ">
-                                        </div>
-
-                                </tr>
-
-                                <tr>
-                                    <th><label data-error="error" data-success="right" for="storage">
-                                        storage</label>
-                                    </th>
-                                    <td>
-                                        <div class="md-form m-0">
-                                            <input name="storage" id="storage" type="text"
-                                                   required value="<%=storage !=null ? storage :""%>"
-                                                   class="form-control validate m-0 ">
-                                        </div>
-
-                                </tr>
-                                <tr>
-                                    <th><label data-error="error" data-success="right" for="pin">
-                                        pin</label>
-                                    </th>
-                                    <td>
-                                        <div class="md-form m-0">
-                                            <input name="pin" id="pin" type="text"
-                                                   required value="<%=pin !=null ? pin :""%>"
-                                                   class="form-control validate m-0 ">
-                                        </div>
-
-                                </tr>
-
-                                <tr>
                                     <th><label data-error="error" data-success="right" for="desc"> desc</label>
                                     </th>
                                     <td>
@@ -227,19 +169,6 @@
                                     </td>
                                 </tr>
                                 <tr>
-                                    <th><label data-error="error" data-success="right" for="image-upload3"> link</label>
-                                    </th>
-                                    <td>
-
-                                        <img width="50" height="50" id="link" src=""
-                                             class="w-full h-full align-middle"/>
-
-                                        <input name="image" type="file" multiple required
-                                               id="image-upload3" accept=".png, .jpg, .jpeg"
-                                        />
-                                    </td>
-                                </tr>
-                                <tr>
                                     <th><label data-error="error" data-success="right" for="height"> height</label>
                                     </th>
                                     <td>
@@ -267,7 +196,7 @@
                                     <td>
                                         <div class="md-form m-0">
                                             <input name="width" step="0.01" id="width" min="0" type="number"
-                                                   required value=" <%=width !=null ? width :""%>"
+                                                   required <%=width !=null ? width :""%>
                                                    class="form-control validate m-0 ">
                                         </div>
                                     </td>
@@ -389,7 +318,7 @@
                                                 ) {
                                             %>
                                             <option <%=capId != null ? Integer.parseInt(capId) == pc.getId() ? "selected" : "" : ""%>
-                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
+                                                    value="<%=pc.getId()%>"><%=pc.getName() + " " + pc.getUnit()%>
                                             </option>
                                             <%
                                                 }
@@ -437,50 +366,6 @@
                                         </select>
                                     </td>
                                 </tr>
-                                <tr>
-                                    <th>promot</th>
-                                    <td>
-                                        <select data-value-type="number" class="mdb-select md-form" name="promotId">
-                                            <option
-                                                    value="0">
-                                                choose promot
-                                            </option>
-                                            <%
-
-                                                for (Promot pc : promots
-                                                ) {
-                                            %>
-                                            <option <%=promotId != null ? Integer.parseInt(promotId) == pc.getId() ? "selected" : "" : ""%>
-                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
-                                            </option>
-                                            <%
-                                                }
-                                            %>
-                                        </select>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <th>endow</th>
-                                    <td>
-                                        <select data-value-type="number" class="mdb-select md-form" name="endowId">
-                                            <option
-                                                    value="0">
-                                                choose endow
-                                            </option>
-                                            <%
-
-                                                for (Endow pc : endows
-                                                ) {
-                                            %>
-                                            <option <%=endowId != null ? Integer.parseInt(endowId) == pc.getId() ? "selected" : "" : ""%>
-                                                    value="<%=pc.getId()%>"><%=pc.getName()%>
-                                            </option>
-                                            <%
-                                                }
-                                            %>
-                                        </select>
-                                    </td>
-                                </tr>
 
                                 </tbody>
                             </table>
@@ -497,12 +382,8 @@
     </div>
 </main>
 <%@ page import="com.ckeditor.CKEditorConfig" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.endows.Endow" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.endows.EndowDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.ColorDAO" %>
 <%
     CKEditorConfig settings = new CKEditorConfig();
     settings.addConfigValue("filebrowserBrowseUrl", "/lib/ckfinder/ckfinder.html");
@@ -550,15 +431,6 @@
                 file2 = e.target.files[0];
                 file2.preview = URL.createObjectURL(file2);
                 $("#image2").attr("src", file2.preview);
-            })
-            var file3;
-            $("#image-upload3").on('change', function (e) {
-                if (file3) {
-                    URL.revokeObjectURL(file3.preview);
-                }
-                file3 = e.target.files[0];
-                file3.preview = URL.createObjectURL(file3);
-                $("#link").attr("src", file3.preview);
             })
         })
     </script>

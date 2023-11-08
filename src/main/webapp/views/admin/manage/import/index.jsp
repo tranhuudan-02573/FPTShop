@@ -1,15 +1,15 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.Color" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.endows.Endow" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoice" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.endows.Endow" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ImportInvoice" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoiceDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.vendor.Vendor" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.vendor.VendorDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ImportInvoiceDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.agency.AgencyDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.vendor.Vendor" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.vendor.VendorDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <c:url var="APIurl" value="/api/color"/>
@@ -303,6 +303,7 @@
                                     <a href="/admin/manage/agency/import/edit?id=<%=colors.get(i).getId()%>"><i
                                             class="far fa-edit"></i></a>
 
+                                    <a><i val="<%=colors.get(i).getId()%>" class="far fa-trash-alt"></i></a>
                                     <a href="/admin/manage/agency/import?id=<%=colors.get(i).getId()%>">
                                         <i class="fa-solid fa-up-right-from-square mr-1">
                                         </i>
@@ -339,6 +340,21 @@
                 j['userId']=<%=u.getId()%>;
                 add(j, "/api/import-invoice");
             });
+
+            $(' tbody').on('click', 'i.fa-trash-alt', function () {
+                data = {
+
+                    id: $(this).attr('val')
+                }
+                dele(data, "/api/color");
+            });
+            $('#delete').on('click', function () {
+                data = {
+
+                    id: $(this).attr('val')
+                }
+                dele(data, "/api/color");
+            })
 
 
             $(' tbody').on('click', 'i.fa-eye', function () {

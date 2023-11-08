@@ -1,6 +1,6 @@
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.sales.Sale" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.sales.SaleDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
@@ -64,13 +64,14 @@
                     }
 
                 %>
-                <form id="form" action="/admin/api/sale" method="post" enctype="multipart/form-data">
+                <form id="form" action="/api/sale" method="post" enctype="multipart/form-data">
                     <table class="table table-hover border">
                         <thead>
 
                         </thead>
                         <tbody>
-                       <input type="hidden" name="action" value="create">
+
+
                         <tr>
                             <th>
                                 <label data-error="error" data-success="right" for="input-char-counter1"> name</label>
@@ -96,10 +97,10 @@
                             </td>
                         </tr>
                         <tr>
-                            <img width="50" height="50" id="image"
+                            <img width="50" height="50" id="image" src=""
                                  class="w-full h-full align-middle"/>
 
-                            <input name="avatar" type="file"
+                            <input name="avatar" type="file" required
                                    id="image-upload" accept=".png, .jpg, .jpeg"
                             />
                         </tr>
@@ -137,6 +138,7 @@
                                 </div>
                             </td>
                         </tr>
+
                         </tbody>
                     </table>
                     <div class="modal-footer justify-content-center">

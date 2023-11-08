@@ -1,14 +1,13 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
 import com.restfb.types.User;
-import vn.edu.hcmuaf.fit.common.LogDAO;
-import vn.edu.hcmuaf.fit.common.RestFB;
+import vn.edu.hcmuaf.fit.config.facebook.RestFB;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.agency.Agency;
-import vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO;
-import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccount;
-import vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccountDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.agency.Agency;
+import vn.edu.hcmuaf.fit.api.agency.AgencyDAO;
+import vn.edu.hcmuaf.fit.api.socialAccount.SocialAccount;
+import vn.edu.hcmuaf.fit.api.socialAccount.SocialAccountDAO;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -39,7 +38,7 @@ public class LoginFacebook extends HttpServlet {
             String accessToken = RestFB.getToken(code);
             User user2 = RestFB.getUserInfo(accessToken);
             System.out.println(user2.getEmail());
-            vn.edu.hcmuaf.fit.controller.api.users.User user = new UserDAO().get(" and email='" + user2.getEmail() + "'", vn.edu.hcmuaf.fit.controller.api.users.User.class, null).orElse(null);
+            vn.edu.hcmuaf.fit.api.users.User user = new UserDAO().get(" and email='" + user2.getEmail() + "'", vn.edu.hcmuaf.fit.api.users.User.class, null).orElse(null);
 
             if (user == null) {
                 SocialAccount socialAccount = new SocialAccount();
@@ -47,7 +46,7 @@ public class LoginFacebook extends HttpServlet {
                 socialAccount.setAccess_token(accessToken);
                 socialAccount.setProviderId(user2.getId());
 
-                vn.edu.hcmuaf.fit.controller.api.users.User user1 = new vn.edu.hcmuaf.fit.controller.api.users.User();
+                vn.edu.hcmuaf.fit.api.users.User user1 = new vn.edu.hcmuaf.fit.api.users.User();
                 user1.setEmail(user2.getEmail());
                 user1.setName(user2.getFirstName() + " " + user2.getLastName());
                 user1.setAvatar(user2.getPicture().getUrl());
@@ -65,7 +64,6 @@ public class LoginFacebook extends HttpServlet {
                 int id2 = new SocialAccountDAO().save(socialAccount);
                 request.setAttribute("id", id2);
                 request.getRequestDispatcher("/signup-google").forward(request, response);
-
             } else {
                 SocialAccount sa = new SocialAccountDAO().get(" and userId=" + user.getId() + " and provider='FACEBOOK'  ", SocialAccount.class, null).orElse(null);
                 if (sa == null) {

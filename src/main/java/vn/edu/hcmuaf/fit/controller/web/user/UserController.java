@@ -1,9 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -46,7 +46,6 @@ public class UserController extends HttpServlet {
         }
         if (new UserDAO().hasEmail2(email, u.getId())) {
             errors.add("email đã tồn tại vui lòng nhập email khác");
-
         }
         if (!new UserDAO().hasPhone2(phone, u.getId()) && !new UserDAO().hasEmail2(email, u.getId())) {
 
@@ -63,7 +62,6 @@ public class UserController extends HttpServlet {
             if (new UserDAO().update(u)) {
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đã cập nhật thành công");
-                new LogDAO().saveLogInfo(request, " Cập nhật thông tin user", UserController.class);
                 SessionUntil.set(request, Variable.Global.USER.toString(), u);
                 CookieUntil.add("tinh", u.getProvinceID() + "", 3, response);
                 CookieUntil.add("huyen", u.getDistrictID() + "", 3, response);

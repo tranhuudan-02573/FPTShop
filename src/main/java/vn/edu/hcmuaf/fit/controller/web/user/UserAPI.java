@@ -1,7 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
 import org.json.JSONObject;
-import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -22,6 +21,7 @@ public class UserAPI extends HttpServlet {
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("logined", SessionUntil.get(request, "USER") != null);
+
         PrintWriter out = response.getWriter();
         out.print(jsonObject);
         out.flush();

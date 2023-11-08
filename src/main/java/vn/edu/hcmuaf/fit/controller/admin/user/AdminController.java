@@ -1,12 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.admin.user;
 
 import org.mindrot.jbcrypt.BCrypt;
-import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.helper.MailVerify;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -25,22 +24,16 @@ import java.util.UUID;
 public class AdminController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
-        User user = (User) SessionUntil.get(request, "ADMIN");
-        if (user != null)
-            response.sendRedirect("/admin/home");
-        else
-            request.getRequestDispatcher("/views/admin/login.jsp").forward(request, response);
+        request.getRequestDispatcher("/views/admin/login.jsp").forward(request, response);
     }
 
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws
-            ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String userName = request.getParameter("email");
         String userPass = request.getParameter("pass");
         String remember = request.getParameter("remem");
         List<String> errors = new ArrayList<>();
-        User user = new UserDAO().get(" and email='" + userName + "' and permission ='ADMIN'", User.class, null, null).orElse(null);
+        User user = new UserDAO().get(" and email='" + userName + "' and permission ='ADMIN'", User.class).orElse(null);
         if (user != null) {
             if (user.getMethod_pass()) {
                 // check pass
@@ -73,12 +66,10 @@ public class AdminController extends HttpServlet {
                         int n = Integer.parseInt(failedAttempts);
                         n++;
                         CookieUntil.addM("failedAttempts2", n + "", 15, response);
-                        LogDAO l = new LogDAO();
-                        l.saveLogALERTAdmin(request, "Sai mật khẩu, lần thử lại thứ " + n, AdminController.class);
                     } else {
 
                         CookieUntil.addM("failedAttempts2", "1", 15, response);
-                        new LogDAO().saveLogInfoAdmin(request, "Sai mật khẩu, lần thử lại thứ 1", AdminController.class);
+
                     }
                     errors.add("Sai mật khẩu vui lòng đăng nhập lại");
                     request.setAttribute("username", userName);
@@ -88,11 +79,9 @@ public class AdminController extends HttpServlet {
 
             } else {
                 errors.add("Email này chưa được đăng ký mật khẩu");
-                new LogDAO().saveLogInfoAdmin(request, "Email này chưa được đăng ký mật khẩu", AdminController.class);
             }
         } else {
             errors.add("Email này không tồn tại");
-            new LogDAO().saveLogInfoAdmin(request, "Email này không tồn tại", AdminController.class);
         }
         if (!errors.isEmpty()) {
 
@@ -102,7 +91,6 @@ public class AdminController extends HttpServlet {
         } else {
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Đăng nhập thành công");
-            new LogDAO().saveLogInfoAdmin(request, "Đăng nhập thành công", AdminController.class);
             SessionUntil.set(request, Variable.Global.ADMIN.toString(), user);
             CookieUntil.addM("failedAttempts2", "0", 0, response);
             response.sendRedirect("/admin/home");

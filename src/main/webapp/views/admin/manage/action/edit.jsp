@@ -1,5 +1,5 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.actions.Action" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.actions.ActionDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

@@ -1,9 +1,9 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoice" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoiceDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietnhap.ImportInvoiceDetail" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietnhap.ImportInvoiceDetailDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.OrderDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ImportInvoice" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ImportInvoiceDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.chitietnhap.ImportInvoiceDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.chitietnhap.ImportInvoiceDetailDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>

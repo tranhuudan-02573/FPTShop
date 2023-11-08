@@ -1,11 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.phone.phonecap;
 
-import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
-import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCapDAO;
-import vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO;
-import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
-import vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap;
+import vn.edu.hcmuaf.fit.api.caps.CapDAO;
+import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.api.caps.Cap;
+import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;

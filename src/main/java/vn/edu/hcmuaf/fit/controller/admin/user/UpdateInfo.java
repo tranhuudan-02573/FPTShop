@@ -1,9 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.admin.user;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -38,11 +37,9 @@ public class UpdateInfo extends HttpServlet {
 
         if (new UserDAO().hasPhone2(phone, u.getId())) {
             errors.add("sdt đã tồn tại vui lòng nhập sdt khác");
-            new LogDAO().saveLogInfo(request, "sdt đã tồn tại vui lòng nhập sdt khác", UpdateInfo.class);
         }
         if (new UserDAO().hasEmail2(email, u.getId())) {
             errors.add("email đã tồn tại vui lòng nhập email khác");
-            new LogDAO().saveLogInfo(request, "email đã tồn tại vui lòng nhập email khác", UpdateInfo.class);
         }
         if (!new UserDAO().hasPhone2(phone, u.getId()) && !new UserDAO().hasEmail2(email, u.getId())) {
 
@@ -59,7 +56,6 @@ public class UpdateInfo extends HttpServlet {
             if (new UserDAO().update(u)) {
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đã cập nhật thành công");
-                new LogDAO().saveLogInfoAdmin(request, "Đã cập nhật thành công", UpdateInfo.class);
                 SessionUntil.set(request, Variable.Global.ADMIN.toString(), u);
             }
         }
