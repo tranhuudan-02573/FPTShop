@@ -9,7 +9,7 @@ import java.sql.Timestamp;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public abstract class Base {
+public abstract class Base<T> {
     protected Integer id;
     protected Timestamp created_at;
     protected Timestamp updated_at;
