@@ -1,6 +1,6 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.BrandDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -55,14 +55,14 @@
                     }
 
                 %>
-                <form id="form" action="/admin/api/brand" method="post" enctype="multipart/form-data">
+                <form id="form" action="/api/brand" method="post" enctype="multipart/form-data">
                     <table class="table table-hover border">
                         <thead>
 
                         </thead>
                         <tbody>
 
-                        <input type="hidden" name="action" value="create">
+
                         <tr>
                             <th>
                                 <label data-error="error" data-success="right" for="input-char-counter1"> name</label>
@@ -374,49 +374,13 @@
             }
 
 
-            var table = $('#detail').DataTable({
-                dom: 'Pfrtip',
+            $('table#detail').dataTable({
+                "scrollY": "100vh",
+                "scrollCollapse": true,
+                "paging": true,
+                "pagingType": "full_numbers"
             });
 
-            var container = $('<div/>').insertBefore(table.table().container());
-
-            var chart = Highcharts.chart(container[0], {
-                colorAxis: {
-                    minColor: '#FFFFFF',
-                    maxColor: Highcharts.getOptions().colors[0],
-                },
-                series: [
-                    {
-                        type: 'treemap',
-                        layoutAlgorithm: 'squarified',
-                        clip: false,
-                        data: chartData(table),
-                    },
-                ],
-                title: {
-                    text: 'Highcharts Treemap',
-                },
-            });
-
-            table.on('draw', function () {
-                chart.series[0].setData(chartData(table));
-            });
-
-            function chartData(table) {
-                var data = [];
-
-                table.rows({search: 'applied'}).data().each(function (row) {
-                    var name = row[3];
-                    var value = parseInt(row[2]);
-                    data.push({
-                        name: name,
-                        value: value,
-                        colorValue: data.length + 1,
-                    });
-                });
-
-                return data;
-            }
 
         })
     </script>

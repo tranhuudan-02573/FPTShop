@@ -7,7 +7,6 @@ package vn.edu.hcmuaf.fit.controller.web.vnpay;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import vn.edu.hcmuaf.fit.common.LogDAO;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -31,7 +30,7 @@ public class ajaxServlet extends HttpServlet {
         String vnp_Version = "2.1.0";
         String vnp_Command = "pay";
         String orderId = req.getParameter("orderId");
-        new LogDAO().saveLogInfo(req, "Log message", ajaxServlet.class);
+
         String orderType = req.getParameter("ordertype");
         long amount = Integer.parseInt(req.getParameter("amount")) * 100;
         String bankCode = req.getParameter("bankCode");

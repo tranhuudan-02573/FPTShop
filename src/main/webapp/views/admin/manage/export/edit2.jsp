@@ -1,11 +1,11 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoice" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ImportInvoiceDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ExportInvoice" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.ExportInvoiceDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietxuat.ExportInvoiceDetail" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietxuat.ExportInvoiceDetailDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.OrderDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ImportInvoice" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ImportInvoiceDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ExportInvoice" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ExportInvoiceDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.chitietxuat.ExportInvoiceDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.chitietxuat.ExportInvoiceDetailDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>

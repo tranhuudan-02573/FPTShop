@@ -1,12 +1,12 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cartItems.CartItem" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.Carts" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cartItems.Carts" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page import="java.util.Map" %>
@@ -32,7 +32,9 @@
         String tinh2 = CookieUntil.get("tinh", request);
         String huyen2 = CookieUntil.get("huyen", request);
         String xa2 = CookieUntil.get("xa", request);
-
+//        int idTinh2 = user != null ? user.getProvinceID() : Integer.parseInt(tinh2);
+//        int idHuyen2 = user != null ? user.getDistrictID() : Integer.parseInt(huyen2);
+//        String idXa2 = user != null ? user.getWardCode() : xa2;
 
     %>
 
@@ -46,12 +48,12 @@
                         </div>
                         <div class="card-body">
                             <form id="checkout-form" action="/payment" method="post">
-                                <div class="mb-2 d-flex justify-content-around ">
+                                <div class="mb-2 d-flex justify-content-around "  >
                                     <div class="my-2">
                                         <div class="form-check form-check-inline ">
                                             <input type="radio" class="form-check-input validate"
                                                    id="nam" value="true" required
-                                                   name="gender"  <%=(user!=null)?(!user.isGender()?"checked":""):"checked"%>>
+                                                   name="gender"  <%=(user!=null)?(!user.isGender()?"checked":""):"checked"%> >
                                             <label class="form-check-label"
                                                    for="nam">Nam</label>
                                             <!-- Material inline 2 -->
@@ -91,7 +93,7 @@
 
                                             <input type="text" id="name" style="text-transform: capitalize"
                                                    class="form-control validate" name="cus-name"
-                                                     pattern="^([\p{L}\s]){1,}[\p{L}]$"
+                                                   pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                                    title="tên phải 2 cụm trở lên" required
                                                    value="<%=(user!=null)?user.getName():""%>">
                                             <label for="name">Tên khách hàng</label>
@@ -114,7 +116,7 @@
                                 <!--Username-->
                                 <div class="md-form">
                                     <i class="fa-solid fa-envelope prefix text-danger"></i>
-                                    <input type="email" id="email" required
+                                    <input type="text" id="email" required
                                            class="form-control validate" name="cus-email"
                                            value="<%=(user!=null)?user.getEmail():""%>">
                                     <label data-error="wrong" data-success="right" for="email">Email</label>
@@ -187,7 +189,7 @@
                             %>
                             <dl class="row">
                                 <dd class="col-sm-2">
-                                    <img src="<%=phoneColor.getImg()%>" width="50px" height="50px"/>
+                                    <img src="<%=phoneColor.getImage()%>" width="50px" height="50px"/>
                                 </dd>
                                 <dd class="col-sm-3">
                                     <%=phoneCap.buildName()%>

@@ -1,9 +1,9 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.ReviewDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.agency.AgencyDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.reviews.ReviewDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

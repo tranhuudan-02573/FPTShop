@@ -1,8 +1,8 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.ModelDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.BrandDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -55,8 +55,7 @@
                     }
 
                 %>
-                <form id="form" action="/admin/api/model" method="post" enctype="multipart/form-data">
-                    <input name="action" type="hidden" value="create">
+                <form id="form" action="/api/model" method="post" enctype="multipart/form-data">
                     <table class="table table-hover border">
                         <thead>
                         </thead>
@@ -381,7 +380,15 @@
             }
 
 
-            // SideNav Initialization   var file;
+            $('table#detail').DataTable({
+                "scrollY": "100vh",
+                "scrollCollapse": true,
+                "paging": true,
+                "pagingType": "full_numbers"
+            });
+            $('.dataTables_length').addClass('bs-select');
+            // SideNav Initialization
+            var file;
             $("#image-upload").on('change', function (e) {
                 if (file) {
                     URL.revokeObjectURL(file.preview);
@@ -392,60 +399,16 @@
             })
 
 
-            var table = $('#example').DataTable({
-                dom: 'Pfrtip',
-            });
-
-            // Create the chart with initial data
-            var container = $('<div/>').insertBefore(table.table().container());
-
-            var chart = Highcharts.chart(container[0], {
-                chart: {
-                    type: 'pie',
-                },
-                title: {
-                    text: 'Staff Count Per Position',
-                },
-                xAxis: {
-                    categories: chartData(table),
-                },
-                series: [
-                    {
-                        data: chartData(table),
-                    },
-                ],
-            });
-
-            // On each draw, update the data in the chart
-            table.on('draw', function () {
-                chart.xAxis[0].setCategories(chartData(table));
-                chart.series[0].setData(chartData(table));
-            });
-        });
-
-        function chartData(table) {
-            var counts = {};
-
-            // Count the number of entries for each position
-            table
-                .column('updated:name', {search: 'applied'}) // Sử dụng cột 'updated'
-                .data()
-                .each(function (val) {
-                    if (counts[val]) {
-                        counts[val] += 1;
-                    } else {
-                        counts[val] = 1;
-                    }
-                });
-
-            // And map it to the format highcharts uses
-            return $.map(counts, function (val, key) {
-                return {
-                    name: key,
-                    y: val,
-                };
-            });
-            }
+            // $('form#form').on('submit', function (event) {
+            //     event.preventDefault();
+            //     console.log($(this)[0])
+            //     var formData = new FormData($(this)[0]);
+            //     for (var pair of formData.entries()) {
+            //         console.log(pair[0] + ": " + pair[1]);
+            //     }
+            //     addFile(formData, "/api/model");
+            // });
+        })
     </script>
 </content>
 </body>

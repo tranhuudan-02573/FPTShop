@@ -1,18 +1,18 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromotDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phonePromot.PhonePromot" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phonePromot.PhonePromotDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.PhoneDAO" %>
 <%@ page import="java.util.Map" %>
 <%@ page import="java.util.HashMap" %>
 <%@ page import="java.util.ArrayList" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneEndow.PhoneEndowDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneEndow.PhoneEndow" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.endows.Endow" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.endows.EndowDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.promots.PromotDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneEndow.PhoneEndowDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneEndow.PhoneEndow" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.endows.Endow" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.endows.EndowDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <!DOCTYPE html>
@@ -30,7 +30,7 @@
     String id = request.getParameter("id");
     Map<String, List<Object>> map = new HashMap<>();
     List<Object> obs = new ArrayList<>(new PhoneEndowDAO().listValue(" endowId ", " and phoneId=" + id, Integer.class));
-    String sql = "";
+    String sql="";
     if (!obs.isEmpty()) {
         map.put("id", obs);
         sql = " and id not in (<id>)";
@@ -79,6 +79,15 @@
                         <td class="font-weight-normal align-left-10 detail-updated"></td>
                     </tr>
                     <tr>
+
+                        <th>end at</th>
+                        <td class="font-weight-normal align-left-10 detail-end"></td>
+                    </tr>
+                    <tr>
+                        <th> start at</th>
+                        <td class="font-weight-normal align-left-10 detail-start"></td>
+                    </tr>
+                    <tr>
                     </tbody>
                 </table>
 
@@ -119,10 +128,27 @@
 
 
                         <tr>
+                            <th>start</th>
+                            <td><input
+                                    id="start"
+                                    type="datetime-local"
+                                    name="start_at"
+                            /></td>
+                        </tr>
+                        <tr>
+                            <th>end</th>
+                            <td><input
+                                    id="end"
+                                    type="datetime-local"
+                                    name="end_at"
+                            /></td>
+                        </tr>
+
+                        <tr>
                             <th>endowID</th>
                             <td>
                                 <select data-value-type="number" searchable="Search and add here..."
-                                        class="mdb-select md-form" name="endowId">
+                                        class="mdb-select md-form" name="promotId">
                                     <%
                                         for (Endow pc : promots
                                         ) {
@@ -212,6 +238,9 @@
                                     name
                                 </th>
                                 <th class="th-lg">
+                                    Start-at
+                                </th>
+                                <th class="th-lg">
                                     date
                                 </th>
                                 <th class="th-lg">
@@ -235,6 +264,10 @@
                                 <td><%=i%>
                                 </td>
                                 <td><%=phonePromots.get(i)._endow().getName()%>
+                                </td>
+                                <td><%=phonePromots.get(i)._endow().getStart_at()%>
+                                    </br>
+                                    <%=phonePromots.get(i)._endow().getEnd_at()%>
                                 </td>
                                 <td><%=phonePromots.get(i).getCreated_at()%>
                                     </br>
@@ -276,8 +309,8 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['phoneId'] = <%=phone.getId()%>;
-                add(j, "/api/phone-endow");
+                j['phoneId'] = <%=phone.getId()%>
+                    add(j, "/api/phone-promot");
             });
 
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
@@ -286,7 +319,7 @@
                     phoneId: $(this).attr('val'),
                     promotId: $(this).attr('val2')
                 }
-                dele(data, "/api/phone-endow");
+                dele(data, "/api/phone-promot");
             });
             $('#delete').on('click', function () {
                 data = {
@@ -305,14 +338,16 @@
 
             function view(phoneId, promotId) {
                 $.ajax({
-                    type: 'GET', url: "/api/phone-endow" + "?phoneId=" + phoneId + "&endowId=" + promotId
+                    type: 'GET', url: "/api/phone-promot" + "?phoneId=" + phoneId + "&promotId=" + promotId
                 }).done(function (responseText) {
                     $('#viewDetail').modal();
                     $('#viewDetail .detail-phoneId').text(responseText.phoneId);
                     $('#viewDetail .detail-promotId').text(responseText.promotId);
                     $('#viewDetail .detail-end').text(responseText.end_at);
                     $('#viewDetail .detail-start').text(responseText.start_at);
-                    $('#viewDetail #edit').attr('href', '/admin/manage/phoneendow/edit?phoneId=' + responseText.phoneId + '&endowId=' + responseText.promotId);
+                    $('#viewDetail .detail-created').text(responseText.created_at);
+                    $('#viewDetail .detail-updated').text(responseText.updated_at);
+                    $('#viewDetail #edit').attr('href', '/admin/manage/phonepromot/edit?phoneId=' + responseText.phoneId + '&promotId=' + responseText.promotId);
                     $('#viewDetail #delete').attr('val', responseText.phoneId);
                     $('#viewDetail #delete').attr('val2', responseText.promotId);
                 }).fail(function (jqXHR, status, error) {

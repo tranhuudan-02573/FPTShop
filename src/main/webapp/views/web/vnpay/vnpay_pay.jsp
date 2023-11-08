@@ -1,5 +1,5 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.OrderDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.OrderDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="java.util.List" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>

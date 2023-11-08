@@ -1,8 +1,5 @@
 package vn.edu.hcmuaf.fit.listener;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.model.common.Log;
 import vn.edu.hcmuaf.fit.until.RequestUtil;
 
 import javax.servlet.ServletRequestEvent;

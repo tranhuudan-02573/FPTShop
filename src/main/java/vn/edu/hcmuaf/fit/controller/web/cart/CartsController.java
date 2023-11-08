@@ -1,6 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.web.cart;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
 import vn.edu.hcmuaf.fit.helper.Statics;
 
 import javax.servlet.ServletException;

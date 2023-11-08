@@ -1,11 +1,10 @@
 package vn.edu.hcmuaf.fit.controller.admin.user;
 
 import org.mindrot.jbcrypt.BCrypt;
-import vn.edu.hcmuaf.fit.common.LogDAO;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.helper.MailVerify;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -21,12 +20,7 @@ import java.util.UUID;
 public class ForgotPass extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
-        User user = (User) SessionUntil.get(request, "ADMIN");
-        if (user != null)
-            response.sendRedirect("/admin/home");
-        else
-            request.getRequestDispatcher("/views/admin/forgot-pass.jsp").forward(request, response);
+        request.getRequestDispatcher("/views/admin/forgot-pass.jsp").forward(request, response);
     }
 
     @Override
@@ -48,10 +42,8 @@ public class ForgotPass extends HttpServlet {
             new ConfirmationTokenDAO().save(code1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xác nhận đổi mật khẩu");
-            new LogDAO().saveLogInfoAdmin(request,"Nhận email xác nhận quên mật khẩu", ForgotPass.class);
         } else {
             errors.add("Email không tồn tại");
-            new LogDAO().saveLogInfoAdmin(request,"Email xác nhận không tồn tại", ForgotPass.class);
 
         }
 

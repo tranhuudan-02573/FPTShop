@@ -1,15 +1,14 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietxuat.ExportInvoiceDetailDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.nhapxuat.chitietxuat.ExportInvoiceDetail" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orderDetail.OrderDetailDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.chitietxuat.ExportInvoiceDetailDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.chitietxuat.ExportInvoiceDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -282,7 +281,7 @@
 
                                 <td><%=i%>
                                 </td>
-                                <td><%=ods.get(i)._phone().getPhoneCap2(CookieUntil.get("tinh",request)).buildName()%>
+                                <td><%=ods.get(i)._phone().getPhoneCap2().buildName()%>
                                 </td>
                                 <td><img src="<%=ods.get(i)._phone().getThumbnail()%>" width="50px" height="50px"/>
                                 </td>

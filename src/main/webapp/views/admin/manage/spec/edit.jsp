@@ -1,9 +1,9 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.Spec" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.specs.Spec" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecTypeDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.specType.SpecType" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.specType.SpecTypeDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.specs.SpecDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -55,7 +55,7 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-repeat"></i>
                         </button>
-                        <button type="button"  onclick="$('form#form').submit()"
+                        <button type="button" onclick="document.getElementById('form').submit()"
                                 class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-regular fa-floppy-disk"></i>
                         </button>
@@ -69,7 +69,7 @@
                     <div class="table-wrapper">
                         <!--Table-->
                         <!--Table-->
-                        <form id="form" >
+                        <form id="form">
                             <table class="table table-hover border">
                                 <thead>
 
@@ -125,7 +125,6 @@
                 var j = {};
                 j = form.serializeJSON();
                 j['id'] = <%=spec.getId()%>;
-                console.log(j);
                 update(j, "/api/spec");
             })
 

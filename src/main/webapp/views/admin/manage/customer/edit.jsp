@@ -1,7 +1,7 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.customer.Customer" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.customer.CustomerDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.ColorDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.customer.Customer" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.customer.CustomerDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

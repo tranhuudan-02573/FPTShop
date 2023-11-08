@@ -1,7 +1,5 @@
 package vn.edu.hcmuaf.fit.controller.admin.manage.agency;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
-
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;

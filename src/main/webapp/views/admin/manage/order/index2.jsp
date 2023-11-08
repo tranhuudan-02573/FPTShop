@@ -1,10 +1,10 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.promots.Promot" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.reviews.Review" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetailDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.promots.Promot" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.reviews.Review" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orderDetail.OrderDetailDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

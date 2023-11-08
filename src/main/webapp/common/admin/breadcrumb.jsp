@@ -1,4 +1,4 @@
-<%@ page import="vn.edu.hcmuaf.fit.model.common.Breadcrumb" %>
+<%@ page import="vn.edu.hcmuaf.fit.commnon.Breadcrumb" %>
 <%@ page import="java.util.List" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 

@@ -1,20 +1,20 @@
 <%@ taglib prefix="ckeditor" uri="http://ckeditor.com" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.Sale" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.ModelDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.sales.SaleDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.sales.Sale" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.BrandDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.ModelDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.caps.CapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.sales.SaleDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.ColorDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.Color" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -255,7 +255,7 @@
                                         <img width="50" height="50" id="image" src="<%=phone.getThumbnail()%>"
                                              class="w-full h-full align-middle"/>
 
-                                        <input name="thumbnail" type="file"
+                                        <input name="thumbnail" type="file" value=""
                                                id="image-upload" accept=".png, .jpg, .jpeg"
                                         />
 
@@ -340,8 +340,8 @@
     </div>
 </main>
 <%@ page import="com.ckeditor.CKEditorConfig" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.ColorDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.ColorDAO" %>
 <%
     CKEditorConfig settings = new CKEditorConfig();
     settings.addConfigValue("filebrowserBrowseUrl", "/lib/ckfinder/ckfinder.html");

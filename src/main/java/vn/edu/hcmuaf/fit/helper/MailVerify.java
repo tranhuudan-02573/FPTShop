@@ -1,5 +1,7 @@
 package vn.edu.hcmuaf.fit.helper;
 
+import vn.edu.hcmuaf.fit.db.DBProperties;
+
 import javax.mail.*;
 import javax.mail.internet.*;
 import java.util.Properties;
@@ -10,13 +12,11 @@ public class MailVerify {
      * click btn active send redirect page Login
      * */
     public static void send(String to, String recipient, String key) {
-        String fromEmail = "20130218@st.hcmuaf.edu.vn";
-        String password = "mymeslmspxoogvoo";
 
         try {
             Properties pr = System.getProperties();
-            pr.put("mail.smtp.host", "smtp.gmail.com");
-            pr.put("mail.smtp.port", "465");
+            pr.put("mail.smtp.host", DBProperties.getMailHost());
+            pr.put("mail.smtp.port", DBProperties.getMailPort());
             pr.put("mail.smtp.auth", "true");
             pr.put("mail.smtp.ssl.enable", "true");
 //        pr.put("mail.smtp.socketFactory.port","465");
@@ -27,7 +27,7 @@ public class MailVerify {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
 
-                    return new PasswordAuthentication(fromEmail, password);
+                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
                 }
             });
             session.setDebug(true);
@@ -37,7 +37,7 @@ public class MailVerify {
             Multipart multipart = new MimeMultipart();
             MimePart textPart = new MimeBodyPart();
 
-            mess.setFrom(new InternetAddress(fromEmail));
+            mess.setFrom(new InternetAddress(DBProperties.getMailPassword()));
             mess.addRecipient(Message.RecipientType.TO, new InternetAddress(to));
 
             mess.setSubject("Verity account Email to ShopPhone");
@@ -54,13 +54,11 @@ public class MailVerify {
 
     public static void send2(String to, String recipient, String email, String key) {
 
-        String fromEmail = "20130218@st.hcmuaf.edu.vn";
-        String password = "mymeslmspxoogvoo";
 
         try {
             Properties pr = System.getProperties();
-            pr.put("mail.smtp.host", "smtp.gmail.com");
-            pr.put("mail.smtp.port", "465");
+            pr.put("mail.smtp.host", DBProperties.getMailHost());
+            pr.put("mail.smtp.port", DBProperties.getMailPort());
             pr.put("mail.smtp.auth", "true");
             pr.put("mail.smtp.ssl.enable", "true");
 //        pr.put("mail.smtp.socketFactory.port","465");
@@ -71,7 +69,7 @@ public class MailVerify {
                 @Override
                 protected PasswordAuthentication getPasswordAuthentication() {
 
-                    return new PasswordAuthentication(fromEmail, password);
+                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
                 }
             });
             session.setDebug(true);
@@ -81,7 +79,7 @@ public class MailVerify {
             Multipart multipart = new MimeMultipart();
             MimePart textPart = new MimeBodyPart();
 
-            mess.setFrom(new InternetAddress(fromEmail));
+            mess.setFrom(new InternetAddress(DBProperties.getMailFrom()));
             mess.addRecipient(Message.RecipientType.TO, new InternetAddress(to));
 
             mess.setSubject("Verity account Email to ShopPhone");
@@ -503,10 +501,6 @@ public class MailVerify {
                 "</table>\n" +
                 "</body>\n" +
                 "</html>";
-    }
-
-    public static void main(String[] args) {
-
     }
 
 

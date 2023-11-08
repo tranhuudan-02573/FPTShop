@@ -9,6 +9,7 @@ import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.DeleteObjectResponse;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 import software.amazon.awssdk.services.s3.model.S3Exception;
+import vn.edu.hcmuaf.fit.db.DBProperties;
 
 import javax.servlet.http.Part;
 import java.io.IOException;
@@ -17,16 +18,9 @@ import java.util.Map;
 import java.util.UUID;
 
 public class S3Uploader {
-    private static final String BUCKET_NAME = "shopphone";
-    private static final String ACCESS_KEY = "AKIAUMZN7TVZMHZDGPFU";
-    private static final String SECRET_KEY = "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";
 
-    private static final String DOMAIN = "https://dt9ll72pcjxgj.cloudfront.net";
-
-    private static final S3Client s3Client = S3Client.builder()
-            .region(Region.AP_SOUTHEAST_2) // Thay đổi region tương ứng
-            .credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create(ACCESS_KEY, SECRET_KEY)))
-            .build();
+    private static final S3Client s3Client = S3Client.builder().region(Region.AP_SOUTHEAST_1) // Thay đổi region tương ứng
+            .credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create(DBProperties.getS3AccessKey(), DBProperties.getS3AccessKey()))).build();
 
     public static String uploadFile(Part part, String objectKey, String contentype, Map<String, String> metadata) throws IOException {
         // Tạo tên tệp tin duy nhất từ object key
@@ -34,15 +28,10 @@ public class S3Uploader {
 
 
         try (InputStream inputStream = part.getInputStream()) {
-            PutObjectRequest putObjectRequest = PutObjectRequest.builder()
-                    .bucket(BUCKET_NAME)
-                    .key(uniqueFileName)
-                    .contentType(contentype)
-                    .metadata(metadata)
-                    .build();
+            PutObjectRequest putObjectRequest = PutObjectRequest.builder().bucket(DBProperties.getBucketName()).key(uniqueFileName).contentType(contentype).metadata(metadata).build();
 
             s3Client.putObject(putObjectRequest, RequestBody.fromInputStream(inputStream, part.getSize()));
-            return DOMAIN + "/" + uniqueFileName;
+            return DBProperties.getS3Domain() + "/" + uniqueFileName;
         } catch (S3Exception e) {
             e.printStackTrace();
         }
@@ -52,10 +41,7 @@ public class S3Uploader {
 
     public static void deleteObject(String objectKey) {
 
-        DeleteObjectRequest deleteObjectRequest = DeleteObjectRequest.builder()
-                .bucket(BUCKET_NAME)
-                .key(objectKey)
-                .build();
+        DeleteObjectRequest deleteObjectRequest = DeleteObjectRequest.builder().bucket(DBProperties.getBucketName()).key(objectKey).build();
 
         DeleteObjectResponse deleteObjectResponse = s3Client.deleteObject(deleteObjectRequest);
 
@@ -81,16 +67,5 @@ public class S3Uploader {
         String[] strings = url.split("/phone/thumbnail/");
         return "phone/thumbnail/" + strings[1];
     }
-    public static String getObjectKeyName3(String url) {
-        String[] strings = url.split("/phone/model/");
-        return "phone/model/" + strings[1];
-    }
-    public static String getObjectKeyName4(String url) {
-        String[] strings = url.split("/phone/brand/");
-        return "phone/brand/" + strings[1];
-    }
-    public static String getObjectKeyName5(String url) {
-        String[] strings = url.split("/phone/sale/");
-        return "phone/sale/" + strings[1];
-    }
+
 }

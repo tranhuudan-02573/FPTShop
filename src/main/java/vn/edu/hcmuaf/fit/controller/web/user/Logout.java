@@ -1,8 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -27,7 +27,7 @@ public class Logout extends HttpServlet {
             CookieUntil.add("password", "", 0, response);
 
         }
-        new LogDAO().saveLogInfo(request, " Đăng xuất", Logout.class);
+        new LogDAO().saveLogInfo(request, " thoát", Logout.class);
         response.sendRedirect("/home");
     }
 

@@ -1,21 +1,21 @@
 package vn.edu.hcmuaf.fit.controller.web.phone;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
-import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
-import vn.edu.hcmuaf.fit.controller.api.caps.Cap;
-import vn.edu.hcmuaf.fit.controller.api.caps.CapDAO;
-import vn.edu.hcmuaf.fit.controller.api.models.Model;
-import vn.edu.hcmuaf.fit.controller.api.models.ModelDAO;
-import vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec;
-import vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpecDAO;
-import vn.edu.hcmuaf.fit.controller.api.phones.Phone;
-import vn.edu.hcmuaf.fit.controller.api.promots.Promot;
-import vn.edu.hcmuaf.fit.controller.api.promots.PromotDAO;
-import vn.edu.hcmuaf.fit.controller.api.reviews.Review;
-import vn.edu.hcmuaf.fit.controller.api.specs.Spec;
-import vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO;
+import vn.edu.hcmuaf.fit.api.brands.Brand;
+import vn.edu.hcmuaf.fit.api.brands.BrandDAO;
+import vn.edu.hcmuaf.fit.api.caps.Cap;
+import vn.edu.hcmuaf.fit.api.caps.CapDAO;
+import vn.edu.hcmuaf.fit.api.models.Model;
+import vn.edu.hcmuaf.fit.api.models.ModelDAO;
+import vn.edu.hcmuaf.fit.api.phoneSpec.PhoneSpec;
+import vn.edu.hcmuaf.fit.api.phoneSpec.PhoneSpecDAO;
+import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.promots.Promot;
+import vn.edu.hcmuaf.fit.api.promots.PromotDAO;
+import vn.edu.hcmuaf.fit.api.reviews.Review;
+import vn.edu.hcmuaf.fit.api.specs.Spec;
+import vn.edu.hcmuaf.fit.api.specs.SpecDAO;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.db.JDBiConnector;
 import vn.edu.hcmuaf.fit.helper.Statics;
@@ -49,7 +49,15 @@ public class PhoneFilterController extends HttpServlet {
             re2 = "page=1";
         }
         List<Review> productPopular = JDBiConnector.get().withHandle(handle -> {
-            return handle.createQuery("select count(s.phoneId) as sl,s.* from (SELECT * FROM `reviews` where star >=4 )as s group by phoneId order by sl asc limit 10 ")
+            return handle.createQuery("SELECT s.phoneId, COUNT(s.phoneId) AS sl\n" +
+                            "FROM (\n" +
+                            "  SELECT *\n" +
+                            "  FROM `reviews`\n" +
+                            "  WHERE star >= 4\n" +
+                            ") AS s\n" +
+                            "GROUP BY s.phoneId\n" +
+                            "ORDER BY sl ASC\n" +
+                            "LIMIT 10;\n ")
                     .mapToBean(Review.class)
                     .list();
         });
@@ -66,14 +74,14 @@ public class PhoneFilterController extends HttpServlet {
         Map<String, List<Object>> map = new HashMap<>();
         List<Cap> capList = new AbstractDAO<Cap>("caps").list("", Cap.class, null, null, null, null);
         List<Promot> promotList = new AbstractDAO<Promot>("promots").list("", Promot.class, null, null, null, null);
-        List<PhoneSpec> specRamList = new PhoneSpecDAO().list2(" and specId =" + new SpecDAO().get(" and name = 'RAM'", Spec.class, null).get().getId(), PhoneSpec.class, null, null, null, null);
+        List<PhoneSpec> specRamList = new PhoneSpecDAO().list(" and specId =" + new SpecDAO().get(" and name = 'RAM'", Spec.class, null).get().getId(), PhoneSpec.class, null, null, null, null);
         List<Brand> brandList = new AbstractDAO<Brand>("brands").list("", Brand.class, null, null, null, null);
         Map<String, String[]> priceList = new HashMap<>();
         Map<String, String[]> sortList = new HashMap<>();
         Map<String, String[]> differentList = new HashMap<>();
         differentList.put(" and phones.saleId is not null ", new String[]{"sale", "giảm giá"});
-        differentList.put(" and phones.isNew is true ", new String[]{"new", "mới"});
         differentList.put(" and phones.installment is true ", new String[]{"installment", "trả góp"});
+        differentList.put(" and phones.isNew is true ", new String[]{"new", "mới"});
 
         priceList.put("<2000000", new String[]{"0-2", "dưới 2 triệu"});
         priceList.put("between 4000000 and 10000000", new String[]{"4-10", "từ 4 triệu đến 10 triệu",});

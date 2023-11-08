@@ -1,13 +1,13 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.Spec" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.specs.Spec" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecTypeDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.specs.SpecDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.specType.SpecType" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.specType.SpecTypeDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.UserDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.permissionAction.PermissionAction" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.permissionAction.PermissionActionDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.actions.ActionDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.specs.SpecDAO" %>
 <%@ page import="static vn.edu.hcmuaf.fit.constant.Variable.Global.SPEC_TYPE" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>

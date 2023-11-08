@@ -1,11 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationToken;
-import vn.edu.hcmuaf.fit.controller.api.confirmationtoken.ConfirmationTokenDAO;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
+import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.helper.MailVerify;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 

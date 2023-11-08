@@ -1,5 +1,5 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.Cap" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.caps.CapDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.caps.Cap" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.caps.CapDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

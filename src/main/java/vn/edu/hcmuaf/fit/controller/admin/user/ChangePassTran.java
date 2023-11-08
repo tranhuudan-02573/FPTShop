@@ -1,8 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.admin.user;
 
-import vn.edu.hcmuaf.fit.common.LogDAO;
-import vn.edu.hcmuaf.fit.controller.api.transport.TransportDAO;
-import vn.edu.hcmuaf.fit.controller.api.transport.TransportModel;
+import vn.edu.hcmuaf.fit.api.transport.TransportDAO;
+import vn.edu.hcmuaf.fit.api.transport.TransportModel;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
 
@@ -39,17 +38,14 @@ public class ChangePassTran extends HttpServlet {
                 TranportUntil.changePass(passOld, passN, passN2);
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đổi mật khẩu thành công");
-                new LogDAO().saveLogInfoAdmin(request, "Đổi mật khẩu thành công", ChangePassTran.class);
 
 
             } else {
                 errors.add("Mật khẩu mới không được trùng với mật khẩu cũ");
-                new LogDAO().saveLogInfoAdmin(request, "Mật khẩu mới không được trùng với mật khẩu cũ", ChangePassTran.class);
                 request.setAttribute("password", passOld);
             }
         } else {
             errors.add("Mật khẩu cũ không đúng");
-            new LogDAO().saveLogInfoAdmin(request, "Đổi mật khẩu thất bại", ChangePassTran.class);
         }
         if (errors.isEmpty()) {
             response.sendRedirect("/admin/info/transport/change-pass");

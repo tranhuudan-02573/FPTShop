@@ -1,6 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.admin.user;
 
-import vn.edu.hcmuaf.fit.common.UTransport;
+import vn.edu.hcmuaf.fit.config.transport.UTransport;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
 
 import javax.servlet.ServletException;

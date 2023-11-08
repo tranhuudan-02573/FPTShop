@@ -1,13 +1,13 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionAction" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.permissionAction.PermissionAction" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.Action" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.actions.Action" %>
 <%@ page import="java.util.ArrayList" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.permissionAction.PermissionActionDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.permissionAction.PermissionActionDAO" %>
 <%@ page import="static vn.edu.hcmuaf.fit.constant.Variable.Global.PERMISSION_ACTION" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.actions.ActionDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.actions.ActionDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.UserDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.UserDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 

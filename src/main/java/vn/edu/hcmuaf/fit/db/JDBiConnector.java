@@ -29,7 +29,7 @@ public class JDBiConnector {
             ds.setUsername(DBProperties.getDBUsername());
             ds.setMaxIdle(2);
             ds.setMinIdle(2);
-            ds.setUrl("jdbc:mysql://" + DBProperties.getDBHost() + ":" + DBProperties.getDBPort() + "/" + DBProperties.getDBDatabaseName()+"?useUnicode=yes&characterEncoding=UTF-16");
+            ds.setUrl("jdbc:mysql://" + DBProperties.getDBHost() + ":" + DBProperties.getDBPort() + "/" + DBProperties.getDBDatabaseName() + "?useUnicode=yes&characterEncoding=UTF-16");
             Connection cn = ds.getConnection();
             jdbi = Jdbi.create(cn);
         } catch (SQLException e) {

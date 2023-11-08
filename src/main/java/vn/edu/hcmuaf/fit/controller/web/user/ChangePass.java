@@ -1,10 +1,9 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
 import org.mindrot.jbcrypt.BCrypt;
-import vn.edu.hcmuaf.fit.common.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
-import vn.edu.hcmuaf.fit.controller.api.users.User;
-import vn.edu.hcmuaf.fit.controller.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -37,7 +36,6 @@ public class ChangePass extends HttpServlet {
                 new UserDAO().updatePass(u, BCrypt.hashpw(passN, BCrypt.gensalt(10)));
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đổi mật khẩu thành công");
-                new LogDAO().saveLogInfo(request, "mật khẩu đã được đổi thành công", ActiveEmail.class);
                 SessionUntil.set(request, "USER", u);
 
                 if (CookieUntil.get("password", request) != null)
@@ -45,20 +43,16 @@ public class ChangePass extends HttpServlet {
 
 
             } else {
-                new LogDAO().saveLogInfo(request, "Mật khẩu mới không được trùng với mật khẩu cũ", ActiveEmail.class);
                 errors.add("Mật khẩu mới không được trùng với mật khẩu cũ");
                 SessionUntil.set(request, "password", passOld);
                 SessionUntil.set(request, "log", log);
             }
         } else {
-            new LogDAO().saveLogInfo(request, "Mật khẩu cũ không đúng", ActiveEmail.class);
             errors.add("Mật khẩu cũ không đúng");
             SessionUntil.set(request, "log", log);
         }
         String page = "/user-profile";
         if (errors.isEmpty()) {
-            SessionUntil.delItem(request, "password");
-            SessionUntil.delItem(request, "log");
             if (log == null)
                 page = "/logout";
 

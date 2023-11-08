@@ -1,24 +1,24 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orders.Order" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.orderDetail.OrderDetail" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.Carts" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cartItems.Carts" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cartItems.CartItem" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.historyLogin.HistoryLogin" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.historyLogin.HistoryLogin" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="java.util.Map" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
 <%@ page import="java.net.URISyntaxException" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.transport.TransportModel" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.transport.TransportDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportModel" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -292,12 +292,7 @@
                            href="#panel24"
                            role="tab" aria-controls="panel24-tab" aria-selected="false">Lịch sử đăng nhập</a>
                     </li>
-                    <li class="nav-item mr-2">
-                        <a class="nav-link text-dark bg-light  "
-                           style="font-size: 15px;" id="abc" data-toggle="tab"
-                           href="#panel27"
-                           role="tab" aria-controls="panel23-tab" aria-selected="false">Danh sách đang vận chuyển</a>
-                    </li>
+
                     <%}%>
 
                     <li class="nav-item mr-2">
@@ -306,7 +301,6 @@
                            href="#panel23"
                            role="tab" aria-controls="panel23-tab" aria-selected="false">Danh sách yêu thích</a>
                     </li>
-
                 </ul>
                 <%
                     if (user != null) {%>
@@ -357,7 +351,7 @@
                                             <i class="fas fa-user prefix text-danger"></i>
                                             <input type="text" name="name" id="name" class="form-control" required
                                                    style="text-transform: capitalize"
-                                                   pattern="^([\p{L}\s]){1,}[\p{L}]$"
+                                                   pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                                    title="tên phải 2 cụm trở lên"
                                                    value="<%=(user.getName()!=null)?user.getName():""%>">
                                             <label data-error="wrong" data-success="right" for="name">Tên đầy đủ</label>
@@ -486,7 +480,7 @@
                                     <td style="width: 30%;">
                                         <a href="" style="width: 50px;" class="float-left">
                                             <img class="object-fit d-block w-100"
-                                                 src="<%=pc.getImg()%>"
+                                                 src="<%=pc.getImage()%>"
                                                  alt="">
                                         </a>
                                         <div style="margin-left: 60px;">
@@ -508,7 +502,7 @@
                                         </p>
 
                                     </td>
-                                    <td><%=orderDetails.get(j).getCreated_at()%>
+                                    <td><%=FormatTime.format(orderDetails.get(j).getCreated_at(), false)%>
                                     </td>
                                     <td class="text-danger">
                                         <%=orders.get(i).getStatus()%>
@@ -619,56 +613,6 @@
                                 </button>
                             </div>
                             <%}%>
-                        </div>
-                    </div>
-                </div>
-                <div class="tab-pane fade " id="panel27" role="panel27"
-                     aria-labelledby="panel27-tab">
-                    <div class="card">
-
-
-                        <div class="card-header d-flex justify-content-between align-items-center ">
-                            <%
-                                if
-                                (
-                                        user
-                                                !=
-                                                null
-                                ) {
-                                    if
-                                    (
-                                            user
-                                                    .
-                                                    nearTran
-                                                            (
-                                                            )
-                                                    !=
-                                                    null
-                                    ) {
-                            %>
-                            <h5 class="my-2 h5 text-danger d-inline-block">Ngày yêu thích cuối
-                                cùng:<%=FormatTime
-                                        .
-                                        format
-                                                (
-                                                        user
-                                                                .
-                                                                nearTran
-                                                                        (
-                                                                        )
-                                                        ,
-                                                        false
-                                                )%>
-                            </h5>
-                            <%
-                                    }
-                                }%>
-                            <h5 class="my-2 h5 text-danger d-inline-block" id="mount_wish">Số lượng vận
-                                chuyển <%=user.tranning().size()%>
-                            </h5>
-                        </div>
-                        <div class="card-body">
-                            <div id="timeline"></div>
                         </div>
                     </div>
                 </div>
@@ -803,7 +747,7 @@
                                     %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=phoneColor.getImg()%>"
+                                             src="<%=phoneColor.getImage()%>"
                                              alt=""></td>
                                     <td class="align-middle justify-content-center"><%=phoneColor
                                             .
@@ -915,12 +859,6 @@
         let table;
 
         <%if(user!=null){
-
-
-
-
-
-
             int idTinh2 = user.getProvinceID();
             int idHuyen2 = user.getDistrictID();
             String idXa2 = user.getWardCode();
@@ -1096,6 +1034,7 @@
 
 
         $(document).ready(function () {
+            // $('.mdb-select').materialSelect();
 
             $(' tbody').on('click', 'i.fa-trash-can ', function () {
                 let data2 = {
@@ -1212,6 +1151,7 @@
             })
 
 
+
             $(window).on('load', function () {
                 const url = location.href.replace(/\/$/, "");
 
@@ -1295,56 +1235,7 @@
             $('#dtMaterialDesignExample_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample_paginate .pagination').addClass('pg-red');
 
-            <%
-            List<Order> os = user.tranning();
-            if(!os.isEmpty()){
-            for (Order ooo:os){%>
-            $('<div>').attr('id', 'timeline<%=ooo.getId()%>').appendTo('#timeline');
-            Highcharts.chart('timeline<%=ooo.getId()%>', {
-                chart: {
-                    type: 'timeline'
-                },
-                accessibility: {
-                    screenReaderSection: {
-                        beforeChartFormat: '<h5>{chartTitle}</h5>' +
-                            '<div>{typeDescription}</div>' +
-                            '<div>{chartSubtitle}</div>' +
-                            '<div>{chartLongdesc}</div>' +
-                            '<div>{viewTableButton}</div>'
-                    },
-                    point: {
-                        valueDescriptionFormat: '{index}. {point.label}. {point.description}.'
-                    }
-                },
-                xAxis: {
-                    visible: false
-                },
-                yAxis: {
-                    visible: false
-                },
-                title: {
-                    text: 'Order <%=ooo.getId()%> '
-                },
-                colors: [
-                    '#4185F3',
-                    '#427CDD',
-                    '#406AB2',
-                ],
-                series: [{
-                    data: [{
-                        name: '<%=ooo.getCreated_at()%> ngày tạo',
-                        description: '<%=ooo.getTotalMount()%> cái'
-                    }, {
-                        name: '<%=ooo.getUpdated_at()%> ngày xác nhận',
-                        description: '<%=ooo.getTotal()%> đ '
-                    }, {
-                        name: '<%=ooo.getTimeTran()%> ngày đến',
-                        description: '<%=ooo.getFeeship()%> đ '
-                    }]
-                }]
-            });
-            <%}%>
-            <%}%>
+
         });
         <%}%>
         $(document).ready(function () {

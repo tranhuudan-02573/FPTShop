@@ -1,16 +1,15 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
 <%@ page import="java.util.List" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.Carts" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.cartItems.CartItem" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cartItems.Carts" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cartItems.CartItem" %>
 <%@ page import="java.util.ArrayList" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
-<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -178,7 +177,7 @@
                                         <%=phoneCap.buildName()  %>
                                     </td>
                                     <td><img style="width: 70px; height: 70px;"
-                                             src="<%=phoneColor.getImg()%>"
+                                             src="<%=phoneColor.getImage()%>"
                                              alt=""></td>
                                     <td class="align-middle justify-content-center">
                                         <select class="colorIdU" val="<%=cartItems.get(i).getPhoneId()%>"
@@ -214,7 +213,7 @@
                                             <label for="mount_<%=i%>">Số lượng</label>
                                         </div>
                                     </td>
-                                    <td class="align-middle justify-content-center"><%=phone.getPhoneCap2(CookieUntil.get("tinh",request)).getStatus()%>
+                                    <td class="align-middle justify-content-center"><%=phone.getPhoneCap2().getStatus()%>
                                     </td>
                                     <td class="justify-content-center align-middle group-selectBTN">
                                         <a val="<%=cartItems.get(i).getPhoneId()%>"

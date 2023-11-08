@@ -1,4 +1,4 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="java.util.List" %>
@@ -18,7 +18,6 @@
             <li>
                 <div class="logo-wrapper sn-ad-avatar-wrapper">
                     <a href="/admin/info"><img
-                            id="logo-head"
                             src="<%=user.getAvatar()!=null?user.getAvatar():"/assests/images/user/avatar1.png"%>"
                             class="img-fluid" width="70px" height="70px"
                             alt="avatar"><span><%=user.getName()%></span></a>
@@ -220,20 +219,6 @@
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="${pageContext.request.contextPath}/admin/manage/order-detail/accept"
-                                       class="waves-effect">
-                                        <span class="sv-slim"> DSDH </span>
-                                        <span class="sv-normal">Danh sách đơn hàng đã xác nhận</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="${pageContext.request.contextPath}/admin/manage/order-detail/transport"
-                                       class="waves-effect">
-                                        <span class="sv-slim"> DSDH </span>
-                                        <span class="sv-normal">Danh sách đơn hàng đã vận chuyển</span>
-                                    </a>
-                                </li>
-                                <li>
                                     <a href="${pageContext.request.contextPath}/admin/manage/order/transport"
                                        class="waves-effect">
                                         <span class="sv-slim"> DSDH </span>
@@ -271,20 +256,6 @@
                                     <a href="${pageContext.request.contextPath}/admin/system/log" class="waves-effect">
                                         <span class="sv-slim"> L </span>
                                         <span class="sv-normal">Log</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="${pageContext.request.contextPath}/admin/system/login-fail"
-                                       class="waves-effect">
-                                        <span class="sv-slim"> L </span>
-                                        <span class="sv-normal">Login fail</span>
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="${pageContext.request.contextPath}/admin/system/login-out-system"
-                                       class="waves-effect">
-                                        <span class="sv-slim"> L </span>
-                                        <span class="sv-normal">Login out system</span>
                                     </a>
                                 </li>
                                 <li>

@@ -1,7 +1,7 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.socialAccount.SocialAccount" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.socialAccount.SocialAccount" %>
 <%@ page import="java.util.List" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -17,7 +17,7 @@
 </head>
 <div class="container ">
     <%
-        int id = (int) request.getAttribute("id");
+        String id = (String) request.getAttribute("id");
         List<String> errors = (List<String>) request.getAttribute("errors");
         String address = (String) request.getAttribute("address");
         String phone = (String) request.getAttribute("phone");

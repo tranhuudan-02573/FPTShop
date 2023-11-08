@@ -1,6 +1,5 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO" %>
-<%@ page import="java.util.List" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.BrandDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -17,9 +16,6 @@
 <%
     String ids = request.getParameter("id");
     Brand brand = new BrandDAO().get(" and id = " + ids, Brand.class, null).get();
-    String country = (String) request.getAttribute("country");
-
-    List<String> errors = (List<String>) request.getAttribute("errors");
 %>
 <!--Double navigation-->
 <!--/.Double navigation-->
@@ -52,30 +48,18 @@
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-repeat"></i>
                         </button>
+                        <button type="button" onclick="$('form#form').submit()"
+                                class="btn btn-outline-white btn-rounded btn-sm px-2">
+                            <i class="fa-regular fa-floppy-disk"></i>
+                        </button>
                     </div>
 
                 </div>
                 <!--/Card image-->
 
                 <div class="px-4">
-                    <%
+                    <form id="form">
 
-                        if (errors != null && !errors.isEmpty()) { %>
-                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                        <% for (String error : errors) { %> <strong><%= error %>
-                    </strong> <br> <% } %>
-                        <button type="button" class="close" data-dismiss="alert"
-                                aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
-                    <%
-                        }
-
-                    %>
-                    <form id="form" action="/admin/api/brand" method="post" enctype="multipart/form-data">
-                        <input type="hidden" name="action" value="edit">
-                        <input type="hidden" name="id" value="<%= brand.getId() %>">
                         <div class="table-wrapper">
                             <!--Table-->
                             <table class="table table-hover border">
@@ -94,17 +78,9 @@
                                 </tr>
                                 <tr>
                                     <th>logo</th>
-                                    <td>
-
-                                        <img width="50" height="50" id="image"
-                                             src="<%=(brand.getLogo()!=null)?brand.getLogo():""%>"
-                                             class="w-full h-full align-middle"/>
-
-                                        <input name="avatar" type="file" required
-                                               id="image-upload" accept=".png, .jpg, .jpeg"
-                                        />
-                                    </td>
-
+                                    <td><input id="logo" value="<%=(brand.getLogo()!=null)?brand.getLogo():""%>"
+                                               type="file" name="logo" class="form-control">
+                                        <label for="logo"></label></td>
                                 </tr>
                                 <tr>
                                     <th>country</th>
@@ -117,10 +93,6 @@
                                 </tbody>
                             </table>
                             <!--Table-->
-                        </div>
-                        <%--                        button submit--%>
-                        <div class="text-center">
-                            <button type="submit" class="btn btn-primary btn-rounded btn-sm">Submit</button>
                         </div>
                     </form>
 
@@ -136,6 +108,15 @@
     <script>
         $(document).ready(function () {
 
+            $('form#form').submit(function (event) {
+                event.preventDefault();
+                var form = $(this);
+                var j = {};
+                j = form.serializeJSON();
+                j['id'] = <%=brand.getId()%>;
+                update(j, "/api/brand");
+            });
+
             // SideNav Initialization
             $(".button-collapse").sideNav({
                 slim: true
@@ -146,15 +127,6 @@
             $('.dataTables_length').addClass('bs-select');
 
 
-        })
-        var file;
-        $("#image-upload").on('change', function (e) {
-            if (file) {
-                URL.revokeObjectURL(file.preview);
-            }
-            file = e.target.files[0];
-            file.preview = URL.createObjectURL(file);
-            $("#image").attr("src", file.preview);
         })
     </script>
 </content>

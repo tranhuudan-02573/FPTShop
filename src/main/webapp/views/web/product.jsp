@@ -1,24 +1,24 @@
 <%@ page import="java.util.*" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.users.User" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.images.Image" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.models.Model" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneCap.PhoneCap" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneColor.PhoneColor" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phonePromot.PhonePromot" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneSpec.PhoneSpec" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.specType.SpecType" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.imageColor.ImageColor" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phoneEndow.PhoneEndow" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.phones.PhoneDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.images.Image" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phonePromot.PhonePromot" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneSpec.PhoneSpec" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.specType.SpecType" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.imageColor.ImageColor" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phoneEndow.PhoneEndow" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.phones.PhoneDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.Agency" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.agency.AgencyDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.agency.Agency" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.agency.AgencyDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 <%@ page buffer="8192kb" %>
@@ -209,7 +209,7 @@
                     <div class="row w-100 mx-auto name-product  bg-white ">
                         <h3 class="mb-0 col-12 col-sm-8 pl-0">
                             <a href="#" title=""
-                               class="text-dark name-products mb-0"><%=p.getPhoneCap2(CookieUntil.get("tinh", request)).buildName()%>
+                               class="text-dark name-products mb-0"><%=p.getPhoneCap2().buildName()%>
                                 <span class="note border-left-0"><%=p.getId()%></span>
                             </a>
                         </h3>
@@ -241,7 +241,7 @@
 
                                                 <%if (p.checkPhoneCap(CookieUntil.get("tinh", request)).getStatus().equalsIgnoreCase("còn hàng")) {%>số lượng còn lại:
                                                 <%=p.checkPhoneCap(CookieUntil.get("tinh", request)).getQuantity()%>
-                                            <%} else {%><%=p.getPhoneCap2(CookieUntil.get("tinh", request)).getStatus()%>
+                                            <%} else {%><%=p.getPhoneCap2().getStatus()%>
                                                 <%}%>
                                             </a></span>
                             </div>
@@ -264,7 +264,7 @@
                                     <a href="" id="add-wish"
                                        class="add-wish d-flex justify-content-center align-items-center  hvr-pulse-shrink"
                                        val="<%=p.getId()%>"
-                                       val1="<%=p.getPhoneCap2(CookieUntil.get("tinh",request)).getCapId()%>"
+                                       val1="<%=p.getPhoneCap2().getCapId()%>"
                                        val2="<%=p.getPhoneColor2().getColorId()%>"
 
                                     >
@@ -285,8 +285,8 @@
                                         <div class="carousel-item text-center <%=(ics.isEmpty()&&i==0)?"active":""%> ">
                                             <a data-caption="<%=images.get(i).getName()%>" data-fancybox="gallery"
                                                data-src="<%=images.get(i).getLink()%>">
-                                                <img src="<%=images.get(i).getLink()%>" alt="" class="img-fluid"
-                                                     style="width: 300px;height:300px;">
+                                            <img src="<%=images.get(i).getLink()%>" alt="" class="img-fluid"
+                                                 style="width: 300px;height:300px;">
                                             </a>
                                         </div>
                                         <%
@@ -300,8 +300,8 @@
                                         <div class="carousel-item text-center imagecolor <%=(i==0)?"active":""%> ">
                                             <a data-caption="<%=ics.get(i).getName()%>" data-fancybox="gallery"
                                                data-src="<%=ics.get(i).getLink()%>">
-                                                <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
-                                                     style="width: 300px;height:300px;">
+                                            <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
+                                                 style="width: 300px;height:300px;">
                                             </a>
                                         </div>
                                         <%
@@ -331,9 +331,9 @@
                                             <div class="d-sm-block ">
                                                 <br>
 
-                                                <img class="object-fit border border-dark rounded"
-                                                     style="width: 55px;height: auto;"
-                                                     src="<%=images.get(i).getLink()%>">
+                                                    <img class="object-fit border border-dark rounded"
+                                                         style="width: 55px;height: auto;"
+                                                         src="<%=images.get(i).getLink()%>">
                                             </div>
                                         </li>
                                         <%
@@ -348,9 +348,9 @@
                                             style="background-color: transparent;">
                                             <div class="d-sm-block ">
                                                 <br>
-                                                <img class="object-fit border border-dark rounded"
-                                                     style="width: 55px;height: auto;"
-                                                     src="<%=ics.get(i).getLink()%>">
+                                                    <img class="object-fit border border-dark rounded"
+                                                         style="width: 55px;height: auto;"
+                                                         src="<%=ics.get(i).getLink()%>">
                                             </div>
                                         </li>
                                         <%
@@ -427,16 +427,16 @@
                                 %>
                                 <div class="d-flex align-items-center mb-2">
                                     <strong id="price"
-                                            class="prices text-danger"><%=FormatMoney.format(p.getPhoneCap2(CookieUntil.get("tinh", request)).getPriceSale())%>
+                                            class="prices text-danger"><%=FormatMoney.format(p.getPhoneCap2().getPriceSale())%>
                                     </strong>
                                     <strong class="pl-2"
-                                            style="text-decoration: line-through;"><%=FormatMoney.format(p.getPhoneCap2(CookieUntil.get("tinh", request)).getPriceOr())%>
+                                            style="text-decoration: line-through;"><%=FormatMoney.format(p.getPhoneCap2().getPriceOr())%>
                                     </strong>
                                 </div>
 
                                 <div class="style-product mb-3 w-100 mx-auto row  ">
                                     <%
-                                        List<PhoneCap> pcs = p._caps(CookieUntil.get("tinh", request));
+                                        List<PhoneCap> pcs = p._caps();
                                         if (!pcs.isEmpty() && pcs.size() > 1) {
                                             for (int i = 0; i < pcs.size(); i++) {
                                     %>
@@ -445,7 +445,7 @@
                                             <input type="radio" class="form-check-input"
                                                    id="cap-<%=pcs.get(i).getCapId()%>"
                                                    value="<%=pcs.get(i).getCapId()%>"
-                                                   name="capId" <%=(Objects.equals(pcs.get(i).getCapId(), p.getPhoneCap2(CookieUntil.get("tinh",request)).getCapId()))?"checked":((i==0)?"checked":"")%>
+                                                   name="capId" <%=(Objects.equals(pcs.get(i).getCapId(), p.getPhoneCap2().getCapId()))?"checked":((i==0)?"checked":"")%>
                                             >
                                             <label class="form-check-label  px-3 "
                                                    for="cap-<%=pcs.get(i).getCapId()%>"
@@ -479,14 +479,14 @@
                                     <div class="p-1  col-4 ">
                                         <div class="form-check p-0 rounded">
                                             <input type="radio"
-                                                   class=" color_input form-check-input" <%=p.getPhoneCap2(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã ngừng bán")?"disable":""%>
+                                                   class=" color_input form-check-input" <%=p.getPhoneCap2().getStatus().equalsIgnoreCase("đã ngừng bán")?"disable":""%>
                                                    id="color-<%=phoneColor.getColorId()%>"
                                                    value="<%=phoneColor.getColorId()%>"<%System.out.println(p.getPhoneColor2().getColorId());%>
                                                    name="colorId" <%=(Objects.equals(p.getPhoneColor2().getColorId(), phoneColor.getColorId()))?"checked":""%>  >
                                             <label class="form-check-label  px-1 " style=" height: 100%; "
                                                    for="color-<%=phoneColor.getColorId()%>">
                                                 <div class="d-flex justify-content-center align-items-center  ">
-                                                    <img src="<%=phoneColor.getImg()%>"
+                                                    <img src="<%=phoneColor.getImage()%>"
                                                          alt="" class="img-fluid" width="40px">
                                                     <div class="">
                                                         <div class="d-block text-start">
@@ -495,7 +495,7 @@
                                                             </strong>
                                                         </div>
                                                         <span class="font-weight-light"
-                                                              style="font-size: 12px;"><%=FormatMoney.format(p.getPhoneCap2(CookieUntil.get("tinh", request)).getPriceSale())%></span>
+                                                              style="font-size: 12px;"><%=FormatMoney.format(p.getPhoneCap2().getPriceSale())%></span>
                                                     </div>
                                                 </div>
 
@@ -538,7 +538,7 @@
                                         <a
                                                 class=" <%=p.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%> nav-link text-white p-2  "
                                                 val="<%=p.getId()%>"
-                                                val1="<%=p.getPhoneCap2(CookieUntil.get("tinh",request)).getCapId()%>"
+                                                val1="<%=p.getPhoneCap2().getCapId()%>"
                                                 val2="<%=p.getPhoneColor2().getColorId()%>"
                                         >
                                             <h6>Thêm vào giỏ hàng</h6>
@@ -671,7 +671,7 @@
 
 
                                             %>
-                                            <option value="<%=agencies2.get(i).getDistrictID()%>"><%=TranportUntil.getNameHuyen(agencies2.get(i).getProvinceID(), agencies2.get(i).getDistrictID())%>
+                                            <option value="<%=agencies2.get(i).getDistrictID()%>"><%=TranportUntil.getNameHuyen(agencies2.get(i).getProvinceID(),agencies2.get(i).getDistrictID())%>
                                             </option>
                                             <% }
                                             }%>
@@ -689,7 +689,7 @@
                                             </thead>
                                             <tbody>
                                             <%
-                                                List<Agency> agencies = p.checkAgency(p.getPhoneCap2(CookieUntil.get("tinh", request)));
+                                                List<Agency> agencies = p.checkAgency(p.getPhoneCap2());
 
                                                 if (!agencies.isEmpty()) {
                                                     for (Agency a : agencies
@@ -732,7 +732,7 @@
                                     tiết <%=p
                                             .
                                             getPhoneCap2
-                                                    (CookieUntil.get("tinh", request)
+                                                    (
                                                     )
                                                     .
                                             buildName
@@ -740,55 +740,16 @@
                                                     )%>
                                 </h5>
                             </div>
-                            <div class="card-body" style="overflow: hidden;">
+                            <div class="card-body">
                                 <div class="bg-white">
-                                    <h4 id="fat" class="bg-white"></h4>
-                                    <div class="bg-white">
-
-                                        <div class="evaluate-product">
-
-                                            <h3 class="text-center"></h3>
-                                            <div class="">
-                                                <h3 class="size-text p-0" style="padding: 25px;">
-
-                                                    <%=p.getDesc()%>
-
-                                                </h3>
-                                            </div>
-                                            <style>
-                                                .information-seeMore img {
-                                                    width: 100%;
-                                                }
-                                            </style>
-                                            <div class="info-show mb-4">
-                                                <div class="   information-seeMore">
-
-                                                    <%=p
-                                                            .
-                                                            getContent
-                                                                    (
-                                                                    )%>
-                                                </div>
-                                                <div class="text-center mt-4 btn-hide knot">
-                                                    <button type="button" class="bg-white size">Rút gọn <i
-                                                            class="fa fa-caret-down"
-                                                            aria-hidden="true"></i></button>
-                                                </div>
-                                            </div>
-                                            <div class="info-hide mb-4">
-                                                <div class="background-seeMore"></div>
-                                                <div class="btn-show text-center mt-4 knot">
-                                                    <button type="button" class="bg-white size">Xem thêm <i
-                                                            class="fa fa-caret-up"
-                                                            aria-hidden="true"></i></button>
-                                                </div>
-                                            </div>
-                                        </div>
-
-                                    </div>
-                                    <%--                            aaaaaa--%>
+                                    <%=p
+                                            .
+                                            getContent
+                                                    (
+                                                    )%>
                                 </div>
                             </div>
+                            <%--                            aaaaaa--%>
                         </div>
 
 
@@ -798,7 +759,7 @@
                                     xét <%=p
                                             .
                                             getPhoneCap2
-                                                    (CookieUntil.get("tinh", request)
+                                                    (
                                                     )
                                                     .
                                             buildName
@@ -1015,7 +976,7 @@
                                                                     <span class="font-weight-bold"><%=p
                                                                             .
                                                                             getPhoneCap2
-                                                                                    (CookieUntil.get("tinh", request)
+                                                                                    (
                                                                                     )
                                                                                     .
                                                                             buildName
@@ -1060,7 +1021,7 @@
                                                                                                           name="content"
                                                                                                           class="md-textarea form-control validate mb-0 pb-0"
                                                                                                           required
-                                                                                                            pattern="^([\p{L}\s]){1,}[\p{L}]$"
+                                                                                                          pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                                                                                           title="ít nhất 2 từ trở lên"
                                                                                                           style="padding-top: 30px;"
                                                                                                           rows="3"></textarea>
@@ -1082,9 +1043,7 @@
                                                                     <input id="name-horizontal" type="text" name="name"
                                                                            class="validate form-control m-0" required
 
-                                                                           pattern="^([\p{L}\s]){1,}[\p{L}]$"
-
-
+                                                                           pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
                                                                            title="tên phải 2 cụm trở lên">
                                                                     <label id="name-label" class=""
                                                                            data-error="wrong"
@@ -1156,7 +1115,7 @@
                                 <h5 class="font-weight-500 my-1">câu hỏi <%=p
                                         .
                                         getPhoneCap2
-                                                (CookieUntil.get("tinh", request)
+                                                (
                                                 )
                                                 .
                                         buildName
@@ -1167,7 +1126,7 @@
                             <div class="card-body">
                                 <div class="bg-white">
                                     <div class="fb-comments"
-                                         data-href="/product.jsp?id=<%=p.getId()%>&capId=<%=p.getPhoneCap2(CookieUntil.get("tinh",request)).getCapId()%>"
+                                         data-href="/product.jsp?id=<%=p.getId()%>&capId=<%=p.getPhoneCap2().getCapId()%>"
                                          data-lazy="true" data-width="800" data-numposts="5"></div>
                                 </div>
                             </div>
@@ -1231,12 +1190,11 @@
                                                                     (
                                                                     )%>
                                                     </th>
-                                                    <td><%if (ps._spec().getName().equalsIgnoreCase("RAM")) {%>
-                                                        <%=p.getPhoneCap2(CookieUntil.get("tinh", request))._cap().getName() %>
-                                                        <%} else {%>
-                                                        <%=ps.getValue()%>
-
-                                                        <%}%>
+                                                    <td><%=ps
+                                                            .
+                                                            getValue
+                                                                    (
+                                                                    )%>
                                                     </td>
                                                 </tr>
                                                 <%
@@ -1535,7 +1493,7 @@
                                                                             style="color: #495057; font-weight:400"><%=p
                                                                             .
                                                                             getPhoneCap2
-                                                                                    (CookieUntil.get("tinh", request)
+                                                                                    (
                                                                                     )
                                                                                     .
                                                                             _cap
@@ -1636,7 +1594,6 @@
                                                                 <div class="row ml-2 mr-2 pt-2 pb-2"
                                                                      style="border-bottom: 1px solid #edeeef;">
                                                                     <div class="col-sm-5 pl-1">
-
                                                                         <%=sp
                                                                                 .
                                                                                 _spec
@@ -1648,12 +1605,11 @@
                                                                                         )%>
                                                                     </div>
                                                                     <div class="col-sm-7"><span
-                                                                            style="color: #495057; font-weight:400">  <%if (sp._spec().getName().equalsIgnoreCase("RAM")) {%>
-                                                                        <%=p.getPhoneCap2(CookieUntil.get("tinh", request))._cap().getName() %></span>
-                                                                        <%} else {%>
-                                                                        <%=sp.getValue()%>
-
-                                                                        <%}%>
+                                                                            style="color: #495057; font-weight:400"> <%=sp
+                                                                            .
+                                                                            getValue
+                                                                                    (
+                                                                                    ) %></span>
                                                                     </div>
                                                                 </div>
                                                             </td>
@@ -2143,20 +2099,20 @@
                                                         <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                         <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                         <jsp:param name="phoneName"
-                                                                   value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).buildName() %>'/>
+                                                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                         <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                         <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                         <jsp:param name="priceOrigin"
-                                                                   value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceOr()) %>'/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                         <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                         <jsp:param name="priceSale"
-                                                                   value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceSale()) %>'/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                                         <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                         <jsp:param name="count" value="<%=phone.count() %>"/>
                                                         <jsp:param name="phoneColor"
                                                                    value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                         <jsp:param name="phoneCap"
-                                                                   value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).getCapId() %>'/>
+                                                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                                         <jsp:param name="addcart"
                                                                    value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                                         <jsp:param name="addwish"
@@ -2208,20 +2164,20 @@
                                                         <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                         <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                         <jsp:param name="phoneName"
-                                                                   value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).buildName() %>'/>
+                                                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                         <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                         <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                         <jsp:param name="priceOrigin"
-                                                                   value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceOr()) %>'/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                         <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                         <jsp:param name="priceSale"
-                                                                   value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceSale()) %>'/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                                         <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                         <jsp:param name="count" value="<%=phone.count() %>"/>
                                                         <jsp:param name="phoneColor"
                                                                    value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                         <jsp:param name="phoneCap"
-                                                                   value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).getCapId() %>'/>
+                                                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                                         <jsp:param name="addcart"
                                                                    value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                                         <jsp:param name="addwish"
@@ -2331,20 +2287,20 @@
                                                         <jsp:param name="TG0" value="<%=phone.getInstallment() %>"/>
                                                         <jsp:param name="phoneId" value="<%=phone.getId() %>"/>
                                                         <jsp:param name="phoneName"
-                                                                   value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).buildName() %>'/>
+                                                                   value="<%=phone.phoneCapDefault().buildName() %>"/>
                                                         <jsp:param name="CPU" value='<%=phone.getSpecValue("CPU") %>'/>
                                                         <jsp:param name="RAM" value='<%=phone.getSpecValue("RAM") %>'/>
                                                         <jsp:param name="priceOrigin"
-                                                                   value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceOr()) %>'/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceOr()) %>"/>
                                                         <jsp:param name="sale" value="<%=phone._sale().getValue() %>"/>
                                                         <jsp:param name="priceSale"
-                                                                   value='<%=FormatMoney.format(phone.phoneCapDefault(CookieUntil.get("tinh",request)).getPriceSale()) %>'/>
+                                                                   value="<%=FormatMoney.format(phone.phoneCapDefault().getPriceSale()) %>"/>
                                                         <jsp:param name="avg" value="<%=phone.getAvgstar() %>"/>
                                                         <jsp:param name="count" value="<%=phone.count() %>"/>
                                                         <jsp:param name="phoneColor"
                                                                    value="<%=phone.phoneColorDefault().getColorId() %>"/>
                                                         <jsp:param name="phoneCap"
-                                                                   value='<%=phone.phoneCapDefault(CookieUntil.get("tinh",request)).getCapId() %>'/>
+                                                                   value="<%=phone.phoneCapDefault().getCapId() %>"/>
                                                         <jsp:param name="addcart"
                                                                    value='<%=phone.checkPhoneCap(CookieUntil.get("tinh",request)).getStatus().equalsIgnoreCase("đã hết hàng")?"hethang":"add-cart"%>'/>
                                                         <jsp:param name="addwish"

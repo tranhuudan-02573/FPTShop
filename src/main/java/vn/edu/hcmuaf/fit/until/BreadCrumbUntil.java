@@ -1,9 +1,9 @@
 package vn.edu.hcmuaf.fit.until;
 
-import vn.edu.hcmuaf.fit.controller.api.brands.Brand;
-import vn.edu.hcmuaf.fit.controller.api.brands.BrandDAO;
-import vn.edu.hcmuaf.fit.controller.api.models.Model;
-import vn.edu.hcmuaf.fit.controller.api.models.ModelDAO;
+import vn.edu.hcmuaf.fit.api.brands.Brand;
+import vn.edu.hcmuaf.fit.api.brands.BrandDAO;
+import vn.edu.hcmuaf.fit.api.models.Model;
+import vn.edu.hcmuaf.fit.api.models.ModelDAO;
 
 import java.util.List;
 

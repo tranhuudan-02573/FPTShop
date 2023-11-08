@@ -1,6 +1,6 @@
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.colors.Color" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.endows.Endow" %>
-<%@ page import="vn.edu.hcmuaf.fit.controller.api.endows.EndowDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.colors.Color" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.endows.Endow" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.endows.EndowDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
