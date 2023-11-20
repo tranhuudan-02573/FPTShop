@@ -14,7 +14,7 @@ import java.io.IOException;
 public class PhoneStore extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.setAttribute("phones", new PhoneDAO().list(" and isDelete=true", Phone.class, null, null, null, null));
+        request.setAttribute("phones",   PhoneDAO.getInstance().list(" and isDelete=true", Phone.class, null, null, null, null));
         request.getRequestDispatcher("/views/admin/store/phone.jsp").forward(request, response);
     }
 

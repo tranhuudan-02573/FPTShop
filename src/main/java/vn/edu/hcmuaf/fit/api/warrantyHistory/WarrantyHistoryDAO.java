@@ -8,6 +8,13 @@ public class WarrantyHistoryDAO extends AbstractDAO<WarrantyHistory> {
     public WarrantyHistoryDAO() {
         super("warranty_history");
     }
+    private static WarrantyHistoryDAO instance;
+    public static WarrantyHistoryDAO getInstance() {
+        if (instance == null) {
+            instance = new WarrantyHistoryDAO( );
+        }
+        return instance;
+    }
     public int save(WarrantyHistory w){
         w.setCreated_at(new Timestamp(System.currentTimeMillis()));
         w.setUpdated_at(new Timestamp(System.currentTimeMillis()));

@@ -61,9 +61,6 @@ public class CartAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         CartItem[] cartItem = HttpUtil.of(request.getReader()).listModel(CartItem[].class);
         Carts carts = (Carts) SessionUntil.get(request, Variable.Global.CART.toString());
-        System.out.println(cartItem[0]);
-        System.out.println(cartItem[1]);
-        System.out.println(carts);
         carts.update(cartItem[0], cartItem[1]);
         SessionUntil.set(request, Variable.Global.CART.toString(), carts);
         response.setContentType("application/json");

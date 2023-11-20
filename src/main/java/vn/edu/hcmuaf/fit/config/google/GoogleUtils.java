@@ -2,7 +2,6 @@ package vn.edu.hcmuaf.fit.config.google;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import org.apache.http.client.ClientProtocolException;
 import org.apache.http.client.fluent.Form;
 import org.apache.http.client.fluent.Request;
 import vn.edu.hcmuaf.fit.constant.Constants;
@@ -11,7 +10,7 @@ import java.io.IOException;
 
 public class GoogleUtils {
 
-    public static String getToken(final String code) throws ClientProtocolException, IOException {
+    public static String getToken(final String code) throws IOException {
         String response = Request.Post(Constants.GOOGLE_LINK_GET_TOKEN)
                 .bodyForm(Form.form().add("client_id", Constants.GOOGLE_CLIENT_ID)
                         .add("client_secret", Constants.GOOGLE_CLIENT_SECRET)
@@ -19,16 +18,13 @@ public class GoogleUtils {
                         .add("grant_type", Constants.GOOGLE_GRANT_TYPE).build())
                 .execute().returnContent().asString();
         JsonObject jobj = new Gson().fromJson(response, JsonObject.class);
-        String accessToken = jobj.get("access_token").toString().replaceAll("\"", "");
-        return accessToken;
+        return jobj.get("access_token").toString().replaceAll("\"", "");
     }
 
-    public static GooglePojo getUserInfo(final String accessToken) throws ClientProtocolException, IOException {
+    public static GooglePojo getUserInfo(final String accessToken) throws IOException {
         String link = Constants.GOOGLE_LINK_GET_USER_INFO + accessToken;
         String response = Request.Get(link).execute().returnContent().asString();
-        GooglePojo googlePojo = new Gson().fromJson(response, GooglePojo.class);
-        System.out.println(googlePojo);
-        return googlePojo;
+        return new Gson().fromJson(response, GooglePojo.class);
 
     }
 

@@ -27,7 +27,7 @@
 <% String id = request.getParameter("id");
 
 
-    List<ImageColor> phoneColors = new ImageColorDAO().list(" and phone_colorId =" + id, ImageColor.class, null, null, null, null);
+    List<ImageColor> phoneColors =   ImageColorDAO.getInstance().list(" and phone_colorId =" + id, ImageColor.class, null, null, null, null);
 
 
 %>

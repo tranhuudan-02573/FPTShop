@@ -3,9 +3,9 @@ package vn.edu.hcmuaf.fit.api.caps;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.commnon.Base;
 import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap;
+import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.util.List;
 
@@ -22,7 +22,7 @@ public class Cap extends Base<Cap> {
     }
 
     public List<PhoneCap> _phones() {
-        return new AbstractDAO<PhoneCap>("phone_cap").list(" and capId=" + this.id, PhoneCap.class, null, null, null, null);
+        return PhoneCapDAO.getInstance().list(" and capId=" + this.id, PhoneCap.class, null, null, null, null);
     }
 
 

@@ -21,7 +21,7 @@ public class ColorAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            Color users = new ColorDAO().get(" and id= " + id, Color.class, null).get();
+            Color users = ColorDAO.getInstance().get(" and id= " + id, Color.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -33,7 +33,7 @@ public class ColorAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Color color = HttpUtil.of(request.getReader()).toModel(Color.class);
-        new ColorDAO().insertColor(color);
+        ColorDAO.getInstance().insertColor(color);
         mapper.writeValue(response.getOutputStream(), color);
     }
 
@@ -43,7 +43,7 @@ public class ColorAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Color color = HttpUtil.of(request.getReader()).toModel(Color.class);
-        new ColorDAO().updateColor(color);
+        ColorDAO.getInstance().updateColor(color);
         mapper.writeValue(response.getOutputStream(), color);
     }
 
@@ -53,7 +53,7 @@ public class ColorAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Color color = HttpUtil.of(request.getReader()).toModel(Color.class);
-        new ColorDAO().deleteColor(color);
+        ColorDAO.getInstance().deleteColor(color);
         mapper.writeValue(response.getOutputStream(), color);
     }
 

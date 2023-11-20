@@ -41,13 +41,13 @@ public class UserController extends HttpServlet {
 
         List<String> errors = new ArrayList<>();
 
-        if (new UserDAO().hasPhone2(phone, u.getId())) {
+        if (UserDAO.getInstance().hasPhone2(phone, u.getId())) {
             errors.add("sdt đã tồn tại vui lòng nhập sdt khác");
         }
-        if (new UserDAO().hasEmail2(email, u.getId())) {
+        if (UserDAO.getInstance().hasEmail2(email, u.getId())) {
             errors.add("email đã tồn tại vui lòng nhập email khác");
         }
-        if (!new UserDAO().hasPhone2(phone, u.getId()) && !new UserDAO().hasEmail2(email, u.getId())) {
+        if (!UserDAO.getInstance().hasPhone2(phone, u.getId()) && !new UserDAO().hasEmail2(email, u.getId())) {
 
             u.setBirthD(Timestamp.valueOf(birtDay + " 00:00:00"));
             u.setProvinceID(Integer.parseInt(provinceId));
@@ -58,8 +58,9 @@ public class UserController extends HttpServlet {
             u.setEmail(email);
             u.setPhone(phone);
             u.setAddress(address);
-            new UserDAO().update(u);
-            if (new UserDAO().update(u)) {
+            UserDAO.getInstance()
+                    .update(u);
+            if (UserDAO.getInstance().update(u)) {
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đã cập nhật thành công");
                 SessionUntil.set(request, Variable.Global.USER.toString(), u);

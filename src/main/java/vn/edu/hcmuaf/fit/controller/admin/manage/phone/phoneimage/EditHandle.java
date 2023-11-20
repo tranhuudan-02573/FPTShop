@@ -19,7 +19,7 @@ public class EditHandle extends HttpServlet {
         if (id != null) {
             ids = Integer.parseInt(id.trim());
             if (ids != 0) {
-                Image u = new ImageDAO().get(" and id = " + ids, Image.class, null).get();
+                Image u =   ImageDAO.getInstance().get(" and id = " + ids, Image.class, null).get();
                 request.setAttribute("image", u);
             }
         }

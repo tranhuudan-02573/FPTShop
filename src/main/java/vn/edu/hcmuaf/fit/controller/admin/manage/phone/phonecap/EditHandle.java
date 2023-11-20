@@ -26,21 +26,20 @@ public class EditHandle extends HttpServlet {
         String capId = request.getParameter("capId");
         if (phoneId != null && capId != null) {
 
-            PhoneCap phoneCap = new PhoneCapDAO().get(" and phoneId=" + phoneId + " and capId=" + capId, PhoneCap.class, null).get();
+            PhoneCap phoneCap = PhoneCapDAO.getInstance().get(" and phoneId=" + phoneId + " and capId=" + capId, PhoneCap.class, null).get();
             request.setAttribute("pcap", phoneCap);
-            Phone phone = new PhoneDAO().get(" and id= " + phoneId, Phone.class, null).get();
+            Phone phone = PhoneDAO.getInstance().get(" and id= " + phoneId, Phone.class, null).get();
             request.setAttribute("phone", phone);
             Map<String, List<Object>> map = new HashMap<>();
-            List<Object> obs = new ArrayList<>(new PhoneCapDAO().listValue(" capId ", " and phoneId=" + phone.getId(), Integer.class));
+            List<Object> obs = new ArrayList<>(PhoneCapDAO.getInstance().listValue(" capId ", " and phoneId=" + phone.getId(), Integer.class));
             map.put("id", obs);
-            List<Cap> actions1 = new CapDAO().list(" and id not in (<id>)", Cap.class, null, null, map, null);
+            List<Cap> actions1 = CapDAO.getInstance().list(" and id not in (<id>)", Cap.class, null, null, map, null);
             actions1.add(phoneCap._cap());
             request.setAttribute("caps", actions1);
 
-            Map<String, List<Object>> map2 = new HashMap<>();
-            List<Object> obs2 = new ArrayList<>(new PhoneCapDAO().listValue(" phone_capId ", " and phoneId=" + phone.getId(), Integer.class));
+            List<Object> obs2 = new ArrayList<>(PhoneCapDAO.getInstance().listValue(" phone_capId ", " and phoneId=" + phone.getId(), Integer.class));
             map.put("id2", obs2);
-            List<Phone> actions2 = new PhoneDAO().list(" and id not in (<id2>)", Phone.class, null, null, map, null);
+            List<Phone> actions2 = PhoneDAO.getInstance().list(" and id not in (<id2>)", Phone.class, null, null, map, null);
             actions2.add(phoneCap._phone());
             request.setAttribute("phones", actions2);
         }

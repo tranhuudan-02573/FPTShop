@@ -26,7 +26,7 @@
 
 <body>
 <%
-    List<Phone> phones = new PhoneDAO().list("", Phone.class, null, null, null, null);
+    List<Phone> phones = PhoneDAO.getInstance().list("", Phone.class, null, null, null, null);
 
 %>
 <div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -57,9 +57,9 @@
                             <th>
                                 phoneId
                             </th>
-                            <td>  <select  name="phoneId" id="phone" required data-value-type="number"
-                                           searchable="Search and add here..."
-                                           class="mdb-select md-form m-0">
+                            <td><select name="phoneId" id="phone" required data-value-type="number"
+                                        searchable="Search and add here..."
+                                        class="mdb-select md-form m-0">
 
                                 <%for (Phone p : phones) {%>
 
@@ -74,7 +74,7 @@
                                 capId
                             </th>
                             <td>
-                                <select id="cap" name="capId"  required data-value-type="number"
+                                <select id="cap" name="capId" required data-value-type="number"
                                         searchable="Search and add here..."
                                         class="mdb-select md-form m-0">
 
@@ -276,7 +276,7 @@
                             <!--Table body-->
                             <tbody>
                             <% String id = request.getParameter("id");
-                                List<ImportInvoiceDetail> ods = new ImportInvoiceDetailDAO().list(" and import_invoiceId = " + id, ImportInvoiceDetail.class, null, null, null, null);
+                                List<ImportInvoiceDetail> ods =   ImportInvoiceDetailDAO.getInstance().list(" and import_invoiceId = " + id, ImportInvoiceDetail.class, null, null, null, null);
                                 if (ods != null && !ods.isEmpty()) {
                                     for (int i = 0; i < ods.size(); i++) {
 
@@ -359,7 +359,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['import_invoiceId']=<%=id%>;
+                j['import_invoiceId'] =<%=id%>;
                 console.log(j)
                 add(j, "/api/import-invoice-detail");
             });

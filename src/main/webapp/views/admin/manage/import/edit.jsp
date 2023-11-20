@@ -19,7 +19,7 @@
 <!--/.Double navigation-->
 <%
     String id = request.getParameter("id");
-    ImportInvoice importInvoice = new ImportInvoiceDAO().get(" and id=" + id, ImportInvoice.class, null).get();
+    ImportInvoice importInvoice =   ImportInvoiceDAO.getInstance().get(" and id=" + id, ImportInvoice.class, null).get();
 %>
 <!--Main Layout-->
 <main class="mt-1">

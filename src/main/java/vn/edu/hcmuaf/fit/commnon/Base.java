@@ -13,4 +13,9 @@ public abstract class Base<T> {
     protected Integer id;
     protected Timestamp created_at;
     protected Timestamp updated_at;
+
+//    private int page;
+//    private int totalPage; //totalPage = totalItem / maxPageItem
+//    private int maxPageItem;
+//    private int totalItem;
 }

@@ -26,14 +26,14 @@ public class EditHandle extends HttpServlet {
         String phoneId = request.getParameter("phoneId");
         String colorId = request.getParameter("colorId");
         if (phoneId != null && colorId != null) {
-            PhoneColor phoneCap = new PhoneColorDAO().get(" and phoneId=" + phoneId + " and colorId=" + colorId, PhoneColor.class, null).get();
+            PhoneColor phoneCap =   PhoneColorDAO.getInstance().get(" and phoneId=" + phoneId + " and colorId=" + colorId, PhoneColor.class, null).get();
             request.setAttribute("pcolor", phoneCap);
-            Phone phone = new PhoneDAO().get(" and id= " + phoneId, Phone.class, null).get();
+            Phone phone =   PhoneDAO.getInstance().get(" and id= " + phoneId, Phone.class, null).get();
             request.setAttribute("phone", phone);
             Map<String, List<Object>> map = new HashMap<>();
-            List<Object> obs = new ArrayList<>(new PhoneColorDAO().listValue(" colorId ", " and phoneId=" + phone.getId(), Integer.class));
+            List<Object> obs = new ArrayList<>(  PhoneColorDAO.getInstance().listValue(" colorId ", " and phoneId=" + phone.getId(), Integer.class));
             map.put("id", obs);
-            List<Color> actions1 = new ColorDAO().list(" and id not in (<id>)", Color.class, null, null, map, null);
+            List<Color> actions1 =   ColorDAO.getInstance().list(" and id not in (<id>)", Color.class, null, null, map, null);
             actions1.add(phoneCap._color());
             request.setAttribute("colors", actions1);
         }

@@ -29,15 +29,16 @@
 <%
     String id = request.getParameter("id");
     Map<String, List<Object>> map = new HashMap<>();
-    List<Object> obs = new ArrayList<>(new PhoneEndowDAO().listValue(" endowId ", " and phoneId=" + id, Integer.class));
-    String sql="";
+    List<Object> obs = new ArrayList<>(PhoneEndowDAO.getInstance().listValue(" endowId ", " and phoneId=" + id, Integer.class));
+    String sql = "";
     if (!obs.isEmpty()) {
         map.put("id", obs);
         sql = " and id not in (<id>)";
     }
-    List<PhoneEndow> phonePromots = new PhoneEndowDAO().list(" and phoneId =" + id, PhoneEndow.class, null, null, null, null);
-    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
-    List<Endow> promots = new EndowDAO().list(sql, Endow.class, null, null, map, null);
+    List<PhoneEndow> phonePromots =   PhoneEndowDAO.getInstance().list(" and phoneId =" + id, PhoneEndow.class, null, null, null, null);
+    Phone phone =   PhoneDAO.getInstance()
+            .get(" and id=" + id, Phone.class, null).get();
+    List<Endow> promots =   EndowDAO.getInstance().list(sql, Endow.class, null, null, map, null);
 
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"

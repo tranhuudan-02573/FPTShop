@@ -13,8 +13,9 @@ import vn.edu.hcmuaf.fit.api.agency.AgencyDAO;
 import vn.edu.hcmuaf.fit.api.customer.Customer;
 import vn.edu.hcmuaf.fit.api.customer.CustomerDAO;
 import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail;
+import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetailDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
@@ -60,20 +61,28 @@ public class Order extends Base<Order> implements Serializable {
 
 
     public List<OrderDetail> _orderDetails() {
-        return new AbstractDAO<OrderDetail>("order_detail").list(" and orderId =" + this.id, OrderDetail.class, null, null, null, null);
+        return OrderDetailDAO.getInstance().list(" and orderId =" + this.id, OrderDetail.class, null, null, null, null);
     }
 
 
     public User _user() {
-        return new AbstractDAO<User>("users").get(" and id=" + this.userId, User.class, null).get();
+        return UserDAO.getInstance().get(" and id=" + this.userId, User.class, null).get();
     }
 
     public User _biller() {
-        return new AbstractDAO<User>("users").get(" and id=" + this.billerId, User.class, null).get();
+        return UserDAO.getInstance().get(" and id=" + this.billerId, User.class, null).get();
     }
 
     public Customer _customer() {
-        return new CustomerDAO().get(" and id=" + this.customerId, Customer.class, null).get();
+        return CustomerDAO.getInstance()
+                .get(" and id=" + this.customerId, Customer.class, null).get();
     }
 
+    public String getName() {
+        return this.userId != null ? _user().getName() : _customer().getName();
+    }
+
+    public String getAddress() {
+        return this.userId != null ? _user().getAddress() : _customer().getAddress();
+    }
 }

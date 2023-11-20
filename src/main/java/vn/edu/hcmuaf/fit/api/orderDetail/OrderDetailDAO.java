@@ -8,7 +8,13 @@ public class OrderDetailDAO extends AbstractDAO<OrderDetail> {
     public OrderDetailDAO() {
         super("order_detail");
     }
-
+    private static OrderDetailDAO instance;
+    public static OrderDetailDAO getInstance() {
+        if (instance == null) {
+            instance = new OrderDetailDAO( );
+        }
+        return instance;
+    }
     public boolean save(OrderDetail od) {
 
         od.setCreated_at(new Timestamp(System.currentTimeMillis()));

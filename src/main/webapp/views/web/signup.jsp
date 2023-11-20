@@ -135,8 +135,6 @@
 
 </main>
 
-<<<<<<< Updated upstream
-=======
 <content tag="local_script">
     <script>
         function checkPasswordMatch() {
@@ -153,7 +151,6 @@
     </script>
 
 </content>
->>>>>>> Stashed changes
 </body>
 
 </html>

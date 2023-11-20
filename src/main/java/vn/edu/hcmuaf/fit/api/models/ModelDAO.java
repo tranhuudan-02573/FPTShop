@@ -13,6 +13,15 @@ public class ModelDAO extends AbstractDAO<Model> {
 
     }
 
+    private static ModelDAO instance;
+
+    public static ModelDAO getInstance() {
+        if (instance == null) {
+            instance = new ModelDAO();
+        }
+        return instance;
+    }
+
     public List<Model> list(int[] s) {
         List<Model> rs = new ArrayList<>();
 

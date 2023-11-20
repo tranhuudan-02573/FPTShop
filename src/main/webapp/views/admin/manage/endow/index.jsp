@@ -226,7 +226,7 @@
                             <tbody>
                             <%
 
-                                List<Endow> colors = new EndowDAO().list("", Endow.class, null, null, null, null);
+                                List<Endow> colors =   EndowDAO.getInstance().list("", Endow.class, null, null, null, null);
 
                                 for (int i = 0; i < colors.size(); i++) {
                             %>

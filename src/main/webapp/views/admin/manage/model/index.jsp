@@ -17,7 +17,7 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Model> listModel = new ModelDAO().list("", Model.class, null, null, null, null);
+    List<Model> listModel =   ModelDAO.getInstance().list("", Model.class, null, null, null, null);
 
     String brandId = (String) request.getAttribute("brandId");
 
@@ -89,7 +89,7 @@
                             <th>brandId</th>
                             <td>
                                 <%
-                                    List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
+                                    List<Brand> brands =   BrandDAO.getInstance().list("", Brand.class, null, null, null, null);
 
                                 %>
                                 <select data-value-type="number" class="mdb-select md-form" name="brandId">

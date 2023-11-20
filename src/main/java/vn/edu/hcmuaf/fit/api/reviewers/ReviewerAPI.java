@@ -18,7 +18,7 @@ public class ReviewerAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         String id = request.getParameter("id");
-        Reviewer reviewers = new ReviewerDAO().get(" and id= " + id, Reviewer.class, null).get();
+        Reviewer reviewers = ReviewerDAO.getInstance().get(" and id= " + id, Reviewer.class, null).get();
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("reviewer", new JSONObject(reviewers));
         response.getWriter().write(jsonObject.toString());
@@ -30,7 +30,7 @@ public class ReviewerAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Reviewer action = HttpUtil.of(request.getReader()).toModel(Reviewer.class);
-        new ReviewerDAO().save(action);
+        ReviewerDAO.getInstance().save(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -41,7 +41,7 @@ public class ReviewerAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Reviewer action = HttpUtil.of(request.getReader()).toModel(Reviewer.class);
-        new ReviewerDAO().update(action);
+        ReviewerDAO.getInstance().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -52,7 +52,7 @@ public class ReviewerAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Reviewer action = HttpUtil.of(request.getReader()).toModel(Reviewer.class);
-        new ReviewerDAO().delete(action);
+        ReviewerDAO.getInstance().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 }

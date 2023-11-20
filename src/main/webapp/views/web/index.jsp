@@ -1,6 +1,6 @@
 <%@ page import="java.util.*" %>
 <%@ page import="java.sql.Timestamp" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>

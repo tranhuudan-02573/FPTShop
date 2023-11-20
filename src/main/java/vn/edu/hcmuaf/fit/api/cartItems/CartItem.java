@@ -4,16 +4,16 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.caps.Cap;
-import vn.edu.hcmuaf.fit.api.colors.Color;
-import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.api.caps.CapDAO;
+import vn.edu.hcmuaf.fit.api.colors.Color;
+import vn.edu.hcmuaf.fit.api.colors.ColorDAO;
 import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap;
 import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor;
 import vn.edu.hcmuaf.fit.api.phoneColor.PhoneColorDAO;
-import vn.edu.hcmuaf.fit.commnon.Base;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.commnon.Base;
 
 @Data
 @NoArgsConstructor
@@ -50,7 +50,8 @@ public class CartItem extends Base<CartItem> {
 
 
     public Color _color() {
-        return new AbstractDAO<Color>("colors").get(" and id = " + this.colorId, Color.class, null).get();
+        return ColorDAO.getInstance()
+                .get(" and id = " + this.colorId, Color.class, null).get();
     }
 
     public Phone _phone() {

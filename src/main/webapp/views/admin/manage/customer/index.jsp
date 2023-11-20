@@ -5,7 +5,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.historyLogin.HistoryLogin" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.reviewers.Reviewer" %>
@@ -34,7 +34,7 @@
         sql = " and id = " + ids;
     }
 
-    List<Customer> users = new CustomerDAO().list(sql, Customer.class,null,null,null,null);
+    List<Customer> users = CustomerDAO.getInstance().list(sql, Customer.class, null, null, null, null);
 
 
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());

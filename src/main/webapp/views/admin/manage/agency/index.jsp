@@ -21,9 +21,9 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Agency> reviews = new AgencyDAO().list("", Agency.class, null, null, null, null);
+    List<Agency> reviews = AgencyDAO.getInstance().list("", Agency.class, null, null, null, null);
 
-    List<User> users = new UserDAO().list(" and permission ='ADMIN'", User.class, null, null, null, null);
+    List<User> users = UserDAO.getInstance().list(" and permission ='ADMIN'", User.class, null, null, null, null);
 
     String userId = (String) request.getAttribute("userId");
     String email = (String) request.getAttribute("email");

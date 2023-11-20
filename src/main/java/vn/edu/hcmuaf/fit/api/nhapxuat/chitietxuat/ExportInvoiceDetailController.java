@@ -23,7 +23,7 @@ public class ExportInvoiceDetailController extends HttpServlet {
 
         String phoneId = request.getParameter("phoneId");
         String agencyId = request.getParameter("import_invoiceId");
-        List<ExportInvoiceDetail> cap = new ExportInvoiceDetailDAO().list(" and phoneId = " + phoneId + " and export_invoiceId = " + agencyId, ExportInvoiceDetail.class, null, null, null, null);
+        List<ExportInvoiceDetail> cap =   ExportInvoiceDetailDAO.getInstance().list(" and phoneId = " + phoneId + " and export_invoiceId = " + agencyId, ExportInvoiceDetail.class, null, null, null, null);
 
         Map<String, List<Object>> map = new HashMap<>();
         List<Object> l = new ArrayList<>();

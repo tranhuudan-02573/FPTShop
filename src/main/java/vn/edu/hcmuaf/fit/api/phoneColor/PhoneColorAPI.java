@@ -36,7 +36,7 @@ public class PhoneColorAPI extends HttpServlet {
         String id2 = request.getParameter("colorId");
 
         if (id != null && id2 != null) {
-            PhoneColor permissionAction = new PhoneColorDAO().get(" and phoneId=" + id + " and colorId=" + id2, PhoneColor.class, null).get();
+            PhoneColor permissionAction = PhoneColorDAO.getInstance().get(" and phoneId=" + id + " and colorId=" + id2, PhoneColor.class, null).get();
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -55,7 +55,7 @@ public class PhoneColorAPI extends HttpServlet {
         PhoneColor pc = new PhoneColor();
         pc.setPhoneId(Integer.parseInt(phoneId));
         pc.setColorId(Integer.parseInt(colorId));
-        int id = new PhoneColorDAO().savePhoneColor(pc);
+        int id = PhoneColorDAO.getInstance().savePhoneColor(pc);
         for (int i = 0; i < images.size(); i++
         ) {
             if (images.get(i).getSubmittedFileName() != null) {
@@ -88,7 +88,7 @@ public class PhoneColorAPI extends HttpServlet {
         response.setContentType("application/json");
 
         PhoneColor permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneColor.class);
-        if (new PhoneColorDAO().updatePhoneColor(permissionAction)) {
+        if (PhoneColorDAO.getInstance().updatePhoneColor(permissionAction)) {
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else {
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -103,7 +103,7 @@ public class PhoneColorAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhoneColor permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneColor.class);
-        new PhoneColorDAO().deleteColor(permissionAction);
+        PhoneColorDAO.getInstance().deleteColor(permissionAction);
         mapper.writeValue(response.getOutputStream(), "{}");
     }
 

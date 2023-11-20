@@ -3,7 +3,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.endows.Endow" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ImportInvoice" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ExportInvoice" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ExportInvoiceDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
@@ -25,7 +25,7 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Agency> agencies = new AgencyDAO().list("", Agency.class, null, null, null, null);
+    List<Agency> agencies =   AgencyDAO.getInstance().list("", Agency.class, null, null, null, null);
     User u = (User) SessionUntil.get(request, "ADMIN");
 %>
 <!--Double navigation-->

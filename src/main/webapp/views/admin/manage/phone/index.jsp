@@ -35,7 +35,7 @@
         sql += " and saleId = " + saleId;
     }
 
-    List<Phone> phones = new PhoneDAO().list(sql, Phone.class, null, null, null, null);
+    List<Phone> phones = PhoneDAO.getInstance().list(sql, Phone.class, null, null, null, null);
 
 %>
 

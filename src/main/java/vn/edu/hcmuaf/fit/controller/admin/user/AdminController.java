@@ -6,7 +6,7 @@ import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.helper.MailVerify;
+import vn.edu.hcmuaf.fit.helper.mail.MailVerify;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -33,7 +33,7 @@ public class AdminController extends HttpServlet {
         String userPass = request.getParameter("pass");
         String remember = request.getParameter("remem");
         List<String> errors = new ArrayList<>();
-        User user = new UserDAO().get(" and email='" + userName + "' and permission ='ADMIN'", User.class).orElse(null);
+        User user = UserDAO.getInstance().get(" and email='" + userName + "' and permission ='ADMIN'", User.class).orElse(null);
         if (user != null) {
             if (user.getMethod_pass()) {
                 // check pass
@@ -46,7 +46,7 @@ public class AdminController extends HttpServlet {
                         code1.setToken(code);
                         code1.setUserId(user.getId());
                         code1.setMethod("register");
-                        new ConfirmationTokenDAO().save(code1);
+                        ConfirmationTokenDAO.getInstance().save(code1);
                         MailVerify.send(userName, user.getName(), code);
                     } else {
                         if (remember != null) {

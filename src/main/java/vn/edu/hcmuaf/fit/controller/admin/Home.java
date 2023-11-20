@@ -43,19 +43,20 @@ public class Home extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        List<Order> orders = new OrderDAO().list(" and status = 'đã vận chuyển' ", Order.class, null, null, null, null);
+        List<Order> orders = OrderDAO.getInstance().list(" and status = 'đã vận chuyển' ", Order.class, null, null, null, null);
         Map<String, Integer> map = new HashMap<>();
         Map<String, List<String>> map2 = new HashMap<>();
         Map<String, Integer> map3 = new HashMap<>();
         Map<String, Integer> map4 = new HashMap<>();
-        int numberOrder = new OrderDAO().list("", Order.class, null, null, null, null).size();
-        int numberUser = new UserDAO().list("", User.class, null, null, null, null).size();
-        int numberAgency = new AgencyDAO().list("", Agency.class, null, null, null, null).size();
-        int numberCustomer = new CustomerDAO().list("", Customer.class, null, null, null, null).size();
-        int numberSale = new SaleDAO().list("", Sale.class, null, null, null, null).size();
-        int numberVendor = new VendorDAO().list("", Vendor.class, null, null, null, null).size();
-        int numberPromote = new PromotDAO().list("", Promot.class, null, null, null, null).size();
-        int numberEndow = new EndowDAO().list("", Endow.class, null, null, null, null).size();
+        int numberOrder = OrderDAO.getInstance().list("", Order.class, null, null, null, null).size();
+        int numberUser = UserDAO.getInstance().list("", User.class, null, null, null, null).size();
+        int numberAgency = AgencyDAO.getInstance().list("", Agency.class, null, null, null, null).size();
+        int numberCustomer = CustomerDAO.getInstance().list("", Customer.class, null, null, null, null).size();
+        int numberSale = SaleDAO.getInstance
+                ().list("", Sale.class, null, null, null, null).size();
+        int numberVendor = VendorDAO.getInstance().list("", Vendor.class, null, null, null, null).size();
+        int numberPromote = PromotDAO.getInstance().list("", Promot.class, null, null, null, null).size();
+        int numberEndow = EndowDAO.getInstance().list("", Endow.class, null, null, null, null).size();
         for (Order order : orders
         ) {
             List<OrderDetail> orderDetails = order._orderDetails();
@@ -68,38 +69,38 @@ public class Home extends HttpServlet {
 
         }
 
-        List<CartItem> cartItems = new CartItemDAO().list("  GROUP BY phoneId, colorId, capId ORDER BY sum(quantity) desc limit 5", CartItem.class, null, null, null, null);
+        List<CartItem> cartItems = CartItemDAO.getInstance().list("  GROUP BY phoneId, colorId, capId ORDER BY sum(quantity) desc limit 5", CartItem.class, null, null, null, null);
 
 
         Map<CartItem, Integer> map5 = new HashMap<>();
 
         for (CartItem cc : cartItems
         ) {
-            map5.put(cc, Integer.parseInt(new CartItemDAO().getCustom("sum(quantity) as sl", " and colorId =" + cc.getColorId() + " and capId =" + cc.getCapId() + " and phoneId = " + cc.getPhoneId() + " GROUP BY phoneId, colorId, capId")));
+            map5.put(cc, Integer.parseInt(CartItemDAO.getInstance().getCustom("sum(quantity) as sl", " and colorId =" + cc.getColorId() + " and capId =" + cc.getCapId() + " and phoneId = " + cc.getPhoneId() + " GROUP BY phoneId, colorId, capId")));
         }
 
         request.setAttribute("cartItems", map5);
 
-        List<String> colorId = new OrderDAO().listCustom2(" order_detail.colorId ", " and orders.status = 'đã vận chuyển' group by order_detail.colorId limit 5 ", " left join order_detail on order_detail.orderId = orders.id ");
+        List<String> colorId = OrderDAO.getInstance().listCustom2(" order_detail.colorId ", " and orders.status = 'đã vận chuyển' group by order_detail.colorId limit 5 ", " left join order_detail on order_detail.orderId = orders.id ");
 
         for (String sttt : colorId) {
             map3.put(new ColorDAO().get(" and id=" + sttt, Color.class, null).get().getName(), Integer.parseInt(new OrderDetailDAO().getCustom2("sum(order_detail.quantity)", " and orders.status = 'đã vận chuyển' and order_detail.colorId=" + sttt + " group by order_detail.colorId", " left join orders on orders.id = order_detail.orderId ")));
         }
-        List<String> brand = new OrderDAO().listCustom2(" order_detail.phoneId ", " and orders.status = 'đã vận chuyển' group by order_detail.phoneId limit 5 ", " left join order_detail on order_detail.orderId = orders.id ");
+        List<String> brand = OrderDAO.getInstance().listCustom2(" order_detail.phoneId ", " and orders.status = 'đã vận chuyển' group by order_detail.phoneId limit 5 ", " left join order_detail on order_detail.orderId = orders.id ");
 
         for (String sttt : brand) {
             map4.put(new PhoneDAO().get(" and id=" + sttt, Phone.class, null).get()._brand().getName(), Integer.parseInt(new OrderDetailDAO().getCustom2("count(order_detail.phoneId)", " and orders.status = 'đã vận chuyển' and order_detail.phoneId=" + sttt + " group by order_detail.phoneId", " left join orders on orders.id = order_detail.orderId ")));
         }
 
-        Integer google = new SocialAccountDAO().list(" and provider ='GOOGLE'", SocialAccount.class, null, null, null, null).size();
-        Integer facebook = new SocialAccountDAO().list(" and provider ='FACEBOOK'", SocialAccount.class, null, null, null, null).size();
-        Integer pass = new UserDAO().list(" and (isDelete is false or isDelete is null) and method_pass is true", User.class, null, null, null, null).size();
-        List<String> month = new OrderDAO().listCustom(" MONTH(updated_at) ", "and status = 'đã vận chuyển' and updated_at >=DATE_SUB(CURRENT_TIMESTAMP(),INTERVAL 9 MONTH) group by MONTH(updated_at) order by MONTH(updated_at)");
+        Integer google = SocialAccountDAO.getInstance().list(" and provider ='GOOGLE'", SocialAccount.class, null, null, null, null).size();
+        Integer facebook = SocialAccountDAO.getInstance().list(" and provider ='FACEBOOK'", SocialAccount.class, null, null, null, null).size();
+        Integer pass = UserDAO.getInstance().list(" and (isDelete is false or isDelete is null) and method_pass is true", User.class, null, null, null, null).size();
+        List<String> month = OrderDAO.getInstance().listCustom(" MONTH(updated_at) ", "and status = 'đã vận chuyển' and updated_at >=DATE_SUB(CURRENT_TIMESTAMP(),INTERVAL 9 MONTH) group by MONTH(updated_at) order by MONTH(updated_at)");
 
         for (String st : month) {
             List<String> list = new ArrayList<>();
-            list.add(new OrderDAO().getCustom(" count(id) ", " and MONTH(updated_at) =" + st + " and status = 'đã vận chuyển' and updated_at >=DATE_SUB(CURRENT_TIMESTAMP(),INTERVAL 9 MONTH) group by MONTH(updated_at) order by MONTH(updated_at)"));
-            list.add(new OrderDAO().getCustom(" sum(totalMount) ", " and MONTH(updated_at) =" + st + " and status = 'đã vận chuyển' and updated_at >=DATE_SUB(CURRENT_TIMESTAMP(),INTERVAL 9 MONTH) group by MONTH(updated_at) order by MONTH(updated_at)"));
+            list.add(OrderDAO.getInstance().getCustom(" count(id) ", " and MONTH(updated_at) =" + st + " and status = 'đã vận chuyển' and updated_at >=DATE_SUB(CURRENT_TIMESTAMP(),INTERVAL 9 MONTH) group by MONTH(updated_at) order by MONTH(updated_at)"));
+            list.add(OrderDAO.getInstance().getCustom(" sum(totalMount) ", " and MONTH(updated_at) =" + st + " and status = 'đã vận chuyển' and updated_at >=DATE_SUB(CURRENT_TIMESTAMP(),INTERVAL 9 MONTH) group by MONTH(updated_at) order by MONTH(updated_at)"));
             map2.put(st, list);
         }
 

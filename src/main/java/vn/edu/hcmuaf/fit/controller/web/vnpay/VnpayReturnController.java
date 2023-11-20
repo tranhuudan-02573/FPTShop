@@ -7,7 +7,8 @@ import vn.edu.hcmuaf.fit.api.orders.Order;
 import vn.edu.hcmuaf.fit.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.api.pay.Pay;
 import vn.edu.hcmuaf.fit.api.pay.PayDAO;
-import vn.edu.hcmuaf.fit.helper.MailReceipt;
+import vn.edu.hcmuaf.fit.helper.format.FormatTime;
+import vn.edu.hcmuaf.fit.helper.mail.MailReceipt;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
 
@@ -55,14 +56,14 @@ public class VnpayReturnController extends HttpServlet {
         String vnp_BankCode = request.getParameter("vnp_BankCode");
         String vnp_PayDate = request.getParameter("vnp_PayDate");
         String vnp_TmnCode = request.getParameter("vnp_TmnCode");
-        Enumeration<String> parameterNames = request.getParameterNames();
         String vnp_TransactionStatus = request.getParameter("vnp_TransactionStatus");
-        Order oder = new OrderDAO().get(" and id = " + vnp_TxnRef, Order.class, null).get();
+        Order oder = OrderDAO.getInstance()
+                .get(" and id = " + vnp_TxnRef, Order.class, null).get();
         if (signValue.equals(vnp_SecureHash)) {
             Pay pay = new Pay();
             boolean check = false;
 
-            pay.setVnp_PayDate(convertStringToTimestamp(vnp_PayDate));
+            pay.setVnp_PayDate(FormatTime.convertStringToTimestamp(vnp_PayDate));
             pay.setVnp_TxnRef(Integer.parseInt(vnp_TxnRef));
             pay.setVnp_Amount(Integer.parseInt(vnp_Amount));
             pay.setVnp_OrderInfo(vnp_OrderInfo);
@@ -81,14 +82,15 @@ public class VnpayReturnController extends HttpServlet {
                 );
                 oder.setTranportId(idtran);
                 oder.setStatus("đang vận chuyển");
-                new OrderDAO().updateAccept(oder);
+                OrderDAO.getInstance()
+                        .updateAccept(oder);
 
             } else {
                 check = false;
                 pay.setStatus("đã thanh toán thất bại");
             }
 
-            new PayDAO().save(pay);
+            PayDAO.getInstance().save(pay);
             if (check) {
                 MailReceipt.send3(oder.getEmail(), oder.getId());
 
@@ -111,17 +113,6 @@ public class VnpayReturnController extends HttpServlet {
 
     }
 
-
-    public Timestamp convertStringToTimestamp(String str_date) {
-        SimpleDateFormat dateFormat = new SimpleDateFormat("yyyyMMddHHmmss");
-        try {
-            java.util.Date parsedDate = dateFormat.parse("20230608013918");
-            return new Timestamp(parsedDate.getTime());
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws

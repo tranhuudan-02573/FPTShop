@@ -29,11 +29,12 @@ public class HistoryFilter implements Filter {
         HttpServletRequest rq = (HttpServletRequest) request;
         HttpServletResponse rp = (HttpServletResponse) response;
         String capId = rq.getParameter("capId");
-        String colorId = rq.getParameter("colorId");
         String id = rq.getParameter("id");
-        Phone phone = new PhoneDAO().get(" and enable is true and (isDelete is false or isDelete is not null) and id=" + id, Phone.class, null).orElse(null);
+        Phone phone =   PhoneDAO.getInstance()
+                .get(" and enable is true and (isDelete is false or isDelete is not null) and id=" + id, Phone.class, null).orElse(null);
 
-        if (capId == null) rp.sendRedirect("phone-detail?id=" + phone.getId() + "&capId=" + phone.getPhoneCap2().getCapId());
+        if (capId == null)
+            rp.sendRedirect("phone-detail?id=" + phone.getId() + "&capId=" + phone.getPhoneCap2().getCapId());
         else {
             Set<Phone> phones = (Set<Phone>) SessionUntil.get(rq, Variable.Global.HISTORY_PHONE.toString());
             Set<Brand> phoneBrand = (Set<Brand>) SessionUntil.get(rq, Variable.Global.HISTORY_BRAND.toString());

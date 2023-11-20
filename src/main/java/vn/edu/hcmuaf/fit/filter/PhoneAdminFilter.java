@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebFilter(urlPatterns = {"/admin/manage/phone/*", "/admin/manage/phonecolor/*", "/admin/manage/phonecap/*", "/admin/manage/phonespec/*", "/admin/manage/phonepromot/*","/admin/manage/phoneendow/*"})
+@WebFilter(urlPatterns = {"/admin/manage/phone/*", "/admin/manage/phonecolor/*", "/admin/manage/phonecap/*", "/admin/manage/phonespec/*", "/admin/manage/phonepromot/*", "/admin/manage/phoneendow/*"})
 public class PhoneAdminFilter implements Filter {
     public void init(FilterConfig config) throws ServletException {
     }

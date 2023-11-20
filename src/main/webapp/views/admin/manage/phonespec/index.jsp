@@ -25,17 +25,18 @@
     String id = request.getParameter("id");
 
     Map<String, List<Object>> map = new HashMap<>();
-    List<Object> obs = new ArrayList<>(new PhoneSpecDAO().listValue(" specId ", " and phoneId=" + id, Integer.class));
+    List<Object> obs = new ArrayList<>(  PhoneSpecDAO.getInstance().listValue(" specId ", " and phoneId=" + id, Integer.class));
    String sql ="";
     if (!obs.isEmpty()) {
         map.put("id", obs);
         sql = " and id not in (<id>)";
     }
-    List<Spec> actions1 = new SpecDAO().list(sql, Spec.class, null, null, map, null);
+    List<Spec> actions1 =   SpecDAO.getInstance().list(sql, Spec.class, null, null, map, null);
     request.setAttribute("specs", actions1);
 
-    List<PhoneSpec> phoneSpecs = new PhoneSpecDAO().list(" and phoneId =" + id, PhoneSpec.class, null, null, null, null);
-    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
+    List<PhoneSpec> phoneSpecs =   PhoneSpecDAO.getInstance().list(" and phoneId =" + id, PhoneSpec.class, null, null, null, null);
+    Phone phone =   PhoneDAO.getInstance()
+            .get(" and id=" + id, Phone.class, null).get();
     List<Spec> specs = (List<Spec>) request.getAttribute("specs");
 
 

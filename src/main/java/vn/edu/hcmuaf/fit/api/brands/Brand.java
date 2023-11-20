@@ -4,9 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.models.Model;
+import vn.edu.hcmuaf.fit.api.models.ModelDAO;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
 import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
@@ -36,7 +36,8 @@ public class Brand extends Base<Brand> implements Serializable {
     }
 
     public List<Model> _models() {
-        return new AbstractDAO<Model>("models").list(" and brandId =" + this.id, Model.class, null, null, null, null);
+        return ModelDAO.getInstance()
+                .list(" and brandId =" + this.id, Model.class, null, null, null, null);
     }
 
 

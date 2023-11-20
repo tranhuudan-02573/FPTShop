@@ -33,7 +33,7 @@ public class ImageAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            Image users = new ImageDAO().get(" and id= " + id, Image.class, null).get();
+            Image users = ImageDAO.getInstance().get(" and id= " + id, Image.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -62,7 +62,7 @@ public class ImageAPI extends HttpServlet {
                 map.put("filename", pa.getSubmittedFileName());
                 String path = S3Uploader.uploadFile(pa, "phone/images/" + pa.getSubmittedFileName(), pa.getContentType(), map);
                 image.setLink(path);
-                new ImageDAO().insertImage(image);
+                ImageDAO.getInstance().insertImage(image);
             }
         }
 
@@ -80,7 +80,7 @@ public class ImageAPI extends HttpServlet {
         String id = request.getParameter("id");
         String des = request.getParameter("desc");
 
-        Image image = new ImageDAO().get(" and id = " + id, Image.class, null).get();
+        Image image = ImageDAO.getInstance().get(" and id = " + id, Image.class, null).get();
         FileManage fileManage = new FileManage();
         String folder = request.getServletContext().getRealPath("/assets/images/phone");
         String filename = null;
@@ -94,7 +94,7 @@ public class ImageAPI extends HttpServlet {
             image.setLink("/assets/images/phone/" + filename);
         }
 //        image.setDesc(des);
-        new ImageDAO().updateImage(image);
+        ImageDAO.getInstance().updateImage(image);
         mapper.writeValue(response.getOutputStream(), "");
     }
 
@@ -110,7 +110,7 @@ public class ImageAPI extends HttpServlet {
             fileManage.delete(image.getLink().split("/")[4], folder);
         } catch (Exception e) {
         }
-        new ImageDAO().deleteImage(image);
+        ImageDAO.getInstance().deleteImage(image);
         mapper.writeValue(response.getOutputStream(), "");
     }
 

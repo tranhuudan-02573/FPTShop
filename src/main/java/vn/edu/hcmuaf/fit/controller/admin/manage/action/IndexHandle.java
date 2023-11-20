@@ -18,7 +18,7 @@ public class IndexHandle extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        List<Action> users = new ActionDAO().list("", Action.class, null, null, null, null);
+        List<Action> users = ActionDAO.getInstance().list("", Action.class, null, null, null, null);
         request.setAttribute("actions", users);
         request.getRequestDispatcher("/views/admin/manage/action/index.jsp").forward(request, response);
     }

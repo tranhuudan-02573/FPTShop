@@ -27,7 +27,8 @@ public class IndexHandle extends HttpServlet {
         String name = request.getParameter("name");
         Timestamp start = Timestamp.valueOf(request.getParameter("start_at").replaceAll("T", " ") + " :00");
         Timestamp end = Timestamp.valueOf(request.getParameter("end_at").replaceAll("T", " ") + " :00");
-        Promot color = new PromotDAO().get(" and name = '" + name + "' and start_at = '" + start + "' and end_at = '" + end + "'", Promot.class, null).orElse(null);
+        Promot color = PromotDAO.getInstance()
+                .get(" and name = '" + name + "' and start_at = '" + start + "' and end_at = '" + end + "'", Promot.class, null).orElse(null);
         List<String> errors = new ArrayList<>();
         if (color != null) {
 
@@ -44,7 +45,7 @@ public class IndexHandle extends HttpServlet {
                 color1.setName(name);
                 color1.setStart_at(start);
                 color1.setEnd_at(end);
-                new PromotDAO().insertPromot(color1);
+                PromotDAO.getInstance().insertPromot(color1);
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Thêm khuyến mãi thành công");
             }

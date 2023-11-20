@@ -3,10 +3,11 @@ package vn.edu.hcmuaf.fit.api.phoneSpec;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.commnon.Base;
-import vn.edu.hcmuaf.fit.api.specs.Spec;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.api.specs.Spec;
+import vn.edu.hcmuaf.fit.api.specs.SpecDAO;
+import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
 
@@ -27,11 +28,11 @@ public class PhoneSpec extends Base<PhoneSpec> implements Serializable {
     }
 
     public Spec _spec() {
-        return new AbstractDAO<Spec>("specs").get(" and id = " + this.getSpecId(), Spec.class, null).get();
+        return SpecDAO.getInstance().get(" and id = " + this.getSpecId(), Spec.class, null).get();
     }
 
     public Phone _phone() {
-        return new AbstractDAO<Phone>("phones").get(" and id = " + this.getPhoneId(), Phone.class, null).get();
+        return PhoneDAO.getInstance().get(" and id = " + this.getPhoneId(), Phone.class, null).get();
     }
 
 

@@ -23,7 +23,7 @@
 </head>
 <body>
 <%
-    List<Phone> phones = new PhoneDAO().list("", Phone.class, null, null, null, null);
+    List<Phone> phones =   PhoneDAO.getInstance().list("", Phone.class, null, null, null, null);
 
 %>
 <div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -272,7 +272,7 @@
                             <tbody>
                             <% String id = request.getParameter("id");
                                 System.out.println(id);
-                                List<ExportInvoiceDetail> ods = new ExportInvoiceDetailDAO().list(" and  export_invoiceId =" + id, ExportInvoiceDetail.class, null, null, null, null);
+                                List<ExportInvoiceDetail> ods =   ExportInvoiceDetailDAO.getInstance().list(" and  export_invoiceId =" + id, ExportInvoiceDetail.class, null, null, null, null);
                                 if (ods != null && !ods.isEmpty()) {
                                     for (int i = 0; i < ods.size(); i++) {
 

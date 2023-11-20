@@ -2,7 +2,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.images.Image" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
@@ -285,8 +285,8 @@
                                         <div class="carousel-item text-center <%=(ics.isEmpty()&&i==0)?"active":""%> ">
                                             <a data-caption="<%=images.get(i).getName()%>" data-fancybox="gallery"
                                                data-src="<%=images.get(i).getLink()%>">
-                                            <img src="<%=images.get(i).getLink()%>" alt="" class="img-fluid"
-                                                 style="width: 300px;height:300px;">
+                                                <img src="<%=images.get(i).getLink()%>" alt="" class="img-fluid"
+                                                     style="width: 300px;height:300px;">
                                             </a>
                                         </div>
                                         <%
@@ -300,8 +300,8 @@
                                         <div class="carousel-item text-center imagecolor <%=(i==0)?"active":""%> ">
                                             <a data-caption="<%=ics.get(i).getName()%>" data-fancybox="gallery"
                                                data-src="<%=ics.get(i).getLink()%>">
-                                            <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
-                                                 style="width: 300px;height:300px;">
+                                                <img src="<%=ics.get(i).getLink()%>" alt="" class="img-fluid"
+                                                     style="width: 300px;height:300px;">
                                             </a>
                                         </div>
                                         <%
@@ -331,9 +331,9 @@
                                             <div class="d-sm-block ">
                                                 <br>
 
-                                                    <img class="object-fit border border-dark rounded"
-                                                         style="width: 55px;height: auto;"
-                                                         src="<%=images.get(i).getLink()%>">
+                                                <img class="object-fit border border-dark rounded"
+                                                     style="width: 55px;height: auto;"
+                                                     src="<%=images.get(i).getLink()%>">
                                             </div>
                                         </li>
                                         <%
@@ -348,9 +348,9 @@
                                             style="background-color: transparent;">
                                             <div class="d-sm-block ">
                                                 <br>
-                                                    <img class="object-fit border border-dark rounded"
-                                                         style="width: 55px;height: auto;"
-                                                         src="<%=ics.get(i).getLink()%>">
+                                                <img class="object-fit border border-dark rounded"
+                                                     style="width: 55px;height: auto;"
+                                                     src="<%=ics.get(i).getLink()%>">
                                             </div>
                                         </li>
                                         <%
@@ -663,7 +663,7 @@
                                         <select class="mdb-select md-form">
                                             <%
 
-                                                List<Agency> agencies2 = new AgencyDAO().list(" and provinceID=" + CookieUntil.get("tinh", request), Agency.class, null, null, null, null);
+                                                List<Agency> agencies2 = AgencyDAO.getInstance().list(" and provinceID=" + CookieUntil.get("tinh", request), Agency.class, null, null, null, null);
 
                                                 if (!agencies2.isEmpty()) {
                                                     for (int i = 0; i < agencies2.size(); i++
@@ -671,7 +671,7 @@
 
 
                                             %>
-                                            <option value="<%=agencies2.get(i).getDistrictID()%>"><%=TranportUntil.getNameHuyen(agencies2.get(i).getProvinceID(),agencies2.get(i).getDistrictID())%>
+                                            <option value="<%=agencies2.get(i).getDistrictID()%>"><%=TranportUntil.getNameHuyen(agencies2.get(i).getProvinceID(), agencies2.get(i).getDistrictID())%>
                                             </option>
                                             <% }
                                             }%>
@@ -1916,11 +1916,11 @@
                                                     >
                                             list
                                             =
-                                            new
-                                                    PhoneDAO
-                                                    (
+
+                                            PhoneDAO
+                                                    .getInstance(
                                                     )
-                                                    .
+                                                            .
                                                     list
                                                             (
                                                                     " and brandId = "
@@ -1990,11 +1990,11 @@
                                                         >
                                                 phonemm
                                                 =
-                                                new
-                                                        PhoneDAO
-                                                        (
+
+                                                PhoneDAO
+                                                        .getInstance(
                                                         )
-                                                        .
+                                                                .
                                                         list
                                                                 (
                                                                         " and modelId = "
@@ -2216,41 +2216,41 @@
                                                         >
                                                 list2
                                                 =
-                                                new
-                                                        PhoneDAO
+
+                                                PhoneDAO.getInstance
+                                        (
+                                                )
+                                                .
+                                                list
                                                         (
-                                                        )
-                                                        .
-                                                        list
-                                                                (
-                                                                        " and modelId = "
-                                                                                +
-                                                                                p
-                                                                                        .
-                                                                                        getModelId
-                                                                                                (
-                                                                                                )
-                                                                                +
-                                                                                " and id <>  "
-                                                                                +
-                                                                                p
-                                                                                        .
-                                                                                        getId
-                                                                                                (
-                                                                                                )
-                                                                        ,
-                                                                        Phone
+                                                                " and modelId = "
+                                                                        +
+                                                                        p
                                                                                 .
-                                                                                class
-                                                                        ,
-                                                                        null
-                                                                        ,
-                                                                        null
-                                                                        ,
-                                                                        null
-                                                                        ,
-                                                                        null
-                                                                );
+                                                                                getModelId
+                                                                                        (
+                                                                                        )
+                                                                        +
+                                                                        " and id <>  "
+                                                                        +
+                                                                        p
+                                                                                .
+                                                                                getId
+                                                                                        (
+                                                                                        )
+                                                                ,
+                                                                Phone
+                                                                        .
+                                                                        class
+                                                                ,
+                                                                null
+                                                                ,
+                                                                null
+                                                                ,
+                                                                null
+                                                                ,
+                                                                null
+                                                        );
                                         if
                                         (
                                                 !

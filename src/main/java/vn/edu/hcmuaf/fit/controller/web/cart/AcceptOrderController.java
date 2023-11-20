@@ -4,7 +4,7 @@ import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
-import vn.edu.hcmuaf.fit.helper.MailReceipt;
+import vn.edu.hcmuaf.fit.helper.mail.MailReceipt;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
 
@@ -23,7 +23,8 @@ public class AcceptOrderController extends HttpServlet {
         String action = request.getParameter("action");
 
 
-        ConfirmationToken confirmationToken = new ConfirmationTokenDAO().get(" and token = '" + token + "'", ConfirmationToken.class, null).orElse(null);
+        ConfirmationToken confirmationToken = ConfirmationTokenDAO.getInstance()
+                .get(" and token = '" + token + "'", ConfirmationToken.class, null).orElse(null);
         if (confirmationToken != null) {
             if (confirmationToken.getConfirmed_at() != null) {
                 SessionUntil.set(request, "type", "error");
@@ -35,18 +36,21 @@ public class AcceptOrderController extends HttpServlet {
                     );
                     confirmationToken._order().setTranportId(idtran);
                     confirmationToken._order().setStatus("đang vận chuyển");
-                    new OrderDAO().updateAccept(confirmationToken._order());
+                    OrderDAO.getInstance()
+                            .updateAccept(confirmationToken._order());
                     SessionUntil.set(request, "type", "success");
                     SessionUntil.set(request, "message", "Đã xác nhận đơn hàng");
-                    MailReceipt.send2(request, confirmationToken._order().getEmail(), "Đã xác nhận thành công");
+                    MailReceipt.send2(confirmationToken._order().getEmail(), "Đã xác nhận thành công");
                 } else if (action.equals("cancel")) {
-                    new OrderDAO().huyXacNhan(confirmationToken._order());
+                    OrderDAO.getInstance()
+                            .huyXacNhan(confirmationToken._order());
                     SessionUntil.set(request, "type", "error");
                     SessionUntil.set(request, "message", "Đã hủy đơn hàng");
-                    MailReceipt.send2(request, confirmationToken._order().getEmail(), "Đã hủy thành công");
+                    MailReceipt.send2(confirmationToken._order().getEmail(), "Đã hủy thành công");
                 }
 
-                new ConfirmationTokenDAO().active2(token, action);
+                ConfirmationTokenDAO.getInstance()
+                        .active2(token, action);
             }
         }
         User user = (User) SessionUntil.get(request, "USER");

@@ -8,7 +8,13 @@ public class ImageColorDAO extends AbstractDAO<ImageColor> {
     public ImageColorDAO() {
         super("image_color");
     }
-
+    private static ImageColorDAO instance;
+    public static ImageColorDAO getInstance() {
+        if (instance == null) {
+            instance = new ImageColorDAO();
+        }
+        return instance;
+    }
     public int save(ImageColor i) {
         i.setCreated_at(new Timestamp(System.currentTimeMillis()));
         i.setUpdated_at(new Timestamp(System.currentTimeMillis()));

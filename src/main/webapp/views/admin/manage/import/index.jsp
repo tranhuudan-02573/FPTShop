@@ -2,7 +2,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.endows.Endow" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ImportInvoice" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.ImportInvoiceDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.agency.Agency" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.agency.AgencyDAO" %>
@@ -24,9 +24,9 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Agency> agencies = new AgencyDAO().list("",Agency.class,null,null,null,null);
-    List<Vendor> vendors = new VendorDAO().list("", Vendor.class, null, null, null, null);
-    User u = (User) SessionUntil.get(request,"ADMIN");
+    List<Agency> agencies = AgencyDAO.getInstance().list("", Agency.class, null, null, null, null);
+    List<Vendor> vendors = VendorDAO.getInstance().list("", Vendor.class, null, null, null, null);
+    User u = (User) SessionUntil.get(request, "ADMIN");
 %>
 <!--Double navigation-->
 <div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -54,22 +54,26 @@
 
 
                         <tr>
-                            <select name="agencyId" required data-value-type="number" searchable="Search and add here..."
+                            <select name="agencyId" required data-value-type="number"
+                                    searchable="Search and add here..."
                                     class="mdb-select md-form">
 
-                                <%for (Agency a:agencies){%>
+                                <%for (Agency a : agencies) {%>
 
-                                <option value="<%=a.getId()%>" > <%=a.getAddress()%> </option>
+                                <option value="<%=a.getId()%>"><%=a.getAddress()%>
+                                </option>
                                 <%}%>
                             </select>
                         </tr>
                         <tr>
-                            <select  name="vendorId" required data-value-type="number" searchable="Search and add here..."
-                                     class="mdb-select md-form">
+                            <select name="vendorId" required data-value-type="number"
+                                    searchable="Search and add here..."
+                                    class="mdb-select md-form">
 
-                                <%for (Vendor v:vendors){%>
+                                <%for (Vendor v : vendors) {%>
 
-                                <option value="<%=v.getId()%>" > <%=v.getAddress()%> </option>
+                                <option value="<%=v.getId()%>"><%=v.getAddress()%>
+                                </option>
                                 <%}%>
                             </select>
                         </tr>
@@ -83,7 +87,7 @@
                         </tbody>
                     </table>
                     <div class="modal-footer justify-content-center">
-                        <button type="submit"  class="btn btn-warning text-uppercase  ">tạo</button>
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
                         <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
                            data-dismiss="modal">Hủy</a>
                     </div>
@@ -268,7 +272,7 @@
                                 if (id != null) {
                                     sql = " and agencyId = " + id;
                                 }
-                                List<ImportInvoice> colors = new ImportInvoiceDAO().list(sql, ImportInvoice.class, null, null, null, null);
+                                List<ImportInvoice> colors =   ImportInvoiceDAO.getInstance().list(sql, ImportInvoice.class, null, null, null, null);
 
 
                                 for (int i = 0; i < colors.size(); i++) {
@@ -337,7 +341,7 @@
                 var form = $(this);
                 var j = {};
                 j = form.serializeJSON();
-                j['userId']=<%=u.getId()%>;
+                j['userId'] =<%=u.getId()%>;
                 add(j, "/api/import-invoice");
             });
 

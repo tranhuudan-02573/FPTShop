@@ -5,7 +5,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.orders.Order;
 import vn.edu.hcmuaf.fit.api.orders.OrderDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
 
@@ -26,23 +25,9 @@ public class ConfirmationToken implements Serializable {
     private Integer orderId;
 
     public Order _order() {
-        return new OrderDAO().get("and id= " + this.orderId, Order.class, null).get();
+        return OrderDAO.getInstance().get("and id= " + this.orderId, Order.class, null).get();
     }
 
-
-    public static void delActiveCode(String code) {
-        String sql = "DELETE FROM confirmationtoken  WHERE token='" + code + "'";
-        new AbstractDAO<ConfirmationToken>("").delete(sql, null);
-    }
-
-
-    public static boolean checkExpired_at(String name) {
-        String sql = " and token='" + name + "'";
-        ConfirmationToken confirmationToken = new AbstractDAO<ConfirmationToken>("confirmationtoken").get(sql, ConfirmationToken.class, null).get();
-        System.out.println(confirmationToken);
-        if (confirmationToken.getExpired_at().after(new Timestamp(System.currentTimeMillis()))) return true;
-        return false;
-    }
 
     public User _user() {
         return new UserDAO().get("and id= " + this.userId, User.class, null).get();

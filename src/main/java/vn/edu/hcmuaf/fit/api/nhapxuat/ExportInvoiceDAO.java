@@ -9,7 +9,14 @@ public class ExportInvoiceDAO extends AbstractDAO<ExportInvoice> {
         super("export_invoice");
     }
 
+    private static ExportInvoiceDAO instance;
 
+    public static ExportInvoiceDAO getInstance() {
+        if (instance == null) {
+            instance = new ExportInvoiceDAO();
+        }
+        return instance;
+    }
     public int save(ExportInvoice e){
         e.setCreated_at(new Timestamp(System.currentTimeMillis()));
         e.setUpdated_at(new Timestamp(System.currentTimeMillis()));

@@ -23,7 +23,7 @@
 <!--/.Double navigation-->
 <%
     String id = request.getParameter("id");
-    ExportInvoiceDetail exportInvoice = new ExportInvoiceDetailDAO().get(" and id=" + id, ExportInvoiceDetail.class, null).get();
+    ExportInvoiceDetail exportInvoice =   ExportInvoiceDetailDAO.getInstance().get(" and id=" + id, ExportInvoiceDetail.class, null).get();
 %>
 <!--Main Layout-->
 <main class="mt-1">

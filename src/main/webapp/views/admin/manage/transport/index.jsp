@@ -4,8 +4,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.config.transport.Transport" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.config.transport.UTransport" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>

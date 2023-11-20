@@ -8,7 +8,13 @@ public class SpecTypeDAO extends AbstractDAO<SpecType> {
     public SpecTypeDAO() {
         super("spec_types");
     }
-
+    private static SpecTypeDAO instance;
+    public static SpecTypeDAO getInstance() {
+        if (instance == null) {
+            instance = new SpecTypeDAO();
+        }
+        return instance;
+    }
     public int insertSpecType(SpecType pp) {
 
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));

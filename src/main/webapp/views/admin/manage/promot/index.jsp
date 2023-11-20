@@ -17,7 +17,7 @@
 <body class="fixed-sn mdb-skin">
 
 <%
-    List<Promot> promots = new PromotDAO().list("", Promot.class, null, null, null, null);
+    List<Promot> promots =   PromotDAO.getInstance().list("", Promot.class, null, null, null, null);
 
     List<String> errors = (List<String>) request.getAttribute("errors");
 %>

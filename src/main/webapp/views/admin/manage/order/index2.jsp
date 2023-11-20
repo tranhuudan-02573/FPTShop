@@ -172,7 +172,7 @@
                             <!--Table body-->
                             <% String id = request.getParameter("id");
                                 System.out.println(id);
-                                List<OrderDetail> ods = new OrderDetailDAO().list(" and  orderId =" + id, OrderDetail.class, null, null, null, null);
+                                List<OrderDetail> ods = OrderDetailDAO.getInstance().list(" and  orderId =" + id, OrderDetail.class, null, null, null, null);
                                 if (ods != null && !ods.isEmpty()) {
                                     for (int i = 0; i < ods.size(); i++) {
 
@@ -183,7 +183,7 @@
                                 </td>
                                 <td><%=ods.get(i)._phoneCap().buildName()%>
                                 </td>
-                                <td><img src="<%=ods.get(i)._phoneColor().getImg()%>" width="50px" height="50px"/>
+                                <td><img src="<%=ods.get(i)._phoneColor().getImage()%>" width="50px" height="50px"/>
                                 </td>
                                 <td><%=ods.get(i).getQuantity()%>
                                 </td>

@@ -17,8 +17,41 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Cap> listCap = new CapDAO().list("", Cap.class, null, null, null, null);
-    List<String> errors = (List<String>) request.getAttribute("errors");
+    List<Cap> listCap = CapDAO.getInstance().
+            list
+                    (
+                            ""
+                            ,
+                            Cap
+                                    .
+                                    class
+                            ,
+                            null
+                            ,
+                            null
+                            ,
+                            null
+                            ,
+                            null
+                    );
+    List
+            <
+                    String
+                    >
+            errors
+            =
+            (
+                    List
+                            <
+                                    String
+                                    >
+                    )
+                    request
+                            .
+                            getAttribute
+                                    (
+                                            "errors"
+                                    );
 %>
 <!--Double navigation-->
 
@@ -41,9 +74,27 @@
             <div class="modal-body">
                 <%
 
-                    if (errors != null && !errors.isEmpty()) { %>
+                    if
+                    (
+                            errors
+                                    !=
+                                    null
+                                    &&
+                                    !
+                                            errors
+                                                    .
+                                                    isEmpty
+                                                            (
+                                                            )
+                    ) { %>
                 <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                    <% for (String error : errors) { %> <strong><%= error %>
+                    <% for
+                    (
+                            String
+                                    error
+                            :
+                            errors
+                    ) { %> <strong><%= error %>
                 </strong> <br> <% } %>
                     <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
@@ -52,7 +103,7 @@
                 <%
                     }
                 %>
-                <form id="form" action="/admin/manage/phone/cap" method="post" >
+                <form id="form" action="/admin/manage/phone/cap" method="post">
                     <table class="table table-hover border">
                         <thead>
 
@@ -241,7 +292,24 @@
                             </thead>
                             <tbody>
                             <%
-                                for (int i = 0; i < listCap.size(); i++) {
+                                for
+                                (
+                                        int
+                                        i
+                                        =
+                                        0
+                                        ;
+                                        i
+                                                <
+                                                listCap
+                                                        .
+                                                        size
+                                                                (
+                                                                )
+                                        ;
+                                        i
+                                                ++
+                                ) {
 
 
                             %>
@@ -252,11 +320,51 @@
                                 </th>
                                 <td><%= i%>
                                 </td>
-                                <td><%= listCap.get(i).getCap() + " " + listCap.get(i).getUnit()%>
+                                <td><%= listCap
+                                        .
+                                        get
+                                                (
+                                                        i
+                                                )
+                                                .
+                                        getCap
+                                                (
+                                                )
+                                        +
+                                        " "
+                                        +
+                                        listCap
+                                                .
+                                                get
+                                                        (
+                                                                i
+                                                        )
+                                                        .
+                                                getUnit
+                                                        (
+                                                        )%>
                                 </td>
-                                <td><%= listCap.get(i).getCreated_at()%>
+                                <td><%= listCap
+                                        .
+                                        get
+                                                (
+                                                        i
+                                                )
+                                                .
+                                        getCreated_at
+                                                (
+                                                )%>
                                     </br>
-                                    <%= listCap.get(i).getUpdated_at()%>
+                                    <%= listCap
+                                            .
+                                            get
+                                                    (
+                                                            i
+                                                    )
+                                                    .
+                                            getUpdated_at
+                                                    (
+                                                    )%>
                                 </td>
                                 <td>
                                     <a href="/admin/manage/phone/cap/edit?id=<%=listCap.get(i).getId()%>"><i

@@ -1,31 +1,37 @@
-FROM openjdk:11-jdk-slim
+# Use an official OpenJDK 11 image as the base image for the build stage
+FROM openjdk:11-jdk-slim as builder  
 
+# Install necessary tools (git, Maven)
+RUN apt-get update && apt-get install -y git maven && apt-get install -y vim
 
-# Cài đặt các công cụ cần thiết (git, Maven, OpenJDK, Tomcat)
-RUN apt-get update \
-    && apt-get install -y git maven tomcat9
+# Set the working directory
+WORKDIR /project_web
 
-# Tạo thư mục làm việc
-WORKDIR /app
+# Copy the source code into the working directory in the container
+COPY . .
 
-# Clone dự án từ Git (sử dụng PAT)
-RUN git clone https://oauth2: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@github.com/tranhuudan-02573/Web_ThayLong2.git project_web
-
-# Di chuyển vào thư mục dự án
-WORKDIR /app/project_web
-
-# Build ứng dụng Maven
+# Build the application using Maven
 RUN mvn clean package
 
-# Đổi tên tệp JAR thành ROOT.war
-RUN mv target/project_web.war /usr/local/tomcat/webapps/ROOT.war
+# Use an official Tomcat image for the final image
+FROM docker.io/library/tomcat:9-jre11
 
-# Khởi động Tomcat
-CMD service tomcat9 start && tail -f /var/log/tomcat9/catalina.out
+# Set the working directory
+WORKDIR /usr/local/tomcat/webapps
 
-EXPOSE 8088
+# Remove the existing ROOT directory
+RUN rm -rf ROOT
 
-# Đặt định dạng mã hóa Unicode
-ENV LANG = C.UTF-8
-ENV LC_ALL C.UTF-8
+# Copy the WAR file from the build stage into the webapps directory
+COPY /project_web/target/project_web.war ROOT.war
+
+# Expose port 8080
+EXPOSE 8080
+
+# Set the encoding to UTF-8
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+
+# Start Tomcat
+CMD ["catalina.sh", "run"]
 

@@ -27,7 +27,7 @@ public class IndexHandle extends HttpServlet {
         String address = request.getParameter("address");
         String phone = request.getParameter("phone");
         String email = request.getParameter("email");
-        Vendor color = new VendorDAO().get(" and name = '" + name + "'", Vendor.class, null).orElse(null);
+        Vendor color = VendorDAO.getInstance().get(" and name = '" + name + "'", Vendor.class, null).orElse(null);
 
         if (color != null) {
             List<String> errors = new ArrayList<>();
@@ -43,7 +43,7 @@ public class IndexHandle extends HttpServlet {
             color1.setAddress(address);
             color1.setPhone(phone);
             color1.setEmail(email);
-            new VendorDAO().save(color1);
+            VendorDAO.getInstance().save(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm nhà cung cấp thành công");
             response.sendRedirect("/admin/manage/phone/vendor");

@@ -22,7 +22,7 @@ public class WarrantyAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Warranty action = HttpUtil.of(request.getReader()).toModel(Warranty.class);
-        new WarrantyDAO().save(action);
+        WarrantyDAO.getInstance().save(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -33,7 +33,7 @@ public class WarrantyAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Warranty action = HttpUtil.of(request.getReader()).toModel(Warranty.class);
-        new WarrantyDAO().update(action);
+        WarrantyDAO.getInstance().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -44,7 +44,7 @@ public class WarrantyAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Warranty action = HttpUtil.of(request.getReader()).toModel(Warranty.class);
-        new WarrantyDAO().delete(action);
+        WarrantyDAO.getInstance().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 }

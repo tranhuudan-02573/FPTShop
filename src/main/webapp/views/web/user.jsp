@@ -2,11 +2,11 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.cartItems.Carts" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.cartItems.CartItem" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor" %>
@@ -1149,7 +1149,6 @@
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
                 })
             })
-
 
 
             $(window).on('load', function () {

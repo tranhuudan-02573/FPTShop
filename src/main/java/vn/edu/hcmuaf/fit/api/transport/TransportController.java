@@ -34,7 +34,7 @@ public class TransportController extends HttpServlet {
             t.setPass(pass);
             t.setEmail(email);
             t.setActive(false);
-            new TransportDAO().save(t);
+              TransportDAO.getInstance().save(t);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Đăng ký thành công");
         } else {
@@ -42,7 +42,6 @@ public class TransportController extends HttpServlet {
         }
 
         if (!errors.isEmpty()) {
-            System.out.println("dan");
             request.setAttribute("errors", errors);
             request.setAttribute("name", name);
             request.setAttribute("pass", pass);

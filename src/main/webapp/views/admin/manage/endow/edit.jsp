@@ -23,7 +23,8 @@
     <div class="container-fluid panel-scroll">
         <%
             String id = request.getParameter("id");
-            Endow promot = new EndowDAO().get(" and id = " + id, Endow.class, null).get();
+            Endow promot = EndowDAO.getInstance()
+                    .get(" and id = " + id, Endow.class, null).get();
         %>
         <div id="container">
             <!-- Table with panel -->

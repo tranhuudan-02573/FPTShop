@@ -18,7 +18,7 @@ public class AgencyController2 extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         String tinh = request.getParameter("tinh");
-        List<Agency> agencies = new AgencyDAO().list(" and ProvinceID = " + tinh  , Agency.class, null, null, null, null);
+        List<Agency> agencies =   AgencyDAO.getInstance().list(" and ProvinceID = " + tinh  , Agency.class, null, null, null, null);
 
 
         JSONObject jsonObject = new JSONObject();

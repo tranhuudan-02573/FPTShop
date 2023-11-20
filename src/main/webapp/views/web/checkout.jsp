@@ -7,12 +7,12 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page import="java.util.Map" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.TranportUntil" %>
 <%@ page import="java.net.URISyntaxException" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -592,6 +592,29 @@
 
         function refund() {
             window.location.href = "/pay/vnpay_refund";
+        }
+    </script>
+    <script >
+
+        async function sendRequestGeneratePDF(){
+            let fullname = $("#name").val();
+            let phonenumber = $("#phone").val();
+            let email = $("#email").val();
+            let addresses = $("#addresses :selected").text();
+            let addressDetails = $("#addressDetail :selected").val();
+            let payment = $("#payment :selected").val();
+
+            $.ajax({
+                type: "Post",
+                url: "${pageContext.request.contextPath}/gender-pdf",
+                ContentType: 'json',
+                headers: {Accept: "application/json;charset=utf-8"},
+                data:{"name":fullname,"phone":phonenumber,"email":email,"addresses":addresses,"payment":payment,"addressDetail":addressDetails},
+                async:false,
+                success: function (json) {
+                    console.log(json);
+                }
+            });
         }
     </script>
 </content>

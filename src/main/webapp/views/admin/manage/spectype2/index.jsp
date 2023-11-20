@@ -25,10 +25,10 @@
 <%
 
     String id = (String) request.getParameter("id");
-    List<Spec> listSpec = new SpecDAO().list(" and spec_typeId = " + id, Spec.class, null, null, null, null);
-    List<Spec> actions = new SpecDAO().list(" and specs.spec_typeId is null", Spec.class, null, null, null, SPEC_TYPE);
+    List<Spec> listSpec = SpecDAO.getInstance().list(" and spec_typeId = " + id, Spec.class, null, null, null, null);
+    List<Spec> actions = SpecDAO.getInstance().list(" and specs.spec_typeId is null", Spec.class, null, null, null, SPEC_TYPE);
     List<Spec> listSpec2 = (List<Spec>) request.getAttribute("specs2");
-    SpecType specType = new SpecTypeDAO().get(" and id = " + id, SpecType.class, null).get();
+    SpecType specType = SpecTypeDAO.getInstance().get(" and id = " + id, SpecType.class, null).get();
 %>
 <!--Double navigation-->
 <div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -70,7 +70,7 @@
                         </tbody>
                     </table>
                     <div class="modal-footer justify-content-center">
-                        <button type="submit"  class="btn btn-warning text-uppercase  ">tạo</button>
+                        <button type="submit" class="btn btn-warning text-uppercase  ">tạo</button>
                         <a type="button" class="btn btn-outline-warning waves-effect text-uppercase  "
                            data-dismiss="modal">Hủy</a>
                     </div>

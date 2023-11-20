@@ -21,7 +21,7 @@ public class PromotAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            Promot users = new PromotDAO().get(" and id= " + id, Promot.class, null).get();
+            Promot users = PromotDAO.getInstance().get(" and id= " + id, Promot.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -33,7 +33,7 @@ public class PromotAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Promot promot = HttpUtil.of(request.getReader()).toModel(Promot.class);
-        new PromotDAO().insertPromot(promot);
+        PromotDAO.getInstance().insertPromot(promot);
         mapper.writeValue(response.getOutputStream(), promot);
     }
 
@@ -43,7 +43,7 @@ public class PromotAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Promot promot = HttpUtil.of(request.getReader()).toModel(Promot.class);
-        new PromotDAO().updatePromot(promot);
+        PromotDAO.getInstance().updatePromot(promot);
         mapper.writeValue(response.getOutputStream(), promot);
     }
 
@@ -53,7 +53,7 @@ public class PromotAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Promot promot = HttpUtil.of(request.getReader()).toModel(Promot.class);
-        new PromotDAO().deletePromot(promot);
+        PromotDAO.getInstance().deletePromot(promot);
         mapper.writeValue(response.getOutputStream(), promot);
     }
 

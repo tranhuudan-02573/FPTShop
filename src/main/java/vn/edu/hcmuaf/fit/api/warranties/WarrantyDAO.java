@@ -9,6 +9,14 @@ public class WarrantyDAO extends AbstractDAO<Warranty> {
         super("warranties");
     }
 
+    private static WarrantyDAO instance;
+
+    public static WarrantyDAO getInstance() {
+        if (instance == null) {
+            instance = new WarrantyDAO();
+        }
+        return instance;
+    }
 
     public int save(Warranty w) {
         w.setCreated_at(new Timestamp(System.currentTimeMillis()));

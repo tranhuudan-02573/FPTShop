@@ -9,7 +9,13 @@ public class ColorDAO extends AbstractDAO<Color> {
     public ColorDAO() {
         super("colors");
     }
-
+    private static ColorDAO instance;
+    public static ColorDAO getInstance() {
+        if (instance == null) {
+            instance = new ColorDAO();
+        }
+        return instance;
+    }
     public int insertColor(Color pp) {
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pp.setUpdated_at(new Timestamp(System.currentTimeMillis()));

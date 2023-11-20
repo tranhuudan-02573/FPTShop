@@ -1,9 +1,8 @@
 package vn.edu.hcmuaf.fit.api.brands;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.api.users.User;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.helper.s3.S3Uploader;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -27,7 +26,6 @@ import java.util.Map;
         maxRequestSize = 1024 * 1024 * 50)
 public class BrandAPI extends HttpServlet {
 
-    AbstractDAO<Brand> brandAbstractDAO = new AbstractDAO<>("brands");
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
@@ -37,7 +35,7 @@ public class BrandAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            Brand users = new BrandDAO().get(" and id= " + id, Brand.class, null).get();
+            Brand users =   BrandDAO.getInstance().get(" and id= " + id, Brand.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -49,7 +47,7 @@ public class BrandAPI extends HttpServlet {
 
         String name = request.getParameter("name");
         String country = request.getParameter("country");
-        if (new BrandDAO().get(" and name='" + name + "'", Brand.class, null).orElse(null) != null) {
+        if (  BrandDAO.getInstance().get(" and name='" + name + "'", Brand.class, null).orElse(null) != null) {
             request.setAttribute("country", country);
             List<String> errors = new ArrayList<>();
             errors.add("Tên thương hiệu đã tồn tại");
@@ -69,7 +67,7 @@ public class BrandAPI extends HttpServlet {
             model.setName(name);
             model.setCountry(country);
 
-            new BrandDAO().insertBrand(model);
+              BrandDAO.getInstance().insertBrand(model);
             SessionUntil.set(request, "message", "Thêm thành công");
             SessionUntil.set(request, "type", "success");
             response.sendRedirect("/admin/manage/phone/brand");
@@ -82,7 +80,7 @@ public class BrandAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Brand newModel = HttpUtil.of(request.getReader()).toModel(Brand.class);
-        new BrandDAO().updateBrand(newModel);
+          BrandDAO.getInstance().updateBrand(newModel);
         mapper.writeValue(response.getOutputStream(), newModel);
     }
 
@@ -92,7 +90,7 @@ public class BrandAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Brand newModel = HttpUtil.of(request.getReader()).toModel(Brand.class);
-        new BrandDAO().deleteBrand(newModel);
+          BrandDAO.getInstance().deleteBrand(newModel);
         mapper.writeValue(response.getOutputStream(), "{}");
 
     }

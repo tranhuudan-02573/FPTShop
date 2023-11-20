@@ -12,7 +12,7 @@ import java.util.Map;
 import java.util.Optional;
 
 
-public class AbstractDAO<T> {
+public abstract class AbstractDAO<T> {
     protected String table;
 
 
@@ -29,10 +29,6 @@ public class AbstractDAO<T> {
         this.table = table;
     }
 
-
-    //
-//
-    // trả ra danh sách select 1 field trong bảng là String value và sql là câu query
     public List<?> listValue(String value, String sql, Class<?> t) {
         return JDBiConnector.get().withHandle(handle -> {
             return handle.createQuery("select distinct " + value + " from " + this.table + " where 1=1 " + sql).define("TABLE", this.table).mapTo(t).list();
@@ -41,7 +37,6 @@ public class AbstractDAO<T> {
 
 
     public List<T> list(String sql, Class<T> t, T t2, Integer num, Map<String, List<Object>> map, Variable.Global gl) {
-//        logDAO.saveLogInfo();
         String j = "";
         if (gl != null) {
             if (gl.equals(Variable.Global.JOIN_PHONE)) {
@@ -180,27 +175,24 @@ public class AbstractDAO<T> {
         });
     }
 
-    // insert 1 dòng dữ liệu trong bảng và trả ra id của  ảng nếu có
     public int insertWithId(String sql, T t) {
         try {
             return JDBiConnector.get().withHandle(handle -> {
-                handle.getConnection().setAutoCommit(false); // Disable auto-commit
+                handle.getConnection().setAutoCommit(false);
 
                 try {
                     Update rb = handle.createUpdate(sql);
                     if (t != null) rb.bindBean("t", t);
 
-                    // Thực hiện truy vấn INSERT
                     int result = rb.execute();
 
-                    // Trả về giá trị ID được sinh ra tự động
                     Object id = handle.createQuery("SELECT LAST_INSERT_ID()").mapTo(Long.class).one();
                     return (int) (long) id;
                 } catch (Exception e) {
-                    handle.rollback(); // Rollback trong trường hợp xảy ra lỗi
+                    handle.rollback();
                     throw e;
                 } finally {
-                    handle.getConnection().setAutoCommit(true); // Re-enable auto-commit
+                    handle.getConnection().setAutoCommit(true);
                 }
             });
         } catch (SQLException e) {
@@ -209,32 +201,30 @@ public class AbstractDAO<T> {
     }
 
 
-    // insert dùng cho bảng ko có id chỉ trả ra có insert thành công hay thât bại
     public boolean insert(String sql, T t) {
         return update(sql, t);
     }
 
 
-    //
     public boolean update(String sql, T t) throws RuntimeException {
         int i = 0;
         try {
             i = JDBiConnector.get().withHandle(handle -> {
-                handle.getConnection().setAutoCommit(false); // Chuyển đổi autocommit thành false
+                handle.getConnection().setAutoCommit(false);
 
                 try {
                     Update u = handle.createUpdate(sql);
                     if (t != null) u.bindBean("t", t);
                     int result = u.execute();
 
-                    handle.commit(); // Commit thay vì rollback
+                    handle.commit();
 
                     return result;
                 } catch (Exception e) {
-                    handle.rollback(); // Rollback trong trường hợp xảy ra lỗi
+                    handle.rollback();
                     throw e;
                 } finally {
-                    handle.getConnection().setAutoCommit(true); // Chuyển đổi lại autocommit thành true sau khi hoàn thành
+                    handle.getConnection().setAutoCommit(true);
                 }
             });
         } catch (SQLException e) {

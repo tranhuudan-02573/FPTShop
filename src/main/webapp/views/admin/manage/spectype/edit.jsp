@@ -18,7 +18,7 @@
 <body class="fixed-sn mdb-skin">
 <%
     String ids = request.getParameter("id");
-    SpecType specType = new SpecTypeDAO().get(" and id = " + ids, SpecType.class, null).get();
+    SpecType specType =   SpecTypeDAO.getInstance().get(" and id = " + ids, SpecType.class, null).get();
 
 %>
 <!--Double navigation-->

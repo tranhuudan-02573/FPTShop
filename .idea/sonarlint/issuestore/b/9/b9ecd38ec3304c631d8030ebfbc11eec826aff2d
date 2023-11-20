@@ -1,8 +1,0 @@
-
-U
-java:S1118":Add a private constructor to hide the implicit public one.(¹–üıÿÿÿÿ
-c
-java:S1854."HRemove this useless assignment to local variable "deleteObjectResponse".(º­ÅÃûÿÿÿÿ
-T
-java:S1481."9Remove this unused "deleteObjectResponse" local variable.(º­ÅÃûÿÿÿÿ
-E	java:S1060"+Replace this use of System.out by a logger.(ƒ¯®úÿÿÿÿ

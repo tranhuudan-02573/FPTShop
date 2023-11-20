@@ -52,10 +52,10 @@ public class PhoneStoreAPI extends HttpServlet {
         fileManage.delete(phone.getThumbnail().split("/")[4],
                 folder
         );
-        List<Image> images = new ImageDAO().list(" and phoneId=" + phone.getId(), Image.class, null, null, null, null);
+        List<Image> images =   ImageDAO.getInstance().list(" and phoneId=" + phone.getId(), Image.class, null, null, null, null);
         for (Image i : images
         ) {
-            new ImageDAO().deleteImage(i);
+              ImageDAO.getInstance().deleteImage(i);
             fileManage.delete(i.getLink().split("/")[4], folder);
         }
         mapper.writeValue(response.getOutputStream(), phone);

@@ -5,10 +5,10 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.joda.time.DateTime;
 import org.joda.time.Duration;
-import vn.edu.hcmuaf.fit.api.phones.Phone;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.commnon.Base;
 import org.joda.time.Period;
+import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
 import java.sql.Timestamp;
@@ -27,7 +27,8 @@ public class Sale extends Base<Sale> implements Serializable {
 
     public List<Phone> _phones() {
 
-        return new AbstractDAO<Phone>("phones").list(" and  enable is true  and saleId = " + this.id, Phone.class, null, null, null, null);
+        return PhoneDAO.getInstance()
+                .list(" and  enable is true  and saleId = " + this.id, Phone.class, null, null, null, null);
     }
 
 

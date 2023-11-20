@@ -18,7 +18,7 @@ public class ExportInvoiceDetailAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         String id = request.getParameter("id");
-        ExportInvoiceDetail exportInvoiceDetail = new ExportInvoiceDetailDAO().get(" and id = " + id, ExportInvoiceDetail.class, null).get();
+        ExportInvoiceDetail exportInvoiceDetail = ExportInvoiceDetailDAO.getInstance().get(" and id = " + id, ExportInvoiceDetail.class, null).get();
 
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("item", new JSONObject(exportInvoiceDetail));
@@ -34,7 +34,7 @@ public class ExportInvoiceDetailAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         ExportInvoiceDetail action = HttpUtil.of(request.getReader()).toModel(ExportInvoiceDetail.class);
-        new ExportInvoiceDetailDAO().save(action);
+        ExportInvoiceDetailDAO.getInstance().save(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -45,7 +45,7 @@ public class ExportInvoiceDetailAPI extends HttpServlet {
         response.setContentType("application/json");
 
         ExportInvoiceDetail action = HttpUtil.of(request.getReader()).toModel(ExportInvoiceDetail.class);
-        new ExportInvoiceDetailDAO().update(action);
+        ExportInvoiceDetailDAO.getInstance().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -56,7 +56,7 @@ public class ExportInvoiceDetailAPI extends HttpServlet {
         response.setContentType("application/json");
 
         ExportInvoiceDetail action = HttpUtil.of(request.getReader()).toModel(ExportInvoiceDetail.class);
-        new ExportInvoiceDetailDAO().delete(action);
+        ExportInvoiceDetailDAO.getInstance().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 }

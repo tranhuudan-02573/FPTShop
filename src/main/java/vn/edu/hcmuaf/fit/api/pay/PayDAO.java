@@ -10,6 +10,15 @@ public class PayDAO extends AbstractDAO<Pay> {
         super("pays");
     }
 
+    private static PayDAO instance;
+
+    public static PayDAO getInstance() {
+        if (instance == null) {
+            instance = new PayDAO();
+        }
+        return instance;
+    }
+
     public void save(Pay pay) {
 
 

@@ -21,7 +21,7 @@ public class VendorAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Vendor action = HttpUtil.of(request.getReader()).toModel(Vendor.class);
-        new VendorDAO().save(action);
+        VendorDAO.getInstance().save(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -32,7 +32,7 @@ public class VendorAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Vendor action = HttpUtil.of(request.getReader()).toModel(Vendor.class);
-        new VendorDAO().update(action);
+        VendorDAO.getInstance().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -43,7 +43,7 @@ public class VendorAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Vendor action = HttpUtil.of(request.getReader()).toModel(Vendor.class);
-        new VendorDAO().delete(action);
+        VendorDAO.getInstance().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 }

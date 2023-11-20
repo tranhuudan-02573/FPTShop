@@ -26,7 +26,7 @@
     if (phoneId != null) {
         sql = "and phoneId=" + phoneId;
     }
-    List<Review> reviews = new ReviewDAO().list(sql, Review.class, null, null, null, null);
+    List<Review> reviews =   ReviewDAO.getInstance().list(sql, Review.class, null, null, null, null);
 
 %>
 <!--Double navigation-->

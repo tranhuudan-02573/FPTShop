@@ -21,7 +21,7 @@ public class ImageColorAPI extends HttpServlet {
 
         if (id != null) {
 
-            List<ImageColor> data = new ImageColorDAO().list(" and phone_colorId = " + id, ImageColor.class, null, null, null, null);
+            List<ImageColor> data =   ImageColorDAO.getInstance().list(" and phone_colorId = " + id, ImageColor.class, null, null, null, null);
             String json = new Gson().toJson(data);
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
@@ -36,7 +36,7 @@ public class ImageColorAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         ImageColor action = HttpUtil.of(request.getReader()).toModel(ImageColor.class);
-        new ImageColorDAO().save(action);
+        ImageColorDAO.getInstance().save(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -47,7 +47,7 @@ public class ImageColorAPI extends HttpServlet {
         response.setContentType("application/json");
 
         ImageColor action = HttpUtil.of(request.getReader()).toModel(ImageColor.class);
-        new ImageColorDAO().update(action);
+        ImageColorDAO.getInstance().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -58,7 +58,7 @@ public class ImageColorAPI extends HttpServlet {
         response.setContentType("application/json");
 
         ImageColor action = HttpUtil.of(request.getReader()).toModel(ImageColor.class);
-        new ImageColorDAO().delete(action);
+        ImageColorDAO.getInstance().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 }

@@ -28,11 +28,11 @@
 <body class="fixed-sn mdb-skin">
 
 <%
-    List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
-    List<Model> models = new ModelDAO().list("", Model.class, null, null, null, null);
-    List<Cap> caps = new CapDAO().list("", Cap.class, null, null, null, null);
-    List<Sale> sales = new SaleDAO().list("", Sale.class, null, null, null, null);
-    List<Color> colors = new ColorDAO().list("", Color.class, null, null, null, null);
+    List<Brand> brands =   BrandDAO.getInstance().list("", Brand.class, null, null, null, null);
+    List<Model> models =   ModelDAO.getInstance().list("", Model.class, null, null, null, null);
+    List<Cap> caps =   CapDAO.getInstance().list("", Cap.class, null, null, null, null);
+    List<Sale> sales =   SaleDAO.getInstance().list("", Sale.class, null, null, null, null);
+    List<Color> colors =   ColorDAO.getInstance().list("", Color.class, null, null, null, null);
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
     String desc = (String) request.getAttribute("desc");
@@ -399,6 +399,21 @@
     <script src="/lib/ckfinder/ckfinder.js"></script>
     <script src="/lib/ckeditor/ckeditor.js"></script>
     <script>
+        <%--onclick="BrowseServer('${acc.id}')"--%>
+
+            // function BrowseServer(id)
+            // {
+            //     var finder = new CKFinder();
+            //     // finder.basePath = '../';
+            //     finder.selectActionFunction = function (fileUrl){
+            //         console.log(document.getElementById(id));
+            //         $("#avatar").val(fileUrl);
+            //         $("#img_avatar").prop('src', fileUrl);
+            //         console.log(fileUrl);
+            //     };
+            //     finder.popup();
+            // }
+
         // const ck = CKEDITOR.replace('editor');
         // CKFinder.setupFCKeditor(ck, '/lib/ckfinder/');
 

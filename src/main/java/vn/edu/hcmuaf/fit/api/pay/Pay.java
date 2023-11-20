@@ -23,8 +23,10 @@ public class Pay extends Base<Pay> {
     private String status;
     private Integer vnp_TransactionStatus;
     private Integer vnp_Amount;
+
     public Order _order() {
-        return new OrderDAO().get(" and id = " + vnp_TxnRef, Order.class, null).get();
+        return OrderDAO.getInstance()
+                .get(" and id = " + vnp_TxnRef, Order.class, null).get();
     }
 
 }

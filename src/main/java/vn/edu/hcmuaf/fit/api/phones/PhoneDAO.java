@@ -8,7 +8,13 @@ public class PhoneDAO extends AbstractDAO<Phone> {
     public PhoneDAO() {
         super("phones");
     }
-
+    private static PhoneDAO instance;
+    public static PhoneDAO getInstance() {
+        if (instance == null) {
+            instance = new PhoneDAO();
+        }
+        return instance;
+    }
     public void updateDelete(Phone phone) {
         if (new PhoneDAO().get(" and id=" + phone.getId(), Phone.class, null).get().getIsDelete()) {
             phone.setRestored_at(new Timestamp(System.currentTimeMillis()));

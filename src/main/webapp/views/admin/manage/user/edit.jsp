@@ -21,7 +21,7 @@
 
 <%
     String id = request.getParameter("id");
-    User user = new UserDAO().get(" and id = " + id, User.class, null).get();
+    User user =   UserDAO.getInstance().get(" and id = " + id, User.class, null).get();
 %>
 
 <!--Main Layout-->

@@ -12,6 +12,15 @@ public class PhoneEndowDAO extends AbstractDAO<PhoneEndow> {
         super("phone_endow");
     }
 
+    private static PhoneEndowDAO instance;
+
+    public static PhoneEndowDAO getInstance() {
+        if (instance == null) {
+            instance = new PhoneEndowDAO();
+        }
+        return instance;
+    }
+
     public void insertPhonePromot(PhoneEndow pp, int id) {
         pp.setPhoneId(id);
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));

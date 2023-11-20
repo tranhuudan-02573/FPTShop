@@ -15,7 +15,7 @@ import static vn.edu.hcmuaf.fit.constant.Variable.Global.JOIN_USER;
 public class HistoryUser extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        List<HistoryLogin> list = new HistoryDAO().list(" and users.permission = 'USER'", HistoryLogin.class, null, null, null, JOIN_USER);
+        List<HistoryLogin> list =   HistoryDAO.getInstance().list(" and users.permission = 'USER'", HistoryLogin.class, null, null, null, JOIN_USER);
 
         request.setAttribute("list", list);
         request.getRequestDispatcher("/views/admin/history.jsp").forward(request, response);

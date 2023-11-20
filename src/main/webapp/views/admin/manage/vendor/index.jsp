@@ -19,7 +19,7 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Vendor> reviews = new VendorDAO().list("", Vendor.class, null, null, null, null);
+    List<Vendor> reviews =   VendorDAO.getInstance().list("", Vendor.class, null, null, null, null);
     List<String> errors = (List<String>) request.getAttribute("errors");
     String address = (String) request.getAttribute("address");
     String email = (String) request.getAttribute("email");

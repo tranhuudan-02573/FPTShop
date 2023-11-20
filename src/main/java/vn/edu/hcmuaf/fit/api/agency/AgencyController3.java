@@ -19,7 +19,7 @@ public class AgencyController3 extends HttpServlet {
 
         String huyen = request.getParameter("huyen");
 
-        List<Agency> agencies = new AgencyDAO().list(" and DistrictID = " + huyen, Agency.class, null, null, null, null);
+        List<Agency> agencies =   AgencyDAO.getInstance().list(" and DistrictID = " + huyen, Agency.class, null, null, null, null);
         JSONObject jsonObject = new JSONObject();
         JSONArray jsonArray = new JSONArray();
 

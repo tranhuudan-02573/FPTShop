@@ -1,12 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
-import vn.edu.hcmuaf.fit.config.logs.LogDAO;
-import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
+import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -24,29 +23,35 @@ public class ActivePass extends HttpServlet {
         String token = request.getParameter("token");
         String pass = request.getParameter("pass");
         String page = "/home";
-        ConfirmationToken confirmationToken = new ConfirmationTokenDAO().get(" and token = '" + token + "' and method='reset-pass'", ConfirmationToken.class, null).orElse(null);
+        ConfirmationToken confirmationToken = ConfirmationTokenDAO.getInstance()
+                .get(" and token = '" + token + "' and method='reset-pass'", ConfirmationToken.class, null).orElse(null);
 
         if (confirmationToken != null) {
             if (confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
                 SessionUntil.set(request, "type", "error");
 
-                new LogDAO().saveLogInfo(request, "token đã hết hạn vui lòng đăng nhập lại", ActiveEmail.class);
+                LogDAO.getInstance()
+                        .saveLogInfo(request, "token đã hết hạn vui lòng đăng nhập lại", ActiveEmail.class);
 
                 SessionUntil.set(request, "message", "token đã hết hạn vui lòng đăng nhập lại");
             } else if (confirmationToken.getConfirmed_at() != null) {
 
-                new LogDAO().saveLogInfo(request, "token đã được sử dụng vui lòng đăng nhập lại", ActiveEmail.class);
+                LogDAO.getInstance()
+                        .saveLogInfo(request, "token đã được sử dụng vui lòng đăng nhập lại", ActiveEmail.class);
 
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "token đã được sử dụng vui lòng đăng nhập lại");
             } else {
                 User user = confirmationToken._user();
-                new ConfirmationTokenDAO().active(token);
-                new UserDAO().updatePass(user, pass);
+                ConfirmationTokenDAO.getInstance()
+                        .active(token);
+                UserDAO.getInstance()
+                        .updatePass(user, pass);
                 SessionUntil.set(request, "type", "success");
 
 
-                new LogDAO().saveLogInfo(request, "chúc mừng bạn đã reset mật khẩu thành công", ActiveEmail.class);
+                LogDAO.getInstance()
+                        .saveLogInfo(request, "chúc mừng bạn đã reset mật khẩu thành công", ActiveEmail.class);
 
                 SessionUntil.set(request, "message", "chúc mừng bạn đã reset mật khẩu thành công");
                 page = "/home#show";
@@ -61,7 +66,8 @@ public class ActivePass extends HttpServlet {
         String key = request.getParameter("key");
         String pass = request.getParameter("pass");
         String page = "";
-        ConfirmationToken confirmationToken = new AbstractDAO<ConfirmationToken>("confirmationtoken").get(" and token='" + key + "'", ConfirmationToken.class, null).orElse(null);
+        ConfirmationToken confirmationToken = ConfirmationTokenDAO.getInstance()
+                .get(" and token='" + key + "'", ConfirmationToken.class, null).orElse(null);
         if (confirmationToken != null && confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "token da het han vui long ban dang nhap lai");
@@ -73,9 +79,11 @@ public class ActivePass extends HttpServlet {
             page = "/user-profile";
 
         } else {
-            new ConfirmationTokenDAO().active(key);
-            User user = new UserDAO().get(" and email='" + email + "'", User.class, null).get();
-            new UserDAO().updatePass(user, pass);
+            ConfirmationTokenDAO.getInstance()
+                    .active(key);
+            User user = UserDAO.getInstance().get(" and email='" + email + "'", User.class, null).get();
+            UserDAO.getInstance()
+                    .updatePass(user, pass);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "da cap nhat thanh cong");
             SessionUntil.delItem(request, Variable.Global.USER.toString());

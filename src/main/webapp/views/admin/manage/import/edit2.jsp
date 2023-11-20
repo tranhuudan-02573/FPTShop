@@ -21,7 +21,8 @@
 <!--/.Double navigation-->
 <%
     String id = request.getParameter("id");
-    ImportInvoiceDetail importInvoiceDetail = new ImportInvoiceDetailDAO().get(" and id=" + id, ImportInvoiceDetail.class, null).get();
+    ImportInvoiceDetail importInvoiceDetail =   ImportInvoiceDetailDAO.getInstance()
+            .get(" and id=" + id, ImportInvoiceDetail.class, null).get();
 %>
 <!--Main Layout-->
 <main class="mt-1">

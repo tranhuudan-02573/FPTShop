@@ -6,7 +6,13 @@ public class TransportDAO extends AbstractDAO<TransportModel> {
     public TransportDAO() {
         super("transports");
     }
-
+    private static TransportDAO instance;
+    public static TransportDAO getInstance() {
+        if (instance == null) {
+            instance = new TransportDAO();
+        }
+        return instance;
+    }
     public void changePass(TransportModel t) {
         update("update transports set pass = :t.pass where id =:t.id ", t);
     }

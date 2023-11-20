@@ -12,7 +12,13 @@ public class PromotDAO extends AbstractDAO<Promot> {
         super("promots");
 
     }
-
+    private static PromotDAO instance;
+    public static PromotDAO getInstance() {
+        if (instance == null) {
+            instance = new PromotDAO();
+        }
+        return instance;
+    }
     public PromotDAO(String table) {
         super(table);
     }

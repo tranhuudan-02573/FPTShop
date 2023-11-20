@@ -23,7 +23,8 @@
         <%
             String ids = request.getParameter("id");
 
-            Color color = new ColorDAO().get(" and id = " + ids, Color.class, null).get();
+            Color color = ColorDAO.getInstance()
+                    .get(" and id = " + ids, Color.class, null).get();
         %>
         <div id="container">
             <!-- Table with panel -->

@@ -19,7 +19,7 @@ public class OrderAPI extends HttpServlet {
         response.setContentType("application/json");
         String id = request.getParameter("id");
         if (id != null) {
-            Order users = new OrderDAO().get(" and id= " + id, Order.class, null).get();
+            Order users =   OrderDAO.getInstance().get(" and id= " + id, Order.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");

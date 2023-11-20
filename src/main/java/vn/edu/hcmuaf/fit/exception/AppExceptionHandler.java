@@ -12,30 +12,23 @@ import java.io.PrintWriter;
 public class AppExceptionHandler extends HttpServlet {
     private static final long serialVersionUID = 1L;
 
-    protected void doGet(HttpServletRequest request,
-                         HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         processError(request, response);
     }
 
-    protected void doPost(HttpServletRequest request,
-                          HttpServletResponse response) throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         processError(request, response);
     }
 
-    private void processError(HttpServletRequest request,
-                              HttpServletResponse response) throws IOException {
+    private void processError(HttpServletRequest request, HttpServletResponse response) throws IOException {
         // Analyze the servlet exception
-        Throwable throwable = (Throwable) request
-                .getAttribute("javax.servlet.error.exception");
-        Integer statusCode = (Integer) request
-                .getAttribute("javax.servlet.error.status_code");
-        String servletName = (String) request
-                .getAttribute("javax.servlet.error.servlet_name");
+        Throwable throwable = (Throwable) request.getAttribute("javax.servlet.error.exception");
+        Integer statusCode = (Integer) request.getAttribute("javax.servlet.error.status_code");
+        String servletName = (String) request.getAttribute("javax.servlet.error.servlet_name");
         if (servletName == null) {
             servletName = "Unknown";
         }
-        String requestUri = (String) request
-                .getAttribute("javax.servlet.error.request_uri");
+        String requestUri = (String) request.getAttribute("javax.servlet.error.request_uri");
         if (requestUri == null) {
             requestUri = "Unknown";
         }

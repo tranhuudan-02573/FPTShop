@@ -24,7 +24,7 @@ public class IndexHandle extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String name = request.getParameter("name");
-        Endow color = new EndowDAO().get(" and name = '" + name + "'", Endow.class, null).orElse(null);
+        Endow color = EndowDAO.getInstance().get(" and name = '" + name + "'", Endow.class, null).orElse(null);
 
         if (color != null) {
             List<String> errors = new ArrayList<>();
@@ -34,7 +34,7 @@ public class IndexHandle extends HttpServlet {
         } else {
             Endow color1 = new Endow();
             color1.setName(name);
-            new EndowDAO().save(color1);
+            EndowDAO.getInstance().save(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm ưu đãi thành công");
             response.sendRedirect("/admin/manage/phone/endow");

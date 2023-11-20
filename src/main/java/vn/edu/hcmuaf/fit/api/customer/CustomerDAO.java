@@ -8,7 +8,13 @@ public class CustomerDAO extends AbstractDAO<Customer> {
     public CustomerDAO() {
         super("customers");
     }
-
+    private static CustomerDAO instance;
+    public static CustomerDAO getInstance() {
+        if (instance == null) {
+            instance = new CustomerDAO( );
+        }
+        return instance;
+    }
     public int save(Customer customer) {
         customer.setCreated_at(new Timestamp(System.currentTimeMillis()));
         customer.setUpdated_at(new Timestamp(System.currentTimeMillis()));

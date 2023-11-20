@@ -23,7 +23,7 @@ public class SocialAccountAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         SocialAccount action = HttpUtil.of(request.getReader()).toModel(SocialAccount.class);
-        new SocialAccountDAO().save(action);
+          SocialAccountDAO.getInstance().save(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -34,7 +34,7 @@ public class SocialAccountAPI extends HttpServlet {
         response.setContentType("application/json");
 
         SocialAccount action = HttpUtil.of(request.getReader()).toModel(SocialAccount.class);
-        new SocialAccountDAO().update(action);
+        SocialAccountDAO.getInstance().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -45,7 +45,7 @@ public class SocialAccountAPI extends HttpServlet {
         response.setContentType("application/json");
 
         SocialAccount action = HttpUtil.of(request.getReader()).toModel(SocialAccount.class);
-        new SocialAccountDAO().delete(action);
+        SocialAccountDAO.getInstance().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 }

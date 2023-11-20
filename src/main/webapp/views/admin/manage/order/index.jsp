@@ -3,7 +3,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.promots.Promot" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.reviews.Review" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.orders.Order" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.orders.OrderDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -21,12 +21,12 @@
 <%
 
     String sql = "";
-    String id  = request.getParameter("id");
-    if(id != null){
-        sql = "and userId = "+id;
+    String id = request.getParameter("id");
+    if (id != null) {
+        sql = "and userId = " + id;
     }
 
-    List<Order> orders = new OrderDAO().list( sql, Order.class, null, null, null, null);
+    List<Order> orders = OrderDAO.getInstance().list(sql, Order.class, null, null, null, null);
 %>
 <!--Double navigation-->
 
@@ -187,7 +187,7 @@
                                 %>
                                 <td><%=i%>
                                 </td>
-                                <td><%=(orders.get(i).getUserId() != null) ? orders.get(i)._user().getName() : orders.get(i)._customer().getName()%>
+                                <td><%=orders.get(i).getName() %>
                                 </td>
                                 <td><%=FormatMoney.format(orders.get(i).getTotal())%>
                                 </td>

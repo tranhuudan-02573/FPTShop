@@ -26,9 +26,9 @@
 
     String id = request.getParameter("id");
     User user = (User) SessionUntil.get(request, "ADMIN");
-    User user1 = new UserDAO().get(" and id = " + id, User.class, null).get();
+    User user1 =   UserDAO.getInstance().get(" and id = " + id, User.class, null).get();
     List<PermissionAction> permissionActionList = new PermissionActionDAO().list(" and userId = " + id, PermissionAction.class, null, null, null, null);
-    List<Action> actions = new ActionDAO().list(" and permission_action.actionId is null", Action.class, null, null, null, PERMISSION_ACTION);
+    List<Action> actions =   ActionDAO.getInstance().list(" and permission_action.actionId is null", Action.class, null, null, null, PERMISSION_ACTION);
 %>
 <div class="modal fade" id="modal_show" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
      aria-hidden="true">

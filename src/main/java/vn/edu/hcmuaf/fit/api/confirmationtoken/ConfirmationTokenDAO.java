@@ -6,7 +6,13 @@ public class ConfirmationTokenDAO extends AbstractDAO<ConfirmationToken> {
     public ConfirmationTokenDAO() {
         super("confirmationtoken");
     }
-
+    private static ConfirmationTokenDAO instance;
+    public static ConfirmationTokenDAO getInstance() {
+        if (instance == null) {
+            instance = new ConfirmationTokenDAO();
+        }
+        return instance;
+    }
     public int save(ConfirmationToken confirmationToken) {
         return insertWithId("INSERT INTO confirmationtoken(token,created_at,expired_at,userId,method) VALUES(:t.token,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP + INTERVAL 15 MINUTE,:t.userId,:t.method)", confirmationToken);
 

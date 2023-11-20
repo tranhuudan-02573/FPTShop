@@ -34,7 +34,7 @@ public class ModelAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            Model users = new ModelDAO().get(" and id= " + id, Model.class, null).get();
+            Model users =   ModelDAO.getInstance().get(" and id= " + id, Model.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -47,7 +47,7 @@ public class ModelAPI extends HttpServlet {
 
         String brandId = request.getParameter("brandId");
         String name = request.getParameter("name");
-        if (new ModelDAO().get(" and name='" + name + "'", Model.class, null).orElse(null) != null) {
+        if (ModelDAO.getInstance().get(" and name='" + name + "'", Model.class, null).orElse(null) != null) {
             request.setAttribute("brandId", brandId);
             List<String> errors = new ArrayList<>();
             errors.add("Tên đã tồn tại");
@@ -67,7 +67,7 @@ public class ModelAPI extends HttpServlet {
             model.setName(name);
             model.setBrandId(Integer.parseInt(brandId));
 
-            new ModelDAO().insertModel(model);
+            ModelDAO.getInstance().insertModel(model);
             SessionUntil.set(request, "message", "Thêm thành công");
             SessionUntil.set(request, "type", "success");
             response.sendRedirect("/admin/manage/phone/model");
@@ -81,7 +81,7 @@ public class ModelAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Model model = HttpUtil.of(request.getReader()).toModel(Model.class);
-        new ModelDAO().updateModel(model);
+        ModelDAO.getInstance().updateModel(model);
         mapper.writeValue(response.getOutputStream(), model);
     }
 
@@ -91,7 +91,7 @@ public class ModelAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Model model = HttpUtil.of(request.getReader()).toModel(Model.class);
-        new ModelDAO().deleteModel(model);
+        ModelDAO.getInstance().deleteModel(model);
         mapper.writeValue(response.getOutputStream(), model);
     }
 

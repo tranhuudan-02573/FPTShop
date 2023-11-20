@@ -21,12 +21,14 @@ public class CheckoutController extends HttpServlet {
         if (carts.getAll(false).size() == 0) {
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "bạn chưa có sản phẩm nào trong giỏ hàng");
-            new LogDAO().saveLogInfo(request, "không có sản phẩm khi Vào trang carts", CheckoutController.class);
+              LogDAO.getInstance()
+                      .saveLogInfo(request, "không có sản phẩm khi Vào trang carts", CheckoutController.class);
 
             response.sendRedirect("/carts");
 
         } else {
-            new LogDAO().saveLogInfo(request, " Vào trang carts", CheckoutController.class);
+              LogDAO.getInstance()
+                      .saveLogInfo(request, " Vào trang carts", CheckoutController.class);
             Statics.visits.putIfAbsent("Trang đặt hàng", Statics.visits.getOrDefault("Trang đặt hàng", 0) + 1);
             request.getRequestDispatcher("/views/web/checkout.jsp").forward(request, response);
         }

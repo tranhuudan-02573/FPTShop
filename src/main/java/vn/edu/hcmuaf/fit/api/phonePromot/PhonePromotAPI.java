@@ -22,7 +22,7 @@ public class PhonePromotAPI extends HttpServlet {
         String id2 = request.getParameter("promotId");
 
         if (id != null && id2 != null) {
-            PhonePromot permissionAction = new PhonePromotDAO().get(" and phoneId=" + id + " and promotId=" + id2, PhonePromot.class, null).get();
+            PhonePromot permissionAction = PhonePromotDAO.getInstance().get(" and phoneId=" + id + " and promotId=" + id2, PhonePromot.class, null).get();
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -34,7 +34,7 @@ public class PhonePromotAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhonePromot permissionAction = HttpUtil.of(request.getReader()).toModel(PhonePromot.class);
-        new PhonePromotDAO().insertPhonePromot(permissionAction);
+        PhonePromotDAO.getInstance().insertPhonePromot(permissionAction);
         mapper.writeValue(response.getOutputStream(), permissionAction);
     }
 
@@ -46,7 +46,7 @@ public class PhonePromotAPI extends HttpServlet {
         response.setContentType("application/json");
 
         PhonePromot permissionAction = HttpUtil.of(request.getReader()).toModel(PhonePromot.class);
-        if (new PhonePromotDAO().updatePromot(permissionAction)) {
+        if (PhonePromotDAO.getInstance().updatePromot(permissionAction)) {
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else {
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -61,7 +61,7 @@ public class PhonePromotAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhonePromot permissionAction = HttpUtil.of(request.getReader()).toModel(PhonePromot.class);
-        new PhonePromotDAO().deletePhonePromot(permissionAction);
+        PhonePromotDAO.getInstance().deletePhonePromot(permissionAction);
         mapper.writeValue(response.getOutputStream(), "{}");
     }
 

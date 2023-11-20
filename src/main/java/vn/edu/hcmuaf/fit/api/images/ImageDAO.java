@@ -10,7 +10,13 @@ public class ImageDAO extends AbstractDAO<Image> {
     public ImageDAO() {
         super("images");
     }
-
+    private static ImageDAO instance;
+    public static ImageDAO getInstance() {
+        if (instance == null) {
+            instance = new ImageDAO();
+        }
+        return instance;
+    }
     public int insertImage(Image img, int id) {
         img.setPhoneId(id);
         img.setCreated_at(new Timestamp(System.currentTimeMillis()));

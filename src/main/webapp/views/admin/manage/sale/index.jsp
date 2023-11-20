@@ -1,7 +1,7 @@
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.sales.Sale" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.sales.SaleDAO" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page import="java.sql.Timestamp" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -17,7 +17,7 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Sale> listSale = new SaleDAO().list("", Sale.class, null, null, null, null);
+    List<Sale> listSale =   SaleDAO.getInstance().list("", Sale.class, null, null, null, null);
 
 
     List<String> errors = (List<String>) request.getAttribute("errors");

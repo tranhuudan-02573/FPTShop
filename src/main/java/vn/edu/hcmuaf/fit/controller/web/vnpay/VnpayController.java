@@ -17,7 +17,7 @@ public class VnpayController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
         Integer id = (Integer) request.getAttribute("id");
-        Order order = new OrderDAO().get(" and id = " + id, Order.class, null).get();
+        Order order =   OrderDAO.getInstance().get(" and id = " + id, Order.class, null).get();
         if (id != null) {
 
             request.setAttribute("total", order.getTotal());
