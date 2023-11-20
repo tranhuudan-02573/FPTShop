@@ -16,7 +16,7 @@ import java.util.List;
 public class AgencyController extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        List<Agency> agencies = new AgencyDAO().list1("ProvinceID", " and `enable` is true ", Agency.class);
+        List<Agency> agencies = AgencyDAO.getInstance().list1("ProvinceID", " and `enable` is true ", Agency.class);
 
 
         JSONObject jsonObject = new JSONObject();

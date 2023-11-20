@@ -21,7 +21,8 @@ public class ActionAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            Action users = new ActionDAO().get(" and id= " + id, Action.class, null).get();
+            Action users = ActionDAO.getInstance
+                    ().get(" and id= " + id, Action.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -33,7 +34,7 @@ public class ActionAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Action action = HttpUtil.of(request.getReader()).toModel(Action.class);
-        new ActionDAO().save(action);
+        ActionDAO.getInstance().save(action);
         mapper.writeValue(response.getOutputStream(), action);
 
     }
@@ -46,7 +47,7 @@ public class ActionAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Action action = HttpUtil.of(request.getReader()).toModel(Action.class);
-        new ActionDAO().update(action);
+        ActionDAO.getInstance().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -58,7 +59,7 @@ public class ActionAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Action action = HttpUtil.of(request.getReader()).toModel(Action.class);
-        new ActionDAO().delete(action);
+        ActionDAO.getInstance().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
 
     }

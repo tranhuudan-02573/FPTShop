@@ -58,7 +58,7 @@ public class CreateHandle extends HttpServlet {
         List<String> error = new ArrayList<>();
 
 
-        if (new PhoneDAO().get(" and name  = '" + name + "'", Phone.class, null).orElse(null) != null) {
+        if (PhoneDAO.getInstance().get(" and name  = '" + name + "'", Phone.class, null).orElse(null) != null) {
             request.setAttribute("desc", desc);
             request.setAttribute("content", content);
             request.setAttribute("weight", weight);
@@ -101,7 +101,7 @@ public class CreateHandle extends HttpServlet {
             phone.setThumbnail(path);
             phone.setCreated_by(user.getId());
             phone.setIsDelete(false);
-            int id = new PhoneDAO().savePhone(phone);
+            int id = PhoneDAO.getInstance().savePhone(phone);
 
             PhoneCap phoneCap = new PhoneCap();
             phoneCap.setPhoneId(id);
@@ -117,16 +117,17 @@ public class CreateHandle extends HttpServlet {
             map.put("name", thumnail2.getName());
             map.put("filename", thumnail2.getSubmittedFileName());
             String path2 = S3Uploader.uploadFile(thumnail2, "phone/color/thumbnail/" + thumnail2.getSubmittedFileName(), thumnail2.getContentType(), map2);
-            int id2 = new PhoneColorDAO().savePhoneColor(phoneColor);
+            int id2 = PhoneColorDAO.getInstance().savePhoneColor(phoneColor);
 
             ImageColor imageColor = new ImageColor();
             imageColor.setPhone_colorId(id2);
             imageColor.setLink(path2);
             imageColor.setName(thumnail2.getName());
 
-            new ImageColorDAO().save(imageColor);
+            ImageColorDAO.getInstance().save(imageColor);
 
-            new PhoneCapDAO().save(phoneCap);
+            PhoneCapDAO.getInstance()
+                    .save(phoneCap);
 //            if(Integer.parseInt(saleId)!=0)new PhoneCapDAO().update("update phone_cap set priceSale = "++" where priceSale is not null and capId = "+capId,null);
 
             SessionUntil.set(request, "type", "success");

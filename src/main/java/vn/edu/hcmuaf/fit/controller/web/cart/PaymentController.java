@@ -2,12 +2,16 @@ package vn.edu.hcmuaf.fit.controller.web.cart;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
-import vn.edu.hcmuaf.fit.constant.Variable;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.agency.Agency;
 import vn.edu.hcmuaf.fit.api.agency.AgencyDAO;
+import vn.edu.hcmuaf.fit.api.caps.Cap;
 import vn.edu.hcmuaf.fit.api.cartItems.CartItem;
 import vn.edu.hcmuaf.fit.api.cartItems.CartItemDAO;
 import vn.edu.hcmuaf.fit.api.cartItems.Carts;
+import vn.edu.hcmuaf.fit.api.colors.Color;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.api.customer.Customer;
@@ -17,22 +21,30 @@ import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetailDAO;
 import vn.edu.hcmuaf.fit.api.orders.Order;
 import vn.edu.hcmuaf.fit.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCapDAO;
+import vn.edu.hcmuaf.fit.api.phones.Phone;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.helper.MailReceipt;
+import vn.edu.hcmuaf.fit.commnon.Base;
+import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.helper.Statics;
+import vn.edu.hcmuaf.fit.helper.mail.MailReceipt;
+import vn.edu.hcmuaf.fit.helper.pdf.GenderPdf;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
 
+import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.io.File;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.io.Serializable;
 import java.net.URISyntaxException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -63,8 +75,10 @@ public class PaymentController extends HttpServlet {
         String ProvinceID = request.getParameter("ProvinceID");
         String DistrictID = request.getParameter("DistrictID");
         String WardID = request.getParameter("WardCode");
-        Agency agency = new AgencyDAO().getMin(Integer.parseInt(ProvinceID), Integer.parseInt(DistrictID), WardID);
+        Agency agency = AgencyDAO.getInstance().getMin(Integer.parseInt(ProvinceID), Integer.parseInt(DistrictID), WardID);
         Order order = new Order();
+        Order2 order2 = new Order2();
+
         order.setDiscount(carts.totalOr() - carts.totalSale());
         order.setPriceOr(carts.totalOr());
         order.setPriceSale(carts.totalSale());
@@ -103,7 +117,8 @@ public class PaymentController extends HttpServlet {
             user.setAddress(cusAddress);
             user.setName(cusName);
             user.setGender(cusGender.equals("true"));
-            new UserDAO().update(user);
+            UserDAO.getInstance()
+                    .update(user);
             page = "/user-profile#panel22";
         } else {
             Customer customer = new Customer();
@@ -112,13 +127,15 @@ public class PaymentController extends HttpServlet {
             customer.setPhone(cusPhone);
             customer.setName(cusName);
             customer.setGender(cusGender.equals("true"));
-            int idcus = new CustomerDAO().save(customer);
+            int idcus = CustomerDAO.getInstance
+                    ().save(customer);
             order.setCustomerId(idcus);
             page = "/carts";
         }
 
-        int id = new OrderDAO().save(order);
-
+        int id = OrderDAO.getInstance()
+                .save(order);
+        List<OrderDetail> orderItems = new ArrayList<>();
         for (CartItem item : cartItems) {
             // save cart Items
             OrderDetail oderDetail = new OrderDetail();
@@ -133,13 +150,15 @@ public class PaymentController extends HttpServlet {
             oderDetail.setTotalPrice(item.totalSale());
             oderDetail.setPriceUnitOr(item._phoneCap().getPriceOr());
             oderDetail.setPriceUnitSale(item._phoneCap().getPriceSale());
+            order2.add(oderDetail);
 
+            PhoneCapDAO.getInstance()
+                    .updateSL(item.getPhoneId(), item.getCapId(), item.getQuantity());
 
-            new PhoneCapDAO().updateSL(item.getPhoneId(), item.getCapId(), item.getQuantity());
+            OrderDetailDAO.getInstance
+                    ().save(oderDetail);
 
-            new OrderDetailDAO().save(oderDetail);
-
-            new CartItemDAO().delete(item);
+            CartItemDAO.getInstance().delete(item);
 
         }
 
@@ -151,14 +170,47 @@ public class PaymentController extends HttpServlet {
             token.setToken(UUID.randomUUID().toString());
             token.setOrderId(id);
 
-            new ConfirmationTokenDAO().save2(token);
-
-            MailReceipt.send(cusEmail, id, token.getToken());
-            carts.clear();
+            ConfirmationTokenDAO.getInstance()
+                    .save2(token);
+//            String emailTo = request.getParameter("email");
+//            if (emailTo != null) {
+//                StringBuilder result = new StringBuilder();
+//                InputStream is = new URL(AssetProperties.getBaseUrl() + "views/web/content_mail/active_user.jsp").openStream();
+//                BufferedReader netIn = new BufferedReader(new InputStreamReader(is, StandardCharsets.UTF_8));
+//                String line = "";
+//                String link = AssetProperties.getBaseUrl() + "activeAccountSuccess";
+//                while ((line = netIn.readLine()) != null) {
+//                    String old = "#baseurl#";
+//                    if (line.contains(old)) {
+//                        line = line.replaceAll(old, link);
+//                    }
+//                    result.append(line.trim());
+//                }
+//                boolean test = se.sendEmail(emailTo, result.toString());
+//                if (test) {
+//                    RequestDispatcher rd = request.getRequestDispatcher("/user-home");
+//                    rd.forward(request, response);
+//                }
+            order2.setOrder(order);
+           carts.clear();
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
-            response.sendRedirect(page);
+            File file = getResourceFile(request);
+            MailReceipt.send(cusEmail, file.getAbsolutePath(), token.getToken());
+
+            boolean check = GenderPdf.generatePDF(order2, file);
+            if (check) {
+                response.sendRedirect(page);
+            }
+
         }
+    }
+
+    private File getResourceFile(HttpServletRequest request) {
+        ServletContext context = request.getServletContext();
+        String fullPath = context.getRealPath("/template/invoice.pdf");
+        System.out.println(fullPath);
+        return new File(fullPath);
     }
 
     @Override
@@ -173,9 +225,11 @@ public class PaymentController extends HttpServlet {
         // Lấy giá trị thuộc tính "id"
         int id = jsonObject.get("orderId").getAsInt();
 
-        Order order = new OrderDAO().get(" and id = " + id, Order.class, null).get();
+        Order order = OrderDAO.getInstance()
+                .get(" and id = " + id, Order.class, null).get();
 
-        new OrderDAO().huy(order);
+        OrderDAO.getInstance()
+                .huy(order);
 
 
         PrintWriter out = resp.getWriter();
@@ -184,4 +238,40 @@ public class PaymentController extends HttpServlet {
 
 
     }
+
+    public static String fillID(String id) {
+        StringBuilder re = new StringBuilder();
+        while ((id.length() + re.length()) < 4) {
+            re.append("0");
+        }
+        return re + id;
+    }
+
+
+    @AllArgsConstructor
+    @Data
+    public class Order2 extends Base<vn.edu.hcmuaf.fit.api.orders.Order> implements Serializable {
+
+        private Order order;
+        private List<OrderDetail2> orderDetails;
+
+        public Order2() {
+            orderDetails = new ArrayList<>();
+        }
+
+        public void add(OrderDetail oderDetail) {
+            orderDetails.add(new OrderDetail2(oderDetail, oderDetail._phone(), oderDetail._color(), oderDetail._cap()));
+        }
+    }
+
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Data
+    public class OrderDetail2 extends Base<vn.edu.hcmuaf.fit.api.orders.Order> implements Serializable {
+        private OrderDetail orderDetail;
+        private Phone phone;
+        private Color color;
+        private Cap cap;
+    }
+
 }

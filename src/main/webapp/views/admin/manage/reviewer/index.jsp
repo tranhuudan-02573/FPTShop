@@ -5,7 +5,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.historyLogin.HistoryLogin" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.reviewers.Reviewer" %>
@@ -26,7 +26,7 @@
 
 <!--Double navigation-->
 <%
-    List<Reviewer> users = new ReviewerDAO().list("", Reviewer.class, null, null, null, null);
+    List<Reviewer> users =   ReviewerDAO.getInstance().list("", Reviewer.class, null, null, null, null);
 
 
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());

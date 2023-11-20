@@ -44,14 +44,16 @@ public class Validate {
                 if (!EmailValidator.getInstance().isValid(v)) {
                     map.put("email", "Invalid email format");
                 }
-                if (new UserDAO().get(" and email='" + v + "'", User.class, null).orElse(null) != null)
+                if (UserDAO.getInstance()
+                        .get(" and email='" + v + "'", User.class, null).orElse(null) != null)
                     map.put("email", "email da ton tai");
                 break;
 
             case "phone":
                 if (!new RegexValidator("^\\+(?:[0-9] ?){6,14}[0-9]$").isValid(v))
                     map.put("phone", "phone invalid");
-                if (new UserDAO().get(" and phone='" + v + "'", User.class, null).orElse(null) != null)
+                if (UserDAO.getInstance()
+                        .get(" and phone='" + v + "'", User.class, null).orElse(null) != null)
                     map.put("email", "phone da ton tai");
                 break;
 

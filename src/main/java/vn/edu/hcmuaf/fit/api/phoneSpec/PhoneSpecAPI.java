@@ -22,7 +22,7 @@ public class PhoneSpecAPI extends HttpServlet {
         String id2 = request.getParameter("specId");
 
         if (id != null && id2 != null) {
-            PhoneSpec permissionAction = new PhoneSpecDAO().get(" and phoneId=" + id + " and specId=" + id2, PhoneSpec.class, null).get();
+            PhoneSpec permissionAction = PhoneSpecDAO.getInstance().get(" and phoneId=" + id + " and specId=" + id2, PhoneSpec.class, null).get();
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -34,7 +34,7 @@ public class PhoneSpecAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhoneSpec permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneSpec.class);
-        new PhoneSpecDAO().updateSpec(permissionAction);
+        PhoneSpecDAO.getInstance().updateSpec(permissionAction);
         mapper.writeValue(response.getOutputStream(), permissionAction);
     }
 
@@ -46,7 +46,7 @@ public class PhoneSpecAPI extends HttpServlet {
         response.setContentType("application/json");
 
         PhoneSpec permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneSpec.class);
-        if (new PhoneSpecDAO().updateSpec(permissionAction)) {
+        if (PhoneSpecDAO.getInstance().updateSpec(permissionAction)) {
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else {
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -61,7 +61,7 @@ public class PhoneSpecAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhoneSpec permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneSpec.class);
-        new PhoneSpecDAO().deleteSpec(permissionAction);
+        PhoneSpecDAO.getInstance().deleteSpec(permissionAction);
         mapper.writeValue(response.getOutputStream(), "{}");
     }
 

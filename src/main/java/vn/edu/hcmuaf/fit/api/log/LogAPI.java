@@ -36,8 +36,8 @@ public class LogAPI extends HttpServlet {
         if (jsonObject.has("id")) {
             int id = jsonObject.get("id").getAsInt();
 
-            new LogDAO().deleteLog(id);
-        } else new LogDAO().deleteAll();
+              LogDAO.getInstance().deleteLog(id);
+        } else   LogDAO.getInstance().deleteAll();
         Gson gson = new Gson();
         resp.getWriter().write(gson.toJson("success"));
     }

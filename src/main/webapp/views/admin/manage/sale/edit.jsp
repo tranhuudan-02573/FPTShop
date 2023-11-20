@@ -15,7 +15,7 @@
 <body class="fixed-sn mdb-skin">
 <%
     String ids = request.getParameter("id");
-    Sale sale = new SaleDAO().get(" and id = " + ids, Sale.class, null).get();
+    Sale sale =   SaleDAO.getInstance().get(" and id = " + ids, Sale.class, null).get();
 
 %>
 <!--Double navigation-->

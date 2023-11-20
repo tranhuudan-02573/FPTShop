@@ -4,11 +4,12 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.colors.Color;
+import vn.edu.hcmuaf.fit.api.colors.ColorDAO;
 import vn.edu.hcmuaf.fit.api.imageColor.ImageColor;
 import vn.edu.hcmuaf.fit.api.imageColor.ImageColorDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.commnon.Base;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
+import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
 
@@ -23,7 +24,8 @@ public class PhoneColor extends Base<PhoneColor> implements Serializable {
 
 
     public Color _color() {
-        return new AbstractDAO<Color>("colors").get(" and id = " + this.getColorId(), Color.class, null).get();
+        return ColorDAO.getInstance()
+                .get(" and id = " + this.getColorId(), Color.class, null).get();
     }
 
     public String getImage() {
@@ -32,6 +34,7 @@ public class PhoneColor extends Base<PhoneColor> implements Serializable {
     }
 
     public Phone _phone() {
-        return new AbstractDAO<Phone>("phones").get(" and id = " + this.getPhoneId(), Phone.class, null).get();
+        return PhoneDAO.getInstance()
+                .get(" and id = " + this.getPhoneId(), Phone.class, null).get();
     }
 }

@@ -20,7 +20,8 @@
 <body class="fixed-sn mdb-skin">
 <%
     String ids = request.getParameter("id");
-    Vendor spec = new VendorDAO().get(" and id = " + ids, Vendor.class, null).get();
+    Vendor spec =   VendorDAO.getInstance()
+            .get(" and id = " + ids, Vendor.class, null).get();
 %>
 <main class="mt-1">
     <div class="container-fluid panel-scroll">

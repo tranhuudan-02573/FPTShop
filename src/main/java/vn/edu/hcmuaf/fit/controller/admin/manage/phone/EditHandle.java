@@ -49,8 +49,8 @@ public class EditHandle extends HttpServlet {
         Part thumnail = request.getPart("thumbnail");
         // Tiếp tục xử lý các tham số khác theo yêu cầu của bạn
         List<String> error = new ArrayList<>();
-        Phone phone = new PhoneDAO().get(" and id = " + idd, Phone.class, null).get();
-        if (!Objects.equals(phone.getName(), name) && new PhoneDAO().get(" and name  = '" + name + "'", Phone.class, null).orElse(null) != null) {
+        Phone phone = PhoneDAO.getInstance().get(" and id = " + idd, Phone.class, null).get();
+        if (!Objects.equals(phone.getName(), name) && PhoneDAO.getInstance().get(" and name  = '" + name + "'", Phone.class, null).orElse(null) != null) {
             request.setAttribute("desc", desc);
             request.setAttribute("content", content);
             request.setAttribute("weight", weight);
@@ -93,7 +93,7 @@ public class EditHandle extends HttpServlet {
                 phone.setThumbnail(path);
             }
 
-            new PhoneDAO().updatePhone(phone);
+            PhoneDAO.getInstance().updatePhone(phone);
 
 
 //            if(Integer.parseInt(saleId)!=0)new PhoneCapDAO().update("update phone_cap set priceSale = "++" where priceSale is not null and capId = "+capId,null);

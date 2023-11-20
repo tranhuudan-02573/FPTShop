@@ -12,7 +12,7 @@ import vn.edu.hcmuaf.fit.api.reviewers.Reviewer;
 import vn.edu.hcmuaf.fit.api.reviewers.ReviewerDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.helper.FormatTime;
+import vn.edu.hcmuaf.fit.helper.format.FormatTime;
 import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;

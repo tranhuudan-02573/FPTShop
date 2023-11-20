@@ -21,7 +21,7 @@ public class UserAPI extends HttpServlet {
         response.setContentType("application/json");
         String id = request.getParameter("id");
 
-        User users = new UserDAO().get(" and permission ='USER' and id= " + id, User.class, null).get();
+        User users = UserDAO.getInstance().get(" and permission ='USER' and id= " + id, User.class, null).get();
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("user", new JSONObject(users));
 
@@ -51,7 +51,7 @@ public class UserAPI extends HttpServlet {
 
         user.setPermission("USER");
 
-        new UserDAO().save(user);
+        UserDAO.getInstance().save(user);
     }
 
     @Override
@@ -60,7 +60,7 @@ public class UserAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         User user = HttpUtil.of(request.getReader()).toModel(User.class);
-        new UserDAO().update(user);
+        UserDAO.getInstance().update(user);
         mapper.writeValue(response.getOutputStream(), user);
     }
 
@@ -71,7 +71,7 @@ public class UserAPI extends HttpServlet {
         response.setContentType("application/json");
         User user = HttpUtil.of(request.getReader()).toModel(User.class);
         System.out.println(user);
-        new UserDAO().deleteSoftUser(user);
+        UserDAO.getInstance().deleteSoftUser(user);
         mapper.writeValue(response.getOutputStream(), user);
     }
 }

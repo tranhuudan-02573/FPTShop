@@ -25,7 +25,7 @@
         <%
             String ids = request.getParameter("id");
 
-            Customer customer = new CustomerDAO().get(" and id = " + ids, Customer.class, null).get();
+            Customer customer =   CustomerDAO.getInstance().get(" and id = " + ids, Customer.class, null).get();
         %>
         <div id="container">
             <!-- Table with panel -->

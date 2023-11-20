@@ -29,12 +29,14 @@ public class PhoneDetailController extends HttpServlet {
     @Override
     public void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         // Đoạn mã của bạn
-        new LogDAO().saveLogInfo(request, "Vào trang Detail", PhoneDetailController.class);
+          LogDAO.getInstance()
+                  .saveLogInfo(request, "Vào trang Detail", PhoneDetailController.class);
         Statics.visits.putIfAbsent("Trang chi tiết", Statics.visits.getOrDefault("Trang chi tiết", 0) + 1);
         String id = request.getParameter("id");
         String capId = request.getParameter("capId");
         String colorId = request.getParameter("colorId");
-        Phone phone = new PhoneDAO().get(" and enable is true and (isDelete is false or isDelete is not null) and id  = " + id, Phone.class, null).get();
+        Phone phone =   PhoneDAO.getInstance()
+                .get(" and enable is true and (isDelete is false or isDelete is not null) and id  = " + id, Phone.class, null).get();
         phone.setCapId(capId);
         phone.setColorId(colorId);
 
@@ -63,7 +65,8 @@ public class PhoneDetailController extends HttpServlet {
 //                r.setQuestion(false);
 //                r.setReply(false);
                 r.setStar(Integer.parseInt(star));
-                new ReviewDAO().save(r);
+                  ReviewDAO.getInstance()
+                          .save(r);
                 SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
                 SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong review");
             }
@@ -86,7 +89,7 @@ public class PhoneDetailController extends HttpServlet {
                     customer.setPhone(phone);
                     customer.setEmail(email);
                     customer.setName(name);
-                    int id = new CustomerDAO().save(customer);
+                    int id = CustomerDAO.getInstance().save(customer);
 //                    r.setCustomerId(id);
                     r.setPhoneId(Integer.parseInt(phoneId));
                     r.setContent(content);
@@ -95,7 +98,8 @@ public class PhoneDetailController extends HttpServlet {
 //                    r.setReply(false);
                     r.setStar(Integer.parseInt(star));
 
-                    new ReviewDAO().save(r);
+                    ReviewDAO.getInstance
+                            ().save(r);
                     SessionUntil.set(request, Variable.Global.TYPE.toString(), "success");
                     SessionUntil.set(request, Variable.Global.MESSAGE.toString(), "da them thanh cong review");
                 } else {

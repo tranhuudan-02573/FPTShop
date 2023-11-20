@@ -25,7 +25,8 @@ public class ChangePassTran extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        TransportModel u = new TransportDAO().get(" and active is true", TransportModel.class, null).get();
+        TransportModel u = TransportDAO.getInstance
+                ().get(" and active is true", TransportModel.class, null).get();
 
         String passOld = request.getParameter("pass-old");
         String passN = request.getParameter("pass-new");
@@ -34,7 +35,8 @@ public class ChangePassTran extends HttpServlet {
         if (u.getPass().equals(passOld)) {
             if (!u.getPass().equals(passN)) {
                 u.setPass(passN);
-                new TransportDAO().changePass(u);
+                TransportDAO.getInstance()
+                        .changePass(u);
                 TranportUntil.changePass(passOld, passN, passN2);
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đổi mật khẩu thành công");

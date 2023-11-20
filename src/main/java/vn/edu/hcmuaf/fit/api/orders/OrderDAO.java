@@ -8,9 +8,18 @@ import java.sql.Timestamp;
 public class OrderDAO extends AbstractDAO<Order> {
 
 
-    public OrderDAO() {
+    private OrderDAO() {
         super("orders");
     }
+
+    private static OrderDAO instance;
+    public static OrderDAO getInstance() {
+        if (instance == null) {
+            instance = new OrderDAO();
+        }
+        return instance;
+    }
+
 
     public void huy(Order order) {
         new PhoneCapDAO().updateHuy(order);

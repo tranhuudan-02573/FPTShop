@@ -21,7 +21,7 @@ public class CapAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            Cap users = new CapDAO().get(" and id= " + id, Cap.class, null).get();
+            Cap users = CapDAO.getInstance().get(" and id= " + id, Cap.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -34,7 +34,7 @@ public class CapAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Cap cap = HttpUtil.of(request.getReader()).toModel(Cap.class);
-        new CapDAO().insertCap(cap);
+        CapDAO.getInstance().insertCap(cap);
         mapper.writeValue(response.getOutputStream(), cap);
     }
 
@@ -44,7 +44,7 @@ public class CapAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Cap cap = HttpUtil.of(request.getReader()).toModel(Cap.class);
-        new CapDAO().updateCap(cap);
+        CapDAO.getInstance().updateCap(cap);
         mapper.writeValue(response.getOutputStream(), cap);
     }
 
@@ -54,7 +54,7 @@ public class CapAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Cap cap = HttpUtil.of(request.getReader()).toModel(Cap.class);
-      new CapDAO().deleteCap(cap);
+      CapDAO.getInstance().deleteCap(cap);
       mapper.writeValue(response.getOutputStream(), cap);
     }
 

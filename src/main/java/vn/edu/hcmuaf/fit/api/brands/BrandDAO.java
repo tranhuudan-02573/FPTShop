@@ -12,7 +12,13 @@ public class BrandDAO extends AbstractDAO<Brand> {
         super("brands");
 
     }
-
+    private static BrandDAO instance;
+    public static BrandDAO getInstance() {
+        if (instance == null) {
+            instance = new BrandDAO( );
+        }
+        return instance;
+    }
     public BrandDAO(String table) {
         super(table);
     }

@@ -11,7 +11,13 @@ public class ImportInvoiceDetailDAO extends AbstractDAO<ImportInvoiceDetail> {
     public ImportInvoiceDetailDAO() {
         super("import_invoice_detail");
     }
-
+    private static ImportInvoiceDetailDAO instance;
+    public static ImportInvoiceDetailDAO getInstance() {
+        if (instance == null) {
+            instance = new ImportInvoiceDetailDAO( );
+        }
+        return instance;
+    }
     public void save(ImportInvoiceDetail i) {
         i.setCreated_at(new Timestamp(System.currentTimeMillis()));
         i.setUpdated_at(new Timestamp(System.currentTimeMillis()));

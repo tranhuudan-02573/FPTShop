@@ -6,9 +6,9 @@ import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.agency.Agency;
 import vn.edu.hcmuaf.fit.api.agency.AgencyDAO;
 import vn.edu.hcmuaf.fit.api.caps.Cap;
+import vn.edu.hcmuaf.fit.api.caps.CapDAO;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
 import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
@@ -39,7 +39,7 @@ public class PhoneCap extends Base<PhoneCap> implements Serializable {
 //    }
 
     public Cap _cap() {
-        return new AbstractDAO<Cap>("caps").get(" and id = " + this.capId, Cap.class, null).get();
+        return CapDAO.getInstance().get(" and id = " + this.capId, Cap.class, null).get();
     }
 
 

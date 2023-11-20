@@ -18,7 +18,7 @@ public class HistoryAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        List<HistoryLogin> list = new HistoryDAO().list(" and users.permission = 'ADMIN'", HistoryLogin.class, null, null, null, JOIN_USER);
+        List<HistoryLogin> list = HistoryDAO.getInstance().list(" and users.permission = 'ADMIN'", HistoryLogin.class, null, null, null, JOIN_USER);
 
         request.setAttribute("list", list);
 

@@ -10,6 +10,13 @@ public class AgencyDAO extends AbstractDAO<Agency> {
     public AgencyDAO() {
         super("agencys");
     }
+    private static AgencyDAO instance;
+    public static AgencyDAO getInstance() {
+        if (instance == null) {
+            instance = new AgencyDAO();
+        }
+        return instance;
+    }
 
     public int save(Agency a) {
         a.setUpdated_at(new Timestamp(System.currentTimeMillis()));

@@ -13,13 +13,13 @@ import vn.edu.hcmuaf.fit.api.caps.CapDAO;
 import vn.edu.hcmuaf.fit.api.colors.Color;
 import vn.edu.hcmuaf.fit.api.colors.ColorDAO;
 import vn.edu.hcmuaf.fit.api.orders.Order;
+import vn.edu.hcmuaf.fit.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap;
 import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor;
 import vn.edu.hcmuaf.fit.api.phoneColor.PhoneColorDAO;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
 import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
@@ -78,7 +78,7 @@ public class OrderDetail extends Base<OrderDetail> implements Serializable {
     }
 
     public Order _order() {
-        return new AbstractDAO<Order>("orders").get(" and id =" + this.orderId, Order.class, null).get();
+        return OrderDAO.getInstance().get(" and id =" + this.orderId, Order.class, null).get();
     }
 
 

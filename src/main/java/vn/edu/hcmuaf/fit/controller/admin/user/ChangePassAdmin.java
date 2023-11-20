@@ -18,7 +18,7 @@ import java.util.List;
 public class ChangePassAdmin extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-    request.getRequestDispatcher("/views/admin/changepass.jsp").forward(request,response);
+        request.getRequestDispatcher("/views/admin/changepass.jsp").forward(request, response);
     }
 
     @Override
@@ -27,9 +27,10 @@ public class ChangePassAdmin extends HttpServlet {
         String passOld = request.getParameter("pass-old");
         String passN = request.getParameter("pass-new");
         List<String> errors = new ArrayList<>();
-        if (new UserDAO().checkPass(u, passOld)) {
-            if (!new UserDAO().checkPass(u, passN)) {
-                new UserDAO().updatePass(u, BCrypt.hashpw(passN, BCrypt.gensalt(10)));
+        if (UserDAO.getInstance().checkPass(u, passOld)) {
+            if (!UserDAO.getInstance().checkPass(u, passN)) {
+                UserDAO.getInstance()
+                        .updatePass(u, BCrypt.hashpw(passN, BCrypt.gensalt(10)));
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đổi mật khẩu thành công");
                 SessionUntil.set(request, "ADMIN", u);

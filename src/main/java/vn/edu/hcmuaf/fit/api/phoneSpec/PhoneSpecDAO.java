@@ -1,8 +1,8 @@
 package vn.edu.hcmuaf.fit.api.phoneSpec;
 
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.api.specs.Spec;
 import vn.edu.hcmuaf.fit.api.specs.SpecDAO;
+import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 
 import java.sql.Timestamp;
 import java.util.ArrayList;
@@ -13,7 +13,13 @@ public class PhoneSpecDAO extends AbstractDAO<PhoneSpec> {
     public PhoneSpecDAO() {
         super("phone_spec");
     }
-
+    private static PhoneSpecDAO instance;
+    public static PhoneSpecDAO getInstance() {
+        if (instance == null) {
+            instance = new PhoneSpecDAO();
+        }
+        return instance;
+    }
     public List<PhoneSpec> list(String[] s) {
         List<PhoneSpec> rs = new ArrayList<>();
 

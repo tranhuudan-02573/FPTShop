@@ -21,7 +21,8 @@
 <body class="fixed-sn mdb-skin">
 <%
     String ids = request.getParameter("id");
-    Reviewer reviewer = new ReviewerDAO().get(" and id=" + ids, Reviewer.class, null).get();
+    Reviewer reviewer =   ReviewerDAO.getInstance()
+            .get(" and id=" + ids, Reviewer.class, null).get();
 %>
 <!--Double navigation-->
 <!--/.Double navigation-->

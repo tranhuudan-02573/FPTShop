@@ -9,7 +9,13 @@ public class UserDAO extends AbstractDAO<User> {
     public UserDAO() {
         super("users");
     }
-
+    private static UserDAO instance;
+    public static UserDAO getInstance() {
+        if (instance == null) {
+            instance = new UserDAO();
+        }
+        return instance;
+    }
     public boolean checkPass(User user, String pass) {
         return BCrypt.checkpw(pass, user.getPassword());
     }

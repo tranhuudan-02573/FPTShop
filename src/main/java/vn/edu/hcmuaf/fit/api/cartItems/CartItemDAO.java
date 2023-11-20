@@ -1,7 +1,7 @@
 package vn.edu.hcmuaf.fit.api.cartItems;
 
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 
 import java.sql.Timestamp;
 
@@ -9,7 +9,13 @@ public class CartItemDAO extends AbstractDAO<CartItem> {
     public CartItemDAO() {
         super("cart_items");
     }
-
+    private static CartItemDAO instance;
+    public static CartItemDAO getInstance() {
+        if (instance == null) {
+            instance = new CartItemDAO( );
+        }
+        return instance;
+    }
     public void save(CartItem c) {
         c.setCreated_at(new Timestamp(System.currentTimeMillis()));
         c.setUpdated_at(new Timestamp(System.currentTimeMillis()));

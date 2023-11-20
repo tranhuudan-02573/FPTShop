@@ -15,7 +15,7 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<Brand> listBrand = new BrandDAO().list("", Brand.class, null, null, null, null);
+    List<Brand> listBrand = BrandDAO.getInstance().list("", Brand.class, null, null, null, null);
     String country = (String) request.getAttribute("country");
 
     List<String> errors = (List<String>) request.getAttribute("errors");

@@ -26,7 +26,7 @@ public class IndexHandle extends HttpServlet {
         String name = request.getParameter("name");
         String specTypeId = request.getParameter("specTypeId");
 
-        Spec color = new SpecDAO().get(" and name = '" + name + "' and spec_typeId = " + specTypeId, Spec.class, null).orElse(null);
+        Spec color = SpecDAO.getInstance().get(" and name = '" + name + "' and spec_typeId = " + specTypeId, Spec.class, null).orElse(null);
 
         if (color != null) {
             List<String> errors = new ArrayList<>();
@@ -38,7 +38,7 @@ public class IndexHandle extends HttpServlet {
             Spec color1 = new Spec();
             color1.setName(name);
             color1.setSpec_typeId(Integer.parseInt(specTypeId));
-            new SpecDAO().insertSpec(color1);
+            SpecDAO.getInstance().insertSpec(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm thông số thành công");
             response.sendRedirect("/admin/manage/phone/spec");

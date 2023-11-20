@@ -21,7 +21,7 @@ public class SpecTypeAPI extends HttpServlet {
         String id = request.getParameter("id");
 
         if (id != null) {
-            SpecType users = new SpecTypeDAO().get(" and id= " + id, SpecType.class, null).get();
+            SpecType users = SpecTypeDAO.getInstance().get(" and id= " + id, SpecType.class, null).get();
             mapper.writeValue(response.getOutputStream(), users);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -33,7 +33,7 @@ public class SpecTypeAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         SpecType specType = HttpUtil.of(request.getReader()).toModel(SpecType.class);
-        new SpecTypeDAO().insertSpecType(specType);
+        SpecTypeDAO.getInstance().insertSpecType(specType);
         mapper.writeValue(response.getOutputStream(), specType);
     }
 
@@ -43,7 +43,7 @@ public class SpecTypeAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         SpecType specType = HttpUtil.of(request.getReader()).toModel(SpecType.class);
-        new SpecTypeDAO().updateSpecType(specType);
+        SpecTypeDAO.getInstance().updateSpecType(specType);
         mapper.writeValue(response.getOutputStream(), specType);
     }
 
@@ -53,7 +53,7 @@ public class SpecTypeAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         SpecType specType = HttpUtil.of(request.getReader()).toModel(SpecType.class);
-        new SpecTypeDAO().deleteSpecType(specType);
+        SpecTypeDAO.getInstance().deleteSpecType(specType);
         mapper.writeValue(response.getOutputStream(), specType);
     }
 

@@ -22,7 +22,7 @@ public class AgencyAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         String id = request.getParameter("id");
-        Agency agency = new AgencyDAO().get(" and id= " + id, Agency.class, null).get();
+        Agency agency = AgencyDAO.getInstance().get(" and id= " + id, Agency.class, null).get();
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("agency", new JSONObject(agency));
         jsonObject.put("tinh", TranportUntil.getNameTinh(agency.getProvinceID()));

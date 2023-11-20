@@ -51,7 +51,7 @@ public class EditAvatar extends HttpServlet {
             S3Uploader.deleteObject(S3Uploader.getObjectKeyName(user.getAvatar()));
             String path = S3Uploader.uploadFile(part, "user/" + part.getSubmittedFileName(), part.getContentType(), map);
             user.setAvatar(path);
-            new UserDAO().updateAvatar(user);
+            UserDAO.getInstance().updateAvatar(user);
             SessionUntil.set(request, Variable.Global.ADMIN.toString(), user);
             String json = new Gson().toJson(path);
             response.setContentType("application/json");

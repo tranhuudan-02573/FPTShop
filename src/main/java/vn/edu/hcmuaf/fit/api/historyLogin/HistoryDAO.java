@@ -8,7 +8,13 @@ public class HistoryDAO extends AbstractDAO<HistoryLogin> {
     public HistoryDAO() {
         super("history_login");
     }
-
+    private static HistoryDAO instance;
+    public static HistoryDAO getInstance() {
+        if (instance == null) {
+            instance = new HistoryDAO();
+        }
+        return instance;
+    }
 
     public int save(HistoryLogin historyLogin) {
         historyLogin.setCreated_at(new Timestamp(System.currentTimeMillis()));

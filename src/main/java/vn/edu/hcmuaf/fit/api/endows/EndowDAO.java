@@ -10,7 +10,13 @@ public class EndowDAO extends AbstractDAO<Endow> {
         super("endows");
 
     }
-
+    private static EndowDAO instance;
+    public static EndowDAO getInstance() {
+        if (instance == null) {
+            instance = new EndowDAO();
+        }
+        return instance;
+    }
 
     public void save(Endow c) {
         c.setCreated_at(new Timestamp(System.currentTimeMillis()));

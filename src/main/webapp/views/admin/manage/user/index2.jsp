@@ -5,7 +5,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.historyLogin.HistoryLogin" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.reviewers.Reviewer" %>
@@ -34,7 +34,7 @@
     if (action != null) {
         sql += " and permission_action.actionId = " + action;
     }
-    List<User> users = new UserDAO().list(sql, User.class, null, null, null, USER_PERMISSION);
+    List<User> users =   UserDAO.getInstance().list(sql, User.class, null, null, null, USER_PERMISSION);
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
 %>

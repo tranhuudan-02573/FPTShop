@@ -32,7 +32,7 @@ public class UserStoreAPI extends HttpServlet {
         response.setContentType("application/json");
 
         User user = HttpUtil.of(request.getReader()).toModel(User.class);
-        new UserDAO().updateDelete(user);
+          UserDAO.getInstance().updateDelete(user);
         mapper.writeValue(response.getOutputStream(), "{}");
 
     }
@@ -43,7 +43,7 @@ public class UserStoreAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         User user = HttpUtil.of(request.getReader()).toModel(User.class);
-        new UserDAO().delete(user);
+          UserDAO.getInstance().delete(user);
         FileManage fileManage = new FileManage();
         fileManage.delete(user.getAvatar().split("/")[4],
                 request.getServletContext().getRealPath("/assets/images/user")

@@ -17,7 +17,7 @@
 <body class="fixed-sn mdb-skin">
 <%
     String ids = request.getParameter("id");
-    Agency agency = new AgencyDAO().get("and id = " + ids, Agency.class, null).get();
+    Agency agency = AgencyDAO.getInstance().get("and id = " + ids, Agency.class, null).get();
 %>
 <!--Double navigation-->
 <!--/.Double navigation-->

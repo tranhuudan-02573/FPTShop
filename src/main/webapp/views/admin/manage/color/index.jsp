@@ -225,7 +225,7 @@
                             <tbody>
                             <%
 
-                                List<Color> colors = new ColorDAO().list("", Color.class, null, null, null, null);
+                                List<Color> colors =   ColorDAO.getInstance().list("", Color.class, null, null, null, null);
 
                                 for (int i = 0; i < colors.size(); i++) {
                             %>

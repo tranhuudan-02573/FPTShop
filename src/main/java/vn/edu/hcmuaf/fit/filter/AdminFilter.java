@@ -32,19 +32,12 @@ public class AdminFilter implements Filter {
             List<Breadcrumb> bread = new ArrayList<>();
             bread.add(new Breadcrumb("Home", "/admin/home"));
 
-            switch (requestUrl) {
-
-                case "/admin/home":
-                    request.setAttribute("breadcrumb2", bread);
-                    break;
-
+            if (requestUrl.equals("/admin/home")) {
+                request.setAttribute("breadcrumb2", bread);
             }
             chain.doFilter(request, response);
         } else {
             response1.sendError(HttpServletResponse.SC_NOT_FOUND);
-//            SessionUntil.set((HttpServletRequest) request, Variable.Global.TYPE.toString(), "error");
-//            SessionUntil.set((HttpServletRequest) request, Variable.Global.MESSAGE.toString(), "Bạn không có quyền truy cập vào trang này");
-//            response1.sendRedirect("/home");
         }
     }
 }

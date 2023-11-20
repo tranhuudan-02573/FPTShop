@@ -35,13 +35,13 @@ public class UpdateInfo extends HttpServlet {
 
         List<String> errors = new ArrayList<>();
 
-        if (new UserDAO().hasPhone2(phone, u.getId())) {
+        if (UserDAO.getInstance().hasPhone2(phone, u.getId())) {
             errors.add("sdt đã tồn tại vui lòng nhập sdt khác");
         }
-        if (new UserDAO().hasEmail2(email, u.getId())) {
+        if (UserDAO.getInstance().hasEmail2(email, u.getId())) {
             errors.add("email đã tồn tại vui lòng nhập email khác");
         }
-        if (!new UserDAO().hasPhone2(phone, u.getId()) && !new UserDAO().hasEmail2(email, u.getId())) {
+        if (!UserDAO.getInstance().hasPhone2(phone, u.getId()) && !new UserDAO().hasEmail2(email, u.getId())) {
 
             u.setBirthD(Timestamp.valueOf(birtDay + " 00:00:00"));
             u.setName(name);
@@ -52,8 +52,9 @@ public class UpdateInfo extends HttpServlet {
             if (en != null) u.setEnable(true);
             else u.setEnable(false);
 
-            new UserDAO().update(u);
-            if (new UserDAO().update(u)) {
+            UserDAO.getInstance()
+                    .update(u);
+            if (UserDAO.getInstance().update(u)) {
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đã cập nhật thành công");
                 SessionUntil.set(request, Variable.Global.ADMIN.toString(), u);

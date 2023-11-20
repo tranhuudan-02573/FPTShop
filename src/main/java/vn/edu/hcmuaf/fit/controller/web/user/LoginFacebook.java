@@ -37,8 +37,7 @@ public class LoginFacebook extends HttpServlet {
         } else {
             String accessToken = RestFB.getToken(code);
             User user2 = RestFB.getUserInfo(accessToken);
-            System.out.println(user2.getEmail());
-            vn.edu.hcmuaf.fit.api.users.User user = new UserDAO().get(" and email='" + user2.getEmail() + "'", vn.edu.hcmuaf.fit.api.users.User.class, null).orElse(null);
+            vn.edu.hcmuaf.fit.api.users.User user = UserDAO.getInstance().get(" and email='" + user2.getEmail() + "'", vn.edu.hcmuaf.fit.api.users.User.class, null).orElse(null);
 
             if (user == null) {
                 SocialAccount socialAccount = new SocialAccount();
@@ -58,14 +57,15 @@ public class LoginFacebook extends HttpServlet {
                 user1.setProvinceID(261);
                 user1.setDistrictID(3302);
                 user1.setWardCode("450708");
-                int id = new UserDAO().save2(user1);
+                int id = UserDAO.getInstance().save2(user1);
                 socialAccount.setUserId(id);
                 socialAccount.setActive(false);
-                int id2 = new SocialAccountDAO().save(socialAccount);
+                int id2 = SocialAccountDAO.getInstance().save(socialAccount);
                 request.setAttribute("id", id2);
                 request.getRequestDispatcher("/signup-google").forward(request, response);
             } else {
-                SocialAccount sa = new SocialAccountDAO().get(" and userId=" + user.getId() + " and provider='FACEBOOK'  ", SocialAccount.class, null).orElse(null);
+                SocialAccount sa = SocialAccountDAO.getInstance()
+                        .get(" and userId=" + user.getId() + " and provider='FACEBOOK'  ", SocialAccount.class, null).orElse(null);
                 if (sa == null) {
                     SocialAccount socialAccount = new SocialAccount();
                     socialAccount.setProvider("FACEBOOK");
@@ -77,14 +77,14 @@ public class LoginFacebook extends HttpServlet {
                     } else {
                         socialAccount.setActive(true);
                     }
-                    int id3 = new SocialAccountDAO().save(socialAccount);
+                    int id3 = SocialAccountDAO.getInstance().save(socialAccount);
                     request.setAttribute("id", id3);
                     request.getRequestDispatcher("/signup-google").forward(request, response);
                 } else {
                     if (sa.getActive()) {
                         SessionUntil.set(request, Variable.Global.USER.toString(), user);
 
-                        Agency agency = new AgencyDAO().getMin(user.getProvinceID(), user.getDistrictID(), user.getWardCode());
+                        Agency agency = AgencyDAO.getInstance().getMin(user.getProvinceID(), user.getDistrictID(), user.getWardCode());
 
                         CookieUntil.add("tinh", agency.getProvinceID() + "", 3, response);
                         CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);

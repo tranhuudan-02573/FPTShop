@@ -26,14 +26,14 @@ public class EditHandle extends HttpServlet {
         String promotId = request.getParameter("promotId");
         if (phoneId != null && promotId != null) {
 
-            PhonePromot phoneCap = new PhonePromotDAO().get(" and phoneId=" + phoneId + " and promotId=" + promotId, PhonePromot.class, null).get();
+            PhonePromot phoneCap = PhonePromotDAO.getInstance().get(" and phoneId=" + phoneId + " and promotId=" + promotId, PhonePromot.class, null).get();
             request.setAttribute("ppromot", phoneCap);
-            Phone phone = new PhoneDAO().get(" and id= " + phoneId, Phone.class, null).get();
+            Phone phone = PhoneDAO.getInstance().get(" and id= " + phoneId, Phone.class, null).get();
             request.setAttribute("phone", phone);
             Map<String, List<Object>> map = new HashMap<>();
-            List<Object> obs = new ArrayList<>(new PhonePromotDAO().listValue(" promotId ", " and phoneId=" + phone.getId(), Integer.class));
+            List<Object> obs = new ArrayList<>(PhonePromotDAO.getInstance().listValue(" promotId ", " and phoneId=" + phone.getId(), Integer.class));
             map.put("id", obs);
-            List<Promot> actions1 = new PromotDAO().list(" and id not in (<id>)", Promot.class, null, null, map, null);
+            List<Promot> actions1 = PromotDAO.getInstance().list(" and id not in (<id>)", Promot.class, null, null, map, null);
             actions1.add(phoneCap._promot());
             request.setAttribute("promots", actions1);
         }

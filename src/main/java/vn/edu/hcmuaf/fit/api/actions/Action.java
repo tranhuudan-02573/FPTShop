@@ -8,12 +8,9 @@ package vn.edu.hcmuaf.fit.api.actions;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.commnon.Base;
-import vn.edu.hcmuaf.fit.api.users.User;
 
 import java.io.Serializable;
-import java.util.List;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -21,10 +18,5 @@ import java.util.List;
 public class Action extends Base<Action> implements Serializable {
     private String code;
     private String group;
-
-    public List<User> _users() {
-        return new AbstractDAO<User>("permission_action").list(" and userId=" + this.id, User.class, null, null, null, null);
-    }
-
 
 }

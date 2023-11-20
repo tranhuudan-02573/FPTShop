@@ -14,22 +14,17 @@
 </head>
 <body class="fixed-sn mdb-skin">
 
-<!--Double navigation-->
-<!--/.Double navigation-->
 <%
     String id = request.getParameter("id");
 
-    Action action = new ActionDAO().get(" and id = " + id, Action.class, null).get();
+    Action action = ActionDAO.getInstance().get(" and id = " + id, Action.class, null).get();
 %>
-<!--Main Layout-->
 <main class="mt-1">
     <div class="container-fluid panel-scroll">
 
         <div id="container">
-            <!-- Table with panel -->
             <div class="card card-cascade narrower">
 
-                <!--Card image-->
                 <div
                         class="view view-cascade gradient-card-header blue-gradient narrower py-2 mx-4 mb-3 d-flex justify-content-between align-items-center">
 
@@ -58,13 +53,10 @@
                     </div>
 
                 </div>
-                <!--/Card image-->
 
                 <div class="px-4">
                     <form id="form">
-
                         <div class="table-wrapper">
-                            <!--Table-->
                             <table class="table table-hover border">
                                 <thead>
 
@@ -73,7 +65,7 @@
 
                                 <tr>
                                     <th>code</th>
-                                    <td><!-- Material outline counter input -->
+                                    <td>
                                         <input id="code" type="text" name="code"
                                                value="<%=(action.getCode()!=null)?action.getCode():""%>"
                                                class="form-control">
@@ -89,13 +81,11 @@
 
                                 </tbody>
                             </table>
-                            <!--Table-->
                         </div>
                     </form>
                 </div>
 
             </div>
-            <!-- Table with panel -->
         </div>
 
     </div>
@@ -114,7 +104,6 @@
                 update(j, "/api/action");
             });
 
-            // SideNav Initialization
             $(".button-collapse").sideNav({
                 slim: true
             });

@@ -18,7 +18,8 @@
 <body class="fixed-sn mdb-skin">
 <%
     String ids = request.getParameter("id");
-    Model model = new ModelDAO().get(" and id = " + ids, Model.class, null).get();
+    Model model =   ModelDAO.getInstance()
+            .get(" and id = " + ids, Model.class, null).get();
     List<Brand> listBrand = new BrandDAO().list("", Brand.class, null, null, null, null);
 
 %>

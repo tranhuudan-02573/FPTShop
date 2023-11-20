@@ -3,7 +3,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.brands.Brand" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page import="vn.edu.hcmuaf.fit.config.transport.UTransport" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportModel" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportDAO" %>
@@ -131,7 +131,7 @@
 <!--/.Double navigation-->
 <main class="mt-1">
     <%
-        List<TransportModel> transportModels = new TransportDAO().list("", TransportModel.class, null, null, null, null);
+        List<TransportModel> transportModels =   TransportDAO.getInstance().list("", TransportModel.class, null, null, null, null);
     %>
     <div class="container-fluid panel-scroll">
 

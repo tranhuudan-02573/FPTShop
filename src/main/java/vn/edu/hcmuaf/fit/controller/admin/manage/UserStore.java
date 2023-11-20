@@ -14,7 +14,7 @@ import java.io.IOException;
 public class UserStore extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        request.setAttribute("users", new UserDAO().list(" and isDelete=true", User.class, null, null, null, null));
+        request.setAttribute("users", UserDAO.getInstance().list(" and isDelete=true", User.class, null, null, null, null));
         request.getRequestDispatcher("/views/admin/store/user.jsp").forward(request, response);
 
     }

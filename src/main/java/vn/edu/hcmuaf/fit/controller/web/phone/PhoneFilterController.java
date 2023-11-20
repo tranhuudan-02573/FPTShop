@@ -1,26 +1,28 @@
 package vn.edu.hcmuaf.fit.controller.web.phone;
 
-import vn.edu.hcmuaf.fit.config.logs.LogDAO;
-import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.api.brands.Brand;
 import vn.edu.hcmuaf.fit.api.brands.BrandDAO;
 import vn.edu.hcmuaf.fit.api.caps.Cap;
 import vn.edu.hcmuaf.fit.api.caps.CapDAO;
 import vn.edu.hcmuaf.fit.api.models.Model;
 import vn.edu.hcmuaf.fit.api.models.ModelDAO;
+import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCapDAO;
 import vn.edu.hcmuaf.fit.api.phoneSpec.PhoneSpec;
 import vn.edu.hcmuaf.fit.api.phoneSpec.PhoneSpecDAO;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.api.promots.Promot;
 import vn.edu.hcmuaf.fit.api.promots.PromotDAO;
 import vn.edu.hcmuaf.fit.api.reviews.Review;
 import vn.edu.hcmuaf.fit.api.specs.Spec;
 import vn.edu.hcmuaf.fit.api.specs.SpecDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
+import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.db.JDBiConnector;
 import vn.edu.hcmuaf.fit.helper.Statics;
 
 import javax.servlet.ServletException;
+import javax.servlet.annotation.WebInitParam;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -29,7 +31,8 @@ import java.io.IOException;
 import java.util.*;
 import java.util.stream.IntStream;
 
-@WebServlet(urlPatterns = {"/phone-filter"})
+@WebServlet(urlPatterns = {"/phone-filter"}, initParams = {
+        @WebInitParam(name = "page", value = "1")})
 public class PhoneFilterController extends HttpServlet {
 
     @Override
@@ -72,10 +75,11 @@ public class PhoneFilterController extends HttpServlet {
         Brand f = null;
         String sql = " and (phones.isDelete is false or phones.isDelete is null) and phones.enable is true ";
         Map<String, List<Object>> map = new HashMap<>();
-        List<Cap> capList = new AbstractDAO<Cap>("caps").list("", Cap.class, null, null, null, null);
-        List<Promot> promotList = new AbstractDAO<Promot>("promots").list("", Promot.class, null, null, null, null);
-        List<PhoneSpec> specRamList = new PhoneSpecDAO().list(" and specId =" + new SpecDAO().get(" and name = 'RAM'", Spec.class, null).get().getId(), PhoneSpec.class, null, null, null, null);
-        List<Brand> brandList = new AbstractDAO<Brand>("brands").list("", Brand.class, null, null, null, null);
+        List<Cap> capList = CapDAO.getInstance().list("", Cap.class, null, null, null, null);
+        List<Promot> promotList = PromotDAO.getInstance().list("", Promot.class, null, null, null, null);
+        List<PhoneSpec> specRamList = PhoneSpecDAO.getInstance
+                ().list(" and specId =" + new SpecDAO().get(" and name = 'RAM'", Spec.class, null).get().getId(), PhoneSpec.class, null, null, null, null);
+        List<Brand> brandList = BrandDAO.getInstance().list("", Brand.class, null, null, null, null);
         Map<String, String[]> priceList = new HashMap<>();
         Map<String, String[]> sortList = new HashMap<>();
         Map<String, String[]> differentList = new HashMap<>();
@@ -123,7 +127,8 @@ public class PhoneFilterController extends HttpServlet {
         }
 
         if (ramCheck != null) {
-            sql += " and specId =" + new SpecDAO().get(" and name = 'RAM'", Spec.class, null).get().getId() + " and phone_spec.value in (<ramCheck>)";
+            sql += " and specId =" + SpecDAO.getInstance()
+                    .get(" and name = 'RAM'", Spec.class, null).get().getId() + " and phone_spec.value in (<ramCheck>)";
             ramCheck2 = checkString2(specRamList, ramCheck);
             map.put("ramCheck", Arrays.asList(ramCheck));
             request.setAttribute("ramCheckList", ramCheck);
@@ -145,7 +150,7 @@ public class PhoneFilterController extends HttpServlet {
 
         if (capCheck != null) {
             int[] capId = convert(capCheck);
-            List<Cap> capCheckList = new CapDAO().list(capId);
+            List<Cap> capCheckList = CapDAO.getInstance().list(capId);
 
             capCheck2 = checkCap(capList, capCheckList);
             sql += " and phone_cap.capId in (<capCheck>)";
@@ -155,7 +160,7 @@ public class PhoneFilterController extends HttpServlet {
 
         if (brandCheck != null) {
             int[] brandId = convert(brandCheck);
-            List<Brand> brandCheckList = new BrandDAO().list(brandId);
+            List<Brand> brandCheckList = BrandDAO.getInstance().list(brandId);
             size = brandCheckList.size();
             f = brandCheckList.get(0);
             brandCheck2 = checkBrand(brandList, brandCheckList);
@@ -169,12 +174,12 @@ public class PhoneFilterController extends HttpServlet {
         List<Model> modelList = new ArrayList<>();
 
         if (size == 1) {
-            modelList = new AbstractDAO<Model>("models").list(" and brandId = " + f.getId(), Model.class, null, null, null, null);
+            modelList = ModelDAO.getInstance().list(" and brandId = " + f.getId(), Model.class, null, null, null, null);
         }
         boolean[] modelCheck2 = new boolean[modelList.size()];
         if (modelCheck != null) {
             int[] modelId = convert(modelCheck);
-            List<Model> modelCheckList = new ModelDAO().list(modelId);
+            List<Model> modelCheckList = ModelDAO.getInstance().list(modelId);
             modelCheck2 = checkModel(modelList, modelCheckList);
             sql += " and phones.modelId in (<modelCheck>)";
             map.put("modelCheck", Arrays.asList(modelCheck));
@@ -186,7 +191,7 @@ public class PhoneFilterController extends HttpServlet {
             ) {
                 for (int i = 0; i < priceCheck.length; i++) {
                     if (priceList.get(s)[0].equals(priceCheck[i])) {
-                        os.addAll(new AbstractDAO<Object>("phone_cap").listValue("priceOr", " and priceOr " + s, String.class));
+                        os.addAll(PhoneCapDAO.getInstance().listValue("priceOr", " and priceOr " + s, String.class));
                     }
                 }
             }
@@ -232,8 +237,8 @@ public class PhoneFilterController extends HttpServlet {
         }
 
 
-        List<Phone> phones = new AbstractDAO<Phone>("phones").list0(sql, Phone.class, null, map, Variable.Global.JOIN_PHONE, orderby, 8, paginationnum * 8);
-        List<Phone> phones2 = new AbstractDAO<Phone>("phones").list0(sql, Phone.class, null, map, Variable.Global.JOIN_PHONE, orderby, null, null);
+        List<Phone> phones = PhoneDAO.getInstance().list0(sql, Phone.class, null, map, Variable.Global.JOIN_PHONE, orderby, 8, paginationnum * 8);
+        List<Phone> phones2 = PhoneDAO.getInstance().list0(sql, Phone.class, null, map, Variable.Global.JOIN_PHONE, orderby, null, null);
         double s = phones2.size();
         double total = 0;
         if (s != 0) total = s / 8;
@@ -260,7 +265,7 @@ public class PhoneFilterController extends HttpServlet {
 
 
             }
-            new LogDAO().saveLogInfo(request, "Vào trang Filter", PhoneFilterController.class);
+            LogDAO.getInstance().saveLogInfo(request, "Vào trang Filter", PhoneFilterController.class);
             Statics.visits.putIfAbsent("Trang lọc", Statics.visits.getOrDefault("Trang lọc", 0) + 1);
             request.setAttribute("priceCheck0", IntStream.range(0, priceCheck2.length)
                     .mapToObj(idx -> finalBrandCheck[idx]).noneMatch(num -> num.equals(Boolean.TRUE)));
@@ -319,15 +324,6 @@ public class PhoneFilterController extends HttpServlet {
         return rs;
     }
 
-
-    private boolean[] checkSort(List<String> s, String ss) {
-
-        boolean[] rs = new boolean[s.size()];
-        for (int i = 0; i < rs.length; i++) {
-            if (s.get(i).equals(ss)) rs[i] = true;
-        }
-        return rs;
-    }
 
     private boolean[] checkPromot(List<Promot> s, List<Promot> ss) {
 

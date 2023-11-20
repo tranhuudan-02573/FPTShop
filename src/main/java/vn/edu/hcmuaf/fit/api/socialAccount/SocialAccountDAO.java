@@ -9,7 +9,13 @@ public class SocialAccountDAO extends AbstractDAO<SocialAccount> {
     public SocialAccountDAO() {
         super("social_account");
     }
-
+    private static SocialAccountDAO instance;
+    public static SocialAccountDAO getInstance() {
+        if (instance == null) {
+            instance = new SocialAccountDAO( );
+        }
+        return instance;
+    }
     public int save(SocialAccount s) {
         s.setCreated_at(new Timestamp(System.currentTimeMillis()));
         s.setUpdated_at(new Timestamp(System.currentTimeMillis()));

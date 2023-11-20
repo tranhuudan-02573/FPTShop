@@ -1,12 +1,11 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
-import vn.edu.hcmuaf.fit.config.logs.LogDAO;
-import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.config.logs.LogDAO;
+import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -23,29 +22,35 @@ public class ActiveEmail extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String key = request.getParameter("token");
         String page = "/home";
-        ConfirmationToken confirmationToken = new AbstractDAO<ConfirmationToken>("confirmationtoken").get(" and token='" + key + "' and method = 'register'", ConfirmationToken.class, null).orElse(null);
+        ConfirmationToken confirmationToken = ConfirmationTokenDAO.getInstance()
+                .get(" and token='" + key + "' and method = 'register'", ConfirmationToken.class, null).orElse(null);
         if (confirmationToken != null) {
             if (confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
-                new LogDAO().saveLogInfo(request, " token đã hết hạn vui lòng đăng nhập lại", ActiveEmail.class);
+                LogDAO.getInstance()
+                        .saveLogInfo(request, " token đã hết hạn vui lòng đăng nhập lại", ActiveEmail.class);
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "token đã hết hạn vui lòng đăng nhập lại");
             } else if (confirmationToken.getConfirmed_at() != null) {
 
-                new LogDAO().saveLogInfo(request, "token đã được sử dụng vui lòng đăng nhập lại", ActiveEmail.class);
+                LogDAO.getInstance()
+                        .saveLogInfo(request, "token đã được sử dụng vui lòng đăng nhập lại", ActiveEmail.class);
 
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "token đã được sử dụng vui lòng đăng nhập lại");
             } else {
 
-                new LogDAO().saveLogInfo(request, "chúc mừng bạn đã kích hoạt tài khoản thành công", ActiveEmail.class);
+                LogDAO.getInstance()
+                        .saveLogInfo(request, "chúc mừng bạn đã kích hoạt tài khoản thành công", ActiveEmail.class);
 
                 Integer userId = confirmationToken.getUserId();
-                new ConfirmationTokenDAO().active(key);
-                new UserDAO().active(userId);
+                ConfirmationTokenDAO.getInstance()
+                        .active(key);
+                UserDAO.getInstance()
+                        .active(userId);
 
                 SessionUntil.delItem(request, Variable.Global.USER.toString());
 
-                SessionUntil.set(request, Variable.Global.USER.toString(), new UserDAO().get("and id = " + userId, User.class ).get());
+                SessionUntil.set(request, Variable.Global.USER.toString(), new UserDAO().get("and id = " + userId, User.class).get());
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "chúc mừng bạn đã kích hoạt tài khoản thành công");
                 page = "/user-profile";
@@ -58,7 +63,8 @@ public class ActiveEmail extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String key = request.getParameter("token");
         String page = "/home?page=1&different=moi";
-        ConfirmationToken confirmationToken = new AbstractDAO<ConfirmationToken>("confirmationtoken").get(" and token='" + key + "'", ConfirmationToken.class, null).orElse(null);
+        ConfirmationToken confirmationToken = ConfirmationTokenDAO.getInstance()
+                .get(" and token='" + key + "'", ConfirmationToken.class, null).orElse(null);
         if (confirmationToken != null) {
             if (confirmationToken.getExpired_at().before(new Timestamp(System.currentTimeMillis()))) {
                 SessionUntil.set(request, "type", "error");
@@ -68,12 +74,14 @@ public class ActiveEmail extends HttpServlet {
                 SessionUntil.set(request, "message", "token đã được sử dụng vui lòng đăng nhập lại");
             } else {
                 Integer userId = confirmationToken.getUserId();
-                new ConfirmationTokenDAO().active(key);
-                new UserDAO().active(userId);
+                ConfirmationTokenDAO.getInstance()
+                        .active(key);
+                UserDAO.getInstance()
+                        .active(userId);
 
                 SessionUntil.delItem(request, Variable.Global.USER.toString());
 
-                SessionUntil.set(request, Variable.Global.USER.toString(), new UserDAO().get("and id = " + userId, User.class ).get());
+                SessionUntil.set(request, Variable.Global.USER.toString(), new UserDAO().get("and id = " + userId, User.class).get());
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "chúc mừng bạn đã kích hoạt tài khoản thành công");
                 page = "/user-profile";

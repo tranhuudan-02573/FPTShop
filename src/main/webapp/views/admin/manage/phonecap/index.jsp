@@ -25,10 +25,11 @@
 <%
 
     String id = request.getParameter("id");
-    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
+    Phone phone = PhoneDAO.getInstance()
+            .get(" and id=" + id, Phone.class, null).get();
 
     Map<String, List<Object>> map = new HashMap<>();
-    List<Object> obs = new ArrayList<>(new PhoneCapDAO().listValue(" capId ", " and phoneId=" + id, Integer.class));
+    List<Object> obs = new ArrayList<>(PhoneCapDAO.getInstance().listValue(" capId ", " and phoneId=" + id, Integer.class));
     String sql = "";
     if (!obs.isEmpty()) {
         map.put("id", obs);
@@ -36,15 +37,15 @@
     }
 
     Map<String, List<Object>> map2 = new HashMap<>();
-    List<Object> obs2 = new ArrayList<>(new PhoneCapDAO().listValue(" capId ", " and phoneId=" + id, Integer.class));
+    List<Object> obs2 = new ArrayList<>(PhoneCapDAO.getInstance().listValue(" capId ", " and phoneId=" + id, Integer.class));
     String sql2 = "";
     if (!obs2.isEmpty()) {
         map2.put("id", obs);
         sql2 = " and id not in (<id>)";
     }
-    List<PhoneCap> phoneCaps = new PhoneCapDAO().list(" and phoneId =" + id, PhoneCap.class, null, null, null, null);
-    List<Cap> caps = new CapDAO().list(sql, Cap.class, null, null, map, null);
-    List<Phone> phones = new PhoneDAO().list(sql2, Phone.class, null, null, map2, null);
+    List<PhoneCap> phoneCaps = PhoneCapDAO.getInstance().list(" and phoneId =" + id, PhoneCap.class, null, null, null, null);
+    List<Cap> caps = CapDAO.getInstance().list(sql, Cap.class, null, null, map, null);
+    List<Phone> phones = PhoneDAO.getInstance().list(sql2, Phone.class, null, null, map2, null);
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
      aria-hidden="true">

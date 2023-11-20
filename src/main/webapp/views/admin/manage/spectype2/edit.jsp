@@ -18,7 +18,7 @@
 <body class="fixed-sn mdb-skin">
 <%
     String ids = request.getParameter("id");
-    Spec spec = new SpecDAO().get(" and id = " + ids, Spec.class, null).get();
+    Spec spec =   SpecDAO.getInstance().get(" and id = " + ids, Spec.class, null).get();
 %>
 <main class="mt-1">
     <div class="container-fluid panel-scroll">

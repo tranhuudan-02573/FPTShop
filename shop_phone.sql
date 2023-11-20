@@ -1,18 +1,22 @@
 /*
- Navicat Premium Data Transfer
+ Navicat MySQL Data Transfer
 
  Source Server         : mysql-docker-localhost
  Source Server Type    : MySQL
- Source Server Version : 80100 (8.1.0)
+ Source Server Version : 80200 (8.2.0)
  Source Host           : 127.0.0.1:3306
  Source Schema         : shop_phone2
 
  Target Server Type    : MySQL
- Target Server Version : 80100 (8.1.0)
+ Target Server Version : 80200 (8.2.0)
  File Encoding         : 65001
 
- Date: 07/11/2023 17:15:16
+ Date: 18/11/2023 21:10:00
 */
+CREATE DATABASE IF NOT EXISTS shop_phone;
+
+-- Switch to the shop_phone database
+USE shop_phone;
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -72,6 +76,28 @@ CREATE TABLE `agencys` (
 BEGIN;
 INSERT INTO `agencys` (`id`, `userId`, `address`, `created_at`, `updated_at`, `WardCode`, `DistrictID`, `ProvinceID`, `phone`, `email`, `name`, `enable`) VALUES (1, 1, 'Thủ Đức, TP Hồ Chí Minh', NULL, NULL, '390103', 1663, 260, '0377162712', 'hihi@gmail.com', 'chi nhánh 1', b'1');
 INSERT INTO `agencys` (`id`, `userId`, `address`, `created_at`, `updated_at`, `WardCode`, `DistrictID`, `ProvinceID`, `phone`, `email`, `name`, `enable`) VALUES (5, 1, 'Hà Nội', '2023-06-08 05:57:25', '2023-06-08 05:57:25', '90816', 2264, 269, '0377162712', 'danlathangcho@gmail.com', 'chi nhánh â', b'1');
+COMMIT;
+
+-- ----------------------------
+-- Table structure for bills
+-- ----------------------------
+DROP TABLE IF EXISTS `bills`;
+CREATE TABLE `bills` (
+  `id` int NOT NULL,
+  `userid` int NOT NULL,
+  `data` mediumblob,
+  `timestamp` mediumtext NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `u` (`userid`),
+  CONSTRAINT `u` FOREIGN KEY (`userid`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- ----------------------------
+-- Records of bills
+-- ----------------------------
+BEGIN;
 COMMIT;
 
 -- ----------------------------
@@ -169,6 +195,30 @@ INSERT INTO `cart_items` (`phoneId`, `colorId`, `quantity`, `isSave`, `userId`, 
 COMMIT;
 
 -- ----------------------------
+-- Table structure for certificates
+-- ----------------------------
+DROP TABLE IF EXISTS `certificates`;
+CREATE TABLE `certificates` (
+  `id` int NOT NULL,
+  `userId` int NOT NULL,
+  `startDate` mediumtext NOT NULL,
+  `endDate` mediumtext NOT NULL,
+  `data` mediumblob,
+  `status` varchar(100) DEFAULT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL,
+  PRIMARY KEY (`id`) USING BTREE,
+  KEY `accountID` (`userId`),
+  CONSTRAINT `da` FOREIGN KEY (`userId`) REFERENCES `users` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- ----------------------------
+-- Records of certificates
+-- ----------------------------
+BEGIN;
+COMMIT;
+
+-- ----------------------------
 -- Table structure for colors
 -- ----------------------------
 DROP TABLE IF EXISTS `colors`;
@@ -222,7 +272,7 @@ CREATE TABLE `confirmationtoken` (
   PRIMARY KEY (`id`) USING BTREE,
   KEY `userId` (`userId`) USING BTREE,
   CONSTRAINT `confirmationtoken_ibfk_1` FOREIGN KEY (`userId`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=80 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=84 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of confirmationtoken
@@ -237,6 +287,10 @@ INSERT INTO `confirmationtoken` (`id`, `token`, `created_at`, `expired_at`, `con
 INSERT INTO `confirmationtoken` (`id`, `token`, `created_at`, `expired_at`, `confirmed_at`, `userId`, `method`, `orderId`) VALUES (77, '17a2c7db-9854-400f-8d45-4e34a8046492', '2023-11-07 07:02:16', NULL, NULL, NULL, NULL, 93);
 INSERT INTO `confirmationtoken` (`id`, `token`, `created_at`, `expired_at`, `confirmed_at`, `userId`, `method`, `orderId`) VALUES (78, '97dcfd2c-e4ae-4bca-ae97-153611984787', '2023-11-07 07:07:51', NULL, NULL, NULL, NULL, 94);
 INSERT INTO `confirmationtoken` (`id`, `token`, `created_at`, `expired_at`, `confirmed_at`, `userId`, `method`, `orderId`) VALUES (79, 'ce4b69d0-7aeb-4cce-a8f9-a644df7c07b8', '2023-11-07 09:10:06', NULL, NULL, NULL, NULL, 95);
+INSERT INTO `confirmationtoken` (`id`, `token`, `created_at`, `expired_at`, `confirmed_at`, `userId`, `method`, `orderId`) VALUES (80, '2ed3cc03-4c65-4d54-904a-7945fc5486fc', '2023-11-18 08:48:17', NULL, NULL, NULL, NULL, 96);
+INSERT INTO `confirmationtoken` (`id`, `token`, `created_at`, `expired_at`, `confirmed_at`, `userId`, `method`, `orderId`) VALUES (81, '36d4b1bb-7949-4454-80ba-8bd81fe7bf28', '2023-11-18 08:50:07', NULL, NULL, NULL, NULL, 97);
+INSERT INTO `confirmationtoken` (`id`, `token`, `created_at`, `expired_at`, `confirmed_at`, `userId`, `method`, `orderId`) VALUES (82, '016b3f81-c95b-4418-8e54-ee48f4fb8f2f', '2023-11-18 08:52:18', NULL, NULL, NULL, NULL, 98);
+INSERT INTO `confirmationtoken` (`id`, `token`, `created_at`, `expired_at`, `confirmed_at`, `userId`, `method`, `orderId`) VALUES (83, 'e36f8e8e-4563-477e-9642-56fe314db9b7', '2023-11-18 09:02:59', NULL, NULL, NULL, NULL, 99);
 COMMIT;
 
 -- ----------------------------
@@ -253,7 +307,7 @@ CREATE TABLE `customers` (
   `updated_at` timestamp NULL DEFAULT NULL,
   `gender` bit(1) DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=84 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=88 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of customers
@@ -337,6 +391,10 @@ INSERT INTO `customers` (`id`, `name`, `email`, `phone`, `address`, `created_at`
 INSERT INTO `customers` (`id`, `name`, `email`, `phone`, `address`, `created_at`, `updated_at`, `gender`) VALUES (81, 'tran huu dan', 'dan.tran.dev.2002@gmail.com', '0377162712', 'jkhjhk', '2023-11-07 14:02:16', '2023-11-07 14:02:16', b'1');
 INSERT INTO `customers` (`id`, `name`, `email`, `phone`, `address`, `created_at`, `updated_at`, `gender`) VALUES (82, 'tran huu dan', 'dan.tran.dev.2002@gmail.com', '0377162712', 'jkhjhk', '2023-11-07 14:07:52', '2023-11-07 14:07:52', b'1');
 INSERT INTO `customers` (`id`, `name`, `email`, `phone`, `address`, `created_at`, `updated_at`, `gender`) VALUES (83, 'tran huu dan', 'dan.tran.dev.2002@gmail.com', '0377162712', 'jkhjhk', '2023-11-07 16:10:06', '2023-11-07 16:10:06', b'1');
+INSERT INTO `customers` (`id`, `name`, `email`, `phone`, `address`, `created_at`, `updated_at`, `gender`) VALUES (84, 'tran huu dan', '20130218@st.hcmuaf.edu.vn', '0377162712', 'jkhjhk', '2023-11-18 15:48:18', '2023-11-18 15:48:18', b'1');
+INSERT INTO `customers` (`id`, `name`, `email`, `phone`, `address`, `created_at`, `updated_at`, `gender`) VALUES (85, 'tran huu dan', '20130218@st.hcmuaf.edu.vn', '0377162715', 'da', '2023-11-18 15:50:08', '2023-11-18 15:50:08', b'1');
+INSERT INTO `customers` (`id`, `name`, `email`, `phone`, `address`, `created_at`, `updated_at`, `gender`) VALUES (86, 'tran huu dan', '20130218@st.hcmuaf.edu.vn', '0377162715', 'da', '2023-11-18 15:52:18', '2023-11-18 15:52:18', b'1');
+INSERT INTO `customers` (`id`, `name`, `email`, `phone`, `address`, `created_at`, `updated_at`, `gender`) VALUES (87, 'tran huu dan', '20130218@st.hcmuaf.edu.vn', '0377162715', 'asd', '2023-11-18 16:02:59', '2023-11-18 16:02:59', b'1');
 COMMIT;
 
 -- ----------------------------
@@ -866,7 +924,7 @@ CREATE TABLE `logs` (
   `ip` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   `method` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE=InnoDB AUTO_INCREMENT=3093 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=3108 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of logs
@@ -2161,6 +2219,21 @@ INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `sr
 INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3090, 'INFO', NULL, 'http://localhost:8088/home?null', '2023-11-07 16:11:34', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '0:0:0:0:0:0:0:1', 'GET');
 INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3091, 'INFO', NULL, 'http://localhost:8088/home?null', '2023-11-07 16:11:34', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '0:0:0:0:0:0:0:1', 'GET');
 INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3092, 'INFO', NULL, 'http://localhost:8088/home?null', '2023-11-07 16:11:34', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3093, 'INFO', NULL, 'http://localhost:8088/home?null', '2023-11-18 15:47:34', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3094, 'INFO', NULL, 'http://localhost:8088/checkout?null', '2023-11-18 15:47:48', ' Vào trang carts', 'vn.edu.hcmuaf.fit.controller.web.cart.CheckoutController', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3095, 'INFO', NULL, 'http://localhost:8088/carts?null', '2023-11-18 15:48:24', 'Vào trang Carts', 'vn.edu.hcmuaf.fit.controller.web.cart.CartsController', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3096, 'INFO', NULL, 'http://localhost:8088/home?null', '2023-11-18 15:49:38', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3097, 'INFO', NULL, 'http://localhost:8088/checkout?null', '2023-11-18 15:49:46', ' Vào trang carts', 'vn.edu.hcmuaf.fit.controller.web.cart.CheckoutController', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3098, 'INFO', NULL, 'http://localhost:8088/carts?null', '2023-11-18 15:50:13', 'Vào trang Carts', 'vn.edu.hcmuaf.fit.controller.web.cart.CartsController', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3099, 'INFO', NULL, 'http://localhost:8088/home;jsessionid=FCA04D25ABAF23FB8F89DC33AFCBFAD8?null', '2023-11-18 15:51:44', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '127.0.0.1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3100, 'INFO', NULL, 'http://localhost:8088/home?null', '2023-11-18 15:51:47', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3101, 'INFO', NULL, 'http://localhost:8088/home;jsessionid=0AA5207D837DAE984A7C80EB6ED1516F?null', '2023-11-18 15:51:49', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '127.0.0.1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3102, 'INFO', NULL, 'http://localhost:8088/home?null', '2023-11-18 15:51:51', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3103, 'INFO', NULL, 'http://localhost:8088/checkout?null', '2023-11-18 15:51:57', ' Vào trang carts', 'vn.edu.hcmuaf.fit.controller.web.cart.CheckoutController', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3104, 'INFO', NULL, 'http://localhost:8088/home;jsessionid=E8D185A2BB92292509DC378FE17411C9?null', '2023-11-18 16:02:16', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '127.0.0.1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3105, 'INFO', NULL, 'http://localhost:8088/home;jsessionid=9AB77EEDB431D7CE2E1EA28DFA62CED0?null', '2023-11-18 16:02:19', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '127.0.0.1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3106, 'INFO', NULL, 'http://localhost:8088/home?null', '2023-11-18 16:02:19', 'Vào trang Home', 'vn.edu.hcmuaf.fit.controller.web.Home', '0:0:0:0:0:0:0:1', 'GET');
+INSERT INTO `logs` (`id`, `level`, `userId`, `url`, `created_at`, `content`, `src`, `ip`, `method`) VALUES (3107, 'INFO', NULL, 'http://localhost:8088/checkout?null', '2023-11-18 16:02:38', ' Vào trang carts', 'vn.edu.hcmuaf.fit.controller.web.cart.CheckoutController', '0:0:0:0:0:0:0:1', 'GET');
 COMMIT;
 
 -- ----------------------------
@@ -2222,7 +2295,7 @@ CREATE TABLE `order_detail` (
   CONSTRAINT `order_detail_ibfk_3` FOREIGN KEY (`capId`) REFERENCES `caps` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `order_detail_ibfk_5` FOREIGN KEY (`colorId`) REFERENCES `colors` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `order_detail_ibfk_6` FOREIGN KEY (`phoneId`) REFERENCES `phones` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=104 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=108 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of order_detail
@@ -2298,6 +2371,10 @@ INSERT INTO `order_detail` (`quantity`, `priceOr`, `orderId`, `created_at`, `upd
 INSERT INTO `order_detail` (`quantity`, `priceOr`, `orderId`, `created_at`, `updated_at`, `phoneId`, `colorId`, `capId`, `priceSale`, `totalPrice`, `priceUnitOr`, `priceUnitSale`, `id`) VALUES (1, 2000000, 93, '2023-11-07 14:02:16', '2023-11-07 14:02:16', 117, 4, 1, 2500000, 2500000, 2000000, 2500000, 101);
 INSERT INTO `order_detail` (`quantity`, `priceOr`, `orderId`, `created_at`, `updated_at`, `phoneId`, `colorId`, `capId`, `priceSale`, `totalPrice`, `priceUnitOr`, `priceUnitSale`, `id`) VALUES (1, 25000000, 94, '2023-11-07 14:07:52', '2023-11-07 14:07:52', 120, 3, 9, 12000000, 12000000, 25000000, 12000000, 102);
 INSERT INTO `order_detail` (`quantity`, `priceOr`, `orderId`, `created_at`, `updated_at`, `phoneId`, `colorId`, `capId`, `priceSale`, `totalPrice`, `priceUnitOr`, `priceUnitSale`, `id`) VALUES (1, 2000000, 95, '2023-11-07 16:10:06', '2023-11-07 16:10:06', 117, 4, 1, 2500000, 2500000, 2000000, 2500000, 103);
+INSERT INTO `order_detail` (`quantity`, `priceOr`, `orderId`, `created_at`, `updated_at`, `phoneId`, `colorId`, `capId`, `priceSale`, `totalPrice`, `priceUnitOr`, `priceUnitSale`, `id`) VALUES (1, 2000000, 96, '2023-11-18 15:48:18', '2023-11-18 15:48:18', 117, 4, 1, 2500000, 2500000, 2000000, 2500000, 104);
+INSERT INTO `order_detail` (`quantity`, `priceOr`, `orderId`, `created_at`, `updated_at`, `phoneId`, `colorId`, `capId`, `priceSale`, `totalPrice`, `priceUnitOr`, `priceUnitSale`, `id`) VALUES (1, 2000000, 97, '2023-11-18 15:50:08', '2023-11-18 15:50:08', 117, 4, 1, 2500000, 2500000, 2000000, 2500000, 105);
+INSERT INTO `order_detail` (`quantity`, `priceOr`, `orderId`, `created_at`, `updated_at`, `phoneId`, `colorId`, `capId`, `priceSale`, `totalPrice`, `priceUnitOr`, `priceUnitSale`, `id`) VALUES (1, 2000000, 98, '2023-11-18 15:52:18', '2023-11-18 15:52:18', 117, 4, 1, 2500000, 2500000, 2000000, 2500000, 106);
+INSERT INTO `order_detail` (`quantity`, `priceOr`, `orderId`, `created_at`, `updated_at`, `phoneId`, `colorId`, `capId`, `priceSale`, `totalPrice`, `priceUnitOr`, `priceUnitSale`, `id`) VALUES (1, 2000000, 99, '2023-11-18 16:02:59', '2023-11-18 16:02:59', 117, 4, 1, 2500000, 2500000, 2000000, 2500000, 107);
 COMMIT;
 
 -- ----------------------------
@@ -2340,7 +2417,7 @@ CREATE TABLE `orders` (
   CONSTRAINT `orders_ibfk_2` FOREIGN KEY (`customerId`) REFERENCES `customers` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `orders_ibfk_3` FOREIGN KEY (`userId`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT,
   CONSTRAINT `orders_ibfk_7` FOREIGN KEY (`billerId`) REFERENCES `users` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
-) ENGINE=InnoDB AUTO_INCREMENT=96 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
+) ENGINE=InnoDB AUTO_INCREMENT=100 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci ROW_FORMAT=DYNAMIC;
 
 -- ----------------------------
 -- Records of orders
@@ -2428,6 +2505,10 @@ INSERT INTO `orders` (`id`, `userId`, `customerId`, `created_at`, `updated_at`, 
 INSERT INTO `orders` (`id`, `userId`, `customerId`, `created_at`, `updated_at`, `total`, `billerId`, `priceOr`, `discount`, `status`, `priceSale`, `totalMount`, `phone`, `email`, `agencyId`, `feeship`, `timeTran`, `WardCode`, `DistrictID`, `ProvinceID`, `height`, `length`, `width`, `weight`, `tranportId`, `method`) VALUES (93, NULL, 81, '2023-11-07 14:02:16', '2023-11-07 14:02:16', 2499999, 1, 2000000, -500000, 'Chờ xác nhận', 2500000, 1, '0377162712', 'dan.tran.dev.2002@gmail.com', 1, -1, '2023-11-10 06:59:59', '390116', 1663, 260, 170, 67, 9, 15, NULL, 'Thanh toán khi nhận hàng');
 INSERT INTO `orders` (`id`, `userId`, `customerId`, `created_at`, `updated_at`, `total`, `billerId`, `priceOr`, `discount`, `status`, `priceSale`, `totalMount`, `phone`, `email`, `agencyId`, `feeship`, `timeTran`, `WardCode`, `DistrictID`, `ProvinceID`, `height`, `length`, `width`, `weight`, `tranportId`, `method`) VALUES (94, NULL, 82, '2023-11-07 14:07:52', '2023-11-07 14:07:52', 11999999, 1, 25000000, 13000000, 'Chờ xác nhận', 12000000, 1, '0377162712', 'dan.tran.dev.2002@gmail.com', 1, -1, '1970-01-01 08:00:00', '440910', 3135, 205, 152.6, 19.5, 4.2, 12.5, NULL, 'Thanh toán khi nhận hàng');
 INSERT INTO `orders` (`id`, `userId`, `customerId`, `created_at`, `updated_at`, `total`, `billerId`, `priceOr`, `discount`, `status`, `priceSale`, `totalMount`, `phone`, `email`, `agencyId`, `feeship`, `timeTran`, `WardCode`, `DistrictID`, `ProvinceID`, `height`, `length`, `width`, `weight`, `tranportId`, `method`) VALUES (95, NULL, 83, '2023-11-07 16:10:06', '2023-11-07 16:10:06', 2499999, 1, 2000000, -500000, 'Chờ xác nhận', 2500000, 1, '0377162712', 'dan.tran.dev.2002@gmail.com', 1, -1, '2023-11-11 06:59:59', '440910', 3135, 205, 170, 67, 9, 15, NULL, 'Thanh toán khi nhận hàng');
+INSERT INTO `orders` (`id`, `userId`, `customerId`, `created_at`, `updated_at`, `total`, `billerId`, `priceOr`, `discount`, `status`, `priceSale`, `totalMount`, `phone`, `email`, `agencyId`, `feeship`, `timeTran`, `WardCode`, `DistrictID`, `ProvinceID`, `height`, `length`, `width`, `weight`, `tranportId`, `method`) VALUES (96, NULL, 84, '2023-11-18 15:48:18', '2023-11-18 15:48:18', 2499999, 1, 2000000, -500000, 'Chờ xác nhận', 2500000, 1, '0377162712', '20130218@st.hcmuaf.edu.vn', 1, -1, '2023-11-22 06:59:59', '440910', 3135, 205, 170, 67, 9, 15, NULL, 'Thanh toán khi nhận hàng');
+INSERT INTO `orders` (`id`, `userId`, `customerId`, `created_at`, `updated_at`, `total`, `billerId`, `priceOr`, `discount`, `status`, `priceSale`, `totalMount`, `phone`, `email`, `agencyId`, `feeship`, `timeTran`, `WardCode`, `DistrictID`, `ProvinceID`, `height`, `length`, `width`, `weight`, `tranportId`, `method`) VALUES (97, NULL, 85, '2023-11-18 15:50:08', '2023-11-18 15:50:08', 2499999, 1, 2000000, -500000, 'Chờ xác nhận', 2500000, 1, '0377162715', '20130218@st.hcmuaf.edu.vn', 1, -1, '2023-11-22 06:59:59', '440910', 3135, 205, 170, 67, 9, 15, NULL, 'Thanh toán khi nhận hàng');
+INSERT INTO `orders` (`id`, `userId`, `customerId`, `created_at`, `updated_at`, `total`, `billerId`, `priceOr`, `discount`, `status`, `priceSale`, `totalMount`, `phone`, `email`, `agencyId`, `feeship`, `timeTran`, `WardCode`, `DistrictID`, `ProvinceID`, `height`, `length`, `width`, `weight`, `tranportId`, `method`) VALUES (98, NULL, 86, '2023-11-18 15:52:18', '2023-11-18 15:52:18', 2499999, 1, 2000000, -500000, 'Chờ xác nhận', 2500000, 1, '0377162715', '20130218@st.hcmuaf.edu.vn', 1, -1, '2023-11-22 06:59:59', '440910', 3135, 205, 170, 67, 9, 15, NULL, 'Thanh toán khi nhận hàng');
+INSERT INTO `orders` (`id`, `userId`, `customerId`, `created_at`, `updated_at`, `total`, `billerId`, `priceOr`, `discount`, `status`, `priceSale`, `totalMount`, `phone`, `email`, `agencyId`, `feeship`, `timeTran`, `WardCode`, `DistrictID`, `ProvinceID`, `height`, `length`, `width`, `weight`, `tranportId`, `method`) VALUES (99, NULL, 87, '2023-11-18 16:02:59', '2023-11-18 16:02:59', 2499999, 1, 2000000, -500000, 'Chờ xác nhận', 2500000, 1, '0377162715', '20130218@st.hcmuaf.edu.vn', 1, -1, '2023-11-22 06:59:59', '440910', 3135, 205, 170, 67, 9, 15, NULL, 'Thanh toán khi nhận hàng');
 COMMIT;
 
 -- ----------------------------
@@ -2529,7 +2610,7 @@ INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (15, 113, 1, '2023-06-23 08:54:21', '2023-06-25 15:21:09', 10000000, 5000000, 9, 1, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (17, 114, 5, '2023-06-23 09:25:19', '2023-06-23 09:26:40', 20000000, 9000000, 23, 1, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (19, 116, 5, '2023-06-23 09:41:41', '2023-06-23 09:41:41', 2000000, 4500000, 45, 1, 'còn hàng', NULL);
-INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (20, 117, 1, '2023-06-23 09:47:58', '2023-11-07 16:10:06', 2000000, 2500000, 7, 1, 'còn hàng', NULL);
+INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (20, 117, 1, '2023-06-23 09:47:58', '2023-11-18 16:02:59', 2000000, 2500000, 3, 1, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (21, 118, 9, '2023-06-23 09:53:25', '2023-06-23 09:53:25', 5000000, 10000000, 41, 1, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (22, 119, 9, '2023-06-23 10:02:38', '2023-06-23 10:02:38', 10000000, 5000000, 22, 1, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (24, 121, 8, '2023-06-23 10:17:54', '2023-06-23 10:17:54', 9000000, 4500000, 12, 1, 'còn hàng', NULL);
@@ -2578,7 +2659,7 @@ INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (108, 113, 1, '2023-06-23 08:54:21', '2023-06-25 15:21:09', 10000000, 5000000, 9, 5, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (109, 114, 5, '2023-06-23 09:25:19', '2023-06-23 09:26:40', 20000000, 9000000, 23, 5, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (110, 116, 5, '2023-06-23 09:41:41', '2023-06-23 09:41:41', 2000000, 4500000, 45, 5, 'còn hàng', NULL);
-INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (111, 117, 1, '2023-06-23 09:47:58', '2023-11-07 16:10:06', 2000000, 2500000, 7, 5, 'còn hàng', NULL);
+INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (111, 117, 1, '2023-06-23 09:47:58', '2023-11-18 16:02:59', 2000000, 2500000, 3, 5, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (112, 118, 9, '2023-06-23 09:53:25', '2023-06-23 09:53:25', 5000000, 10000000, 41, 5, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (113, 119, 9, '2023-06-23 10:02:38', '2023-06-23 10:02:38', 10000000, 5000000, 22, 5, 'còn hàng', NULL);
 INSERT INTO `phone_cap` (`id`, `phoneId`, `capId`, `created_at`, `updated_at`, `priceOr`, `priceSale`, `quantity`, `agencyId`, `status`, `priceImp`) VALUES (114, 122, 10, '2023-06-23 10:22:05', '2023-06-23 10:22:05', 25000000, 1000000, 22, 5, 'còn hàng', NULL);
@@ -3565,5 +3646,41 @@ CREATE TABLE `warranty_history` (
 -- ----------------------------
 BEGIN;
 COMMIT;
+
+-- ----------------------------
+-- Triggers structure for table bills
+-- ----------------------------
+DROP TRIGGER IF EXISTS `tr_NextBillID`;
+delimiter ;;
+CREATE TRIGGER `tr_NextBillID` BEFORE INSERT ON `bills` FOR EACH ROW BEGIN
+				DECLARE lastBillID VARCHAR(6);
+				SET lastBillID = (SELECT `billID` FROM `Bill` ORDER BY `billID` DESC LIMIT 1);
+				IF lastBillID IS NULL THEN
+						SET lastBillID = '';
+				END IF;
+				IF NEW.`billID` = '' OR NEW.`billID` IS NULL	THEN
+						SET NEW.`billID`= func_autoid(lastBillID, 'bi', 6);
+				END IF;
+ END
+;;
+delimiter ;
+
+-- ----------------------------
+-- Triggers structure for table certificates
+-- ----------------------------
+DROP TRIGGER IF EXISTS `tr_NextPublicKeyID`;
+delimiter ;;
+CREATE TRIGGER `tr_NextPublicKeyID` BEFORE INSERT ON `certificates` FOR EACH ROW BEGIN
+				DECLARE lastAccID VARCHAR(6);
+				SET lastAccID = (SELECT `keyID` FROM `Certificate` ORDER BY `keyID` DESC LIMIT 1);
+				IF lastAccID IS NULL THEN
+						SET lastAccID = '';
+				END IF;
+				IF NEW.`keyID` = '' OR NEW.`keyID` IS NULL	THEN
+						SET NEW.`keyID`= func_autoid(lastAccID, 'pk', 6);
+				END IF;
+ END
+;;
+delimiter ;
 
 SET FOREIGN_KEY_CHECKS = 1;

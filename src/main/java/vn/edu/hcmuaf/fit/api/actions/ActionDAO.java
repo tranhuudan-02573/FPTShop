@@ -9,6 +9,15 @@ public class ActionDAO extends AbstractDAO<Action> {
         super("actions");
     }
 
+    private static ActionDAO instance;
+    public static ActionDAO getInstance() {
+        if (instance == null) {
+            instance = new ActionDAO();
+        }
+        return instance;
+    }
+
+
     public int save(Action a) {
         a.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         a.setCreated_at(new Timestamp(System.currentTimeMillis()));

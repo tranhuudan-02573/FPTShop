@@ -5,7 +5,7 @@ import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.helper.MailVerify;
+import vn.edu.hcmuaf.fit.helper.mail.MailVerify;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.*;
@@ -27,10 +27,8 @@ public class ForgotPass extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String email = request.getParameter("email");
         String pass = request.getParameter("pass");
-        System.out.println(pass);
-        System.out.println(BCrypt.hashpw(pass, BCrypt.gensalt(10)));
         List<String> errors = new ArrayList<>();
-        if (new UserDAO().hasEmail(email)) {
+        if (UserDAO.getInstance().hasEmail(email)) {
             User user = new UserDAO().get(" and email = '" + email + "'", User.class, null).get();
             String code = UUID.randomUUID().toString();
             MailVerify.send2(email, user.getName(), BCrypt.hashpw(pass, BCrypt.gensalt(10)), code);
@@ -39,7 +37,8 @@ public class ForgotPass extends HttpServlet {
             code1.setToken(code);
             code1.setUserId(user.getId());
             code1.setMethod("reset-pass");
-            new ConfirmationTokenDAO().save(code1);
+            ConfirmationTokenDAO.getInstance()
+                    .save(code1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xác nhận đổi mật khẩu");
         } else {

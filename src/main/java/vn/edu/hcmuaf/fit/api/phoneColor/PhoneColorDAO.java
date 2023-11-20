@@ -11,7 +11,13 @@ public class PhoneColorDAO extends AbstractDAO<PhoneColor> {
     public PhoneColorDAO() {
         super("phone_color");
     }
-
+    private static PhoneColorDAO instance;
+    public static PhoneColorDAO getInstance() {
+        if (instance == null) {
+            instance = new PhoneColorDAO();
+        }
+        return instance;
+    }
     public void savePhoneColor(PhoneColor color, int id) {
         color.setPhoneId(id);
         color.setCreated_at(new Timestamp(System.currentTimeMillis()));

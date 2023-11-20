@@ -5,7 +5,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.models.Model" %>
 <%@ page import="vn.edu.hcmuaf.fit.until.SessionUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
@@ -25,7 +25,7 @@
 <!--Double navigation-->
 <%
     List<ConfirmationToken> users =
-            new ConfirmationTokenDAO().list("", ConfirmationToken.class, null, null, null, null);
+              ConfirmationTokenDAO.getInstance().list("", ConfirmationToken.class, null, null, null, null);
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
 %>

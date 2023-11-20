@@ -87,7 +87,7 @@ public class TranportUntil {
 
     public static String getAccessToken() throws IOException {
         if (access_token == null || expiration_time.before(new Timestamp(System.currentTimeMillis()))) {
-            TransportModel tran = new TransportDAO().get(" and active is true", TransportModel.class, null).get();
+            TransportModel tran =   TransportDAO.getInstance().get(" and active is true", TransportModel.class, null).get();
             access_token = getAccessToken(tran.getEmail(), tran.getPass());
         }
         return access_token;
@@ -501,11 +501,5 @@ public class TranportUntil {
         return null;
     }
 
-    public static void main(String[] args) throws IOException {
-        System.out.println(
-                TranportUntil.getLeadTime(1663, "390103", 1663, "390103", 5, 5, 5, 5)
-        );
-
-    }
 
 }

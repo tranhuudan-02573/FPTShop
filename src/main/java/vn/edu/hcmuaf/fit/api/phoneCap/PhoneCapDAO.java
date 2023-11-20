@@ -13,7 +13,13 @@ public class PhoneCapDAO extends AbstractDAO<PhoneCap> {
     public PhoneCapDAO() {
         super("phone_cap");
     }
-
+    private static PhoneCapDAO instance;
+    public static PhoneCapDAO getInstance() {
+        if (instance == null) {
+            instance = new PhoneCapDAO();
+        }
+        return instance;
+    }
     public void insertPhoneCap(PhoneCap pcap, int id) {
         pcap.setPhoneId(id);
         pcap.setCreated_at(new Timestamp(System.currentTimeMillis()));

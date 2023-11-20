@@ -16,7 +16,7 @@ public class Logs extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
-        List<Log> logs = new LogDAO().list("", Log.class, null, null, null, null);
+        List<Log> logs = LogDAO.getInstance().list("", Log.class, null, null, null, null);
 
         request.setAttribute("logs", logs);
 

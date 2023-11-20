@@ -27,15 +27,15 @@ public class EditHandle extends HttpServlet {
         String specId = request.getParameter("specId");
         if (phoneId != null && specId != null) {
 
-            PhoneSpec phoneCap = new PhoneSpecDAO().get(" and phoneId=" + phoneId + " and specId=" + specId, PhoneSpec.class, null).get();
+            PhoneSpec phoneCap = PhoneSpecDAO.getInstance().get(" and phoneId=" + phoneId + " and specId=" + specId, PhoneSpec.class, null).get();
             request.setAttribute("pspec", phoneCap);
-            Phone phone = new PhoneDAO().get(" and id= " + phoneId, Phone.class, null).get();
+            Phone phone = PhoneDAO.getInstance().get(" and id= " + phoneId, Phone.class, null).get();
             request.setAttribute("phone", phone);
 
             Map<String, List<Object>> map = new HashMap<>();
-            List<Object> obs = new ArrayList<>(new PhoneSpecDAO().listValue(" specId ", " and phoneId=" + phone.getId(), Integer.class));
+            List<Object> obs = new ArrayList<>(PhoneSpecDAO.getInstance().listValue(" specId ", " and phoneId=" + phone.getId(), Integer.class));
             map.put("id", obs);
-            List<Spec> actions1 = new SpecDAO().list(" and id not in (<id>)", Spec.class, null, null, map, null);
+            List<Spec> actions1 = SpecDAO.getInstance().list(" and id not in (<id>)", Spec.class, null, null, map, null);
             actions1.add(phoneCap._spec());
             request.setAttribute("specs", actions1);
 

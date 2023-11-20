@@ -36,20 +36,24 @@ public class SignUp extends HttpServlet {
         String id = request.getParameter("id");
         String address = request.getParameter("address");
         List<String> errors = new ArrayList<>();
-        if (new UserDAO().hasPhone(numberPhone)) {
+        if (UserDAO.getInstance
+                ().hasPhone(numberPhone)) {
             errors.add("sdt đã tồn tại vui lòng nhập sdt khác");
         } else {
-            SocialAccount socialAccount = new SocialAccountDAO().get(" and id=" + id, SocialAccount.class, null).orElse(null);
+            SocialAccount socialAccount = SocialAccountDAO.getInstance()
+                    .get(" and id=" + id, SocialAccount.class, null).orElse(null);
             if (socialAccount != null) {
                 socialAccount.setActive(true);
                 User user = socialAccount._user();
                 user.setId(socialAccount.getUserId());
                 user.setPhone(numberPhone);
                 user.setAddress(address);
-                new UserDAO().updateGG(user);
-                new SocialAccountDAO().updateActive(socialAccount.getId());
+                UserDAO.getInstance()
+                        .updateGG(user);
+                SocialAccountDAO.getInstance()
+                        .updateActive(socialAccount.getId());
                 SessionUntil.set(request, Variable.Global.USER.toString(), user);
-                Agency agency = new AgencyDAO().getMin(user.getProvinceID(), user.getDistrictID(), user.getWardCode());
+                Agency agency = AgencyDAO.getInstance().getMin(user.getProvinceID(), user.getDistrictID(), user.getWardCode());
                 CookieUntil.add("tinh", agency.getProvinceID() + "", 3, response);
                 CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);
                 CookieUntil.add("xa", agency.getWardCode(), 3, response);

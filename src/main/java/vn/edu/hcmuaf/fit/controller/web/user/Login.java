@@ -8,7 +8,7 @@ import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.helper.MailVerify;
+import vn.edu.hcmuaf.fit.helper.mail.MailVerify;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -37,7 +37,7 @@ public class Login extends HttpServlet {
         String userPass = request.getParameter("fPass");
         String remember = request.getParameter("remember");
         List<String> errors = new ArrayList<>();
-        User user = new UserDAO().get(" and email='" + userName +"'", User.class ).orElse(null);
+        User user =   UserDAO.getInstance().get(" and email='" + userName +"'", User.class ).orElse(null);
 
         if (user != null) {
             if (user.getMethod_pass()) {

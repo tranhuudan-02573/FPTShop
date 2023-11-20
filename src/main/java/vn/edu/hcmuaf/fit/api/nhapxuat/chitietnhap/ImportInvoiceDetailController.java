@@ -21,7 +21,7 @@ public class ImportInvoiceDetailController extends HttpServlet {
 
         String phoneId = request.getParameter("phoneId");
         String agencyId = request.getParameter("import_invoiceId");
-        List<ImportInvoiceDetail> cap = new ImportInvoiceDetailDAO().list(" and phoneId = " + phoneId + " and import_invoiceId = " + agencyId, ImportInvoiceDetail.class, null, null, null, null);
+        List<ImportInvoiceDetail> cap = ImportInvoiceDetailDAO.getInstance().list(" and phoneId = " + phoneId + " and import_invoiceId = " + agencyId, ImportInvoiceDetail.class, null, null, null, null);
 
         Map<String, List<Object>> map = new HashMap<>();
         List<Object> l = new ArrayList<>();

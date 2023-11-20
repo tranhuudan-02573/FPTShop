@@ -31,12 +31,13 @@
 
 <%
     String ids = request.getParameter("id");
-    Phone phone = new PhoneDAO().get(" and id = " + ids, Phone.class, null).get();
+    Phone phone =   PhoneDAO.getInstance()
+            .get(" and id = " + ids, Phone.class, null).get();
 
 
-    List<Brand> brands = new BrandDAO().list("", Brand.class, null, null, null, null);
-    List<Model> models = new ModelDAO().list("", Model.class, null, null, null, null);
-    List<Sale> sales = new SaleDAO().list("", Sale.class, null, null, null, null);
+    List<Brand> brands =   BrandDAO.getInstance().list("", Brand.class, null, null, null, null);
+    List<Model> models =   ModelDAO.getInstance().list("", Model.class, null, null, null, null);
+    List<Sale> sales =   SaleDAO.getInstance().list("", Sale.class, null, null, null, null);
     User user = (User) SessionUntil.get(request, Variable.Global.ADMIN.toString());
 
     String desc = (String) request.getAttribute("desc");

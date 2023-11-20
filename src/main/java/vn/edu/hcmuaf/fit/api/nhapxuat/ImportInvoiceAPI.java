@@ -16,7 +16,7 @@ public class ImportInvoiceAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         String id = request.getParameter("id");
-        ImportInvoice importInvoice = new ImportInvoiceDAO().get(" and id = " + id, ImportInvoice.class, null).get();
+        ImportInvoice importInvoice = ImportInvoiceDAO.getInstance().get(" and id = " + id, ImportInvoice.class, null).get();
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("importInvoice", new JSONObject(importInvoice));
         jsonObject.put("vendor", new JSONObject(importInvoice._vendor()));
@@ -31,7 +31,7 @@ public class ImportInvoiceAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         ImportInvoice action = HttpUtil.of(request.getReader()).toModel(ImportInvoice.class);
-        new ImportInvoiceDAO().save(action);
+        ImportInvoiceDAO.getInstance().save(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -42,7 +42,7 @@ public class ImportInvoiceAPI extends HttpServlet {
         response.setContentType("application/json");
 
         ImportInvoice action = HttpUtil.of(request.getReader()).toModel(ImportInvoice.class);
-        new ImportInvoiceDAO().update(action);
+        ImportInvoiceDAO.getInstance().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -53,7 +53,7 @@ public class ImportInvoiceAPI extends HttpServlet {
         response.setContentType("application/json");
 
         ImportInvoice action = HttpUtil.of(request.getReader()).toModel(ImportInvoice.class);
-        new ImportInvoiceDAO().delete(action);
+        ImportInvoiceDAO.getInstance().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 }

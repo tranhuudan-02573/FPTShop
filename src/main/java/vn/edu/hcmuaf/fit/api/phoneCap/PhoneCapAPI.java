@@ -22,7 +22,7 @@ public class PhoneCapAPI extends HttpServlet {
         String id2 = request.getParameter("capId");
 
         if (id != null && id2 != null) {
-            PhoneCap permissionAction = new PhoneCapDAO().get(" and phoneId=" + id + " and capId=" + id2, PhoneCap.class, null).get();
+            PhoneCap permissionAction = PhoneCapDAO.getInstance().get(" and phoneId=" + id + " and capId=" + id2, PhoneCap.class, null).get();
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -34,7 +34,7 @@ public class PhoneCapAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhoneCap permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneCap.class);
-        new PhoneCapDAO().insertPhoneCap(permissionAction);
+        PhoneCapDAO.getInstance().insertPhoneCap(permissionAction);
         mapper.writeValue(response.getOutputStream(), permissionAction);
     }
 
@@ -46,7 +46,7 @@ public class PhoneCapAPI extends HttpServlet {
         response.setContentType("application/json");
 
         PhoneCap permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneCap.class);
-        if (new PhoneCapDAO().updateCap(permissionAction)) {
+        if (PhoneCapDAO.getInstance().updateCap(permissionAction)) {
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else {
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -61,7 +61,7 @@ public class PhoneCapAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PhoneCap permissionAction = HttpUtil.of(request.getReader()).toModel(PhoneCap.class);
-        new PhoneCapDAO().deleteCap(permissionAction);
+        PhoneCapDAO.getInstance().deleteCap(permissionAction);
         mapper.writeValue(response.getOutputStream(), "{}");
     }
 

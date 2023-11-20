@@ -1,5 +1,5 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.users.User" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatTime" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatTime" %>
 <%@ page import="java.util.List" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.cartItems.Carts" %>
@@ -8,7 +8,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.constant.Variable" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.colors.Color" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
-<%@ page import="vn.edu.hcmuaf.fit.helper.FormatMoney" %>
+<%@ page import="vn.edu.hcmuaf.fit.helper.format.FormatMoney" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>

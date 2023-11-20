@@ -17,7 +17,8 @@
 
         String id = request.getParameter("id");
 
-        Phone phone = new PhoneDAO().get(" and id = " + id, Phone.class, null).get();
+        Phone phone =   PhoneDAO.getInstance()
+                .get(" and id = " + id, Phone.class, null).get();
 
 
     %>

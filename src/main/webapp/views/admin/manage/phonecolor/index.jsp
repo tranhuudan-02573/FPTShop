@@ -26,16 +26,17 @@
 
 
     Map<String, List<Object>> map = new HashMap<>();
-    List<Object> obs = new ArrayList<>(new PhoneColorDAO().listValue(" colorId ", " and phoneId=" + id, Integer.class));
+    List<Object> obs = new ArrayList<>(PhoneColorDAO.getInstance().listValue(" colorId ", " and phoneId=" + id, Integer.class));
 
-    List<PhoneColor> phoneColors = new PhoneColorDAO().list(" and phoneId =" + id, PhoneColor.class, null, null, null, null);
+    List<PhoneColor> phoneColors = PhoneColorDAO.getInstance().list(" and phoneId =" + id, PhoneColor.class, null, null, null, null);
     String sql = "";
     if (!obs.isEmpty()) {
         map.put("id", obs);
         sql = " and id not in (<id>)";
     }
-    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
-    List<Color> colors = new ColorDAO().list(sql, Color.class, null, null, map, null);
+    Phone phone = PhoneDAO.getInstance()
+            .get(" and id=" + id, Phone.class, null).get();
+    List<Color> colors = ColorDAO.getInstance().list(sql, Color.class, null, null, map, null);
 
 
 %>

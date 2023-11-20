@@ -15,7 +15,7 @@
 <body class="fixed-sn mdb-skin">
 <%
     String ids = request.getParameter("id");
-    Brand brand = new BrandDAO().get(" and id = " + ids, Brand.class, null).get();
+    Brand brand = BrandDAO.getInstance().get(" and id = " + ids, Brand.class, null).get();
 %>
 <!--Double navigation-->
 <!--/.Double navigation-->

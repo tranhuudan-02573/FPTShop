@@ -13,7 +13,13 @@ public class CapDAO extends AbstractDAO<Cap> {
 
     }
 
-
+    private static CapDAO instance;
+    public static CapDAO getInstance() {
+        if (instance == null) {
+            instance = new CapDAO();
+        }
+        return instance;
+    }
     public List<Cap> list(int[] s) {
         List<Cap> rs = new ArrayList<>();
 

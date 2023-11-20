@@ -6,7 +6,7 @@ import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.endows.Endow;
 import vn.edu.hcmuaf.fit.api.endows.EndowDAO;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
@@ -27,7 +27,7 @@ public class PhoneEndow extends Base<PhoneEndow> implements Serializable {
     }
 
     public Phone _phone() {
-        return new AbstractDAO<Phone>("phones").get(" and id = " + this.getPhoneId(), Phone.class, null).get();
+        return PhoneDAO.getInstance().get(" and id = " + this.getPhoneId(), Phone.class, null).get();
     }
 
 }

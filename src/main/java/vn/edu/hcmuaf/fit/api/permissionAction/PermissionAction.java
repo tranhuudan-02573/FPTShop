@@ -4,9 +4,10 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.actions.Action;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
-import vn.edu.hcmuaf.fit.commnon.Base;
+import vn.edu.hcmuaf.fit.api.actions.ActionDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.api.users.UserDAO;
+import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
 
@@ -21,11 +22,11 @@ public class PermissionAction extends Base<PermissionAction> implements Serializ
 
 
     public User _user() {
-        return new AbstractDAO<User>("users").get(" and id= " + this.userId, User.class, null).get();
+        return UserDAO.getInstance().get(" and id= " + this.userId, User.class, null).get();
     }
 
     public Action _action() {
-        return new AbstractDAO<Action>("actions").get(" and id= " + this.actionId, Action.class, null).get();
+        return ActionDAO.getInstance().get(" and id= " + this.actionId, Action.class, null).get();
     }
 
 }

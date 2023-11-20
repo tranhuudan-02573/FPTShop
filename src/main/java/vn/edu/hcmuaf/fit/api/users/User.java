@@ -5,7 +5,6 @@ import eu.bitwalker.useragentutils.UserAgent;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.api.cartItems.CartItem;
 import vn.edu.hcmuaf.fit.api.cartItems.CartItemDAO;
 import vn.edu.hcmuaf.fit.api.cartItems.Carts;
@@ -15,11 +14,14 @@ import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail;
 import vn.edu.hcmuaf.fit.api.orders.Order;
 import vn.edu.hcmuaf.fit.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.api.permissionAction.PermissionAction;
+import vn.edu.hcmuaf.fit.api.permissionAction.PermissionActionDAO;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.api.reviews.Review;
+import vn.edu.hcmuaf.fit.api.reviews.ReviewDAO;
 import vn.edu.hcmuaf.fit.api.socialAccount.SocialAccount;
 import vn.edu.hcmuaf.fit.api.socialAccount.SocialAccountDAO;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.helper.Statics;
 import vn.edu.hcmuaf.fit.until.RequestUtil;
 
@@ -88,11 +90,11 @@ public class User implements Serializable, HttpSessionBindingListener {
 
 
     public List<PermissionAction> _actions() {
-        return new AbstractDAO<PermissionAction>("permission_action").list(" and userId =" + this.id, PermissionAction.class, null, null, null, null);
+        return PermissionActionDAO.getInstance().list(" and userId =" + this.id, PermissionAction.class, null, null, null, null);
     }
 
     public boolean isBuy(int id) {
-        Optional<Order> or = new OrderDAO().get(" and userId =" + this.id, Order.class, null);
+        Optional<Order> or = OrderDAO.getInstance().get(" and userId =" + this.id, Order.class, null);
         if (or.isPresent()) {
             List<OrderDetail> od = or.get()._orderDetails();
             for (OrderDetail o : od
@@ -105,7 +107,8 @@ public class User implements Serializable, HttpSessionBindingListener {
     }
 
     public Timestamp nearBuy() {
-        Order order = new AbstractDAO<Order>("orders").get("  and userId =" + this.id + " order by created_at desc limit 1", Order.class, null).orElse(null);
+        Order order = OrderDAO.getInstance()
+                .get("  and userId =" + this.id + " order by created_at desc limit 1", Order.class, null).orElse(null);
 
         return (order != null) ? order.getCreated_at() : null;
     }
@@ -123,16 +126,17 @@ public class User implements Serializable, HttpSessionBindingListener {
     }
 
     public List<Review> _reviews() {
-        return new AbstractDAO<Review>("reviews").list(" and userId =" + this.id, Review.class, null, null, null, null);
+        return ReviewDAO.getInstance()
+                .list(" and userId =" + this.id, Review.class, null, null, null, null);
     }
 
     public List<Phone> _phones() {
-        return new AbstractDAO<Phone>("phones").list(" and userId =" + this.id, Phone.class, null, null, null, null);
+        return PhoneDAO.getInstance().list(" and userId =" + this.id, Phone.class, null, null, null, null);
     }
 
 
     public List<Order> _orders() {
-        return new OrderDAO().list(" and userId = " + this.id, Order.class, null, null, null, null);
+        return OrderDAO.getInstance().list(" and userId = " + this.id, Order.class, null, null, null, null);
     }
 
     public List<CartItem> _carts() {

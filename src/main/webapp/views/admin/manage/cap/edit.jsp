@@ -18,7 +18,8 @@
     String ids = request.getParameter("id");
 
 
-    Cap cap = new CapDAO().get(" and id = " + ids, Cap.class, null).get();
+    Cap cap = CapDAO.getInstance()
+            .get(" and id = " + ids, Cap.class, null).get();
 
 %>
 <!--Double navigation-->

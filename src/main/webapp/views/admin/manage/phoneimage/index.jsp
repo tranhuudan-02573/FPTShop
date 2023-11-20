@@ -18,8 +18,9 @@
 
 <%
     String id = request.getParameter("id");
-    List<Image> iamges = new ImageDAO().list(" and phoneId =" + id, Image.class, null, null, null, null);
-    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
+    List<Image> iamges =   ImageDAO.getInstance().list(" and phoneId =" + id, Image.class, null, null, null, null);
+    Phone phone =   PhoneDAO.getInstance()
+            .get(" and id=" + id, Phone.class, null).get();
 
 %>
 <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"

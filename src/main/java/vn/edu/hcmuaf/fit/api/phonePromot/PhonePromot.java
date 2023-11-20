@@ -4,8 +4,9 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.phones.Phone;
+import vn.edu.hcmuaf.fit.api.phones.PhoneDAO;
 import vn.edu.hcmuaf.fit.api.promots.Promot;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.api.promots.PromotDAO;
 import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.Serializable;
@@ -26,11 +27,11 @@ public class PhonePromot extends Base<PhonePromot> implements Serializable {
     }
 
     public Promot _promot() {
-        return new AbstractDAO<Promot>("promots").get(" and id = " + this.getPromotId(), Promot.class, null).get();
+        return PromotDAO.getInstance().get(" and id = " + this.getPromotId(), Promot.class, null).get();
     }
 
     public Phone _phone() {
-        return new AbstractDAO<Phone>("phones").get(" and id = " + this.getPhoneId(), Phone.class, null).get();
+        return PhoneDAO.getInstance().get(" and id = " + this.getPhoneId(), Phone.class, null).get();
     }
 
 }

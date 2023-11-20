@@ -8,7 +8,14 @@ public class PermissionActionDAO extends AbstractDAO<PermissionAction> {
     public PermissionActionDAO() {
         super("permission_action");
     }
+    private static PermissionActionDAO instance;
 
+    public static PermissionActionDAO getInstance() {
+        if (instance == null) {
+            instance = new PermissionActionDAO();
+        }
+        return instance;
+    }
     public void save(PermissionAction p) {
         p.setUpdated_at(new Timestamp(System.currentTimeMillis()));
         p.setCreated_at(new Timestamp(System.currentTimeMillis()));

@@ -17,7 +17,7 @@
 
 <%
     String ids = request.getParameter("id");
-    Promot promot = new PromotDAO().get(" and id = " + ids, Promot.class, null).get();
+    Promot promot =   PromotDAO.getInstance().get(" and id = " + ids, Promot.class, null).get();
 %>
 
 <!--Double navigation-->

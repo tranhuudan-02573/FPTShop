@@ -17,7 +17,7 @@
 </head>
 <body class="fixed-sn mdb-skin">
 <%
-    List<SpecType> specTypes = new SpecTypeDAO().list("", SpecType.class, null, null, null, null);
+    List<SpecType> specTypes =   SpecTypeDAO.getInstance().list("", SpecType.class, null, null, null, null);
     List<String> errors = (List<String>) request.getAttribute("errors");
 %>
 <!--Double navigation-->

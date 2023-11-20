@@ -22,7 +22,7 @@ public class PermissionActionAPI extends HttpServlet {
         String id2 = request.getParameter("actionId");
 
         if (id != null && id2 != null) {
-            PermissionAction permissionAction = new PermissionActionDAO().get(" and userId=" + id + " and actionId=" + id2, PermissionAction.class, null).get();
+            PermissionAction permissionAction = PermissionActionDAO.getInstance().get(" and userId=" + id + " and actionId=" + id2, PermissionAction.class, null).get();
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -34,7 +34,7 @@ public class PermissionActionAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PermissionAction permissionAction = HttpUtil.of(request.getReader()).toModel(PermissionAction.class);
-        new PermissionActionDAO().save(permissionAction);
+        PermissionActionDAO.getInstance().save(permissionAction);
         mapper.writeValue(response.getOutputStream(), permissionAction);
     }
 
@@ -46,7 +46,7 @@ public class PermissionActionAPI extends HttpServlet {
         response.setContentType("application/json");
 
         PermissionAction permissionAction = HttpUtil.of(request.getReader()).toModel(PermissionAction.class);
-        if (new PermissionActionDAO().update(permissionAction)) {
+        if (PermissionActionDAO.getInstance().update(permissionAction)) {
             mapper.writeValue(response.getOutputStream(), permissionAction);
         } else {
             mapper.writeValue(response.getOutputStream(), "{}");
@@ -61,7 +61,7 @@ public class PermissionActionAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         PermissionAction permissionAction = HttpUtil.of(request.getReader()).toModel(PermissionAction.class);
-        new PermissionActionDAO().delete(permissionAction);
+        PermissionActionDAO.getInstance().delete(permissionAction);
         mapper.writeValue(response.getOutputStream(), "{}");
     }
 

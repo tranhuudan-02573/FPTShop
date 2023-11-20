@@ -31,9 +31,10 @@ public class ChangePass extends HttpServlet {
         String log = request.getParameter("log");
         String tab = request.getParameter("tab");
         List<String> errors = new ArrayList<>();
-        if (new UserDAO().checkPass(u, passOld)) {
-            if (!new UserDAO().checkPass(u, passN)) {
-                new UserDAO().updatePass(u, BCrypt.hashpw(passN, BCrypt.gensalt(10)));
+        if (UserDAO.getInstance().checkPass(u, passOld)) {
+            if (!UserDAO.getInstance().checkPass(u, passN)) {
+                UserDAO.getInstance()
+                        .updatePass(u, BCrypt.hashpw(passN, BCrypt.gensalt(10)));
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đổi mật khẩu thành công");
                 SessionUntil.set(request, "USER", u);

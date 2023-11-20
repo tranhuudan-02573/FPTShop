@@ -26,7 +26,7 @@ public class PhoneAPI extends HttpServlet {
         response.setContentType("application/json");
         String id = request.getParameter("id");
 
-        Phone users = new PhoneDAO().get(" and id= " + id, Phone.class, null).get();
+        Phone users = PhoneDAO.getInstance().get(" and id= " + id, Phone.class, null).get();
         JSONObject jsonObject = new JSONObject();
         jsonObject.put("phone", new JSONObject(users));
         JSONArray jsonArray = new JSONArray();
@@ -64,7 +64,7 @@ public class PhoneAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         String id = request.getParameter("id");
-        Phone phone = new PhoneDAO().get(" and id = " + id, Phone.class, null).get();
+        Phone phone = PhoneDAO.getInstance().get(" and id = " + id, Phone.class, null).get();
         phone.setName(request.getParameter("name"));
 //        phone.setPrice(Integer.parseInt(request.getParameter("price")));x`
         phone.setDesc(request.getParameter("desc"));
@@ -91,7 +91,7 @@ public class PhoneAPI extends HttpServlet {
         if (filename != null) {
             phone.setThumbnail("/assets/images/phone/" + filename);
         }
-        new PhoneDAO().updatePhone(phone);
+        PhoneDAO.getInstance().updatePhone(phone);
         mapper.writeValue(response.getOutputStream(), "");
     }
 
@@ -101,7 +101,7 @@ public class PhoneAPI extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         Phone phone = HttpUtil.of(request.getReader()).toModel(Phone.class);
-        new PhoneDAO().deleteSoftPhone(phone);
+        PhoneDAO.getInstance().deleteSoftPhone(phone);
         mapper.writeValue(response.getOutputStream(), phone);
     }
 }

@@ -9,6 +9,15 @@ public class VendorDAO extends AbstractDAO<Vendor> {
         super("vendors");
     }
 
+    private static VendorDAO instance;
+
+    public static VendorDAO getInstance() {
+        if (instance == null) {
+            instance = new VendorDAO();
+        }
+        return instance;
+    }
+
     public int save(Vendor vendor) {
         vendor.setCreated_at(new Timestamp(System.currentTimeMillis()));
         vendor.setUpdated_at(new Timestamp(System.currentTimeMillis()));

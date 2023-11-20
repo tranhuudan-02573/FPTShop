@@ -25,15 +25,16 @@
 <%
     String id = request.getParameter("id");
     Map<String, List<Object>> map = new HashMap<>();
-    List<Object> obs = new ArrayList<>(new PhonePromotDAO().listValue(" promotId ", " and phoneId=" + id, Integer.class));
-  String sql ="";
+    List<Object> obs = new ArrayList<>(PhonePromotDAO.getInstance().listValue(" promotId ", " and phoneId=" + id, Integer.class));
+    String sql = "";
     if (!obs.isEmpty()) {
         map.put("id", obs);
         sql = " and id not in (<id>)";
     }
-    List<PhonePromot> phonePromots = new PhonePromotDAO().list(" and phoneId =" + id, PhonePromot.class, null, null, null, null);
-    Phone phone = new PhoneDAO().get(" and id=" + id, Phone.class, null).get();
-    List<Promot> promots = new PromotDAO().list(sql, Promot.class, null, null, map, null);
+    List<PhonePromot> phonePromots = PhonePromotDAO.getInstance().list(" and phoneId =" + id, PhonePromot.class, null, null, null, null);
+    Phone phone = PhoneDAO.getInstance()
+            .get(" and id=" + id, Phone.class, null).get();
+    List<Promot> promots = PromotDAO.getInstance().list(sql, Promot.class, null, null, map, null);
 
 
 %>

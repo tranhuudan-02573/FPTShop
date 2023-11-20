@@ -10,7 +10,13 @@ public class ReviewDAO extends AbstractDAO<Review> {
     public ReviewDAO() {
         super("reviews");
     }
-
+    private static ReviewDAO instance;
+    public static ReviewDAO getInstance() {
+        if (instance == null) {
+            instance = new ReviewDAO( );
+        }
+        return instance;
+    }
     public int save(Review r) {
 
         new PhoneDAO().updateAvgStar(new PhoneDAO().get(" and id=" + r.getPhoneId(), Phone.class, null).get().avg());

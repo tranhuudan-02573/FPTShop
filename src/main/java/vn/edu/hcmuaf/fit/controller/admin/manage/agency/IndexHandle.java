@@ -40,7 +40,7 @@ public class IndexHandle extends HttpServlet {
 
         List<String> errors = new ArrayList<>();
 
-        Agency agency = new AgencyDAO().get(" and ProvinceID = " + location_tinh + " and DistrictID = " + location_huyen + " and WardCode = '" + location_xa + "' and address = '" + address + "'", Agency.class, null).orElse(null);
+        Agency agency = AgencyDAO.getInstance().get(" and ProvinceID = " + location_tinh + " and DistrictID = " + location_huyen + " and WardCode = '" + location_xa + "' and address = '" + address + "'", Agency.class, null).orElse(null);
 
         if (agency == null) {
 
@@ -55,7 +55,7 @@ public class IndexHandle extends HttpServlet {
             agency1.setDistrictID(Integer.parseInt(location_huyen));
             agency1.setWardCode(location_xa);
 
-            new AgencyDAO().save(agency1);
+            AgencyDAO.getInstance().save(agency1);
             SessionUntil.set(request, "message", "Thêm chi nhánh thành công");
             SessionUntil.set(request, "type", "success");
             response.sendRedirect("/admin/manage/agency");

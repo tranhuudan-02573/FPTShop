@@ -35,8 +35,8 @@ public class HistoryAPI extends HttpServlet {
         JsonObject jsonObject = jsonElement.getAsJsonObject();
         if (jsonObject.has("id")) {
             int id = jsonObject.get("id").getAsInt();
-            new HistoryDAO().delete(id);
-        } else new HistoryDAO().deleteAll();
+              HistoryDAO.getInstance().delete(id);
+        } else   HistoryDAO.getInstance().deleteAll();
         Gson gson = new Gson();
         resp.getWriter().write(gson.toJson("success"));
 

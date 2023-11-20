@@ -1,8 +1,8 @@
 package vn.edu.hcmuaf.fit.config.logs;
 
 import vn.edu.hcmuaf.fit.api.users.User;
-import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.commnon.Log;
+import vn.edu.hcmuaf.fit.dao.AbstractDAO;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.http.HttpServletRequest;
@@ -13,6 +13,15 @@ public class LogDAO extends AbstractDAO<Log> {
 
     public LogDAO() {
         super("logs");
+    }
+
+    private static LogDAO instance;
+
+    public static LogDAO getInstance() {
+        if (instance == null) {
+            instance = new LogDAO();
+        }
+        return instance;
     }
 
     public void save(Log log) {

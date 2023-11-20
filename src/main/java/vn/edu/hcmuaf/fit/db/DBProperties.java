@@ -16,23 +16,27 @@ public class DBProperties {
     }
 
     public static String getDBHost() {
-
+//        return db.get("db.host").toString();
         return System.getenv("DB_HOST");
     }
 
     public static String getDBPort() {
+//        return db.get("db.port").toString();
         return System.getenv("DB_PORT");
     }
 
     public static String getDBUsername() {
+//        return db.get("db.username").toString();
         return System.getenv("DB_USERNAME");
     }
 
     public static String getDBPassword() {
+//        return db.get("db.password").toString();
         return System.getenv("DB_PASSWORD");
     }
 
     public static String getDBDatabaseName() {
+//        return db.get("db.databaseName").toString();
         return System.getenv("DB_DATABASE_NAME");
     }
 
@@ -68,8 +72,5 @@ public class DBProperties {
         return db.get("mail.port").toString();
     }
 
-    public static void main(String[] args) {
-        System.out.println(DBProperties.getMailFrom());
-    }
 
 }

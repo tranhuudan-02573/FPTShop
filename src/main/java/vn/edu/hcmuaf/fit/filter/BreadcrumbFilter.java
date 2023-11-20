@@ -56,7 +56,8 @@ public class BreadcrumbFilter implements Filter {
             case "/phone-detail":
                 String id = request.getParameter("id");
                 String capId = request.getParameter("capId");
-                Phone p = new PhoneDAO().get("and id = " + id, Phone.class, null).orElse(null);
+                Phone p =   PhoneDAO.getInstance()
+                        .get("and id = " + id, Phone.class, null).orElse(null);
                 p.setCapId(capId);
                 bread.add(new Breadcrumb("Điên thoại", "/phone-filter"));
                 bread.add(new Breadcrumb(p._brand().getName(), "/phone-filter?brandCheck=" + p.getBrandId()));

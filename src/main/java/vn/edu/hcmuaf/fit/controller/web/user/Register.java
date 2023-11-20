@@ -6,7 +6,7 @@ import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationToken;
 import vn.edu.hcmuaf.fit.api.confirmationtoken.ConfirmationTokenDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
-import vn.edu.hcmuaf.fit.helper.MailVerify;
+import vn.edu.hcmuaf.fit.helper.mail.MailVerify;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -23,7 +23,8 @@ import java.util.UUID;
 public class Register extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        new LogDAO().saveLogInfo(request, " Vào trang đăng ký", Register.class);
+        LogDAO.getInstance()
+                .saveLogInfo(request, " Vào trang đăng ký", Register.class);
         User user = (User) SessionUntil.get(request, "USER");
         if (user != null) {
             SessionUntil.delItem(request, Variable.Global.USER.toString());
@@ -41,23 +42,23 @@ public class Register extends HttpServlet {
         String numberPhone = request.getParameter("phone");
         String pass = request.getParameter("pass");
 
-        if (new UserDAO().hasPhone(numberPhone)) {
+        if (UserDAO.getInstance().hasPhone(numberPhone)) {
             request.setAttribute("name", userName);
             request.setAttribute("address", address);
 
             errors.add("sdt đã tồn tại vui lòng nhập sdt khác");
         }
-        if (new UserDAO().hasEmail(email)) {
+        if (  UserDAO.getInstance().hasEmail(email)) {
             request.setAttribute("name", userName);
             request.setAttribute("address", address);
 
             errors.add("email đã tồn tại vui lòng nhập email khác");
         }
-        if (!new UserDAO().hasPhone(numberPhone) && new UserDAO().hasEmail(email))
+        if (!  UserDAO.getInstance().hasPhone(numberPhone) && new UserDAO().hasEmail(email))
             request.setAttribute("phone", numberPhone);
-        if (new UserDAO().hasPhone(numberPhone) && !new UserDAO().hasEmail(email))
+        if (  UserDAO.getInstance().hasPhone(numberPhone) && !new UserDAO().hasEmail(email))
             request.setAttribute("email", email);
-        if (!new UserDAO().hasPhone(numberPhone) && !new UserDAO().hasEmail(email)) {
+        if (!  UserDAO.getInstance().hasPhone(numberPhone) && !new UserDAO().hasEmail(email)) {
             User user = new User();
             user.setName(userName);
             user.setPhone(numberPhone);
@@ -68,13 +69,14 @@ public class Register extends HttpServlet {
             user.setProvinceID(261);
             user.setDistrictID(3302);
             user.setWardCode("450708");
-            int userID = new UserDAO().save(user);
+            int userID =   UserDAO.getInstance().save(user);
             String code = UUID.randomUUID().toString();
             ConfirmationToken code1 = new ConfirmationToken();
             code1.setToken(code);
             code1.setUserId(userID);
             code1.setMethod("register");
-            new ConfirmationTokenDAO().save(code1);
+              ConfirmationTokenDAO.getInstance()
+                      .save(code1);
             MailVerify.send(email, userName, code);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Đăng ký thành công, vui lòng kiểm tra email để xác nhận tài khoản");

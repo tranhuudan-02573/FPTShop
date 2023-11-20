@@ -8,7 +8,13 @@ public class SaleDAO extends AbstractDAO<Sale> {
     public SaleDAO() {
         super("sales");
     }
-
+    private static SaleDAO instance;
+    public static SaleDAO getInstance() {
+        if (instance == null) {
+            instance = new SaleDAO( );
+        }
+        return instance;
+    }
     public int insertSale(Sale pp) {
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));
         pp.setUpdated_at(new Timestamp(System.currentTimeMillis()));

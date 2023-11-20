@@ -12,6 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @WebServlet(urlPatterns = {"/admin/manage/phone/color"})
 public class IndexHandle extends HttpServlet {
@@ -25,9 +26,10 @@ public class IndexHandle extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String name = request.getParameter("name");
-        Color color = new ColorDAO().get(" and name = '" + name + "'", Color.class, null).orElse(null);
+        Optional<Color> color = ColorDAO.getInstance()
+                .get(" and name = '" + name + "'", Color.class, null);
 
-        if (color != null) {
+        if (color.isPresent()) {
             List<String> errors = new ArrayList<>();
             errors.add(" Màu đã tồn tại");
             request.setAttribute("errors", errors);
@@ -35,7 +37,7 @@ public class IndexHandle extends HttpServlet {
         } else {
             Color color1 = new Color();
             color1.setName(name);
-            new ColorDAO().insertColor(color1);
+            ColorDAO.getInstance().insertColor(color1);
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Thêm màu thành công");
             response.sendRedirect("/admin/manage/phone/color");
