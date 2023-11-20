@@ -10,7 +10,7 @@ services:
     image: mysql:8.0.34
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: 12345
+      MYSQL_ROOT_PASSWORD: 123
       MYSQL_DATABASE: shop_phone
       LANG: C.UTF-8
     ports:
@@ -42,6 +42,7 @@ services:
       - network
 
 volumes:
+  shop_phone.sql:
   storage:
     driver: local
 
