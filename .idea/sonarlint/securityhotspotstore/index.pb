@@ -53,3 +53,5 @@ e
 5src/main/java/vn/edu/hcmuaf/fit/db/JDBiConnector.java,1/8/18f86809c3ea0cf710f7cb8ea736063585a69f44
 d
 4src/main/java/vn/edu/hcmuaf/fit/db/DBProperties.java,9/0/904c1dac907523c79036dea408207c1f8ff15230
+q
+Asrc/main/java/vn/edu/hcmuaf/fit/helper/cer/PDFDigitalSigning.java,1/b/1bf57ad7f0dcca1862a5a0c005eecdec3a9b607c
