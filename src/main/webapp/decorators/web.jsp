@@ -47,6 +47,7 @@
         .dropdown-item:hover {
             background-color: #dc3545 !important;
         }
+
         .over-suggest {
             position: fixed;
             right: 0;
@@ -314,6 +315,7 @@
                 } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
             });
         }
+
         function getHuyen2(huyen) {
             $.ajax({
                 url: "/AgencyController/huyen?tinh=" + huyen,
@@ -335,6 +337,7 @@
                 } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
             });
         }
+
         function getXa2(xa) {
             $.ajax({
                 url: "/AgencyController/xa?huyen=" + xa,
@@ -356,6 +359,7 @@
                 } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
             });
         }
+
         $('#huyen2').on('change', function (e) {
             let id = $(this).val();
             getXa2(id);
@@ -366,8 +370,6 @@
             getHuyen2(id);
 
         })
-
-
 
 
         $('form#form_city').on('submit', function (e) {
@@ -390,8 +392,6 @@
             })
 
         })
-
-
 
 
         $(window).on('load', function () {
@@ -553,52 +553,52 @@
 
     function buildViewSearch(responseText) {
 
-        if(responseText.key===""){
+        if (responseText.key === "") {
 
-            var html6= '';
+            var html6 = '';
             responseText.data.str.forEach(e => {
 
-                html6+= ' <tr style="border-radius: 5%;  "> <td style="vertical-align: middle; width: 30%;"> <a href="/phone-filter?search='+e+'" >' + e + '   </td></tr>'
+                html6 += ' <tr style="border-radius: 5%;  "> <td style="vertical-align: middle; width: 30%;"> <a href="/phone-filter?search=' + e + '" >' + e + '   </td></tr>'
             })
 
             $('#nospace').html(html6)
 
-            $('#table_hang').css('display','none')
-            $('#table_nospace').css('display','block')
-            $('#table_noresult').css('display','none')
-            $('#table_dong').css('display','none')
-            $('#str').css('display','none')
+            $('#table_hang').css('display', 'none')
+            $('#table_nospace').css('display', 'block')
+            $('#table_noresult').css('display', 'none')
+            $('#table_dong').css('display', 'none')
+            $('#str').css('display', 'none')
             // $('#table_result').css('display','block')
             var body = '';
             responseText.data.phones.forEach(e => {
-                body += '<tr style="border-radius: 5%;"><td style="vertical-align: middle; width: 30%;"><a href="/phone-detail?id='+e.id+'" ><img style="width: 80px; height: 80px;" src="' + e.img + '" class="img-thumbnail"></a></td><td style="vertical-align: middle; max-width: 150px; overflow-wrap: break-word;"><a style="font-size: large; font-weight: 800;" href="/phone-detail?id=1">' + e.name + '</a><br><span class="text-danger" style="font-size: large;">' + e.priceOr + ' ₫</span><span class="ml-2" style="text-decoration: line-through;">' + e.priceSale + ' ₫</span></td></tr>';
+                body += '<tr style="border-radius: 5%;"><td style="vertical-align: middle; width: 30%;"><a href="/phone-detail?id=' + e.id + '&capId=' + e.capId + '" ><img style="width: 80px; height: 80px;" src="' + e.img + '" class="img-thumbnail"></a></td><td style="vertical-align: middle; max-width: 150px; overflow-wrap: break-word;"><a style="font-size: large; font-weight: 800;" href="/phone-detail?id=' + e.id + '&capId=' + e.capId + '">' + e.name + '</a><br><span class="text-danger" style="font-size: large;">' + e.priceOr + ' ₫</span><span class="ml-2" style="text-decoration: line-through;">' + e.priceSale + ' ₫</span></td></tr>';
 
             });
             $('#search_result').html(body);
-            $('#table_result').css('display','block')
+            $('#table_result').css('display', 'block')
 
-        }else{
+        } else {
 
-            $('#table_nospace').css('display','none')
+            $('#table_nospace').css('display', 'none')
 
             if (responseText.length === 0) {
 
                 $('#noresult').html('<tr style=" border-radius: 5%; "> <td> ' + responseText.key + ' </td> </tr>');
-                $('#table_hang').css('display','none')
-                $('#table_dong').css('display','none')
-                $('#str').css('display','none')
-                $('#table_noresult').css('display','block')
-                $('#table_nospace').css('display','none')
-                $('#table_result').css('display','none')
+                $('#table_hang').css('display', 'none')
+                $('#table_dong').css('display', 'none')
+                $('#str').css('display', 'none')
+                $('#table_noresult').css('display', 'block')
+                $('#table_nospace').css('display', 'none')
+                $('#table_result').css('display', 'none')
 
-            }else{
-                $('#table_noresult').css('display','none')
+            } else {
+                $('#table_noresult').css('display', 'none')
 
-                $('#table_hang').css('display','block')
+                $('#table_hang').css('display', 'block')
 
-                $('#table_dong').css('display','block')
-                $('#str').css('display','block')
-                $('#table_result').css('display','block')
+                $('#table_dong').css('display', 'block')
+                $('#str').css('display', 'block')
+                $('#table_result').css('display', 'block')
 
 
                 var html3 = '';
@@ -607,14 +607,14 @@
 
                 if (responseText.data.models.length > 0) {
                     responseText.data.models.data.forEach(e => {
-                        html3 += '<tr style=" border-radius: 5%; "> <td> <a href="/phone-filter?modelCheck='+e.id+'&brandCheck='+e.brandId+'">' + e.name + ' </a> </td> </tr>'
+                        html3 += '<tr style=" border-radius: 5%; "> <td> <a href="/phone-filter?modelCheck=' + e.id + '&brandCheck=' + e.brandId + '">' + e.name + ' </a> </td> </tr>'
                     })
 
                     $('#models').html(html3)
                 }
 
                 responseText.data.brands.forEach(e => {
-                    html4 += '<tr style=" border-radius: 5%; "> <td> <a href="/phone-filter?brandId="'+e.id+'>' + e.name + '</a> </td> </tr>'
+                    html4 += '<tr style=" border-radius: 5%; "> <td> <a href="/phone-filter?brandId="' + e.id + '>' + e.name + '</a> </td> </tr>'
                 })
 
                 $('#brands').html(html4)
@@ -622,7 +622,7 @@
                 responseText.data.str.forEach(e => {
 
 
-                    html2 += ' <tr style="border-radius: 5%;  "> <td style="vertical-align: middle; width: 30%;"><a href="/phone-filter?search='+e+'"> ' + e + ' </a>  </td></tr>'
+                    html2 += ' <tr style="border-radius: 5%;  "> <td style="vertical-align: middle; width: 30%;"><a href="/phone-filter?search=' + e + '"> ' + e + ' </a>  </td></tr>'
 
 
                 })
@@ -633,7 +633,7 @@
                 // var head =    '<table id="search-result" class="table" style="display: none; width: 90%; position: absolute; top: 100%; left: 0; overflow: hidden; border-radius: 1%; border: none; background: whitesmoke;"><tbody style="border-radius: 5%;">'
                 var body = '';
                 responseText.data.phones.forEach(e => {
-                    body += '<tr style="border-radius: 5%;"><td style="vertical-align: middle; width: 30%;"><a href="/phone-detail?id='+e.id+'" ><img style="width: 80px; height: 80px;" src="' + e.img + '" class="img-thumbnail"></a></td><td style="vertical-align: middle; max-width: 150px; overflow-wrap: break-word;"><a style="font-size: large; font-weight: 800;" href="/phone-detail?id=1">' + e.name + '</a><br><span class="text-danger" style="font-size: large;">' + e.priceOr + ' ₫</span><span class="ml-2" style="text-decoration: line-through;">' + e.priceSale + ' ₫</span></td></tr>';
+                    body += '<tr style="border-radius: 5%;"><td style="vertical-align: middle; width: 30%;"><a href="/phone-detail?id=' + e.id + '" ><img style="width: 80px; height: 80px;" src="' + e.img + '" class="img-thumbnail"></a></td><td style="vertical-align: middle; max-width: 150px; overflow-wrap: break-word;"><a style="font-size: large; font-weight: 800;" href="/phone-detail?id=1">' + e.name + '</a><br><span class="text-danger" style="font-size: large;">' + e.priceOr + ' ₫</span><span class="ml-2" style="text-decoration: line-through;">' + e.priceSale + ' ₫</span></td></tr>';
 
                 });
 

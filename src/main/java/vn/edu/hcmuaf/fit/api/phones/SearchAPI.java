@@ -46,6 +46,8 @@ public class SearchAPI extends HttpServlet {
             ) {
                 ids.add(pc.getPhoneId());
                 JSONObject result3 = new JSONObject();
+                result3.put("id", pc.getPhoneId());
+                result3.put("capId", pc.getCapId());
                 result3.put("img", pc._phone().getThumbnail());
                 result3.put("name", pc.buildName());
                 result3.put("priceOr", pc.getPriceOr());
