@@ -48,7 +48,7 @@ public class GenderKeyStore {
     }
 
     public void loadEntriesToKeyStoreFile(String keyStorePath, String passKeyStore, String passPrivateKey, String keyAlgorithm, String sigAlgorithm, String keySize, String cn, String ou, String o, String s, String l, String c) {
-        String command = "keytool -genkeypair -alias thestarbuck -keyalg " + keyAlgorithm + " -sigalg " + sigAlgorithm + " -keypass " + passPrivateKey + " -keysize " + keySize + " -validity 90 -keystore " + keyStorePath;
+        String command = "keytool -genkeypair -alias shopphone -keyalg " + keyAlgorithm + " -sigalg " + sigAlgorithm + " -keypass " + passPrivateKey + " -keysize " + keySize + " -validity 90 -keystore " + keyStorePath;
 
         try {
             Process process = Runtime.getRuntime().exec(command);

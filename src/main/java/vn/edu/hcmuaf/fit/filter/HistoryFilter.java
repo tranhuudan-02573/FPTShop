@@ -30,7 +30,7 @@ public class HistoryFilter implements Filter {
         HttpServletResponse rp = (HttpServletResponse) response;
         String capId = rq.getParameter("capId");
         String id = rq.getParameter("id");
-        Phone phone =   PhoneDAO.getInstance()
+        Phone phone = PhoneDAO.getInstance()
                 .get(" and enable is true and (isDelete is false or isDelete is not null) and id=" + id, Phone.class, null).orElse(null);
 
         if (capId == null)

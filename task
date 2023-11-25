@@ -1,0 +1,9 @@
+màn hình tạo keystore bao gồm trường password và đường dẫn lưu về máy người dùng sau đó chuyển sang phần nhập các thông tin cần thiết để tạo keystore sau đó submit form
+
++  - Khi tạo thành công sẽ hiển thị thông báo tạo thành công và hiển thị đường dẫn tới file keystore vừa tạo
+
+màn hình xem chi tiết thông tin của keystore yêu cầu nhập password để xem thông tin
+
+màn hình ký đơn hàng
+
+

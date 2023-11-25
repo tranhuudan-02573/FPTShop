@@ -135,7 +135,7 @@ public class PaymentController extends HttpServlet {
 
         int id = OrderDAO.getInstance()
                 .save(order);
-        List<OrderDetail> orderItems = new ArrayList<>();
+        List<OrderDetail2> orderItems = new ArrayList<>();
         for (CartItem item : cartItems) {
             // save cart Items
             OrderDetail oderDetail = new OrderDetail();
@@ -150,7 +150,7 @@ public class PaymentController extends HttpServlet {
             oderDetail.setTotalPrice(item.totalSale());
             oderDetail.setPriceUnitOr(item._phoneCap().getPriceOr());
             oderDetail.setPriceUnitSale(item._phoneCap().getPriceSale());
-            order2.add(oderDetail);
+            orderItems.add(new OrderDetail2(oderDetail, item._phone(), item._color(), item._cap()));
 
             PhoneCapDAO.getInstance()
                     .updateSL(item.getPhoneId(), item.getCapId(), item.getQuantity());
@@ -192,16 +192,15 @@ public class PaymentController extends HttpServlet {
 //                    rd.forward(request, response);
 //                }
             order2.setOrder(order);
-           carts.clear();
+            order2.setOrderDetails(orderItems);
+            carts.clear();
+            System.out.println(carts.getAll(false).size());
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
             File file = getResourceFile(request);
-            MailReceipt.send(cusEmail, file.getAbsolutePath(), token.getToken());
-
             boolean check = GenderPdf.generatePDF(order2, file);
-            if (check) {
-                response.sendRedirect(page);
-            }
+            MailReceipt.send(cusEmail, file.getAbsolutePath(), token.getToken());
+            response.sendRedirect(page);
 
         }
     }

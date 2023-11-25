@@ -22,13 +22,13 @@ public class JDBiConnector {
 
     public static void create() {
         try {
-
             BasicDataSource ds = new BasicDataSource();
+            ds.setDriverClassName("com.mysql.cj.jdbc.Driver");
             ds.setPassword(DBProperties.getDBPassword());
             ds.setUsername(DBProperties.getDBUsername());
             ds.setMaxIdle(2);
             ds.setMinIdle(2);
-            ds.setUrl("jdbc:mysql://" + DBProperties.getDBHost() + ":" + DBProperties.getDBPort() + "/" + DBProperties.getDBDatabaseName() + "?useUnicode=yes&characterEncoding=UTF-16&useTimezone=true&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true");
+            ds.setUrl("jdbc:mysql://" + DBProperties.getDBHost() + ":" + DBProperties.getDBPort() + "/" + DBProperties.getDBDatabaseName());
             Connection cn = ds.getConnection();
             jdbi = Jdbi.create(cn);
         } catch (SQLException e) {
