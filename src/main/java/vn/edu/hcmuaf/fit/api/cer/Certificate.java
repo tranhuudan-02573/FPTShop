@@ -7,14 +7,15 @@ import vn.edu.hcmuaf.fit.commnon.Base;
 
 import java.io.InputStream;
 import java.io.Serializable;
+import java.sql.Timestamp;
 
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 public class Certificate extends Base<Certificate> implements Serializable {
     private Integer userId;
-    private Long startDate;
-    private Long endDate;
+    private Timestamp startDate;
+    private Timestamp endDate;
     private InputStream data;
     private String status;
 

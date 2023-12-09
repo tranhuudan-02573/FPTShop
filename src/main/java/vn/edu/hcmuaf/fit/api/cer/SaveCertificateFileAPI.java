@@ -30,7 +30,12 @@ public class SaveCertificateFileAPI extends HttpServlet {
 
         if (acc != null) {
             try {
-                handleCertificateSave(req, resp, acc);
+                try (InputStream inputStream = getCertificateInputStream(req)) {
+                    saveCertificateToDatabase(acc, inputStream);
+                    Gson gson = new Gson();
+                    resp.setContentType("application/json");
+                    resp.setCharacterEncoding("UTF-8");
+                }
             } catch (IOException | ServletException e) {
                 e.printStackTrace(); // Handle or log the exception appropriately
                 resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Internal Server Error");
@@ -38,18 +43,6 @@ public class SaveCertificateFileAPI extends HttpServlet {
         }
     }
 
-    private void handleCertificateSave(HttpServletRequest req, HttpServletResponse resp, User acc)
-            throws IOException, ServletException {
-        try (InputStream inputStream = getCertificateInputStream(req)) {
-            MyPairKey myPairKey = saveCertificateToDatabase(acc, inputStream);
-
-            if (myPairKey != null) {
-                sendJsonResponse(resp, "Save to database is successful");
-            } else {
-                System.err.println("ERROR!");
-            }
-        }
-    }
 
     private InputStream getCertificateInputStream(HttpServletRequest req) throws IOException, ServletException {
         Part filePart = req.getPart("data-certificate");
@@ -57,31 +50,26 @@ public class SaveCertificateFileAPI extends HttpServlet {
             throw new ServletException("Certificate file not provided");
         }
 
-        InputStream imageStream = filePart.getInputStream();
-        byte[] resultBuff = readInputStream(imageStream);
-
-        return new ByteArrayInputStream(resultBuff);
-    }
-
-    private byte[] readInputStream(InputStream inputStream) throws IOException {
+        InputStream inputStream = filePart.getInputStream();
         ByteArrayOutputStream resultOutputStream = new ByteArrayOutputStream();
         byte[] buffer = new byte[1024];
         int bytesRead;
+
         while ((bytesRead = inputStream.read(buffer)) != -1) {
             resultOutputStream.write(buffer, 0, bytesRead);
         }
-        return resultOutputStream.toByteArray();
+
+        byte[] resultBuff = resultOutputStream.toByteArray();
+        return new ByteArrayInputStream(resultBuff);
     }
 
-    private MyPairKey saveCertificateToDatabase(User acc, InputStream inputStream) throws IOException {
-        MyPairKey myPairKey = new MyPairKey();
+
+    private void saveCertificateToDatabase(User acc, InputStream inputStream) {
 
         Certificate myCertificate = new Certificate();
-        myCertificate.setId(0);
         myCertificate.setUserId(acc.getId());
         Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-        myCertificate.setStartDate(timestamp.getTime());
-        myCertificate.setEndDate(0L);
+        myCertificate.setStartDate(timestamp);
         myCertificate.setData(inputStream);
 
         if (CerDAO.getInstance().getCertificateByStatus(acc.getId(),
@@ -93,16 +81,6 @@ public class SaveCertificateFileAPI extends HttpServlet {
 
         CerDAO.getInstance().create(myCertificate);
 
-        return myPairKey;
     }
 
-    private void sendJsonResponse(HttpServletResponse response, String message) throws IOException {
-        response.setContentType("application/json");
-        response.setCharacterEncoding("utf-8");
-        String json = new Gson().toJson(message);
-
-        try (PrintWriter out = response.getWriter()) {
-            out.println(json);
-        }
-    }
 }

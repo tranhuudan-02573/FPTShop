@@ -26,6 +26,7 @@ import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.api.users.UserDAO;
 import vn.edu.hcmuaf.fit.commnon.Base;
 import vn.edu.hcmuaf.fit.constant.Variable;
+import vn.edu.hcmuaf.fit.helper.FileManage;
 import vn.edu.hcmuaf.fit.helper.Statics;
 import vn.edu.hcmuaf.fit.helper.mail.MailReceipt;
 import vn.edu.hcmuaf.fit.helper.pdf.GenderPdf;
@@ -88,10 +89,10 @@ public class PaymentController extends HttpServlet {
         order.setDistrictID(Integer.parseInt(DistrictID));
         order.setWardCode(WardID);
         order.setFeeship(carts.totalFee(request, agency, Integer.parseInt(DistrictID), WardID));
+        order.setTimeTran(carts.totalTime(request, agency, Integer.parseInt(DistrictID), WardID));
         order.setProvinceID(Integer.parseInt(ProvinceID));
         order.setDistrictID(Integer.parseInt(DistrictID));
         order.setWardCode(WardID);
-        order.setTimeTran(carts.totalTime(request, agency, Integer.parseInt(DistrictID), WardID));
         order.setWidth(carts.totalTran("Wi"));
         order.setHeight(carts.totalTran("H"));
         order.setLength(carts.totalTran("L"));
@@ -117,8 +118,7 @@ public class PaymentController extends HttpServlet {
             user.setAddress(cusAddress);
             user.setName(cusName);
             user.setGender(cusGender.equals("true"));
-            UserDAO.getInstance()
-                    .update(user);
+            UserDAO.getInstance().update(user);
             page = "/user-profile#panel22";
         } else {
             Customer customer = new Customer();
@@ -127,14 +127,12 @@ public class PaymentController extends HttpServlet {
             customer.setPhone(cusPhone);
             customer.setName(cusName);
             customer.setGender(cusGender.equals("true"));
-            int idcus = CustomerDAO.getInstance
-                    ().save(customer);
+            int idcus = CustomerDAO.getInstance().save(customer);
             order.setCustomerId(idcus);
             page = "/carts";
         }
 
-        int id = OrderDAO.getInstance()
-                .save(order);
+        int id = OrderDAO.getInstance().save(order);
         List<OrderDetail2> orderItems = new ArrayList<>();
         for (CartItem item : cartItems) {
             // save cart Items
@@ -152,11 +150,9 @@ public class PaymentController extends HttpServlet {
             oderDetail.setPriceUnitSale(item._phoneCap().getPriceSale());
             orderItems.add(new OrderDetail2(oderDetail, item._phone(), item._color(), item._cap()));
 
-            PhoneCapDAO.getInstance()
-                    .updateSL(item.getPhoneId(), item.getCapId(), item.getQuantity());
+            PhoneCapDAO.getInstance().updateSL(item.getPhoneId(), item.getCapId(), item.getQuantity());
 
-            OrderDetailDAO.getInstance
-                    ().save(oderDetail);
+            OrderDetailDAO.getInstance().save(oderDetail);
 
             CartItemDAO.getInstance().delete(item);
 
@@ -170,8 +166,7 @@ public class PaymentController extends HttpServlet {
             token.setToken(UUID.randomUUID().toString());
             token.setOrderId(id);
 
-            ConfirmationTokenDAO.getInstance()
-                    .save2(token);
+            ConfirmationTokenDAO.getInstance().save2(token);
 //            String emailTo = request.getParameter("email");
 //            if (emailTo != null) {
 //                StringBuilder result = new StringBuilder();
@@ -191,26 +186,23 @@ public class PaymentController extends HttpServlet {
 //                    RequestDispatcher rd = request.getRequestDispatcher("/user-home");
 //                    rd.forward(request, response);
 //                }
+            int idcus2 = user != null ? user.getId() : order.getCustomerId();
             order2.setOrder(order);
             order2.setOrderDetails(orderItems);
             carts.clear();
-            System.out.println(carts.getAll(false).size());
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
-            File file = getResourceFile(request);
+            String fileName = "order_" + id + "_" + idcus2 + ".pdf";
+            File file = FileManage.getResourceFilePDF(request, fileName);
             boolean check = GenderPdf.generatePDF(order2, file);
-            MailReceipt.send(cusEmail, file.getAbsolutePath(), token.getToken());
-            response.sendRedirect(page);
+            MailReceipt.send(cusEmail, file.getAbsolutePath());
+            if (check) {
+                response.sendRedirect(page);
+            }
 
         }
     }
 
-    private File getResourceFile(HttpServletRequest request) {
-        ServletContext context = request.getServletContext();
-        String fullPath = context.getRealPath("/template/invoice.pdf");
-        System.out.println(fullPath);
-        return new File(fullPath);
-    }
 
     @Override
     protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -224,11 +216,9 @@ public class PaymentController extends HttpServlet {
         // Lấy giá trị thuộc tính "id"
         int id = jsonObject.get("orderId").getAsInt();
 
-        Order order = OrderDAO.getInstance()
-                .get(" and id = " + id, Order.class, null).get();
+        Order order = OrderDAO.getInstance().get(" and id = " + id, Order.class, null).get();
 
-        OrderDAO.getInstance()
-                .huy(order);
+        OrderDAO.getInstance().huy(order);
 
 
         PrintWriter out = resp.getWriter();

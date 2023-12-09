@@ -36,10 +36,10 @@ public class GenderKeyStore {
     public void createKeyStoreFile(String pathKeyStore, String passKeyStore) {
         KeyStore ks = null;
         try {
-            ks = KeyStore.getInstance("pkcs12");
-            char[] pwdArray = passKeyStore.toCharArray();
-            ks.load(null, pwdArray);
             try (FileOutputStream fos = new FileOutputStream(pathKeyStore)) {
+                ks = KeyStore.getInstance("pkcs12");
+                char[] pwdArray = passKeyStore.toCharArray();
+                ks.load(null, pwdArray);
                 ks.store(fos, pwdArray);
             }
         } catch (Exception e) {

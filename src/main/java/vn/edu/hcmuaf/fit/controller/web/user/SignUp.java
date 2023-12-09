@@ -23,7 +23,7 @@ import java.util.List;
 public class SignUp extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        Integer id = (Integer) request.getAttribute("id");
+        String id = (String) request.getAttribute("id");
         request.setAttribute("id", id);
 
         request.getRequestDispatcher("/views/web/signin.jsp").forward(request, response);

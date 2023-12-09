@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.cartItems.CartItem;
 import vn.edu.hcmuaf.fit.api.cartItems.CartItemDAO;
 import vn.edu.hcmuaf.fit.api.cartItems.Carts;
+import vn.edu.hcmuaf.fit.api.cer.CerDAO;
+import vn.edu.hcmuaf.fit.api.cer.Certificate;
 import vn.edu.hcmuaf.fit.api.historyLogin.HistoryDAO;
 import vn.edu.hcmuaf.fit.api.historyLogin.HistoryLogin;
 import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail;
@@ -69,8 +71,7 @@ public class User implements Serializable, HttpSessionBindingListener {
 
     public PermissionAction get(String v) {
         List<PermissionAction> acs = _actions();
-        for (PermissionAction a : acs
-        ) {
+        for (PermissionAction a : acs) {
             if (a._action().getCode().equals(v)) return a;
         }
         return null;
@@ -84,10 +85,21 @@ public class User implements Serializable, HttpSessionBindingListener {
     public static void main(String[] args) {
         System.out.println(new SocialAccountDAO().list(" and userId =72", SocialAccount.class, null, null, null, null));
     }
-//    public State _userState() {
+
+    //    public State _userState() {
 //        return new StateDAO().get(" and id=" + this.user_stateId, State.class, null).get();
 //    }
+    public List<Order> tranning() {
 
+        List<Order> os = OrderDAO.getInstance().list(" and userId= " + this.id + " and status='đang vận chuyển'", Order.class, null, null, null, null);
+        return os;
+
+    }
+
+    public Timestamp nearTran() {
+        Order order = OrderDAO.getInstance().get("and  userId =" + this.id + " and status='đã vận chuyển' order by updated_at desc limit 1", Order.class, null).orElse(null);
+        return (order != null) ? order.getUpdated_at() : null;
+    }
 
     public List<PermissionAction> _actions() {
         return PermissionActionDAO.getInstance().list(" and userId =" + this.id, PermissionAction.class, null, null, null, null);
@@ -97,18 +109,15 @@ public class User implements Serializable, HttpSessionBindingListener {
         Optional<Order> or = OrderDAO.getInstance().get(" and userId =" + this.id, Order.class, null);
         if (or.isPresent()) {
             List<OrderDetail> od = or.get()._orderDetails();
-            for (OrderDetail o : od
-            ) {
-                if (o.getPhoneId() == id)
-                    return true;
+            for (OrderDetail o : od) {
+                if (o.getPhoneId() == id) return true;
             }
         }
         return false;
     }
 
     public Timestamp nearBuy() {
-        Order order = OrderDAO.getInstance()
-                .get("  and userId =" + this.id + " order by created_at desc limit 1", Order.class, null).orElse(null);
+        Order order = OrderDAO.getInstance().get("  and userId =" + this.id + " order by created_at desc limit 1", Order.class, null).orElse(null);
 
         return (order != null) ? order.getCreated_at() : null;
     }
@@ -126,14 +135,20 @@ public class User implements Serializable, HttpSessionBindingListener {
     }
 
     public List<Review> _reviews() {
-        return ReviewDAO.getInstance()
-                .list(" and userId =" + this.id, Review.class, null, null, null, null);
+        return ReviewDAO.getInstance().list(" and userId =" + this.id, Review.class, null, null, null, null);
     }
 
     public List<Phone> _phones() {
         return PhoneDAO.getInstance().list(" and userId =" + this.id, Phone.class, null, null, null, null);
     }
 
+    public List<Certificate> _certificates() {
+        return CerDAO.getInstance().list(" and userId =" + this.id, Certificate.class, null, null, null, null);
+    }
+
+    public Certificate _certificate() {
+        return CerDAO.getInstance().get(" and userId =" + this.id + " and staus ='đang hoạt động'", Certificate.class, null).orElse(null);
+    }
 
     public List<Order> _orders() {
         return OrderDAO.getInstance().list(" and userId = " + this.id, Order.class, null, null, null, null);
@@ -186,20 +201,19 @@ public class User implements Serializable, HttpSessionBindingListener {
 
             List<CartItem> cartItems = cart.getCartItems();
 
-            new CartItemDAO().deleteAll(user);
-
-            for (CartItem c : cartItems
-            ) {
-                c.setUserId(user.getId());
-                new CartItemDAO().save(c);
+            boolean check = new CartItemDAO().deleteAll(user);
+            if (check) {
+                for (CartItem c : cartItems) {
+                    c.setUserId(user.getId());
+                    new CartItemDAO().save(c);
+                }
             }
             event.getSession().setAttribute(Variable.Global.CART.toString(), new Carts());
         }
         if (attributeName.equals("ADMIN")) {
             Statics.adminO.remove(((User) event.getValue()).getId());
             HistoryLogin historyLogin = new HistoryDAO().get(" and userId=" + user.getId() + " and updated_at is null", HistoryLogin.class, null).orElse(null);
-            if (historyLogin != null)
-                new HistoryDAO().updateOut(historyLogin);
+            if (historyLogin != null) new HistoryDAO().updateOut(historyLogin);
 
         }
     }

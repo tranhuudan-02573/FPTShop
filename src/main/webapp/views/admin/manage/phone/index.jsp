@@ -35,7 +35,8 @@
         sql += " and saleId = " + saleId;
     }
 
-    List<Phone> phones = PhoneDAO.getInstance().list(sql, Phone.class, null, null, null, null);
+    List<Phone> phones = new PhoneDAO().list(sql, Phone.class, null, null, null, null);
+    System.out.println(phones.size());
 
 %>
 
@@ -226,6 +227,12 @@
                                     name
                                 </th>
                                 <th class="th-lg">
+                                    brand
+                                </th>
+                                <th class="th-lg">
+                                    model
+                                </th>
+                                <th class="th-lg">
                                     author
                                 </th>
                                 <th class="th-lg">
@@ -253,7 +260,11 @@
                                 <td><img
                                         src="<%=phones.get(i).getThumbnail()%>"
                                         width="70px" height="70px" class="img-fluid " alt=""></td>
-                                <td><%=phones.get(i).getPhoneCap2().buildName()%>
+                                <td><%=phones.get(i).getPhoneCap2(CookieUntil.get("tinh", request)).buildName()%>
+                                </td>
+                                <td><%=phones.get(i)._brand().getName()%>
+                                </td>
+                                <td><%=phones.get(i).getModelId() != null ? phones.get(i)._model().getName() : ""%>
                                 </td>
                                 <td><%=phones.get(i)._createdBy().getEmail()%>
                                 </td>
@@ -349,12 +360,11 @@
 
 
                 }).done(function (responseText) {
-                    $('#viewDetail').modal();
+                    responseText = responseText.phone
                     $('#viewDetail .detail-id').text(responseText.id);
                     $('#viewDetail .detail-name').text(responseText.name);
                     $('#viewDetail .detail-typeId').text(responseText.typeId);
                     $('#viewDetail .detail-price').text(responseText.price);
-                    $('#viewDetail .detail-content').text(responseText.content);
                     $('#viewDetail .detail-created_at').text(responseText.created_at);
                     $('#viewDetail .detail-updated_at').text(responseText.updated_at);
                     $('#viewDetail .detail-total').text(responseText.total);
@@ -372,6 +382,7 @@
                     $('#viewDetail .detail-isnew').text(responseText.isNew);
                     $('#viewDetail #edit').attr('href', '/admin/manage/phone/edit?id=' + responseText.id);
                     $('#viewDetail #delete').attr('val', responseText.id);
+                    $('#viewDetail').modal();
                 }).fail(function (jqXHR, status, error) {
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
@@ -379,16 +390,103 @@
                 })
             }
 
-            $('table#detail').DataTable({
-                "scrollY": "100vh",
-                "scrollCollapse": true,
-                "paging": true,
-                "pagingType": "full_numbers"
+            var table = $('#detail').DataTable({
+                dom: 'Plfrtip',
+                columnDefs: [{
+                    targets: [2,3],
+                    searchPanes: {
+                        show: true
+                    }
+                }]
             });
-            $('.dataTables_length').addClass('bs-select');
-            // SideNav Initialization
 
-        })
+            var container2 = $('<div/>').insertBefore(table.table().container());
+
+            var chart2 = Highcharts.chart(container2[0], {
+                chart: {
+                    type: 'pie',
+                },
+                title: {
+                    text: 'Staff Count Per Position',
+                },
+                series: [
+                    {
+                        data: chartData2(table),
+                    },
+                ],
+            });
+            table.on('draw', function () {
+                chart2.series[0].setData(chartData2(table));
+            });
+
+
+            function chartData2(table) {
+                var counts = {};
+
+                table
+                    .column(4, {search: 'applied'})
+                    .data()
+                    .each(function (val) {
+                        if (counts[val]) {
+                            counts[val] += 1;
+                        } else {
+                            counts[val] = 1;
+                        }
+                    });
+
+                return $.map(counts, function (val, key) {
+                    return {
+                        name: key,
+                        y: val,
+                    };
+
+                });
+            }
+
+            var container = $('<div/>').insertBefore(table.table().container());
+
+            var chart = Highcharts.chart(container[0], {
+                chart: {
+                    type: 'pie',
+                },
+                title: {
+                    text: 'Staff Count Per Position',
+                },
+                series: [
+                    {
+                        data: chartData(table),
+                    },
+                ],
+            });
+            table.on('draw', function () {
+                chart.series[0].setData(chartData(table));
+            });
+
+            function chartData(table) {
+                var counts = {};
+
+                table
+                    .column(5, {search: 'applied'})
+                    .data()
+                    .each(function (val) {
+                        if (counts[val]) {
+                            counts[val] += 1;
+                        } else {
+                            counts[val] = 1;
+                        }
+                    });
+
+                return $.map(counts, function (val, key) {
+                    return {
+                        name: key,
+                        y: val,
+                    };
+
+                });
+            }
+
+
+        });
     </script>
 </content>
 </body>

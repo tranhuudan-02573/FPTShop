@@ -9,13 +9,16 @@ public class CartItemDAO extends AbstractDAO<CartItem> {
     public CartItemDAO() {
         super("cart_items");
     }
+
     private static CartItemDAO instance;
+
     public static CartItemDAO getInstance() {
         if (instance == null) {
-            instance = new CartItemDAO( );
+            instance = new CartItemDAO();
         }
         return instance;
     }
+
     public void save(CartItem c) {
         c.setCreated_at(new Timestamp(System.currentTimeMillis()));
         c.setUpdated_at(new Timestamp(System.currentTimeMillis()));
@@ -26,8 +29,9 @@ public class CartItemDAO extends AbstractDAO<CartItem> {
         delete(" delete from cart_items where phoneId=:t.phoneId and colorId = :t.colorId and userId =:t.userId ", c);
     }
 
-    public void deleteAll(User c) {
+    public boolean deleteAll(User c) {
         delete(" delete from cart_items where userId =" + c.getId(), null);
+        return true;
     }
 
 }

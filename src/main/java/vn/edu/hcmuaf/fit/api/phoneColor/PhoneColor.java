@@ -30,7 +30,7 @@ public class PhoneColor extends Base<PhoneColor> implements Serializable {
 
     public String getImage() {
 
-        return new ImageColorDAO().get(" and phone_colorId = " + this.getId(), ImageColor.class, null).get().getLink();
+        return   ImageColorDAO.getInstance().get(" and phone_colorId = " + this.getId(), ImageColor.class, null).get().getLink();
     }
 
     public Phone _phone() {

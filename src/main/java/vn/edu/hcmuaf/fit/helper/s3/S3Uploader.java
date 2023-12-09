@@ -20,7 +20,7 @@ import java.util.UUID;
 public class S3Uploader {
 
     private static final S3Client s3Client = S3Client.builder().region(Region.AP_SOUTHEAST_1) // Thay đổi region tương ứng
-            .credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create(DBProperties.getS3AccessKey(), DBProperties.getS3AccessKey()))).build();
+            .credentialsProvider(StaticCredentialsProvider.create(AwsBasicCredentials.create(DBProperties.getS3AccessKey(), DBProperties.getS3SecretKey()))).build();
 
     public static String uploadFile(Part part, String objectKey, String contentype, Map<String, String> metadata) throws IOException {
         // Tạo tên tệp tin duy nhất từ object key
@@ -38,6 +38,7 @@ public class S3Uploader {
 
         return null;
     }
+
 
     public static void deleteObject(String objectKey) {
 

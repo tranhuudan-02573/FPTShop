@@ -11,13 +11,17 @@ public class PhonePromotDAO extends AbstractDAO<PhonePromot> {
     public PhonePromotDAO() {
         super("phone_promot");
     }
+
     private static PhonePromotDAO instance;
+
     public static PhonePromotDAO getInstance() {
         if (instance == null) {
-            instance = new PhonePromotDAO();
+            instance = PhonePromotDAO.getInstance()
+            ;
         }
         return instance;
     }
+
     public void insertPhonePromot(PhonePromot pp, int id) {
         pp.setPhoneId(id);
         pp.setCreated_at(new Timestamp(System.currentTimeMillis()));

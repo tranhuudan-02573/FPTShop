@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.helper;
 
+import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.Part;
 import java.io.*;
@@ -121,5 +122,19 @@ public class FileManage {
             }
         }
         return null;
+    }
+
+    public static File getResourceFilePDF(HttpServletRequest request, String filename) {
+        ServletContext context = request.getServletContext();
+        String fullPath = context.getRealPath("/store/template/" + filename);
+        System.out.println(fullPath);
+        return new File(fullPath);
+    }
+
+    public static File getResourceFileCer(HttpServletRequest request, String filename) {
+        ServletContext context = request.getServletContext();
+        String fullPath = context.getRealPath("/store/cer/" + filename);
+        System.out.println(fullPath);
+        return new File(fullPath);
     }
 }
