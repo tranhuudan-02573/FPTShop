@@ -230,6 +230,29 @@
                     </li>
 
                     <%}%>
+                    <li>
+                        <a class="collapsible-header waves-effect arrow-r"><i
+                                class="sv-slim-icon fa-solid fa-comment"></i>Chữ ký điện tử<i
+                                class="fas fa-angle-down rotate-icon"></i></a>
+                        <div class="collapsible-body">
+                            <ul>
+                                <li>
+                                    <a href="${pageContext.request.contextPath}/admin/manage/bill"
+                                       class="waves-effect">
+                                        <span class="sv-slim"> DSB </span>
+                                        <span class="sv-normal">Danh sách Bill</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="${pageContext.request.contextPath}/admin/manage/certificate"
+                                       class="waves-effect">
+                                        <span class="sv-slim"> DSC </span>
+                                        <span class="sv-normal">Danh sách Certificate</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
                     <%if (user.get("SYSTEM") != null) {%>
                     <li>
                         <a class="collapsible-header waves-effect arrow-r"><i
