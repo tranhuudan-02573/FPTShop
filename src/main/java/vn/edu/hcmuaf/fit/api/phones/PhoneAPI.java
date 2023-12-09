@@ -6,6 +6,7 @@ import org.json.JSONObject;
 import vn.edu.hcmuaf.fit.api.phoneCap.PhoneCap;
 import vn.edu.hcmuaf.fit.api.phoneColor.PhoneColor;
 import vn.edu.hcmuaf.fit.helper.FileManage;
+import vn.edu.hcmuaf.fit.until.CookieUntil;
 import vn.edu.hcmuaf.fit.until.HttpUtil;
 
 import javax.servlet.ServletException;
@@ -40,7 +41,7 @@ public class PhoneAPI extends HttpServlet {
         }
         jsonObject.put("phoneColors", jsonArray);
         JSONArray jsonArray2 = new JSONArray();
-        for (PhoneCap per : users._caps()) {
+        for (PhoneCap per : users._caps(CookieUntil.get("tinh",request))) {
 
             JSONObject jsonObject1 = new JSONObject();
             jsonObject1.put("phoneCap", new JSONObject(per));
