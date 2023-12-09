@@ -54,6 +54,8 @@ public class ChangePass extends HttpServlet {
         }
         String page = "/user-profile";
         if (errors.isEmpty()) {
+            SessionUntil.delItem(request, "password");
+            SessionUntil.delItem(request, "log");
             if (log == null)
                 page = "/logout";
 

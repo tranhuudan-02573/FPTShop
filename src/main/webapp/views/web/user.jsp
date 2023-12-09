@@ -19,6 +19,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportModel" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportDAO" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cer.Certificate" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -46,11 +47,21 @@
 
         List<String> errors2 = (List<String>) SessionUntil.get(request, "errors2");
 
+        List<String> errors3 = (List<String>) SessionUntil.get(request, "errors3");
+
         User user = (User) session.getAttribute(Variable.Global.USER.toString());
         Carts carts = (Carts) session.getAttribute(Variable.Global.CART.toString());
 
         String pass = (String) SessionUntil.get(request, "password");
         String log = (String) SessionUntil.get(request, "log");
+
+        String name = (String) request.getAttribute("name");
+        String organization_name = (String) request.getAttribute("organization_name");
+        String organization_unit = (String) request.getAttribute("organization_unit");
+        String country = (String) request.getAttribute("country");
+        String state = (String) request.getAttribute("state");
+        String locality = (String) request.getAttribute("locality");
+
 
     %>
     <%if (user != null) {%>
@@ -259,6 +270,138 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modal_create_cer" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="/create-cer" method="post" onsubmit="return checkPasswordMatch()">
+                    <div class="modal-header text-center">
+                        <h4 class="modal-title w-100 font-weight-bold text-uppercase ">tạo certificate</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-3">
+                        <%
+
+                            if (errors2 != null && !errors2.isEmpty()) { %>
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <% for (String error : errors2) { %> <strong><%= error %>
+                        </strong> <br> <% } %>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <%
+                                SessionUntil.delItem(request, "errors2");
+                            }
+
+                        %>
+                        <input type="hidden" id="tab" name="tab" value="">
+                        <div class="md-form mb-5">
+                            <i class="fas fa-lock prefix grey-text text-danger"></i>
+                            <input type="password" id="password_cer" name="passKeyStore" required
+                                   minlength="6"
+                                   title="Password must be at least 6 character"
+                                   class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="password">Mật khẩu certificate</label>
+                        </div>
+
+                        <div class="md-form mb-4">
+                            <i class="fas fa-repeat prefix grey-text text-danger"></i>
+                            <input type="password" id="repassword_cer" name="repass-new" required
+                                   minlength="6"
+                                   title="Password must be at least 6 character"
+                                   onblur="checkPasswordMatch2()" class="form-control validate">
+                            <label data-error="Mật khẩu nhập lại không chính xác" data-success="right" for="repassword">Nhập
+                                lại mật khẩu </label>
+                        </div>
+                        <div class="md-form mb-5">
+                            <i class="fas fa-user prefix text-danger"></i>
+                            <input type="text" id="name_cer" name="CN" class="form-control validate "
+                                   value="<%=(name!=null)?name:""%>" required
+                            >
+                            <label data-error="wrong" data-success="right" for="name">Common name</label>
+                        </div>
+                        <div class="md-form mb-5">
+                            <i class="fas fa-globe prefix text-danger"></i>
+                            <input type="text" id="organization_name" name="OU"
+                                   class="form-control validate "
+
+                                   value="<%=(name!=null)?name:""%>" required
+                            >
+                            <label data-error="wrong" data-success="right" for="name">organization name</label>
+                        </div>
+                        <div class="md-form mb-5">
+                            <i class="fas fa-street-view prefix text-danger"></i>
+                            <input type="text" id="organization_unit" name="O"
+                                   class="form-control validate "
+
+                                   value="<%=(name!=null)?name:""%>" required
+                            >
+                            <label data-error="wrong" data-success="right" for="name">organization unit</label>
+                        </div>
+                        <div class="md-form mb-5">
+                            <i class="fas fa-earth-americas prefix text-danger"></i>
+                            <input type="text" id="country" name="L"
+                                   class="form-control validate "
+
+                                   value="<%=(name!=null)?name:""%>" required
+                            >
+                            <label data-error="wrong" data-success="right" for="name">country</label>
+
+                        </div>
+                        <div class="md-form mb-5">
+                            <i class="fas fa-building-circle-arrow-right prefix text-danger"></i>
+                            <input type="text" id="state" name="S"
+                                   class="form-control validate "
+
+                                   value="<%=(name!=null)?name:""%>" required
+                            >
+                            <label data-error="wrong" data-success="right" for="name">state</label>
+                        </div>
+                        <div class="md-form mb-5">
+                            <i class="fas fa-map-location-dot prefix text-danger"></i>
+                            <input type="text" id="locality" name="C"
+                                   class="form-control validate "
+
+                                   value="<%=(name!=null)?name:""%>" required
+                            >
+                            <label data-error="wrong" data-success="right" for="name">locality</label>
+                        </div>
+
+                        <select class="mdb-select md-form" name="keySize"
+                                id="keySize">
+                            <option value="2048" selected>2048</option>
+                            <option value="4096">4096</option>
+                            <option value="512">512</option>
+                            <option value="1024">1024</option>
+                        </select>
+                        <select class="mdb-select md-form" name="algorithmGenKey"
+                                id="keySize">
+                            <option value="RSA" selected>RSA</option>
+                            <option value="DSA">DSA</option>
+                            <option value="EC">EC</option>
+
+                        </select>
+                        <select class="mdb-select md-form" name="algorithmHashing"
+                                id="algorithmHashing">
+                            <option value="SHA1 " selected>SHA-1</option>
+                            <option value="SHA224">SHA-224</option>
+                            <option value="SHA256">SHA-256</option>
+                            <option value="SHA384">SHA-384</option>
+                            <option value="SHA512">SHA-512</option>
+                        </select>
+                    </div>
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button type="submit"
+                                class="btn btn-danger waves-effect ">Tạo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
     <%}%>
 
     <div class="container">
@@ -292,7 +435,18 @@
                            href="#panel24"
                            role="tab" aria-controls="panel24-tab" aria-selected="false">Lịch sử đăng nhập</a>
                     </li>
-
+                    <li class="nav-item mr-2">
+                        <a class="nav-link text-dark bg-light" id="cẻr" style="font-size: 15px;"
+                           data-toggle="tab"
+                           href="#panel25"
+                           role="tab" aria-controls="panel25-tab" aria-selected="false">danh sách cer</a>
+                    </li>
+                    <li class="nav-item mr-2">
+                        <a class="nav-link text-dark bg-light  "
+                           style="font-size: 15px;" id="abc" data-toggle="tab"
+                           href="#panel27"
+                           role="tab" aria-controls="panel23-tab" aria-selected="false">Danh sách đang vận chuyển</a>
+                    </li>
                     <%}%>
 
                     <li class="nav-item mr-2">
@@ -301,6 +455,7 @@
                            href="#panel23"
                            role="tab" aria-controls="panel23-tab" aria-selected="false">Danh sách yêu thích</a>
                     </li>
+
                 </ul>
                 <%
                     if (user != null) {%>
@@ -350,8 +505,8 @@
                                         <div class="md-form m-0 mb-4">
                                             <i class="fas fa-user prefix text-danger"></i>
                                             <input type="text" name="name" id="name" class="form-control" required
-                                                   style="text-transform: capitalize"
-                                                   pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+
+                                                   pattern="^([\p{L}\s]){1,}[\p{L}]$"
                                                    title="tên phải 2 cụm trở lên"
                                                    value="<%=(user.getName()!=null)?user.getName():""%>">
                                             <label data-error="wrong" data-success="right" for="name">Tên đầy đủ</label>
@@ -502,7 +657,7 @@
                                         </p>
 
                                     </td>
-                                    <td><%=FormatTime.format(orderDetails.get(j).getCreated_at(), false)%>
+                                    <td><%=orderDetails.get(j).getCreated_at()%>
                                     </td>
                                     <td class="text-danger">
                                         <%=orders.get(i).getStatus()%>
@@ -526,6 +681,13 @@
                                         <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
                                                 class="fa-solid fa-arrows-to-eye"></i>
                                             chi tiết </a>
+                                        <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
+                                                class="fa-solid fa-arrows-to-eye"></i>
+                                            download hóa đơn </a>
+                                        <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
+                                                class="fa-solid fa-arrows-to-eye"></i>
+                                            ký hóa đơn</a>
+
                                     </td>
 
                                 </tr>
@@ -613,6 +775,119 @@
                                 </button>
                             </div>
                             <%}%>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade  " id="panel25" role="panel25" aria-labelledby="panel25-tab">
+                    <div>
+
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="my-2 h5 text-danger d-inline-block">Ngày tạo
+                                key: <%=FormatTime.format(user.getCreated_at(), false)%>
+                            </h5>
+                            <a class="btn btn-danger btn-sm float-right" id="create_cer">Tạo cer</a>
+                        </div>
+                        <div class="card-body">
+                            <% List<Certificate> cers = user._certificates();
+                                if (cers != null && !cers.isEmpty()) {
+                            %>
+                            <table id="dtMaterialDesignExample3" class="table " cellspacing="0" width="100%">
+                                <thead>
+                                <tr>
+                                    <th scope="col">ngày tạo</th>
+                                    <th scope="col">ngày hết hạn</th>
+                                    <th scope="col">ngày update</th>
+                                    <th scope="col">trạng thái</th>
+                                    <th scope="col">Thao tác</th>
+
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <%
+                                    for (Certificate h : cers
+                                    ) {
+
+                                %>
+                                <tr>
+
+                                    <td class="align-middle justify-content-center"><%=FormatTime.format(h.getCreated_at(), false)%>
+                                    </td>
+                                    <td class="justify-content-center align-middle"><%=FormatTime.format(h.getEndDate(), false)%>
+                                    </td>
+                                    <td class="justify-content-center align-middle"><%=FormatTime.format(h.getUpdated_at(), false)%>
+                                    </td>
+                                    <td class="justify-content-center align-middle"><%=h.getStatus()%>
+                                    </td>
+                                    <td class="justify-content-center align-middle">
+                                        <a> <i class="fa-regular fa-trash-can mr-1" val="<%=h.getId()%>"></i>
+                                            Xóa</a>
+                                    </td>
+
+                                </tr>
+
+                                <%}%>
+                                </tbody>
+                            </table>
+                            <%} else {%>
+                            <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                                <strong>Bạn chưa cer nào vui lòng tạo để mua hàng</strong>
+                                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <%}%>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade " id="panel27" role="panel27"
+                     aria-labelledby="panel27-tab">
+                    <div class="card">
+
+
+                        <div class="card-header d-flex justify-content-between align-items-center ">
+                            <%
+                                if
+                                (
+                                        user
+                                                !=
+                                                null
+                                ) {
+                                    if
+                                    (
+                                            user
+                                                    .
+                                                    nearTran
+                                                            (
+                                                            )
+                                                    !=
+                                                    null
+                                    ) {
+                            %>
+                            <h5 class="my-2 h5 text-danger d-inline-block">Ngày yêu thích cuối
+                                cùng:<%=FormatTime
+                                        .
+                                        format
+                                                (
+                                                        user
+                                                                .
+                                                                nearTran
+                                                                        (
+                                                                        )
+                                                        ,
+                                                        false
+                                                )%>
+                            </h5>
+                            <%
+                                    }
+                                }%>
+                            <h5 class="my-2 h5 text-danger d-inline-block" id="mount_wish">Số lượng vận
+                                chuyển <%=user.tranning().size()%>
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="timeline"></div>
                         </div>
                     </div>
                 </div>
@@ -856,9 +1131,21 @@
 <content tag="local_script">
     <script src="${pageContext.request.contextPath}/lib/mdb4/js/addons/datatables.min.js"></script>
     <script>
+        function checkPasswordMatch() {
+            var password = document.getElementById("password_cer").value;
+            var repassword = document.getElementById("repassword_cer").value;
+            if (password != repassword) {
+                return false
+            } else {
+                return true
+            }
+        }
+
+
         let table;
 
         <%if(user!=null){
+
             int idTinh2 = user.getProvinceID();
             int idHuyen2 = user.getDistrictID();
             String idXa2 = user.getWardCode();
@@ -1034,7 +1321,6 @@
 
 
         $(document).ready(function () {
-            // $('.mdb-select').materialSelect();
 
             $(' tbody').on('click', 'i.fa-trash-can ', function () {
                 let data2 = {
@@ -1159,7 +1445,9 @@
                 if (url.endsWith("#show2")) {
                     $('#modal_change_pass').modal();
                 }
-
+                if (url.endsWith("#show5")) {
+                    $('#modal_create_cer').modal();
+                }
 // Load the tab associated with the hash value in the URL
                 if (location.hash) {
                     const hash = url.split("#")[1];
@@ -1186,6 +1474,11 @@
                 window.history.replaceState("", "", tabId + "#show2");
                 $('#modal_change_pass').modal();
                 <% } %>
+                <% if (errors3 != null && !errors3.isEmpty()) { %>
+// Show the modal if there are errors
+                window.history.replaceState("", "", tabId + "#show5");
+                $('#modal_create_cer').modal();
+                <% } %>
 
 // Update the URL when a tab is clicked
                 $('a[data-toggle="tab"]').on("click", function () {
@@ -1211,6 +1504,22 @@
                     $('#modal_change_pass').modal();
                 });
 
+
+                $('#modal_create_cer').on('show.bs.modal', function () {
+                    window.history.replaceState("", "", '/user-profile' + tabId + '#show5');
+                });
+
+                $('#modal_create_cer').on('hide.bs.modal', function () {
+                    window.history.replaceState("", "", "/user-profile" + tabId);
+                });
+
+// Update the URL when the "Change Password" button is clicked
+                $("#create_cer").click(function () {
+                    const newUrl = "/user-profile" + tabId + "#show5";
+                    window.history.replaceState("", "", newUrl);
+                    $('#modal_create_cer').modal();
+                });
+
             });
 
 
@@ -1234,7 +1543,56 @@
             $('#dtMaterialDesignExample_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample_paginate .pagination').addClass('pg-red');
 
-
+            <%
+            List<Order> os = user.tranning();
+            if(!os.isEmpty()){
+            for (Order ooo:os){%>
+            $('<div>').attr('id', 'timeline<%=ooo.getId()%>').appendTo('#timeline');
+            Highcharts.chart('timeline<%=ooo.getId()%>', {
+                chart: {
+                    type: 'timeline'
+                },
+                accessibility: {
+                    screenReaderSection: {
+                        beforeChartFormat: '<h5>{chartTitle}</h5>' +
+                            '<div>{typeDescription}</div>' +
+                            '<div>{chartSubtitle}</div>' +
+                            '<div>{chartLongdesc}</div>' +
+                            '<div>{viewTableButton}</div>'
+                    },
+                    point: {
+                        valueDescriptionFormat: '{index}. {point.label}. {point.description}.'
+                    }
+                },
+                xAxis: {
+                    visible: false
+                },
+                yAxis: {
+                    visible: false
+                },
+                title: {
+                    text: 'Order <%=ooo.getId()%> '
+                },
+                colors: [
+                    '#4185F3',
+                    '#427CDD',
+                    '#406AB2',
+                ],
+                series: [{
+                    data: [{
+                        name: '<%=ooo.getCreated_at()%> ngày tạo',
+                        description: '<%=ooo.getTotalMount()%> cái'
+                    }, {
+                        name: '<%=ooo.getUpdated_at()%> ngày xác nhận',
+                        description: '<%=ooo.getTotal()%> đ '
+                    }, {
+                        name: '<%=ooo.getTimeTran()%> ngày đến',
+                        description: '<%=ooo.getFeeship()%> đ '
+                    }]
+                }]
+            });
+            <%}%>
+            <%}%>
         });
         <%}%>
         $(document).ready(function () {

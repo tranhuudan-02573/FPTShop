@@ -87,7 +87,7 @@ public class TranportUntil {
 
     public static String getAccessToken() throws IOException {
         if (access_token == null || expiration_time.before(new Timestamp(System.currentTimeMillis()))) {
-            TransportModel tran =   TransportDAO.getInstance().get(" and active is true", TransportModel.class, null).get();
+            TransportModel tran = TransportDAO.getInstance().get(" and active is true", TransportModel.class, null).get();
             access_token = getAccessToken(tran.getEmail(), tran.getPass());
         }
         return access_token;

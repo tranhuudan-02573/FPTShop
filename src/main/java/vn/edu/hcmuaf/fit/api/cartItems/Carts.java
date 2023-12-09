@@ -14,8 +14,10 @@ import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 @Data
 @AllArgsConstructor
@@ -180,15 +182,9 @@ public class Carts {
 
 
     public List<CartItem> getAll(boolean save) {
-        List<CartItem> rs = new ArrayList<>();
-        if (!cartItems.isEmpty()) {
-            for (CartItem c : cartItems) {
-                if (c.getIsSave() == save) {
-                    rs.add(c);
-                }
-            }
-        }
-        return rs;
+        return cartItems.stream()
+                .filter(c -> c.getIsSave() == save)
+                .collect(Collectors.toList());
     }
 
 
@@ -238,13 +234,8 @@ public class Carts {
 
 
     public void clear() {
-        if (!cartItems.isEmpty()) {
-            for (int i = 0; i < cartItems.size(); i++) {
-                if (!cartItems.get(i).getIsSave()) {
-                    cartItems.remove(i);
-                }
-            }
-        }
 
+        cartItems.removeIf(item -> !item.getIsSave());
     }
+
 }

@@ -1,5 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.web.invoice;
 
+import vn.edu.hcmuaf.fit.helper.FileManage;
+
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.ServletOutputStream;
@@ -8,6 +10,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
+import java.nio.file.Files;
 
 @WebServlet(name = "DownloadInvoice_Servlet", value = "/download-invoice")
 public class DownloadInvoice extends HttpServlet {
@@ -19,10 +22,7 @@ public class DownloadInvoice extends HttpServlet {
         if (fileName == null || fileName.isEmpty()) {
             throw new ServletException("File name can't be null or empty");
         }
-
-        ServletContext context = request.getServletContext();
-        String fullPath = context.getRealPath("/template/invoice.pdf");
-        File file = new File(fullPath);
+        File file = FileManage.getResourceFilePDF(request, fileName);
 
         if (!file.exists()) {
             throw new ServletException("File doesn't exist on the server");
@@ -30,19 +30,15 @@ public class DownloadInvoice extends HttpServlet {
 
         try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream(file));
              ServletOutputStream sos = response.getOutputStream()) {
-
-            String mimeType = context.getMimeType(file.getAbsolutePath());
+            String mimeType = Files.probeContentType(file.toPath());
             response.setContentType(mimeType != null ? mimeType : "application/octet-stream");
             response.setContentLength((int) file.length());
             response.setHeader("Content-Disposition", "attachment; filename=\"" + fileName + "\"");
-
             byte[] bufferData = new byte[1024];
             int read;
             while ((read = bis.read(bufferData)) != -1) {
                 sos.write(bufferData, 0, read);
             }
-
-            System.out.println("File downloaded at the client successfully");
         } catch (IOException e) {
             throw new ServletException("Error while processing the file download", e);
         }

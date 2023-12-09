@@ -82,7 +82,6 @@ public class BreadcrumbFilter implements Filter {
 
         }
 
-
         chain.doFilter(request, response);
     }
 

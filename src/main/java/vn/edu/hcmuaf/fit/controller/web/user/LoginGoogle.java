@@ -28,11 +28,9 @@ public class LoginGoogle extends HttpServlet {
         super();
     }
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String code = request.getParameter("code");
-        if (code == null || code.isEmpty())
-            request.getRequestDispatcher("/home").forward(request, response);
+        if (code == null || code.isEmpty()) request.getRequestDispatcher("/home").forward(request, response);
         else {
             String accessToken = GoogleUtils.getToken(code);
             GooglePojo googlePojo = GoogleUtils.getUserInfo(accessToken);
@@ -53,11 +51,10 @@ public class LoginGoogle extends HttpServlet {
                 socialAccount.setUserId(id);
                 socialAccount.setActive(false);
                 int id2 = SocialAccountDAO.getInstance().save(socialAccount);
-                request.setAttribute("id", id2);
+                request.setAttribute("id", id2 + "");
                 request.getRequestDispatcher("/signup-google").forward(request, response);
             } else {
-                SocialAccount sa = SocialAccountDAO.getInstance()
-                        .get(" and userId=" + user.getId() + " and provider='GOOGLE'  ", SocialAccount.class, null).orElse(null);
+                SocialAccount sa = SocialAccountDAO.getInstance().get(" and userId=" + user.getId() + " and provider='GOOGLE'  ", SocialAccount.class, null).orElse(null);
                 if (sa == null) {
                     SocialAccount socialAccount = new SocialAccount();
                     socialAccount.setProvider("GOOGLE");
@@ -73,10 +70,11 @@ public class LoginGoogle extends HttpServlet {
                     request.getRequestDispatcher("/signup-google").forward(request, response);
                 } else {
                     if (sa.getActive()) {
+                        System.out.println("login2");
                         SessionUntil.set(request, Variable.Global.USER.toString(), user);
-
+                        System.out.println(user);
                         Agency agency = AgencyDAO.getInstance().getMin(user.getProvinceID(), user.getDistrictID(), user.getWardCode());
-
+                        System.out.println(agency);
                         CookieUntil.add("tinh", agency.getProvinceID() + "", 3, response);
                         CookieUntil.add("huyen", agency.getDistrictID() + "", 3, response);
                         CookieUntil.add("xa", agency.getWardCode(), 3, response);
@@ -85,7 +83,7 @@ public class LoginGoogle extends HttpServlet {
                         response.sendRedirect("/user-profile#panel21");
 
                     } else {
-                        request.setAttribute("id", sa.getId() + "");
+                        request.setAttribute("id", String.valueOf(sa.getId()));
                         request.getRequestDispatcher("/signup-google").forward(request, response);
                     }
                 }
@@ -97,8 +95,7 @@ public class LoginGoogle extends HttpServlet {
 
     }
 
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         doGet(request, response);
     }
 

@@ -50,7 +50,7 @@ public class ActiveEmail extends HttpServlet {
 
                 SessionUntil.delItem(request, Variable.Global.USER.toString());
 
-                SessionUntil.set(request, Variable.Global.USER.toString(), new UserDAO().get("and id = " + userId, User.class).get());
+                SessionUntil.set(request, Variable.Global.USER.toString(), UserDAO.getInstance().get("and id = " + userId, User.class).get());
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "chúc mừng bạn đã kích hoạt tài khoản thành công");
                 page = "/user-profile";

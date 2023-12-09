@@ -32,9 +32,7 @@
         String tinh2 = CookieUntil.get("tinh", request);
         String huyen2 = CookieUntil.get("huyen", request);
         String xa2 = CookieUntil.get("xa", request);
-//        int idTinh2 = user != null ? user.getProvinceID() : Integer.parseInt(tinh2);
-//        int idHuyen2 = user != null ? user.getDistrictID() : Integer.parseInt(huyen2);
-//        String idXa2 = user != null ? user.getWardCode() : xa2;
+
 
     %>
 
@@ -48,12 +46,12 @@
                         </div>
                         <div class="card-body">
                             <form id="checkout-form" action="/payment" method="post">
-                                <div class="mb-2 d-flex justify-content-around "  >
+                                <div class="mb-2 d-flex justify-content-around ">
                                     <div class="my-2">
                                         <div class="form-check form-check-inline ">
                                             <input type="radio" class="form-check-input validate"
                                                    id="nam" value="true" required
-                                                   name="gender"  <%=(user!=null)?(!user.isGender()?"checked":""):"checked"%> >
+                                                   name="gender"  <%=(user!=null)?(!user.isGender()?"checked":""):"checked"%>>
                                             <label class="form-check-label"
                                                    for="nam">Nam</label>
                                             <!-- Material inline 2 -->
@@ -93,7 +91,7 @@
 
                                             <input type="text" id="name" style="text-transform: capitalize"
                                                    class="form-control validate" name="cus-name"
-                                                   pattern="^([a-zA-Z]+\s){1,}[a-zA-Z]+$"
+                                                   pattern="^([\p{L}\s]){1,}[\p{L}]$"
                                                    title="tên phải 2 cụm trở lên" required
                                                    value="<%=(user!=null)?user.getName():""%>">
                                             <label for="name">Tên khách hàng</label>
@@ -116,7 +114,7 @@
                                 <!--Username-->
                                 <div class="md-form">
                                     <i class="fa-solid fa-envelope prefix text-danger"></i>
-                                    <input type="text" id="email" required
+                                    <input type="email" id="email" required
                                            class="form-control validate" name="cus-email"
                                            value="<%=(user!=null)?user.getEmail():""%>">
                                     <label data-error="wrong" data-success="right" for="email">Email</label>
@@ -594,9 +592,9 @@
             window.location.href = "/pay/vnpay_refund";
         }
     </script>
-    <script >
+    <script>
 
-        async function sendRequestGeneratePDF(){
+        async function sendRequestGeneratePDF() {
             let fullname = $("#name").val();
             let phonenumber = $("#phone").val();
             let email = $("#email").val();
@@ -609,8 +607,15 @@
                 url: "${pageContext.request.contextPath}/gender-pdf",
                 ContentType: 'json',
                 headers: {Accept: "application/json;charset=utf-8"},
-                data:{"name":fullname,"phone":phonenumber,"email":email,"addresses":addresses,"payment":payment,"addressDetail":addressDetails},
-                async:false,
+                data: {
+                    "name": fullname,
+                    "phone": phonenumber,
+                    "email": email,
+                    "addresses": addresses,
+                    "payment": payment,
+                    "addressDetail": addressDetails
+                },
+                async: false,
                 success: function (json) {
                     console.log(json);
                 }

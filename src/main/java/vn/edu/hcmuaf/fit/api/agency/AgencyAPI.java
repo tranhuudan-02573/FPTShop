@@ -46,7 +46,7 @@ public class AgencyAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Action action = HttpUtil.of(request.getReader()).toModel(Action.class);
-        new ActionDAO().update(action);
+          ActionDAO.getInstance().update(action);
         mapper.writeValue(response.getOutputStream(), action);
     }
 
@@ -58,7 +58,7 @@ public class AgencyAPI extends HttpServlet {
         response.setContentType("application/json");
 
         Action action = HttpUtil.of(request.getReader()).toModel(Action.class);
-        new ActionDAO().delete(action);
+          ActionDAO.getInstance().delete(action);
         mapper.writeValue(response.getOutputStream(), action);
 
     }

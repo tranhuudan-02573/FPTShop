@@ -58,7 +58,12 @@ public class UploadInvoice extends HttpServlet {
                             saveBill(user.getId(), inputStreamTemp);
                         }
 
-                        sendResponse(response, verifyComment);
+                        response.setContentType("application/json");
+                        response.setCharacterEncoding("utf-8");
+                        String json = new Gson().toJson(verifyComment);
+                        try (PrintWriter out = response.getWriter()) {
+                            out.println(json);
+                        }
                     }
                 }
             }
@@ -98,13 +103,5 @@ public class UploadInvoice extends HttpServlet {
         BillDAO.getInstance().save(bill);
     }
 
-    private void sendResponse(HttpServletResponse response, String verifyComment) throws IOException {
-        response.setContentType("application/json");
-        response.setCharacterEncoding("utf-8");
-        String json = new Gson().toJson(verifyComment);
-        try (PrintWriter out = response.getWriter()) {
-            out.println(json);
-        }
-    }
 }
 

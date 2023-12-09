@@ -40,7 +40,20 @@ public class UploadCertificateFileAPI extends HttpServlet {
 
         if (acc != null) {
             try {
-                handleCertificateUpload(req, resp, acc);
+                try (InputStream inputStream = getCertificateInputStream(req)) {
+                    MyPairKey myPairKey = extractPublicKeyAndInfo(inputStream);
+
+                    if (myPairKey != null) {
+                        resp.setContentType("application/json");
+                        resp.setCharacterEncoding("utf-8");
+                        String json = new Gson().toJson(myPairKey);
+                        try (PrintWriter out = resp.getWriter()) {
+                            out.println(json);
+                        }
+                    } else {
+                        System.err.println("ERROR!");
+                    }
+                }
             } catch (IOException | ServletException e) {
                 e.printStackTrace(); // Handle or log the exception appropriately
                 resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Internal Server Error");
@@ -48,18 +61,6 @@ public class UploadCertificateFileAPI extends HttpServlet {
         }
     }
 
-    private void handleCertificateUpload(HttpServletRequest req, HttpServletResponse resp, User acc)
-            throws IOException, ServletException {
-        try (InputStream inputStream = getCertificateInputStream(req)) {
-            MyPairKey myPairKey = extractPublicKeyAndInfo(inputStream);
-
-            if (myPairKey != null) {
-                sendJsonResponse(resp, myPairKey);
-            } else {
-                System.err.println("ERROR!");
-            }
-        }
-    }
 
     private InputStream getCertificateInputStream(HttpServletRequest req) throws IOException, ServletException {
         Part filePart = req.getPart("data-certificate");
@@ -67,20 +68,17 @@ public class UploadCertificateFileAPI extends HttpServlet {
             throw new ServletException("Certificate file not provided");
         }
 
-        InputStream imageStream = filePart.getInputStream();
-        byte[] resultBuff = readInputStream(imageStream);
-
-        return new ByteArrayInputStream(resultBuff);
-    }
-
-    private byte[] readInputStream(InputStream inputStream) throws IOException {
+        InputStream inputStream = filePart.getInputStream();
         ByteArrayOutputStream resultOutputStream = new ByteArrayOutputStream();
         byte[] buffer = new byte[1024];
         int bytesRead;
+
         while ((bytesRead = inputStream.read(buffer)) != -1) {
             resultOutputStream.write(buffer, 0, bytesRead);
         }
-        return resultOutputStream.toByteArray();
+
+        byte[] resultBuff = resultOutputStream.toByteArray();
+        return new ByteArrayInputStream(resultBuff);
     }
 
     private MyPairKey extractPublicKeyAndInfo(InputStream inputStream) throws IOException {
@@ -121,13 +119,4 @@ public class UploadCertificateFileAPI extends HttpServlet {
         return title + ": " + IETFUtils.valueToString(cn.getFirst().getValue());
     }
 
-    private void sendJsonResponse(HttpServletResponse response, MyPairKey myPairKey) throws IOException {
-        response.setContentType("application/json");
-        response.setCharacterEncoding("utf-8");
-        String json = new Gson().toJson(myPairKey);
-
-        try (PrintWriter out = response.getWriter()) {
-            out.println(json);
-        }
-    }
 }

@@ -11,6 +11,9 @@ import vn.edu.hcmuaf.fit.helper.format.FormatMoney;
 import vn.edu.hcmuaf.fit.helper.format.FormatTime;
 import vn.edu.hcmuaf.fit.until.TranportUntil;
 
+import javax.activation.DataHandler;
+import javax.activation.DataSource;
+import javax.activation.FileDataSource;
 import javax.mail.*;
 import javax.mail.internet.*;
 import javax.servlet.http.HttpServletRequest;
@@ -62,6 +65,52 @@ public class MailReceipt {
 
         } catch (MessagingException e) {
             throw new IllegalStateException("failed to send email");
+        }
+    }
+
+    public static void send(String to, String pathPDF) {
+        try {
+            Properties pr = System.getProperties();
+            pr.put("mail.smtp.host", DBProperties.getMailHost());
+            pr.put("mail.smtp.port", DBProperties.getMailPort());
+            pr.put("mail.smtp.auth", "true");
+            pr.put("mail.smtp.ssl.enable", "true");
+
+            Session session = Session.getInstance(pr, new Authenticator() {
+                @Override
+                protected PasswordAuthentication getPasswordAuthentication() {
+                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
+                }
+            });
+            session.setDebug(true);
+
+            Message mess = new MimeMessage(session);
+            mess.setFrom(new InternetAddress(DBProperties.getMailFrom()));
+            mess.addRecipient(Message.RecipientType.TO, new InternetAddress(to));
+            mess.setSubject("Hóa đơn mua hàng");
+
+            // Create the text part
+            MimeBodyPart textPart = new MimeBodyPart();
+            textPart.setText("Vui lòng kiểm tra hóa đơn và upload lên hệ thống để tiến hành ký xác thực. Xin cảm ơn khách hàng đã lựa chọn chúng tôi");  // You can set the body of the email here
+            // Create the PDF part
+            MimeBodyPart pdfPart = new MimeBodyPart();
+            DataSource source = new FileDataSource(pathPDF);
+            pdfPart.setDataHandler(new DataHandler(source));
+            pdfPart.setFileName("invoice.pdf");  // Set the desired filename for the attachment
+
+            // Create the multipart and add the parts
+            Multipart multipart = new MimeMultipart();
+            multipart.addBodyPart(textPart);
+            multipart.addBodyPart(pdfPart);
+
+            // Set the content of the message to be the multipart
+            mess.setContent(multipart);
+
+            // Send the message
+            Transport.send(mess);
+
+        } catch (MessagingException e) {
+            throw new IllegalStateException("Failed to send email", e);
         }
     }
 

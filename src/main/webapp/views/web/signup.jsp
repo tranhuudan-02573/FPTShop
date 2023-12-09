@@ -140,11 +140,10 @@
         function checkPasswordMatch() {
             var password = document.getElementById("password").value;
             var repassword = document.getElementById("repassword").value;
-            var errorDiv = document.getElementById("password-error");
             if (password != repassword) {
-                errorDiv.innerHTML = "Passwords do not match";
+                return false;
             } else {
-                errorDiv.innerHTML = "";
+                return true
             }
         }
 

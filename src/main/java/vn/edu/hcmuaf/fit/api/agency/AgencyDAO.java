@@ -10,7 +10,9 @@ public class AgencyDAO extends AbstractDAO<Agency> {
     public AgencyDAO() {
         super("agencys");
     }
+
     private static AgencyDAO instance;
+
     public static AgencyDAO getInstance() {
         if (instance == null) {
             instance = new AgencyDAO();
@@ -31,8 +33,9 @@ public class AgencyDAO extends AbstractDAO<Agency> {
     }
 
     public Agency getMin(int tinh, int huyen, String xa) {
-
-        List<Agency> agencies = new AgencyDAO().list1("ProvinceID", "", Agency.class);
+        System.out.println(tinh + " " + huyen + " " + xa);
+        List<Agency> agencies = AgencyDAO.getInstance().list1("ProvinceID", "", Agency.class);
+        System.out.println(agencies);
 
         List<Integer> tinhmin = new ArrayList<>();
         for (Agency aa : agencies
@@ -42,8 +45,8 @@ public class AgencyDAO extends AbstractDAO<Agency> {
 
         int tinhmin2 = findClosest(tinhmin, tinh);
 
-        List<Agency> agencies2 = new AgencyDAO().list(" and ProvinceID = " + tinhmin2, Agency.class, null, null, null, null);
-
+        List<Agency> agencies2 = AgencyDAO.getInstance().list(" and ProvinceID = " + tinhmin2, Agency.class, null, null, null, null);
+        System.out.println(agencies2);
         List<Integer> huyenmin = new ArrayList<>();
 
         for (Agency aa : agencies2
@@ -54,8 +57,8 @@ public class AgencyDAO extends AbstractDAO<Agency> {
         int huyenmin2 = findClosest(huyenmin, huyen);
 
 
-        List<Agency> agencies3 = new AgencyDAO().list(" and DistrictID = " + huyenmin2, Agency.class, null, null, null, null);
-
+        List<Agency> agencies3 = AgencyDAO.getInstance().list(" and DistrictID = " + huyenmin2, Agency.class, null, null, null, null);
+        System.out.println(agencies3);
         List<Integer> xamin = new ArrayList<>();
         for (Agency aa : agencies3
         ) {
@@ -63,9 +66,9 @@ public class AgencyDAO extends AbstractDAO<Agency> {
         }
 
         Integer xamin2 = findClosest(xamin, Integer.parseInt(xa));
+        System.out.println(tinhmin2 + " " + huyenmin2 + " " + xamin2);
 
-
-        return get(" and ProvinceID = " + tinhmin2 + " and DistrictID = " + huyenmin2 + " and WardCode = " + xamin2, Agency.class, null).get();
+        return get(" and ProvinceID = " + tinhmin2 + " and DistrictID = " + huyenmin2 + " and WardCode = '" + xamin2 + "'", Agency.class, null).get();
     }
 
     public static int findClosest(List<Integer> numbers, int target) {
@@ -75,7 +78,7 @@ public class AgencyDAO extends AbstractDAO<Agency> {
         for (int num : numbers) {
             int diff = Math.abs(num - target);
 
-            if (diff < minDiff) {
+            if (diff <= minDiff) {
                 minDiff = diff;
                 closest = num;
             }
