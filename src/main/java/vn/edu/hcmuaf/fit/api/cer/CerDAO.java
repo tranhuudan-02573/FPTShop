@@ -25,4 +25,5 @@ public class CerDAO extends AbstractDAO<Certificate> {
     public void create(Certificate myCertificate) {
         insert("insert into certificates (user_id,startDate,endDate,data,status) values ( :t.userId,:t.startDate,:t.endDate,:t.data,:t.status)", myCertificate);
     }
+
 }

@@ -379,7 +379,7 @@
                             <option value="1024">1024</option>
                         </select>
                         <select class="mdb-select md-form" name="algorithmGenKey"
-                                id="keySize">
+                                id="algorithmGenkey">
                             <option value="RSA" selected>RSA</option>
                             <option value="DSA">DSA</option>
                             <option value="EC">EC</option>
@@ -422,16 +422,9 @@
                             <label data-error="wrong" data-success="right" for="password_sign">Mật khẩu</label>
                         </div>
                         <div class="md-form mb-4">
-                            <i class="fas fa-repeat prefix grey-text text-danger"></i>
-                            <input type="password" id="repassword_sign" name="repassword_sign" required
-                                   class="form-control validate">
-                            <label data-error="wrong" data-success="right" for="repassword_sign">Nhập lại mật
-                                khẩu</label>
-                        </div>
-                        <div class="md-form mb-4">
                             <i class="fas fa-file-upload prefix grey-text text-danger"></i>
                             <input type="file" id="document_file" name="document_file" required
-                                   class="form-control validate" accept=".jks">
+                                   class="form-control validate" accept=".pdf">
                         </div>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
@@ -1585,7 +1578,7 @@
                     $('#modal_sign_document').modal();
                 });
 
-
+                $('.mdb-select').materialSelect();
                 $('#modal_create_cer').on('show.bs.modal', function () {
                     window.history.replaceState("", "", '/user-profile' + tabId + '#show5');
                 });
@@ -1713,6 +1706,8 @@
             $('#dtMaterialDesignExample3_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample3_paginate .pagination').addClass('pg-red');
         });
+
+
     </script>
     <%@include file="/common/web/apicart.jsp" %>
 </content>
