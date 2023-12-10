@@ -48,6 +48,7 @@
         List<String> errors2 = (List<String>) SessionUntil.get(request, "errors2");
 
         List<String> errors3 = (List<String>) SessionUntil.get(request, "errors3");
+        List<String> errors4 = (List<String>) SessionUntil.get(request, "errors4");
 
         User user = (User) session.getAttribute(Variable.Global.USER.toString());
         Carts carts = (Carts) session.getAttribute(Variable.Global.CART.toString());
@@ -402,6 +403,45 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modal_sign_document" tabindex="-1" role="dialog"
+         aria-labelledby="modalSignDocumentLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="/sign-document" method="post" enctype="multipart/form-data">
+                    <div class="modal-header text-center">
+                        <h4 class="modal-title w-100 font-weight-bold text-uppercase">Ký Hóa Đơn</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-3">
+                        <div class="md-form mb-5">
+                            <i class="fas fa-lock prefix grey-text text-danger"></i>
+                            <input type="password" id="password_sign" name="password_sign" required
+                                   class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="password_sign">Mật khẩu</label>
+                        </div>
+                        <div class="md-form mb-4">
+                            <i class="fas fa-repeat prefix grey-text text-danger"></i>
+                            <input type="password" id="repassword_sign" name="repassword_sign" required
+                                   class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="repassword_sign">Nhập lại mật
+                                khẩu</label>
+                        </div>
+                        <div class="md-form mb-4">
+                            <i class="fas fa-file-upload prefix grey-text text-danger"></i>
+                            <input type="file" id="document_file" name="document_file" required
+                                   class="form-control validate" accept=".jks">
+                        </div>
+                    </div>
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button type="submit" class="btn btn-danger waves-effect">Ký và Gửi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <%}%>
 
     <div class="container">
@@ -602,6 +642,8 @@
                         <div class="card-body">
                             <% List<Order> orders = user._orders();
                                 if (orders != null && !orders.isEmpty()) {%>
+
+                            <%--                            Note--%>
                             <table id="dtMaterialDesignExample" class="table " cellspacing="0" width="100%">
                                 <thead>
                                 <tr>
@@ -664,7 +706,7 @@
                                     </td>
 
 
-                                    <td class="text-danger">
+                                    <td class="text-danger d-flex flex-column align-items-start">
                                         <%
                                             if (new Timestamp(System.currentTimeMillis()).before(orders.get(i).getTimeTran()) && orders.get(i).getTranportId() != null && orders.get(i).getStatus().equalsIgnoreCase("Đang vận chuyển")) {
                                                 if (j == 0) {%>
@@ -678,15 +720,22 @@
                                                 }
                                             }
                                         %>
+                                        <%
+                                            if (j == 0) {%>
                                         <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
                                                 class="fa-solid fa-arrows-to-eye"></i>
                                             chi tiết </a>
                                         <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
                                                 class="fa-solid fa-arrows-to-eye"></i>
                                             download hóa đơn </a>
-                                        <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
+                                        <%--Note                                        --%>
+                                        <a val="<%=orderDetails.get(j).getId()%>" class="sign_document"> <i
                                                 class="fa-solid fa-arrows-to-eye"></i>
                                             ký hóa đơn</a>
+                                        <%
+                                            }
+                                        %>
+
 
                                     </td>
 
@@ -787,6 +836,8 @@
                             <h5 class="my-2 h5 text-danger d-inline-block">Ngày tạo
                                 key: <%=FormatTime.format(user.getCreated_at(), false)%>
                             </h5>
+                            <a class="btn btn-danger btn-sm float-right" id="inform_revealed">Thông báo key bị lộ</a>
+
                             <a class="btn btn-danger btn-sm float-right" id="create_cer">Tạo cer</a>
                         </div>
                         <div class="card-body">
@@ -1391,6 +1442,20 @@
                     }
                 })
             });
+            $('#inform_revealed').on('click', function () {
+                let current = $(this);
+                Swal.fire({
+                    title: 'Are you sure your key is revealed ?',
+                    text: "You won't be able to buy anything unless you create new certificate!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, it is revealed!'
+                }).then((result) => {
+
+                })
+            });
 
             $('.xem-order').on('click', function (e) {
                 const id = $(this).attr('val');
@@ -1448,6 +1513,9 @@
                 if (url.endsWith("#show5")) {
                     $('#modal_create_cer').modal();
                 }
+                if (url.endsWith("#show6")) {
+                    $('#modal_sign_document').modal();
+                }
 // Load the tab associated with the hash value in the URL
                 if (location.hash) {
                     const hash = url.split("#")[1];
@@ -1496,12 +1564,25 @@
                 $('#modal_change_pass').on('hide.bs.modal', function () {
                     window.history.replaceState("", "", "/user-profile" + tabId);
                 });
+                $('#modal_sign_document').on('show.bs.modal', function () {
+                    window.history.replaceState("", "", '/user-profile' + tabId + '#show6');
+                });
+
+                $('#modal_sign_document').on('hide.bs.modal', function () {
+                    window.history.replaceState("", "", "/user-profile" + tabId);
+                });
 
 // Update the URL when the "Change Password" button is clicked
                 $("#btn_change_pass").click(function () {
                     const newUrl = "/user-profile" + tabId + "#show2";
                     window.history.replaceState("", "", newUrl);
                     $('#modal_change_pass').modal();
+                });
+
+                $(".sign_document").click(function () {
+                    const newUrl = "/user-profile" + tabId + "#show6";
+                    window.history.replaceState("", "", newUrl);
+                    $('#modal_sign_document').modal();
                 });
 
 
