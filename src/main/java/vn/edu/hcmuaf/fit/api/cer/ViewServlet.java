@@ -25,16 +25,40 @@ import java.util.Base64;
 @WebServlet(name = "ViewCertificate_Servlet", value = "/viewCertificate")
 public class ViewServlet extends HttpServlet {
 
-    @Override
+    //    @Override
+//    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+//            throws ServletException, IOException {
+//        String id = request.getParameter("id");
+//        Certificate myCertificate = CerDAO.getInstance().get(" and id=" + id, Certificate.class).orElse(null);
+//
+//        if (myCertificate != null) {
+//            try (InputStream inputStream = myCertificate.getData();
+//                 BufferedReader pemReader = new BufferedReader(new InputStreamReader(inputStream))) {
+//
+//                MyPairKey myPairKey = extractPublicKeyAndInfo(inputStream);
+//
+//                if (myPairKey != null) {
+//                    sendJsonResponse(response, myPairKey);
+//                } else {
+//                    System.err.println("ERROR!");
+//                }
+//            } catch (IOException ex) {
+//                ex.printStackTrace();
+//            }
+//        } else {
+//            System.err.println("Certificate not found!");
+//        }
+//    }
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         String id = request.getParameter("id");
         Certificate myCertificate = CerDAO.getInstance().get(" and id=" + id, Certificate.class).orElse(null);
 
         if (myCertificate != null) {
-            try (InputStream inputStream = myCertificate.getData();
-                 BufferedReader pemReader = new BufferedReader(new InputStreamReader(inputStream))) {
+            byte[] data = myCertificate.getData();
 
+            // Giả sử extractPublicKeyAndInfo cần InputStream, bạn có thể tạo một từ byte[]
+            try (InputStream inputStream = new ByteArrayInputStream(data)) {
                 MyPairKey myPairKey = extractPublicKeyAndInfo(inputStream);
 
                 if (myPairKey != null) {

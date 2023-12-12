@@ -275,7 +275,7 @@
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <form action="/create-cer" method="post" onsubmit="return checkPasswordMatch()">
+                <form action="<%=request.getContextPath() %>/create-cer" method="post" onsubmit="return checkPasswordMatch()">
                     <div class="modal-header text-center">
                         <h4 class="modal-title w-100 font-weight-bold text-uppercase ">tạo certificate</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">

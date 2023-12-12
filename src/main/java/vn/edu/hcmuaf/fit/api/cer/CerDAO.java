@@ -1,7 +1,11 @@
 package vn.edu.hcmuaf.fit.api.cer;
 
+import org.jdbi.v3.core.Handle;
+import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.dao.AbstractDAO;
+import vn.edu.hcmuaf.fit.db.JDBiConnector;
 
+import java.sql.Timestamp;
 import java.util.List;
 
 public class CerDAO extends AbstractDAO<Certificate> {
@@ -19,11 +23,27 @@ public class CerDAO extends AbstractDAO<Certificate> {
     }
 
     public List<Certificate> getCertificateByStatus(Integer id, String status) {
-        return list1(" * ", " and  user_id = " + id + " and status = '" + status + "'", Certificate.class);
+        return list1(" * ", " and  userId = " + id + " and status = '" + status + "'", Certificate.class);
     }
 
     public void create(Certificate myCertificate) {
-        insert("insert into certificates (user_id,startDate,endDate,data,status) values ( :t.userId,:t.startDate,:t.endDate,:t.data,:t.status)", myCertificate);
+        insert("insert into certificates (userId,startDate,endDate,data,status,created_at,updated_at) values ( :t.userId,:t.startDate,:t.endDate,:t.data,:t.status,:t.created_at,:t.updated_at)", myCertificate);
     }
 
+    public boolean updateCertificateStatus(int userId, String currentStatus, String newStatus) {
+        System.out.println("User Id :" + userId);
+        System.out.println("currentStatus :" + currentStatus);
+        String sql = "UPDATE certificates SET status = :newStatus, updated_at = :updated_at WHERE userId = :userId AND status = :currentStatus";
+        Timestamp now = new Timestamp(System.currentTimeMillis());
+
+        return JDBiConnector.get().withHandle(handle -> {
+            int updatedRows = handle.createUpdate(sql)
+                    .bind("userId", userId)
+                    .bind("currentStatus", currentStatus)
+                    .bind("newStatus", newStatus)
+                    .bind("updated_at", now)
+                    .execute();
+            return updatedRows > 0;
+        });
+    }
 }

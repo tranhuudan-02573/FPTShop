@@ -81,7 +81,7 @@ public class UploadInvoice extends HttpServlet {
     }
 
     private PublicKey getPublicKeyFromCertificate(int userId) throws IOException {
-        InputStream certificateInputStream = CerDAO.getInstance().getCertificateByStatus(userId, Certificate.SELECTED.getQuery()).get(0).getData();
+        InputStream certificateInputStream = new ByteArrayInputStream(CerDAO.getInstance().getCertificateByStatus(userId, Certificate.SELECTED.getQuery()).get(0).getData());
         try (Reader pemReader = new BufferedReader(new InputStreamReader(certificateInputStream));
              PEMParser pemParser = new PEMParser(pemReader)) {
             PKCS10CertificationRequest csr = (PKCS10CertificationRequest) pemParser.readObject();
