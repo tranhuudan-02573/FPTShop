@@ -1,7 +1,12 @@
 package vn.edu.hcmuaf.fit.controller.web.cer;
 
+import com.google.gson.Gson;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import vn.edu.hcmuaf.fit.api.cer.CerDAO;
+import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.helper.cer.GenderKeyStore;
 import vn.edu.hcmuaf.fit.helper.cer.MyPairKey;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
@@ -9,13 +14,16 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.io.File;
-import java.io.IOException;
+import javax.servlet.http.Part;
+import java.io.*;
 import java.net.URL;
 import java.security.KeyStore;
 import java.security.PrivateKey;
+import java.security.Security;
 import java.security.cert.Certificate;
+import java.sql.Timestamp;
 import java.util.Base64;
+import java.util.Calendar;
 
 @WebServlet(name = "GenerateCertificateAPI", urlPatterns = {"/create-cer"})
 public class CreateCertificate extends HttpServlet {
@@ -30,15 +38,16 @@ public class CreateCertificate extends HttpServlet {
             String l = req.getParameter("L");
             String s = req.getParameter("S");
             String c = req.getParameter("C");
-            String keySize = req.getParameter("keySize");
-            String algorithmGenKey = req.getParameter("algorithmGenKey");
-            String algorithmHash = req.getParameter("algorithmHashing");
+            String keySize = "3072";
+            String algorithmGenKey = "RSA";
+            String algorithmHash = "SHA-1";
             String passKeyStore = req.getParameter("passKeyStore");
             String algorithmSig = getSignatureAlgorithm(algorithmGenKey, algorithmHash);
-            File file = new File("/media/huudan/data/data_new/WorkSpace/jsp_servlet/project_web/src/main/webapp/assets/cer/test.jks");
+            File file = new File("D:\\ATBMHTTT\\Web_ThayLong2\\src\\main\\webapp\\assets\\cer\\test.jks");
             myKeyStore.createKeyStoreFile(file.getAbsolutePath(), passKeyStore);
             myKeyStore.loadEntriesToKeyStoreFile(file.getAbsolutePath(), passKeyStore, passKeyStore, algorithmGenKey, algorithmSig, keySize, cn, ou, o, s, l, c);
 //            MyPairKey myPairKey = extractKeysFromKeyStore(myKeyStore, file.getAbsolutePath(), passKeyStore);
+            saveCer(req, resp, file);
             resp.sendRedirect("/user-profile#panel25");
         } catch (Exception e) {
             e.printStackTrace(); // Handle or log the exception appropriately
@@ -71,4 +80,77 @@ public class CreateCertificate extends HttpServlet {
         return myPairKey;
     }
 
+    private byte[] getCertificateByteArray(File file) throws IOException {
+        FileInputStream fileInputStream = new FileInputStream(file);
+        ByteArrayOutputStream resultOutputStream = new ByteArrayOutputStream();
+        byte[] buffer = new byte[1024];
+        int bytesRead;
+
+        while ((bytesRead = fileInputStream.read(buffer)) != -1) {
+            resultOutputStream.write(buffer, 0, bytesRead);
+        }
+
+        fileInputStream.close(); // Đóng luồng đọc tệp
+
+        return resultOutputStream.toByteArray();
+    }
+
+
+    private InputStream getCertificateInputStream(HttpServletRequest req) throws IOException, ServletException {
+        Part filePart = req.getPart("data-certificate");
+        if (filePart == null) {
+            throw new ServletException("Certificate file not provided");
+        }
+
+        InputStream inputStream = filePart.getInputStream();
+        ByteArrayOutputStream resultOutputStream = new ByteArrayOutputStream();
+        byte[] buffer = new byte[1024];
+        int bytesRead;
+
+        while ((bytesRead = inputStream.read(buffer)) != -1) {
+            resultOutputStream.write(buffer, 0, bytesRead);
+        }
+
+        byte[] resultBuff = resultOutputStream.toByteArray();
+        return new ByteArrayInputStream(resultBuff);
+    }
+
+    private void saveCer(HttpServletRequest req, HttpServletResponse resp, File file) throws IOException {
+        BouncyCastleProvider provider = new BouncyCastleProvider();
+        Security.addProvider(provider);
+        User acc = (User) SessionUntil.get(req, "USER");
+
+        if (acc != null) {
+            byte[] byteArr = getCertificateByteArray(file);
+            saveCertificateToDatabase(acc, byteArr);
+            Gson gson = new Gson();
+            resp.setContentType("application/json");
+            resp.setCharacterEncoding("UTF-8");
+        }
+    }
+
+    private void saveCertificateToDatabase(User acc, byte[] byteArr) {
+        vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
+        myCertificate.setUserId(acc.getId());
+        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
+        myCertificate.setStartDate(timestamp);
+        myCertificate.setData(byteArr);
+        myCertificate.setCreated_at(timestamp);
+        myCertificate.setUpdated_at(timestamp);
+
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(timestamp.getTime());
+        calendar.add(Calendar.DAY_OF_MONTH, 30);
+
+        Timestamp endDate = new Timestamp(calendar.getTimeInMillis());
+        myCertificate.setEndDate(endDate);
+        if (!CerDAO.getInstance().getCertificateByStatus(acc.getId(),
+                vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery()).isEmpty()) {
+            CerDAO.getInstance().updateCertificateStatus(acc.getId(), vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery(), vn.edu.hcmuaf.fit.constant.Certificate.EXPIRED.getQuery());
+        }
+        myCertificate.setStatus(vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery());
+
+        CerDAO.getInstance().create(myCertificate);
+
+    }
 }

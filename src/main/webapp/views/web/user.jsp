@@ -275,7 +275,8 @@
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <form action="/create-cer" method="post" onsubmit="return checkPasswordMatch()">
+                <form action="<%=request.getContextPath() %>/create-cer" method="post"
+                      onsubmit="return checkPasswordMatch()">
                     <div class="modal-header text-center">
                         <h4 class="modal-title w-100 font-weight-bold text-uppercase ">tạo certificate</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -370,29 +371,6 @@
                             >
                             <label data-error="wrong" data-success="right" for="name">locality</label>
                         </div>
-
-                        <select class="mdb-select md-form" name="keySize"
-                                id="keySize">
-                            <option value="2048" selected>2048</option>
-                            <option value="4096">4096</option>
-                            <option value="512">512</option>
-                            <option value="1024">1024</option>
-                        </select>
-                        <select class="mdb-select md-form" name="algorithmGenKey"
-                                id="keySize">
-                            <option value="RSA" selected>RSA</option>
-                            <option value="DSA">DSA</option>
-                            <option value="EC">EC</option>
-
-                        </select>
-                        <select class="mdb-select md-form" name="algorithmHashing"
-                                id="algorithmHashing">
-                            <option value="SHA1 " selected>SHA-1</option>
-                            <option value="SHA224">SHA-224</option>
-                            <option value="SHA256">SHA-256</option>
-                            <option value="SHA384">SHA-384</option>
-                            <option value="SHA512">SHA-512</option>
-                        </select>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
                         <button type="submit"
@@ -422,16 +400,9 @@
                             <label data-error="wrong" data-success="right" for="password_sign">Mật khẩu</label>
                         </div>
                         <div class="md-form mb-4">
-                            <i class="fas fa-repeat prefix grey-text text-danger"></i>
-                            <input type="password" id="repassword_sign" name="repassword_sign" required
-                                   class="form-control validate">
-                            <label data-error="wrong" data-success="right" for="repassword_sign">Nhập lại mật
-                                khẩu</label>
-                        </div>
-                        <div class="md-form mb-4">
                             <i class="fas fa-file-upload prefix grey-text text-danger"></i>
                             <input type="file" id="document_file" name="document_file" required
-                                   class="form-control validate" accept=".jks">
+                                   class="form-control validate" accept=".pdf">
                         </div>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
@@ -851,7 +822,6 @@
                                     <th scope="col">ngày hết hạn</th>
                                     <th scope="col">ngày update</th>
                                     <th scope="col">trạng thái</th>
-                                    <th scope="col">Thao tác</th>
 
                                 </tr>
                                 </thead>
@@ -870,10 +840,6 @@
                                     <td class="justify-content-center align-middle"><%=FormatTime.format(h.getUpdated_at(), false)%>
                                     </td>
                                     <td class="justify-content-center align-middle"><%=h.getStatus()%>
-                                    </td>
-                                    <td class="justify-content-center align-middle">
-                                        <a> <i class="fa-regular fa-trash-can mr-1" val="<%=h.getId()%>"></i>
-                                            Xóa</a>
                                     </td>
 
                                 </tr>
@@ -1585,7 +1551,7 @@
                     $('#modal_sign_document').modal();
                 });
 
-
+                $('.mdb-select').materialSelect();
                 $('#modal_create_cer').on('show.bs.modal', function () {
                     window.history.replaceState("", "", '/user-profile' + tabId + '#show5');
                 });
@@ -1713,6 +1679,8 @@
             $('#dtMaterialDesignExample3_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample3_paginate .pagination').addClass('pg-red');
         });
+
+
     </script>
     <%@include file="/common/web/apicart.jsp" %>
 </content>
