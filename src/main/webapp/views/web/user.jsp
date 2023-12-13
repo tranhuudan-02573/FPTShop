@@ -275,7 +275,8 @@
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <form action="<%=request.getContextPath() %>/create-cer" method="post" onsubmit="return checkPasswordMatch()">
+                <form action="<%=request.getContextPath() %>/create-cer" method="post"
+                      onsubmit="return checkPasswordMatch()">
                     <div class="modal-header text-center">
                         <h4 class="modal-title w-100 font-weight-bold text-uppercase ">tạo certificate</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
@@ -370,29 +371,6 @@
                             >
                             <label data-error="wrong" data-success="right" for="name">locality</label>
                         </div>
-
-                        <select class="mdb-select md-form" name="keySize"
-                                id="keySize">
-                            <option value="2048" selected>2048</option>
-                            <option value="4096">4096</option>
-                            <option value="512">512</option>
-                            <option value="1024">1024</option>
-                        </select>
-                        <select class="mdb-select md-form" name="algorithmGenKey"
-                                id="algorithmGenkey">
-                            <option value="RSA" selected>RSA</option>
-                            <option value="DSA">DSA</option>
-                            <option value="EC">EC</option>
-
-                        </select>
-                        <select class="mdb-select md-form" name="algorithmHashing"
-                                id="algorithmHashing">
-                            <option value="SHA1 " selected>SHA-1</option>
-                            <option value="SHA224">SHA-224</option>
-                            <option value="SHA256">SHA-256</option>
-                            <option value="SHA384">SHA-384</option>
-                            <option value="SHA512">SHA-512</option>
-                        </select>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
                         <button type="submit"
@@ -844,7 +822,6 @@
                                     <th scope="col">ngày hết hạn</th>
                                     <th scope="col">ngày update</th>
                                     <th scope="col">trạng thái</th>
-                                    <th scope="col">Thao tác</th>
 
                                 </tr>
                                 </thead>
@@ -863,10 +840,6 @@
                                     <td class="justify-content-center align-middle"><%=FormatTime.format(h.getUpdated_at(), false)%>
                                     </td>
                                     <td class="justify-content-center align-middle"><%=h.getStatus()%>
-                                    </td>
-                                    <td class="justify-content-center align-middle">
-                                        <a> <i class="fa-regular fa-trash-can mr-1" val="<%=h.getId()%>"></i>
-                                            Xóa</a>
                                     </td>
 
                                 </tr>

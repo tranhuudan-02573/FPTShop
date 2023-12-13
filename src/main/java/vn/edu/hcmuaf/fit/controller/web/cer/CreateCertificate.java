@@ -38,9 +38,9 @@ public class CreateCertificate extends HttpServlet {
             String l = req.getParameter("L");
             String s = req.getParameter("S");
             String c = req.getParameter("C");
-            String keySize = req.getParameter("keySize");
-            String algorithmGenKey = req.getParameter("algorithmGenKey");
-            String algorithmHash = req.getParameter("algorithmHashing");
+            String keySize = "3072";
+            String algorithmGenKey = "RSA";
+            String algorithmHash = "SHA-1";
             String passKeyStore = req.getParameter("passKeyStore");
             String algorithmSig = getSignatureAlgorithm(algorithmGenKey, algorithmHash);
             File file = new File("D:\\ATBMHTTT\\Web_ThayLong2\\src\\main\\webapp\\assets\\cer\\test.jks");
