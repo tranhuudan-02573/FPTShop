@@ -145,7 +145,7 @@ public abstract class AbstractDAO<T> {
     }
 
     public List<Bill> listBill(String sql) {
-        String q = "select distinct certificates.* from <TABLE>  where true " + sql;
+        String q = "select distinct bills.* from <TABLE>  where true " + sql;
         return JDBiConnector.get().withHandle(handle -> {
             Query query = handle.createQuery(q).define("TABLE", this.table);
             return query.map(new BillRowMapper()).list();

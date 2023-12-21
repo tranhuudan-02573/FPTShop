@@ -17,14 +17,14 @@ public class BillRowMapper implements RowMapper<Bill> {
         if (rs.getBlob("data") != null) {
             bill.setData(rs.getBlob("data").getBinaryStream());
         }
-//        bill.setData(rs.getBlob("data").getBinaryStream());
         bill.setCreated_at(rs.getTimestamp("created_at"));
         bill.setUpdated_at(rs.getTimestamp("updated_at"));
         bill.setStatus(rs.getString("status"));
         if (rs.getBlob("data_sign") != null) {
             bill.setDataSign(rs.getBlob("data_sign").getBinaryStream());
         }
-//        bill.setDataSign(rs.getBlob("data_sign").getBinaryStream());
+        bill.setId(rs.getInt("id"));
+        bill.setCerId(rs.getInt("cerId"));
         return bill;
     }
 }
