@@ -10,6 +10,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.agency.Agency;
 import vn.edu.hcmuaf.fit.api.agency.AgencyDAO;
+import vn.edu.hcmuaf.fit.api.bills.Bill;
+import vn.edu.hcmuaf.fit.api.bills.BillDAO;
 import vn.edu.hcmuaf.fit.api.customer.Customer;
 import vn.edu.hcmuaf.fit.api.customer.CustomerDAO;
 import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail;
@@ -38,6 +40,7 @@ public class Order extends Base<Order> implements Serializable {
     private Integer billerId;
     private String method;
     private Integer discount;
+    private Integer billId;
 
     private Integer priceSale;
     private Integer totalMount;
@@ -76,6 +79,10 @@ public class Order extends Base<Order> implements Serializable {
     public Customer _customer() {
         return CustomerDAO.getInstance()
                 .get(" and id=" + this.customerId, Customer.class, null).get();
+    }
+
+    public Bill _bill() {
+        return BillDAO.getInstance().getBill(" and id = " + billId).get();
     }
 
     public String getName() {

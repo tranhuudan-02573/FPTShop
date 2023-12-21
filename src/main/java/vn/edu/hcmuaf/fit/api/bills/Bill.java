@@ -13,8 +13,9 @@ import java.io.Serializable;
 @AllArgsConstructor
 public class Bill extends Base<Bill> implements Serializable {
     private Integer userId;
-    private InputStream data;
+    private transient InputStream data;
     private long timestamp;
-
+    private transient InputStream dataSign;
+    private String status;
 
 }

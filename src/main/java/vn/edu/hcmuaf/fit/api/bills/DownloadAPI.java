@@ -18,7 +18,7 @@ public class DownloadAPI extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String id = request.getParameter("id");
         String fileName = "bill-" + id + ".pdf";
-        Optional<Bill> optionalBill = BillDAO.getInstance().get(" and id=" + id, Bill.class);
+        Optional<Bill> optionalBill = BillDAO.getInstance().getBill(" and id=" + id);
 
         if (optionalBill.isPresent()) {
             try (BufferedInputStream bis = new BufferedInputStream(optionalBill.get().getData())) {

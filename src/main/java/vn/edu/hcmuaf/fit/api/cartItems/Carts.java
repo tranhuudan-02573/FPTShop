@@ -29,7 +29,7 @@ public class Carts {
         cartItems = new ArrayList<>();
     }
 
-    public Integer totalFee(HttpServletRequest request, Agency a, int huyen, String xa) throws IOException {
+    public Integer totalFee(Agency a, int huyen, String xa) throws IOException {
         double we = totalTran("We");
         double wi = totalTran("Wi");
         double l = totalTran("L");
@@ -56,7 +56,7 @@ public class Carts {
     }
 
 
-    public Timestamp totalTime(HttpServletRequest request, Agency a, int huyen, String xa) throws IOException {
+    public Timestamp totalTime( Agency a, int huyen, String xa) throws IOException {
         double we = totalTran("We");
         double wi = totalTran("Wi");
         double l = totalTran("L");

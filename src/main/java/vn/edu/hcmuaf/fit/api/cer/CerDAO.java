@@ -30,20 +30,4 @@ public class CerDAO extends AbstractDAO<Certificate> {
         insert("insert into certificates (userId,startDate,endDate,data,status,created_at,updated_at) values ( :t.userId,:t.startDate,:t.endDate,:t.data,:t.status,:t.created_at,:t.updated_at)", myCertificate);
     }
 
-    public boolean updateCertificateStatus(int userId, String currentStatus, String newStatus) {
-        System.out.println("User Id :" + userId);
-        System.out.println("currentStatus :" + currentStatus);
-        String sql = "UPDATE certificates SET status = :newStatus, updated_at = :updated_at WHERE userId = :userId AND status = :currentStatus";
-        Timestamp now = new Timestamp(System.currentTimeMillis());
-
-        return JDBiConnector.get().withHandle(handle -> {
-            int updatedRows = handle.createUpdate(sql)
-                    .bind("userId", userId)
-                    .bind("currentStatus", currentStatus)
-                    .bind("newStatus", newStatus)
-                    .bind("updated_at", now)
-                    .execute();
-            return updatedRows > 0;
-        });
-    }
 }

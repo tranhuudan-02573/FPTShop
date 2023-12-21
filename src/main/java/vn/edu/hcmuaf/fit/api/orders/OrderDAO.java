@@ -48,7 +48,7 @@ public class OrderDAO extends AbstractDAO<Order> {
 
         order.setCreated_at(new Timestamp(System.currentTimeMillis()));
         order.setUpdated_at(new Timestamp(System.currentTimeMillis()));
-        int id = insertWithId(" insert into orders (userId,customerId,total,created_at,updated_at,billerId,priceOr,discount,feeship,status,priceSale,totalMount,timeTran,WardCode,DistrictID,ProvinceID,height,length,width,weight,agencyId,email,phone,method) " + "values (:t.userId,:t.customerId,:t.total,:t.created_at,:t.updated_at,:t.billerId,:t.priceOr,:t.discount,:t.feeship,:t.status,:t.priceSale,:t.totalMount,:t.timeTran,:t.wardCode,:t.districtID,:t.provinceID,:t.height,:t.length,:t.width,:t.weight,:t.agencyId,:t.email,:t.phone,:t.method)", order);
+        int id = insertWithId(" insert into orders (userId,customerId,total,created_at,updated_at,billerId,priceOr,discount,feeship,status,priceSale,totalMount,timeTran,WardCode,DistrictID,ProvinceID,height,length,width,weight,agencyId,email,phone,method,billId) " + "values (:t.userId,:t.customerId,:t.total,:t.created_at,:t.updated_at,:t.billerId,:t.priceOr,:t.discount,:t.feeship,:t.status,:t.priceSale,:t.totalMount,:t.timeTran,:t.wardCode,:t.districtID,:t.provinceID,:t.height,:t.length,:t.width,:t.weight,:t.agencyId,:t.email,:t.phone,:t.method,:t.billId)", order);
         return id;
     }
 

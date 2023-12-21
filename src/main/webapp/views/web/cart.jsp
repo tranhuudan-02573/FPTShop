@@ -129,25 +129,6 @@
     Carts carts = (Carts) session.getAttribute(Variable.Global.CART.toString());
     User user = (User) session.getAttribute(Variable.Global.USER.toString());
 %>
-<div id="emptyCartModal" class="modal" tabindex="-1" role="dialog">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Thông báo</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <p>Bạn chưa có Cerificate nào để có thể mua hàng. Bạn có muốn chuyển đến trang tạo Certificate không?</p>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-primary" onclick="window.location.href='/user-profile#panel25#show5'">Yes</button>
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <main class="my-5">
     <div class="container">
@@ -344,13 +325,6 @@
 </main>
 
 <content tag="local_script">
-    <script>
-        window.onload = function () {
-            if ('${showNoCertificateModal}' === 'true') {
-                $('#emptyCartModal').modal('show'); // Sử dụng ID của modal bạn đã tạo
-            }
-        };
-    </script>
 
     <script src="/lib/mdb4/js/addons/datatables.min.js"></script>
     <script>

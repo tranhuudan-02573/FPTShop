@@ -16,7 +16,7 @@ public class Certificate extends Base<Certificate> implements Serializable {
     private Integer userId;
     private Timestamp startDate;
     private Timestamp endDate;
-    private byte[] data;
+    private InputStream data;
     private String status;
 
 
