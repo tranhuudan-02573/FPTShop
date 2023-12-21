@@ -143,11 +143,11 @@ public class User implements Serializable, HttpSessionBindingListener {
     }
 
     public List<Certificate> _certificates() {
-        return CerDAO.getInstance().list(" and userId =" + this.id, Certificate.class, null, null, null, null);
+        return CerDAO.getInstance().listCer(" and userId =" + this.id);
     }
 
     public Certificate _certificate() {
-        return CerDAO.getInstance().get(" and userId =" + this.id + " and staus ='đang hoạt động'", Certificate.class, null).orElse(null);
+        return CerDAO.getInstance().getCer(" and userId =" + this.id + " and staus ='đang hoạt động'").orElse(null);
     }
 
     public List<Order> _orders() {

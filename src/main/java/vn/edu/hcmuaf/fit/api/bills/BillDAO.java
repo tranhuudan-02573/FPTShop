@@ -16,11 +16,11 @@ public class BillDAO extends AbstractDAO<Bill> {
         return instance;
     }
 
-    public void save(Bill bill) {
+    public int save(Bill bill) {
         bill.setCreated_at(
                 new java.sql.Timestamp(System.currentTimeMillis()));
         bill.setUpdated_at(
                 new java.sql.Timestamp(System.currentTimeMillis()));
-        insertWithId("insert into bills (data, user_id, created_date, modified_date) values (:t.data, :t.userId, :t.created_at,:t.updated_at)", bill);
+      return  insertWithId("insert into bills (data, timestamp, created_at, updated_at,status,userId) values (:t.data, :t.timestamp, :t.created_at,:t.updated_at,:t.status,:t.userId)", bill);
     }
 }

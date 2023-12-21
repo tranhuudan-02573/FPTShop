@@ -7,6 +7,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import vn.edu.hcmuaf.fit.api.agency.Agency;
 import vn.edu.hcmuaf.fit.api.agency.AgencyDAO;
+import vn.edu.hcmuaf.fit.api.bills.Bill;
+import vn.edu.hcmuaf.fit.api.bills.BillDAO;
 import vn.edu.hcmuaf.fit.api.caps.Cap;
 import vn.edu.hcmuaf.fit.api.cartItems.CartItem;
 import vn.edu.hcmuaf.fit.api.cartItems.CartItemDAO;
@@ -28,6 +30,7 @@ import vn.edu.hcmuaf.fit.commnon.Base;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.helper.FileManage;
 import vn.edu.hcmuaf.fit.helper.Statics;
+import vn.edu.hcmuaf.fit.helper.convert.ConvertToBytes;
 import vn.edu.hcmuaf.fit.helper.mail.MailReceipt;
 import vn.edu.hcmuaf.fit.helper.pdf.GenderPdf;
 import vn.edu.hcmuaf.fit.until.CookieUntil;
@@ -40,11 +43,9 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.io.File;
-import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.Serializable;
+import java.io.*;
 import java.net.URISyntaxException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -88,8 +89,8 @@ public class PaymentController extends HttpServlet {
         order.setProvinceID(Integer.parseInt(ProvinceID));
         order.setDistrictID(Integer.parseInt(DistrictID));
         order.setWardCode(WardID);
-        order.setFeeship(carts.totalFee(request, agency, Integer.parseInt(DistrictID), WardID));
-        order.setTimeTran(carts.totalTime(request, agency, Integer.parseInt(DistrictID), WardID));
+        order.setFeeship(carts.totalFee(agency, Integer.parseInt(DistrictID), WardID));
+        order.setTimeTran(carts.totalTime(agency, Integer.parseInt(DistrictID), WardID));
         order.setProvinceID(Integer.parseInt(ProvinceID));
         order.setDistrictID(Integer.parseInt(DistrictID));
         order.setWardCode(WardID);
@@ -107,11 +108,14 @@ public class PaymentController extends HttpServlet {
         } catch (URISyntaxException e) {
             throw new RuntimeException(e);
         }
+
+
+        order.setBillId(1);
         order.setBillerId(agency.getUserId());
         order.setTotalMount(cartItems.size());
         order.setAgencyId(agency.getId());
         order.setMethod(Boolean.parseBoolean(pay) ? "Thanh toán trực tuyến" : "Thanh toán khi nhận hàng");
-        order.setTotal(carts.totalSale() + carts.totalFee(request, agency, Integer.parseInt(DistrictID), WardID));
+        order.setTotal(carts.totalSale() + carts.totalFee(agency, Integer.parseInt(DistrictID), WardID));
         order.setStatus("Chờ xác nhận");
         if (user != null) {
             order.setUserId(user.getId());
@@ -186,19 +190,24 @@ public class PaymentController extends HttpServlet {
 //                    RequestDispatcher rd = request.getRequestDispatcher("/user-home");
 //                    rd.forward(request, response);
 //                }
-            int idcus2 = user != null ? user.getId() : order.getCustomerId();
             order2.setOrder(order);
             order2.setOrderDetails(orderItems);
             carts.clear();
             SessionUntil.set(request, "type", "success");
             SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
-            String fileName = "order_" + id + "_" + idcus2 + ".pdf";
-            File file = FileManage.getResourceFilePDF(request, fileName);
-            boolean check = GenderPdf.generatePDF(order2, file);
-            MailReceipt.send(cusEmail, file.getAbsolutePath());
-            if (check) {
-                response.sendRedirect(page);
-            }
+            int idcus2 = user != null ? user.getId() : order.getCustomerId();
+
+            InputStream check = GenderPdf.generatePDF(order2);
+
+            Bill bill = new Bill();
+            bill.setStatus("chưa ký");
+            bill.setData(check);
+            bill.setTimestamp(System.currentTimeMillis());
+            bill.setUserId(idcus2);
+            int idBill = BillDAO.getInstance().save(bill);
+            OrderDAO.getInstance().update(" update orders set billId=" + idBill + " where id=" + id, null);
+            MailReceipt.send(cusEmail, check);
+            response.sendRedirect(page);
 
         }
     }

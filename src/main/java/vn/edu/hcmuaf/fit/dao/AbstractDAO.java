@@ -1,10 +1,16 @@
 package vn.edu.hcmuaf.fit.dao;
 
 import org.jdbi.v3.core.statement.Query;
+import org.jdbi.v3.core.statement.StatementContext;
 import org.jdbi.v3.core.statement.Update;
+import vn.edu.hcmuaf.fit.api.bills.Bill;
+import vn.edu.hcmuaf.fit.api.bills.BillRowMapper;
+import vn.edu.hcmuaf.fit.api.cer.Certificate;
+import vn.edu.hcmuaf.fit.api.cer.CertificateRowMapper;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.db.JDBiConnector;
 
+import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -130,6 +136,22 @@ public abstract class AbstractDAO<T> {
         });
     }
 
+    public List<Certificate> listCer(String sql) {
+        String q = "select distinct certificates.* from <TABLE>  where true " + sql;
+        return JDBiConnector.get().withHandle(handle -> {
+            Query query = handle.createQuery(q).define("TABLE", this.table);
+            return query.map(new CertificateRowMapper()).list();
+        });
+    }
+
+    public List<Bill> listBill(String sql) {
+        String q = "select distinct certificates.* from <TABLE>  where true " + sql;
+        return JDBiConnector.get().withHandle(handle -> {
+            Query query = handle.createQuery(q).define("TABLE", this.table);
+            return query.map(new BillRowMapper()).list();
+        });
+    }
+
     public String getCustom(String custom, String sql) {
         String q = "select " + custom + " from <TABLE> " + "where 0=0 " + sql;
         return JDBiConnector.get().withHandle(handle -> {
@@ -161,17 +183,35 @@ public abstract class AbstractDAO<T> {
     public Optional<T> get(String sql, Class<T> t, T t2) {
         String q = "select distinct " + this.table + ".* from <TABLE> where 0=0 " + sql;
         return JDBiConnector.get().withHandle(handle -> {
+
             Query query = handle.createQuery(q).define("TABLE", this.table);
             if (t2 == null) return query.mapToBean(t).findFirst();
             else return query.bindBean("t", t2).mapToBean(t).findFirst();
         });
     }
 
+
     public Optional<T> get(String sql, Class<T> t) {
         String q = "select distinct " + this.table + ".* from <TABLE>  where true " + sql;
         return JDBiConnector.get().withHandle(handle -> {
             Query query = handle.createQuery(q).define("TABLE", this.table);
             return query.mapToBean(t).findFirst();
+        });
+    }
+
+    public Optional<Certificate> getCer(String sql) {
+        String q = "select distinct " + this.table + ".* from <TABLE>  where true " + sql;
+        return JDBiConnector.get().withHandle(handle -> {
+            Query query = handle.createQuery(q).define("TABLE", this.table);
+            return query.map(new CertificateRowMapper()).findFirst();
+        });
+    }
+
+    public Optional<Bill> getBill(String sql) {
+        String q = "select distinct " + this.table + ".* from <TABLE>  where true " + sql;
+        return JDBiConnector.get().withHandle(handle -> {
+            Query query = handle.createQuery(q).define("TABLE", this.table);
+            return query.map(new BillRowMapper()).findFirst();
         });
     }
 
@@ -233,7 +273,33 @@ public abstract class AbstractDAO<T> {
 
         return i != 0;
     }
+    public boolean updateBill(String sql, T t) throws RuntimeException {
+        int i = 0;
+        try {
+            i = JDBiConnector.get().withHandle(handle -> {
+                handle.getConnection().setAutoCommit(false);
 
+                try {
+                    Update u = handle.createUpdate(sql);
+                    if (t != null) u.bindBean("t", t);
+                    int result = u.execute();
+
+                    handle.commit();
+
+                    return result;
+                } catch (Exception e) {
+                    handle.rollback();
+                    throw e;
+                } finally {
+                    handle.getConnection().setAutoCommit(true);
+                }
+            });
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return i != 0;
+    }
 
     public boolean delete(String sql, T t) {
         return update(sql, t);

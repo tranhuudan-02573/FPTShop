@@ -21,29 +21,28 @@ public class PDFChecker {
             for (String name : names) {
                 if (name.equals(nameSign)) {
                     PdfPKCS7 pkcs7 = signUtil.readSignatureData(name);
-                    return pkcs7.verifySignatureIntegrityAndAuthenticity() && checkDigitalSign(pkcs7, publicKey);
+                    boolean signatureIntegrityAndAuthenticity = pkcs7.verifySignatureIntegrityAndAuthenticity();
+                    boolean digitalSignCheck = checkDigitalSign(pkcs7, publicKey);
+                    pdfDoc.close();
+                    inputStream.close();
+                    return signatureIntegrityAndAuthenticity && digitalSignCheck;
                 }
             }
             pdfDoc.close();
             inputStream.close();
-        } catch (IOException e) {
+        } catch (IOException | GeneralSecurityException e) {
             e.printStackTrace();
-        } catch (GeneralSecurityException e) {
-            throw new RuntimeException(e);
         }
         return false;
     }
 
-    public static boolean checkDigitalSign(PdfPKCS7 pkcs7, PublicKey publicKey) {
+    private static boolean checkDigitalSign(PdfPKCS7 pkcs7, PublicKey publicKey) {
         try {
             pkcs7.getSigningCertificate().verify(publicKey);
             return true;
-        } catch (InvalidKeyException | SignatureException ex) {
+        } catch (InvalidKeyException | SignatureException | NoSuchProviderException | NoSuchAlgorithmException |
+                 CertificateException ex) {
             return false;
-        } catch (NoSuchProviderException | NoSuchAlgorithmException | CertificateException ex) {
-            ex.printStackTrace();
         }
-        return false;
     }
-
 }

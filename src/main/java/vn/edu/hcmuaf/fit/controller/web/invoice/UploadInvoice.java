@@ -10,8 +10,8 @@ import org.bouncycastle.pkcs.PKCS10CertificationRequest;
 import vn.edu.hcmuaf.fit.api.bills.Bill;
 import vn.edu.hcmuaf.fit.api.bills.BillDAO;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
+import vn.edu.hcmuaf.fit.api.cer.Certificate;
 import vn.edu.hcmuaf.fit.api.users.User;
-import vn.edu.hcmuaf.fit.constant.Certificate;
 import vn.edu.hcmuaf.fit.helper.pdf.PDFChecker;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -51,7 +51,7 @@ public class UploadInvoice extends HttpServlet {
 
                         PublicKey publicKey = getPublicKeyFromCertificate(user.getId());
 
-                        boolean verificationResult = PDFChecker.checkDigitalSignPDF(inputStream, "shop_phone", publicKey);
+                        boolean verificationResult = PDFChecker.checkDigitalSignPDF(inputStream, "shopphone", publicKey);
                         String verifyComment = verificationResult ? "Verify is success!" : "Verify is fail! Re-again";
 
                         if (verificationResult) {
@@ -81,7 +81,7 @@ public class UploadInvoice extends HttpServlet {
     }
 
     private PublicKey getPublicKeyFromCertificate(int userId) throws IOException {
-        InputStream certificateInputStream = new ByteArrayInputStream(CerDAO.getInstance().getCertificateByStatus(userId, Certificate.SELECTED.getQuery()).get(0).getData());
+        InputStream certificateInputStream = CerDAO.getInstance().get(" and userId = " + userId + " and status = 'SELECTED'", Certificate.class).get().getData();
         try (Reader pemReader = new BufferedReader(new InputStreamReader(certificateInputStream));
              PEMParser pemParser = new PEMParser(pemReader)) {
             PKCS10CertificationRequest csr = (PKCS10CertificationRequest) pemParser.readObject();

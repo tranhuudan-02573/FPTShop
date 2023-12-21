@@ -385,36 +385,52 @@
          aria-labelledby="modalSignDocumentLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <form action="/sign-document" method="post" enctype="multipart/form-data">
-                    <div class="modal-header text-center">
-                        <h4 class="modal-title w-100 font-weight-bold text-uppercase">Ký Hóa Đơn</h4>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <div class="modal-body mx-3">
+                    <%
+                        if (errors4 != null && !errors4.isEmpty()) { %>
+                    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                        <% for (String error : errors4) { %> <strong><%= error %>
+                    </strong> <br> <% } %>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
-                    <div class="modal-body mx-3">
-                        <div class="md-form mb-5">
-                            <i class="fas fa-lock prefix grey-text text-danger"></i>
-                            <input type="password" id="password_sign" name="password_sign" required
-                                   class="form-control validate">
-                            <label data-error="wrong" data-success="right" for="password_sign">Mật khẩu</label>
+                    <%
+                            SessionUntil.delItem(request, "errors4");
+                        }
+
+                    %>
+                    <form action="/sign-bill" method="post" enctype="multipart/form-data">
+                        <input type="hidden" id="order_id" name="order_id" value="">
+                        <div class="modal-header text-center">
+                            <h4 class="modal-title w-100 font-weight-bold text-uppercase">Ký Hóa Đơn</h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
                         </div>
-                        <div class="md-form mb-4">
-                            <i class="fas fa-file-upload prefix grey-text text-danger"></i>
-                            <input type="file" id="document_file" name="document_file" required
-                                   class="form-control validate" accept=".pdf">
+                        <div class="modal-body mx-3">
+                            <div class="md-form mb-5">
+                                <i class="fas fa-lock prefix grey-text text-danger"></i>
+                                <input type="password" id="password_sign" name="password_sign" required
+                                       class="form-control validate">
+                                <label data-error="wrong" data-success="right" for="password_sign">Mật khẩu</label>
+                            </div>
+                            <div class="md-form mb-4">
+                                <i class="fas fa-file-upload prefix grey-text text-danger"></i>
+                                <input type="file" id="document_file" name="document_file" required
+                                       class="form-control validate" accept=".pdf">
+                            </div>
                         </div>
-                    </div>
-                    <div class="modal-footer d-flex justify-content-center">
-                        <button type="submit" class="btn btn-danger waves-effect">Ký và Gửi</button>
-                    </div>
-                </form>
+                        <div class="modal-footer d-flex justify-content-center">
+                            <button type="submit" class="btn btn-danger waves-effect">Ký và Gửi</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
+
     </div>
-
     <%}%>
-
     <div class="container">
         <div id="breadcrumb"></div>
         <section class="my-5">
@@ -456,7 +472,8 @@
                         <a class="nav-link text-dark bg-light  "
                            style="font-size: 15px;" id="abc" data-toggle="tab"
                            href="#panel27"
-                           role="tab" aria-controls="panel23-tab" aria-selected="false">Danh sách đang vận chuyển</a>
+                           role="tab" aria-controls="panel23-tab" aria-selected="false">Danh sách đang vận
+                            chuyển</a>
                     </li>
                     <%}%>
 
@@ -520,7 +537,8 @@
                                                    pattern="^([\p{L}\s]){1,}[\p{L}]$"
                                                    title="tên phải 2 cụm trở lên"
                                                    value="<%=(user.getName()!=null)?user.getName():""%>">
-                                            <label data-error="wrong" data-success="right" for="name">Tên đầy đủ</label>
+                                            <label data-error="wrong" data-success="right" for="name">Tên đầy
+                                                đủ</label>
                                         </div>
                                         <div class="row mb-4">
                                             <div class="col-6">
@@ -555,9 +573,11 @@
                                             <input type="text" name="address" id="address" class="form-control"
                                                    required
                                                    value="<%=(user.getAddress()!=null?user.getAddress():"")%>">
-                                            <label data-error="wrong" data-success="right" for="address">địa chỉ</label>
+                                            <label data-error="wrong" data-success="right" for="address">địa
+                                                chỉ</label>
                                         </div>
-                                        <select class="mdb-select md-form" data-value-type="number" name="ProvinceID"
+                                        <select class="mdb-select md-form" data-value-type="number"
+                                                name="ProvinceID"
                                                 id="tinh">
                                         </select>
 
@@ -582,7 +602,8 @@
                                             <label data-error="wrong" data-success="right" for="phone">Số điện
                                                 thoại</label>
                                         </div>
-                                        <select class="mdb-select md-form" data-value-type="number" name="DistrictID"
+                                        <select class="mdb-select md-form" data-value-type="number"
+                                                name="DistrictID"
                                                 id="huyen">
                                         </select>
                                         <select class="mdb-select md-form" data-value-type="number" name="WardCode"
@@ -691,18 +712,28 @@
                                                 }
                                             }
                                         %>
-                                        <%
-                                            if (j == 0) {%>
                                         <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
                                                 class="fa-solid fa-arrows-to-eye"></i>
                                             chi tiết </a>
-                                        <a val="<%=orderDetails.get(j).getId()%>" class="xem-order"> <i
-                                                class="fa-solid fa-arrows-to-eye"></i>
+                                        <%
+                                            if (j == 0) {%>
+
+                                        <a href="<%=request.getContextPath()%>/download-bill?id=<%=orders.get(i).getBillerId()%>"
+                                           class="download-order"> <i
+                                                class="fa-solid fa-file-arrow-down"></i>
                                             download hóa đơn </a>
                                         <%--Note                                        --%>
-                                        <a val="<%=orderDetails.get(j).getId()%>" class="sign_document"> <i
-                                                class="fa-solid fa-arrows-to-eye"></i>
+
+                                        <%
+                                            if (!orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký") &&
+                                                    orders.get(i)._bill().getCreated_at().after(new Timestamp(System.currentTimeMillis() - 60 * 60 * 1000))
+                                            ) {
+                                        %>
+                                        <a val="<%=orders.get(i).getId()%>" class="sign_document"> <i
+                                                class="fa-solid fa-signature"></i>
                                             ký hóa đơn</a>
+                                        <%}%>
+
                                         <%
                                             }
                                         %>
@@ -807,7 +838,8 @@
                             <h5 class="my-2 h5 text-danger d-inline-block">Ngày tạo
                                 key: <%=FormatTime.format(user.getCreated_at(), false)%>
                             </h5>
-                            <a class="btn btn-danger btn-sm float-right" id="inform_revealed">Thông báo key bị lộ</a>
+                            <a class="btn btn-danger btn-sm float-right" id="inform_revealed">Thông báo key bị
+                                lộ</a>
 
                             <a class="btn btn-danger btn-sm float-right" id="create_cer">Tạo cer</a>
                         </div>
@@ -1339,6 +1371,31 @@
 
         $(document).ready(function () {
 
+            $('.mdb-select').materialSelect();
+            $('#modal_create_cer').on('show.bs.modal', function () {
+                window.history.replaceState("", "", '/user-profile' + tabId + '#show5');
+            });
+
+            $(".sign_document").click(function () {
+                let id_o = $(this).attr('val')
+                $("#order_id").val(id_o);
+                const newUrl = "/user-profile" + tabId + "#show6";
+                window.history.replaceState("", "", newUrl);
+
+                $('#modal_sign_document').modal();
+            });
+
+            $('#modal_create_cer').on('hide.bs.modal', function () {
+                window.history.replaceState("", "", "/user-profile" + tabId);
+            });
+
+// Update the URL when the "Change Password" button is clicked
+            $("#create_cer").click(function () {
+                const newUrl = "/user-profile" + tabId + "#show5";
+                window.history.replaceState("", "", newUrl);
+                $('#modal_create_cer').modal();
+            });
+
             $(' tbody').on('click', 'i.fa-trash-can ', function () {
                 let data2 = {
                     id: $(this).attr('val')
@@ -1545,27 +1602,8 @@
                     $('#modal_change_pass').modal();
                 });
 
-                $(".sign_document").click(function () {
-                    const newUrl = "/user-profile" + tabId + "#show6";
-                    window.history.replaceState("", "", newUrl);
-                    $('#modal_sign_document').modal();
-                });
 
-                $('.mdb-select').materialSelect();
-                $('#modal_create_cer').on('show.bs.modal', function () {
-                    window.history.replaceState("", "", '/user-profile' + tabId + '#show5');
-                });
 
-                $('#modal_create_cer').on('hide.bs.modal', function () {
-                    window.history.replaceState("", "", "/user-profile" + tabId);
-                });
-
-// Update the URL when the "Change Password" button is clicked
-                $("#create_cer").click(function () {
-                    const newUrl = "/user-profile" + tabId + "#show5";
-                    window.history.replaceState("", "", newUrl);
-                    $('#modal_create_cer').modal();
-                });
 
             });
 

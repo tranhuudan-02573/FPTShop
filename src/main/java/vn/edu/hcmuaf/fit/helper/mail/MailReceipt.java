@@ -16,33 +16,33 @@ import javax.activation.DataSource;
 import javax.activation.FileDataSource;
 import javax.mail.*;
 import javax.mail.internet.*;
+import javax.mail.util.ByteArrayDataSource;
 import javax.servlet.http.HttpServletRequest;
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URISyntaxException;
 import java.util.Properties;
 
 public class MailReceipt {
+    private static Session configureEmailSession() {
+        Properties pr = System.getProperties();
+        pr.put("mail.smtp.host", DBProperties.getMailHost());
+        pr.put("mail.smtp.port", DBProperties.getMailPort());
+        pr.put("mail.smtp.auth", "true");
+        pr.put("mail.smtp.ssl.enable", "true");
+
+        return Session.getInstance(pr, new Authenticator() {
+            @Override
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
+            }
+        });
+    }
 
     public static void send(String to, String path, String token) {
 
         try {
-            Properties pr = System.getProperties();
-            pr.put("mail.smtp.host", DBProperties.getMailHost());
-            pr.put("mail.smtp.port", DBProperties.getMailPort());
-            pr.put("mail.smtp.auth", "true");
-            pr.put("mail.smtp.ssl.enable", "true");
-//        pr.put("mail.smtp.socketFactory.port","465");
-//        pr.put("mail.smtp.socketFactory.class","javax.net.ssl.SSLSocketFactory");
-
-
-            Session session = Session.getInstance(pr, new Authenticator() {
-                @Override
-                protected PasswordAuthentication getPasswordAuthentication() {
-
-                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
-                }
-            });
-            session.setDebug(true);
+            Session session = configureEmailSession();
 
             Message mess = new MimeMessage(session);
 
@@ -68,35 +68,25 @@ public class MailReceipt {
         }
     }
 
-    public static void send(String to, String pathPDF) {
+    public static void send(String to, InputStream pathPDF) {
         try {
-            Properties pr = System.getProperties();
-            pr.put("mail.smtp.host", DBProperties.getMailHost());
-            pr.put("mail.smtp.port", DBProperties.getMailPort());
-            pr.put("mail.smtp.auth", "true");
-            pr.put("mail.smtp.ssl.enable", "true");
+            // Configure email session
+            Session session = configureEmailSession();
 
-            Session session = Session.getInstance(pr, new Authenticator() {
-                @Override
-                protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
-                }
-            });
-            session.setDebug(true);
-
+            // Create MimeMessage
             Message mess = new MimeMessage(session);
             mess.setFrom(new InternetAddress(DBProperties.getMailFrom()));
-            mess.addRecipient(Message.RecipientType.TO, new InternetAddress(to));
+            mess.setRecipient(Message.RecipientType.TO, new InternetAddress(to));
             mess.setSubject("Hóa đơn mua hàng");
 
             // Create the text part
             MimeBodyPart textPart = new MimeBodyPart();
-            textPart.setText("Vui lòng kiểm tra hóa đơn và upload lên hệ thống để tiến hành ký xác thực. Xin cảm ơn khách hàng đã lựa chọn chúng tôi");  // You can set the body of the email here
+            textPart.setText("Vui lòng kiểm tra hóa đơn và upload lên hệ thống để tiến hành ký xác thực. Xin cảm ơn khách hàng đã lựa chọn chúng tôi");
+
             // Create the PDF part
             MimeBodyPart pdfPart = new MimeBodyPart();
-            DataSource source = new FileDataSource(pathPDF);
-            pdfPart.setDataHandler(new DataHandler(source));
-            pdfPart.setFileName("invoice.pdf");  // Set the desired filename for the attachment
+            pdfPart.setFileName("invoice.pdf");
+            pdfPart.setDataHandler(new DataHandler(new ByteArrayDataSource(pathPDF, "application/pdf")));
 
             // Create the multipart and add the parts
             Multipart multipart = new MimeMultipart();
@@ -111,26 +101,25 @@ public class MailReceipt {
 
         } catch (MessagingException e) {
             throw new IllegalStateException("Failed to send email", e);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } finally {
+            try {
+                if (pathPDF != null) {
+                    pathPDF.close();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
+
 
     public static void send3(String to, int order) {
 
         try {
-            Properties pr = System.getProperties();
-            pr.put("mail.smtp.host", DBProperties.getMailHost());
-            pr.put("mail.smtp.port", DBProperties.getMailPort());
-            pr.put("mail.smtp.auth", "true");
-            pr.put("mail.smtp.ssl.enable", "true");
+            Session session = configureEmailSession();
 
-            Session session = Session.getInstance(pr, new Authenticator() {
-                @Override
-                protected PasswordAuthentication getPasswordAuthentication() {
-
-                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
-                }
-            });
-            session.setDebug(true);
 
             Message mess = new MimeMessage(session);
 
@@ -153,23 +142,8 @@ public class MailReceipt {
     public static void send2(String to, String action) {
 
         try {
-            Properties pr = System.getProperties();
-            pr.put("mail.smtp.host", DBProperties.getMailHost());
-            pr.put("mail.smtp.port", DBProperties.getMailPort());
-            pr.put("mail.smtp.auth", "true");
-            pr.put("mail.smtp.ssl.enable", "true");
-//        pr.put("mail.smtp.socketFactory.port","465");
-//        pr.put("mail.smtp.socketFactory.class","javax.net.ssl.SSLSocketFactory");
+            Session session = configureEmailSession();
 
-
-            Session session = Session.getInstance(pr, new Authenticator() {
-                @Override
-                protected PasswordAuthentication getPasswordAuthentication() {
-
-                    return new PasswordAuthentication(DBProperties.getMailFrom(), DBProperties.getMailPassword());
-                }
-            });
-            session.setDebug(true);
 
             Message mess = new MimeMessage(session);
 

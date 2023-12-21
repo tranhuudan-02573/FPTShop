@@ -16,16 +16,17 @@ import vn.edu.hcmuaf.fit.controller.web.cart.PaymentController;
 import vn.edu.hcmuaf.fit.helper.format.FormatMoney;
 import vn.edu.hcmuaf.fit.helper.format.FormatTime;
 
-import java.io.File;
-import java.io.FileNotFoundException;
+import java.io.*;
 
 public class GenderPdf {
 
 
-    public static boolean generatePDF(PaymentController.Order2 orders, File file) {
+    public static InputStream generatePDF(PaymentController.Order2 orders) {
+
         DeviceRgb deviceRgb = new DeviceRgb(63, 169, 219);
-        try {
-            PdfWriter pdfWriter = new PdfWriter(file);
+        try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
+            PdfWriter pdfWriter = new PdfWriter(outputStream);
+
             PdfDocument pdfDocument = new PdfDocument(pdfWriter);
             Document document = new Document(pdfDocument);
             pdfDocument.setDefaultPageSize(PageSize.A4);
@@ -102,9 +103,11 @@ public class GenderPdf {
             document.add(new Paragraph("\n"));
             document.add(itemInfoTable);
             document.close();
-            return true;
-        } catch (FileNotFoundException e) {
-            return false;
+            return new ByteArrayInputStream(outputStream.toByteArray());
+
+        
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
 
     }
