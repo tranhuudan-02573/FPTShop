@@ -2,46 +2,64 @@ package vn.edu.hcmuaf.fit.helper.pdf;
 
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfReader;
+import com.itextpdf.signatures.CertificateInfo;
 import com.itextpdf.signatures.PdfPKCS7;
 import com.itextpdf.signatures.SignatureUtil;
-import org.bouncycastle.asn1.x509.SubjectPublicKeyInfo;
-import org.bouncycastle.openssl.PEMParser;
-import org.bouncycastle.openssl.jcajce.JcaPEMKeyConverter;
-import org.bouncycastle.pkcs.PKCS10CertificationRequest;
+import vn.edu.hcmuaf.fit.api.bills.BillDAO;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
-import vn.edu.hcmuaf.fit.api.cer.Certificate;
+import vn.edu.hcmuaf.fit.helper.cer.Cer;
 
-import java.io.*;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.security.*;
 import java.security.cert.CertificateException;
+import java.security.cert.X509Certificate;
 import java.util.List;
 
 public class PDFChecker {
-    public static PublicKey getPublicKeyFromCertificate(Certificate certificate) throws IOException {
-        try (Reader pemReader = new BufferedReader(new InputStreamReader(certificate.getData()))) {
-            try (PEMParser pemParser = new PEMParser(pemReader)) {
-                Object parsedObject = pemParser.readObject();
+    public static void main(String[] args) throws GeneralSecurityException, IOException {
+        InputStream data2 = BillDAO.getInstance().getBill(" and id= 11").get().getData();
+        InputStream data = CerDAO.getInstance().getCer(" and id = 17").get().getData();
 
-                if (parsedObject instanceof PKCS10CertificationRequest) {
-                    PKCS10CertificationRequest csr = (PKCS10CertificationRequest) parsedObject;
-                    SubjectPublicKeyInfo pkInfo = csr.getSubjectPublicKeyInfo();
-                    JcaPEMKeyConverter converter = new JcaPEMKeyConverter();
+        InputStream isok = Cer.signBill(data2, data, "123123");
+//        Bill bill = new Bill();
+//        bill.setId(11);
+//        bill.setUpdated_at(new java.sql.Timestamp(System.currentTimeMillis()));
+//        bill.setDataSign(isok);
 
-                    return converter.getPublicKey(pkInfo);
-                } else {
-                    // Handle the case where parsedObject is not of type PKCS10CertificationRequest
-                    return null; // or throw an exception, depending on your needs
-                }
-            }
-        } catch (IOException e) {
-            // Handle the IOException
-            e.printStackTrace(); // Log or handle the exception appropriately
-            return null; // or throw an exception, depending on your needs
+//        BillDAO.getInstance().update(" update bills set status='đã ký' ,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
+
+
+        InputStream billInputStream = BillDAO.getInstance().getBill(" and id=11").get().getDataSign();
+        if (billInputStream.markSupported()) {
+            billInputStream.reset();
+        } else {
+            // If mark is not supported, create a new ByteArrayInputStream
+            byte[] billBytes = billInputStream.readAllBytes();
+            billInputStream = new ByteArrayInputStream(billBytes);
+
         }
+        verifyPdfSignedIntegrity(billInputStream);
     }
+
+    public static InputStream get(InputStream in) throws IOException {
+        if (in.markSupported()) {
+            in.reset();
+        } else {
+            // If mark is not supported, create a new ByteArrayInputStream
+            byte[] billBytes = in.readAllBytes();
+            in = new ByteArrayInputStream(billBytes);
+
+        }
+        return in;
+    }
+
 
     public static boolean checkDigitalSignPDF(InputStream inputStream, String nameSign, PublicKey publicKey) {
         try {
+            inputStream = get(inputStream);
+
             PdfDocument pdfDoc = new PdfDocument(new PdfReader(inputStream));
             SignatureUtil signUtil = new SignatureUtil(pdfDoc);
             List<String> names = signUtil.getSignatureNames();
@@ -61,6 +79,36 @@ public class PDFChecker {
             e.printStackTrace();
         }
         return false;
+    }
+
+    public static void verifyPdfSignedIntegrity(InputStream resource) throws IOException, GeneralSecurityException {
+        PdfDocument pdfDoc = new PdfDocument(new PdfReader(resource));
+        SignatureUtil signUtil = new SignatureUtil(pdfDoc);
+        List<String> names = signUtil.getSignatureNames();
+        for (String name : names) {
+            System.out.println("===== " + name + " =====");
+            System.out.println("Signature covers whole document: " + signUtil.signatureCoversWholeDocument(name));
+            System.out.println("Document revision: " + signUtil.getRevision(name) + " of " + signUtil.getTotalRevisions());
+            try {
+                PdfPKCS7 pkcs7 = signUtil.readSignatureData(name);
+                System.out.println("Subject: " + CertificateInfo.getSubjectFields(pkcs7.getSigningCertificate()));
+                System.out.println("Integrity check OK? " + pkcs7.verifySignatureIntegrityAndAuthenticity());
+                X509Certificate signingCertificate = pkcs7.getSigningCertificate();
+                System.out.println("Subject: " + signingCertificate.getSubjectDN());
+                System.out.println("Issuer: " + signingCertificate.getIssuerDN());
+                System.out.println("Serial Number: " + signingCertificate.getSerialNumber());
+                System.out.println("Not Before: " + signingCertificate.getNotBefore());
+                System.out.println("Not After: " + signingCertificate.getNotAfter());
+                System.out.println("Integrity check OK? " + pkcs7.verifySignatureIntegrityAndAuthenticity());
+
+            } catch (InvalidKeyException e) {
+                System.out.println("Error reading signature data for " + name + ": Invalid Key - " + e.getMessage());
+            } catch (Exception e) {
+                System.out.println("Error reading signature data for " + name + ": " + e.getMessage());
+            }
+        }
+        pdfDoc.close();
+        System.out.println();
     }
 
     private static boolean checkDigitalSign(PdfPKCS7 pkcs7, PublicKey publicKey) {

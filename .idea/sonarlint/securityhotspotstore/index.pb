@@ -319,8 +319,6 @@ u
 Esrc/main/java/vn/edu/hcmuaf/fit/controller/admin/user/EditAvatar.java,d/b/db4aae3b9594363fee420112839b227b194726ac
 i
 9src/main/java/vn/edu/hcmuaf/fit/constant/Certificate.java,a/a/aaa86cf01ebc831be5232806c7ea6381464eb2e8
-o
-?src/main/java/vn/edu/hcmuaf/fit/helper/cer/KeyStoreManager.java,2/a/2a6d28a316d12eda581a09d3b39d9f0bd866a161
 U
 %src/main/webapp/common/web/header.jsp,7/e/7e48d40bfbad431adc50554be3e75782df02cc73
 r
@@ -341,7 +339,7 @@ c
 3src/main/java/vn/edu/hcmuaf/fit/helper/cer/Cer.java,a/3/a359c7a626dec3e0152795420dbb74280228e63c
 f
 6src/main/java/vn/edu/hcmuaf/fit/api/specs/SpecDAO.java,b/6/b66e9abaf79ce43c3543a817aa40bc659d1d6ab5
-i
-9src/main/java/vn/edu/hcmuaf/fit/api/bills/BlobMapper.java,9/d/9dd30bdde35098fc4af3a112d2ec08deec29bc9f
-m
-=src/main/java/vn/edu/hcmuaf/fit/api/bills/BillRowMapper2.java,b/8/b8aaf4447366aff2da85189ea328f6ab0c198d1a
+h
+8src/main/java/vn/edu/hcmuaf/fit/api/bills/VerifyAPI.java,6/1/6132a0f3aec453ebbdd122d9954af782bab54c68
+a
+1src/main/webapp/views/admin/manage/bill/index.jsp,c/e/ce2c527cf753eca29e48be7d8e87c01ee98b2bed

@@ -16,10 +16,15 @@ public class CertificateRowMapper implements RowMapper<Certificate> {
         certificate.setUserId(rs.getInt("userId"));
         certificate.setStartDate(rs.getTimestamp("startDate"));
         certificate.setEndDate(rs.getTimestamp("endDate"));
-        certificate.setData(rs.getBlob("data").getBinaryStream());
+        if (rs.getBlob("data") != null) {
+            certificate.setData(rs.getBlob("data").getBinaryStream());
+        }
         certificate.setStatus(rs.getString("status"));
         certificate.setCreated_at(rs.getTimestamp("created_at"));
         certificate.setUpdated_at(rs.getTimestamp("updated_at"));
+        if (rs.getBlob("publicKey") != null) {
+            certificate.setPublicKey(rs.getBlob("publicKey").getBinaryStream());
+        }
         return certificate;
     }
 }

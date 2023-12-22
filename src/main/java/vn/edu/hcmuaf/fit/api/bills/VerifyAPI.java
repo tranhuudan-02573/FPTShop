@@ -8,7 +8,11 @@ import com.itextpdf.signatures.PdfPKCS7;
 import com.itextpdf.signatures.SignatureUtil;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.bouncycastle.tsp.TimeStampToken;
+import vn.edu.hcmuaf.fit.api.cer.CerDAO;
+import vn.edu.hcmuaf.fit.api.orders.Order;
+import vn.edu.hcmuaf.fit.api.orders.OrderDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
+import vn.edu.hcmuaf.fit.helper.cer.Cer;
 import vn.edu.hcmuaf.fit.helper.cer.MyPairKey;
 import vn.edu.hcmuaf.fit.helper.pdf.PDFChecker;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
@@ -38,9 +42,8 @@ public class VerifyAPI extends HttpServlet {
 
         String id = request.getParameter("id");
         Bill bill = BillDAO.getInstance().getBill(" and id=" + id).get();
-        PublicKey publicKey = PDFChecker.getPublicKeyFromCertificate(bill._cer());
-
-        boolean verificationResult = PDFChecker.checkDigitalSignPDF(bill.getData(), "shopphone", publicKey);
+        InputStream cer = CerDAO.getInstance().getCer(" and id=" + bill.getCerId()).get().getPublicKey();
+        boolean verificationResult = PDFChecker.checkDigitalSignPDF(bill.getData(), "sig", Cer.convertInputStreamToPublicKey(cer));
 
         Gson gson = new Gson();
         String json = gson.toJson(verificationResult);
