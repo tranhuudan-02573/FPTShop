@@ -273,33 +273,7 @@ public abstract class AbstractDAO<T> {
 
         return i != 0;
     }
-    public boolean updateBill(String sql, T t) throws RuntimeException {
-        int i = 0;
-        try {
-            i = JDBiConnector.get().withHandle(handle -> {
-                handle.getConnection().setAutoCommit(false);
 
-                try {
-                    Update u = handle.createUpdate(sql);
-                    if (t != null) u.bindBean("t", t);
-                    int result = u.execute();
-
-                    handle.commit();
-
-                    return result;
-                } catch (Exception e) {
-                    handle.rollback();
-                    throw e;
-                } finally {
-                    handle.getConnection().setAutoCommit(true);
-                }
-            });
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-
-        return i != 0;
-    }
 
     public boolean delete(String sql, T t) {
         return update(sql, t);

@@ -5,7 +5,6 @@ import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.helper.cer.Cer;
-import vn.edu.hcmuaf.fit.helper.cer.KeyStoreManager;
 import vn.edu.hcmuaf.fit.helper.cer.MyPairKey;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
@@ -41,8 +40,7 @@ public class CreateCertificate extends HttpServlet {
             String c = req.getParameter("C");
             String passKeyStore = req.getParameter("passKeyStore");
             User acc = (User) SessionUntil.get(req, "USER");
-            InputStream andLoadKeyStore = Cer.generateAndLoadKeyStore2(passKeyStore, cn, ou, o, s, l, c);
-            saveCertificateToDatabase(acc, andLoadKeyStore);
+            Cer.generateAndLoadKeyStore2(acc, passKeyStore, cn, ou, o, s, l, c);
             resp.sendRedirect("/user-profile#panel25");
         } catch (Exception e) {
             e.printStackTrace();
@@ -51,25 +49,4 @@ public class CreateCertificate extends HttpServlet {
     }
 
 
-    private void saveCertificateToDatabase(User acc, InputStream byteArr) {
-        vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
-        myCertificate.setUserId(acc.getId());
-        Timestamp timestamp = new Timestamp(System.currentTimeMillis());
-        myCertificate.setStartDate(timestamp);
-        myCertificate.setData(byteArr);
-        myCertificate.setCreated_at(timestamp);
-        myCertificate.setUpdated_at(timestamp);
-
-        Calendar calendar = Calendar.getInstance();
-        calendar.setTimeInMillis(timestamp.getTime());
-        calendar.add(Calendar.DAY_OF_MONTH, 30);
-
-        Timestamp endDate = new Timestamp(calendar.getTimeInMillis());
-        myCertificate.setEndDate(endDate);
-        myCertificate.setStatus(vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery());
-        CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(),
-                null);
-        CerDAO.getInstance().create(myCertificate);
-
-    }
 }

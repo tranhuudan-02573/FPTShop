@@ -192,6 +192,8 @@
             <artifactId>json</artifactId>
             <version>20220924</version>
         </dependency>
+        <!-- https://mvnrepository.com/artifact/com.itextpdf/bouncy-castle-adapter -->
+
         <!-- https://mvnrepository.com/artifact/javax.json/javax.json-api -->
         <dependency>
             <groupId>javax.json</groupId>
@@ -234,12 +236,6 @@
             <artifactId>joda-time</artifactId>
             <version>2.12.2</version>
         </dependency>
-
-        <dependency>
-            <groupId>commons-validator</groupId>
-            <artifactId>commons-validator</artifactId>
-            <version>1.7</version>
-        </dependency>
         <dependency>
             <groupId>com.itextpdf</groupId>
             <artifactId>itext7-core</artifactId>
@@ -251,6 +247,12 @@
             <artifactId>bcprov-jdk15on</artifactId>
             <version>1.70</version>
         </dependency>
+        <dependency>
+            <groupId>commons-validator</groupId>
+            <artifactId>commons-validator</artifactId>
+            <version>1.7</version>
+        </dependency>
+
     </dependencies>
     <build>
         <finalName>project_web</finalName>

@@ -138,13 +138,9 @@
 
                                     <a><i val="<%=bills.get(i).getId()%>" class="far fa-trash-alt"></i></a>
 
-                                    <%
-                                        if (bills.get(i).getStatus().equals("đã ký")) {
-                                    %>
                                     <a val="<%=bills.get(i).getId()%>" class="sign_document"><i
                                             class="fa-solid fa-signature"></i></a>
 
-                                    <%}%>
 
                                 </td>
                             </tr>
@@ -190,12 +186,12 @@
                 }).done(function (responseText) {
                     console.log(responseText)
                     if (responseText === "true") {
-                        alert('thành công', 'success')
+                        alert(' đã ký và thành công', 'success')
                     } else {
-                        alert('thất bại', 'warning')
+                        alert('chưa ký hoặc ký thất bại', 'warning')
                     }
                 }).fail(function () {
-                    alert('that bai', 'warning')
+                    location.reload();
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");

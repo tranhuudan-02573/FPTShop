@@ -11,6 +11,7 @@ import vn.edu.hcmuaf.fit.helper.cer.Cer;
 import vn.edu.hcmuaf.fit.helper.cer.MyPairKey;
 import vn.edu.hcmuaf.fit.helper.cer.PDFDigitalSigning;
 import vn.edu.hcmuaf.fit.helper.convert.ConvertToBytes;
+import vn.edu.hcmuaf.fit.helper.mail.MailReceipt;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -57,20 +58,22 @@ public class SignBill extends HttpServlet {
             System.out.println(isok);
             if (isok != null) {
                 Bill bill = new Bill();
-                bill.setUserId(user.getId());
+                bill.setId(o._bill().getId());
                 bill.setUpdated_at(new java.sql.Timestamp(System.currentTimeMillis()));
                 bill.setDataSign(isok);
                 bill.setCerId(cer.getId());
-                BillDAO.getInstance().update("update bills set status='đã ký',cerId =:t.cerId  ,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
+
+                BillDAO.getInstance().update(" update bills set status='đã ký' ,cerId = :t.cerId,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Ký thành công và đã tiến hành vận chuyển");
+
+                MailReceipt.send(o.getEmail(), isok);
                 response.sendRedirect("/user-profile#panel27");
             } else {
                 errors.add("Mật khẩu không đúng");
                 SessionUntil.set(request, "error4", errors);
                 response.sendRedirect("/user-profile#panel22");
             }
-
         } else {
             errors.add("File không đúng với đơn hàng đang ký");
             SessionUntil.set(request, "error4", errors);
