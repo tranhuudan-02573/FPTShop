@@ -136,7 +136,7 @@ public class Cer {
     private static void saveCertificateToDatabase(User acc, InputStream byteArr, InputStream publickey) {
         vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
         myCertificate.setUserId(acc.getId());
-        java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
+            java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
         myCertificate.setStartDate(timestamp);
         myCertificate.setData(byteArr);
         myCertificate.setPublicKey(publickey);

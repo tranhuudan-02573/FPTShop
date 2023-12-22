@@ -724,15 +724,15 @@
                                             download hóa đơn </a>
                                         <%--Note                                        --%>
 
-                                        <%
-                                            if (!orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký") &&
-                                                    orders.get(i)._bill().getCreated_at().after(new Timestamp(System.currentTimeMillis() - 60 * 60 * 1000))
-                                            ) {
-                                        %>
-                                        <a val="<%=orders.get(i).getId()%>" class="sign_document"> <i
-                                                class="fa-solid fa-signature"></i>
-                                            ký hóa đơn</a>
-                                        <%}%>
+                                        <%--                                        <%--%>
+                                        <%--                                            if (!orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký") &&--%>
+                                        <%--                                                    orders.get(i)._bill().getCreated_at().after(new Timestamp(System.currentTimeMillis() - 60 * 60 * 1000))--%>
+                                        <%--                                            ) {--%>
+                                        <%--                                        %>--%>
+                                        <%--                                        <a val="<%=orders.get(i).getId()%>" class="sign_document"> <i--%>
+                                        <%--                                                class="fa-solid fa-signature"></i>--%>
+                                        <%--                                            ký hóa đơn</a>--%>
+                                        <%--                                        <%}%>--%>
 
                                         <%
                                             }
@@ -1476,7 +1476,23 @@
                     cancelButtonColor: '#d33',
                     confirmButtonText: 'Yes, it is revealed!'
                 }).then((result) => {
+                    if (result.value === true) {
+                        $("div.loading").show();
+                        $.ajax({
+                            type: 'POST', url: "/revealed-cer",
+                            dataType: 'json',
+                            contentType: 'application/json',
+                            data: JSON.stringify({}),
+                        }).done(function (responseText) {
+                            alert('Disable certificate successfully.', 'success');
+                            window.location.reload();
+                        }).fail(function (jqXHR, status, error) {
+                            if (jqXHR.status !== 500) {
+                                warningAlert(jqXHR.responseText);
+                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                        })
 
+                    }
                 })
             });
 
@@ -1601,8 +1617,6 @@
                     window.history.replaceState("", "", newUrl);
                     $('#modal_change_pass').modal();
                 });
-
-
 
 
             });
