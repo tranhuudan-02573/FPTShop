@@ -133,21 +133,6 @@ public class Cer {
         }
     }
 
-    private static void saveCertificateToDatabase(User acc, InputStream byteArr, InputStream publickey) {
-        vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
-        myCertificate.setUserId(acc.getId());
-        java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
-        myCertificate.setStartDate(timestamp);
-        myCertificate.setData(byteArr);
-        myCertificate.setPublicKey(publickey);
-        myCertificate.setCreated_at(timestamp);
-        myCertificate.setUpdated_at(timestamp);
-        myCertificate.setEndDate(new Timestamp(System.currentTimeMillis() + 365 * 24 * 60 * 60 * 1000L));
-        myCertificate.setStatus(vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery());
-        CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(), null);
-        CerDAO.getInstance().create(myCertificate);
-
-    }
 
     private static X509Certificate[] generateCertificate(KeyPair keyPair, String urFullname, String orgUnit, String orgName, String city, String state, String countryCode) throws GeneralSecurityException, IOException {
         BouncyCastleProvider provider = new BouncyCastleProvider();
@@ -170,6 +155,22 @@ public class Cer {
         KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance("RSA");
         keyPairGenerator.initialize(2048);
         return keyPairGenerator.generateKeyPair();
+    }
+
+    private static void saveCertificateToDatabase(User acc, InputStream byteArr, InputStream publickey) {
+        vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
+        myCertificate.setUserId(acc.getId());
+        java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
+        myCertificate.setStartDate(timestamp);
+        myCertificate.setData(byteArr);
+        myCertificate.setPublicKey(publickey);
+        myCertificate.setCreated_at(timestamp);
+        myCertificate.setUpdated_at(timestamp);
+        myCertificate.setEndDate(new Timestamp(System.currentTimeMillis() + 365 * 24 * 60 * 60 * 1000L));
+        myCertificate.setStatus(vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery());
+        CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(), null);
+        CerDAO.getInstance().create(myCertificate);
+
     }
 
     private static void createSignApperience(PdfSigner signer) {

@@ -5,9 +5,12 @@ import com.itextpdf.kernel.pdf.PdfReader;
 import com.itextpdf.signatures.CertificateInfo;
 import com.itextpdf.signatures.PdfPKCS7;
 import com.itextpdf.signatures.SignatureUtil;
+import vn.edu.hcmuaf.fit.api.bills.Bill;
 import vn.edu.hcmuaf.fit.api.bills.BillDAO;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.helper.cer.Cer;
+import vn.edu.hcmuaf.fit.helper.cer.PDFDigitalSigning;
+import vn.edu.hcmuaf.fit.helper.convert.ConvertToBytes;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -18,29 +21,43 @@ import java.security.cert.X509Certificate;
 import java.util.List;
 
 public class PDFChecker {
-    public static void main(String[] args) throws GeneralSecurityException, IOException {
-        InputStream data2 = BillDAO.getInstance().getBill(" and id= 11").get().getData();
-        InputStream data = CerDAO.getInstance().getCer(" and id = 17").get().getData();
+    //    public static void main(String[] args) throws GeneralSecurityException, IOException {
+//        InputStream data2 = BillDAO.getInstance().getBill(" and id= 11").get().getData();
+//        InputStream data = CerDAO.getInstance().getCer(" and id = 17").get().getData();
+//
+//        InputStream isok = Cer.signBill(data2, data, "123123");
+////        Bill bill = new Bill();
+////        bill.setId(11);
+////        bill.setUpdated_at(new java.sql.Timestamp(System.currentTimeMillis()));
+////        bill.setDataSign(isok);
+//
+////        BillDAO.getInstance().update(" update bills set status='đã ký' ,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
+//
+//
+//        InputStream billInputStream = BillDAO.getInstance().getBill(" and id=11").get().getDataSign();
+//        if (billInputStream.markSupported()) {
+//            billInputStream.reset();
+//        } else {
+//            // If mark is not supported, create a new ByteArrayInputStream
+//            byte[] billBytes = billInputStream.readAllBytes();
+//            billInputStream = new ByteArrayInputStream(billBytes);
+//
+//        }
+//        verifyPdfSignedIntegrity(billInputStream);
+//    }
+    public static void main(String[] args) throws IOException {
 
-        InputStream isok = Cer.signBill(data2, data, "123123");
-//        Bill bill = new Bill();
-//        bill.setId(11);
-//        bill.setUpdated_at(new java.sql.Timestamp(System.currentTimeMillis()));
-//        bill.setDataSign(isok);
+        InputStream cer = CerDAO.getInstance().getCer(" and id = 17").get().getData();
+        cer = get(cer);
+        InputStream inputStream = PDFDigitalSigning.changePasswordKeyStore(cer, "123123", "123456");
+        System.out.println(inputStream);
 
-//        BillDAO.getInstance().update(" update bills set status='đã ký' ,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
+        String s1 = ConvertToBytes.inputStreamToBase64String(inputStream);
 
+        String s = ConvertToBytes.inputStreamToBase64String(cer);
 
-        InputStream billInputStream = BillDAO.getInstance().getBill(" and id=11").get().getDataSign();
-        if (billInputStream.markSupported()) {
-            billInputStream.reset();
-        } else {
-            // If mark is not supported, create a new ByteArrayInputStream
-            byte[] billBytes = billInputStream.readAllBytes();
-            billInputStream = new ByteArrayInputStream(billBytes);
+        System.out.println(s1.equals(s));
 
-        }
-        verifyPdfSignedIntegrity(billInputStream);
     }
 
     public static InputStream get(InputStream in) throws IOException {

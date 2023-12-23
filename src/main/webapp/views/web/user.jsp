@@ -20,6 +20,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportModel" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.cer.Certificate" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cer.CerDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -50,6 +51,7 @@
         List<String> errors3 = (List<String>) SessionUntil.get(request, "errors3");
         List<String> errors4 = (List<String>) SessionUntil.get(request, "errors4");
 
+        List<String> errors5 = (List<String>) SessionUntil.get(request, "errors5");
         User user = (User) session.getAttribute(Variable.Global.USER.toString());
         Carts carts = (Carts) session.getAttribute(Variable.Global.CART.toString());
 
@@ -381,6 +383,74 @@
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="modal_change_pass_cer" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="<%=request.getContextPath() %>/chnage-pass-cer" method="post"
+                      onsubmit="return checkPasswordMatch5()">
+                    <div class="modal-header text-center">
+                        <h4 class="modal-title w-100 font-weight-bold text-uppercase ">đổi pass certificate</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-3">
+                        <%
+
+                            if (errors5 != null && !errors5.isEmpty()) { %>
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <% for (String error : errors5) { %> <strong><%= error %>
+                        </strong> <br> <% } %>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <%
+                                SessionUntil.delItem(request, "errors5");
+                            }
+
+                        %>
+                        <input type="hidden" id="tab" name="tab" value="">
+                        <div class="md-form mb-5">
+                            <i class="fas fa-lock prefix grey-text text-danger"></i>
+                            <input type="password" id="password_cer_old" name="password_cer_old" required
+                                   minlength="6"
+                                   title="Password must be at least 6 character"
+                                   class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="password_cer_old">Mật khẩu cũ</label>
+                        </div>
+                        <div class="md-form mb-4">
+                            <i class="fas fa-repeat prefix grey-text text-danger"></i>
+                            <input type="password" id="password_cer_new" name="password_cer_new" required
+                                   minlength="6"
+                                   title="Password must be at least 6 character"
+                                   class="form-control validate">
+                            <label data-error="Mật khẩu nhập lại không chính xác" data-success="right"
+                                   for="password_cer_new">mật khẩu mới</label>
+                        </div>
+                        <div class="md-form mb-4">
+                            <i class="fas fa-repeat prefix grey-text text-danger"></i>
+                            <input type="password" id="repassword_cer_new" name="repassword_cer_new" required
+                                   minlength="6"
+                                   title="Password must be at least 6 character"
+                                   onblur="checkPasswordMatch5()" class="form-control validate">
+                            <label data-error="Mật khẩu nhập lại không chính xác" data-success="right"
+                                   for="repassword_cer_new">Nhập
+                                lại mật khẩu mới</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button type="submit"
+                                class="btn btn-danger waves-effect ">Đổi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="modal_sign_document" tabindex="-1" role="dialog"
          aria-labelledby="modalSignDocumentLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -842,6 +912,12 @@
                                 lộ</a>
 
                             <a class="btn btn-danger btn-sm float-right" id="create_cer">Tạo cer</a>
+                            <%
+                                if (CerDAO.getInstance().getCer(" and userId = " + user.getId() + " and status='SELECTED'").isPresent()) {
+
+                            %>
+                            <a class="btn btn-danger btn-sm float-right" id="change_pass_cer">đổi password cer</a>
+                            <%}%>
                         </div>
                         <div class="card-body">
                             <% List<Certificate> cers = user._certificates();
@@ -854,7 +930,7 @@
                                     <th scope="col">ngày hết hạn</th>
                                     <th scope="col">ngày update</th>
                                     <th scope="col">trạng thái</th>
-
+                                    <th scope="col">xem thông tin chi tiết</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -873,7 +949,9 @@
                                     </td>
                                     <td class="justify-content-center align-middle"><%=h.getStatus()%>
                                     </td>
-
+                                    <td><a val="<%=h.getId()%>" class="xem-cer"> <i
+                                            class="fa-solid fa-arrows-to-eye"></i>
+                                        chi tiết </a></td>
                                 </tr>
 
                                 <%}%>
@@ -1190,6 +1268,15 @@
             }
         }
 
+        function checkPasswordMatch5() {
+            var password = document.getElementById("password_cer_new").value;
+            var repassword = document.getElementById("repassword_cer_new").value;
+            if (password != repassword) {
+                return false
+            } else {
+                return true
+            }
+        }
 
         let table;
 
@@ -1375,6 +1462,9 @@
             $('#modal_create_cer').on('show.bs.modal', function () {
                 window.history.replaceState("", "", '/user-profile' + tabId + '#show5');
             });
+            $('#modal_change_pass_cer').on('show.bs.modal', function () {
+                window.history.replaceState("", "", '/user-profile' + tabId + '#show7');
+            });
 
             $(".sign_document").click(function () {
                 let id_o = $(this).attr('val')
@@ -1388,14 +1478,20 @@
             $('#modal_create_cer').on('hide.bs.modal', function () {
                 window.history.replaceState("", "", "/user-profile" + tabId);
             });
-
+            $('#modal_change_pass_cer').on('hide.bs.modal', function () {
+                window.history.replaceState("", "", "/user-profile" + tabId);
+            });
 // Update the URL when the "Change Password" button is clicked
             $("#create_cer").click(function () {
                 const newUrl = "/user-profile" + tabId + "#show5";
                 window.history.replaceState("", "", newUrl);
                 $('#modal_create_cer').modal();
             });
-
+            $("#change_pass_cer").click(function () {
+                const newUrl = "/user-profile" + tabId + "#show5";
+                window.history.replaceState("", "", newUrl);
+                $('#modal_change_pass_cer').modal();
+            });
             $(' tbody').on('click', 'i.fa-trash-can ', function () {
                 let data2 = {
                     id: $(this).attr('val')
@@ -1536,6 +1632,9 @@
                 if (url.endsWith("#show5")) {
                     $('#modal_create_cer').modal();
                 }
+                if (url.endsWith("#show7")) {
+                    $('#modal_change_pass_cer').modal();
+                }
                 if (url.endsWith("#show6")) {
                     $('#modal_sign_document').modal();
                 }
@@ -1570,7 +1669,11 @@
                 window.history.replaceState("", "", tabId + "#show5");
                 $('#modal_create_cer').modal();
                 <% } %>
-
+                <% if (errors5 != null && !errors5.isEmpty()) { %>
+// Show the modal if there are errors
+                window.history.replaceState("", "", tabId + "#show5");
+                $('#modal_change_pass_cer').modal();
+                <% } %>
 // Update the URL when a tab is clicked
                 $('a[data-toggle="tab"]').on("click", function () {
                     tabId = $(this).attr("href");
@@ -1601,8 +1704,6 @@
                     window.history.replaceState("", "", newUrl);
                     $('#modal_change_pass').modal();
                 });
-
-
 
 
             });
