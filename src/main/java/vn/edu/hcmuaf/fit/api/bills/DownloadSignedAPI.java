@@ -1,0 +1,51 @@
+package vn.edu.hcmuaf.fit.api.bills;
+
+
+import javax.servlet.ServletException;
+import javax.servlet.ServletOutputStream;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import java.util.Optional;
+
+@WebServlet(value = "/download-bill-signed")
+public class DownloadSignedAPI extends HttpServlet {
+
+    @Override
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String id = request.getParameter("id");
+        String fileName = "bill-signed-" + id + ".pdf";
+        Optional<Bill> optionalBill = BillDAO.getInstance().getBill(" and id=" + id);
+
+        if (optionalBill.isPresent()) {
+            try (BufferedInputStream bis = new BufferedInputStream(optionalBill.get().getDataSign())) {
+                response.setContentType("application/octet-stream");
+                response.setContentLength(bis.available());
+                response.setHeader("Content-Disposition", "attachment; filename=\"" + fileName + "\"");
+
+                try (ServletOutputStream sos = response.getOutputStream()) {
+                    byte[] bufferData = new byte[1024];
+                    int read;
+                    while ((read = bis.read(bufferData)) != -1) {
+                        sos.write(bufferData, 0, read);
+                    }
+                    sos.flush();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+                response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            }
+        } else {
+            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+        }
+    }
+
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        response.sendRedirect(request.getContextPath() + "/all-bill");
+    }
+}
+

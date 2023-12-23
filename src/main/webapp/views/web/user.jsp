@@ -194,6 +194,44 @@
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="viewDetail_cer" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <!--Header-->
+                <div class="modal-header">
+                    <h4 class="modal-title">thông tin chi tiết cer</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <!--Body-->
+                <div class="modal-body">
+
+                    <table class="table table-hover border">
+                        <thead>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <th>tổng chiều rộng</th>
+                            <td class="font-weight-normal align-left-10 width"></td>
+                        </tr>
+                        <tr>
+                            <th>trạng thái</th>
+                            <td class="font-weight-normal align-left-10 status"></td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+                <!--Footer-->
+                <div class="modal-footer">
+                    <a href="" class="btn btn-danger text-uppercase" data-dismiss="modal">đóng</a>
+                </div>
+            </div>
+        </div>
+    </div>
     <div class="modal fade" id="modal_change_pass" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -792,7 +830,16 @@
                                            class="download-order"> <i
                                                 class="fa-solid fa-file-arrow-down"></i>
                                             download hóa đơn </a>
-                                        <%--Note                                        --%>
+                                        <%
+                                            if (!orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký"))
+                                            ){
+                                        %>
+
+                                        <a href="<%=request.getContextPath()%>/download-bill-signed?id=<%=orders.get(i).getBillerId()%>"
+                                           class="download-order"> <i
+                                                class="fa-solid fa-file-arrow-down"></i>
+                                            download hóa đơn đã ký</a>
+                                        <%}%>
 
                                         <%
                                             if (!orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký") &&
@@ -1611,6 +1658,23 @@
                         $('#huy2').html("")
                         $('#huy2').html('<button type="button" class="btn btn-outline-danger text-uppercase" val="' + responseText['order-id'] + '">Hủy vận chuyển</button>');
                     }
+                    $('#viewDetail .img img').attr('src', responseText['img'])
+
+                }).fail(function (jqXHR, status, error) {
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                })
+            })
+            $('.xem-cer').on('click', function (e) {
+                const id = $(this).attr('val');
+                $.ajax({
+                    type: 'GET', url: "/view-cer" + "?id=" + id
+                }).done(function (responseText) {
+                    $('#viewDetail_cer').modal();
+                    $('#viewDetail .width').text(responseText.width);
+                    $('#viewDetail .status').text(responseText.status);
+                    $('#viewDetail .huy').attr('val', responseText['order-id'])
                     $('#viewDetail .img img').attr('src', responseText['img'])
 
                 }).fail(function (jqXHR, status, error) {
