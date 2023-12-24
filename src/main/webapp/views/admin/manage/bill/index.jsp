@@ -191,7 +191,6 @@
                         alert('chưa ký hoặc ký thất bại', 'warning')
                     }
                 }).fail(function () {
-                    location.reload();
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");

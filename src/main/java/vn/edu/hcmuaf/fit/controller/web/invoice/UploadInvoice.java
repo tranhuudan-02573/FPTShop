@@ -51,7 +51,7 @@ public class UploadInvoice extends HttpServlet {
 
                         PublicKey publicKey = getPublicKeyFromCertificate(user.getId());
 
-                        boolean verificationResult = PDFChecker.checkDigitalSignPDF(inputStream, "shopphone", publicKey);
+                        boolean verificationResult = PDFChecker.checkDigitalSignPDF(inputStream, "shopphone");
                         String verifyComment = verificationResult ? "Verify is success!" : "Verify is fail! Re-again";
 
                         if (verificationResult) {

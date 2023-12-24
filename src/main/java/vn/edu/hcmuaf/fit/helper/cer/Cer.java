@@ -19,15 +19,22 @@ import java.security.*;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
+import java.security.spec.X509EncodedKeySpec;
 import java.sql.Timestamp;
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Enumeration;
+import java.util.*;
 
 public class Cer {
     static {
         Security.addProvider(new BouncyCastleProvider());
+    }
+
+    public static void main(String[] args) throws Exception {
+
+        InputStream publicKey = CerDAO.getInstance().getCer(" and id = 18").
+                get().getPublicKey();
+
+        PublicKey publicKey1 = parsePublicKey(publicKey);
+        System.out.println(publicKey1.getAlgorithm());
     }
 
     public static void createPdfFromInputStream(InputStream inputStream, String outputFilePath) {
@@ -44,16 +51,19 @@ public class Cer {
         }
     }
 
-    public static PublicKey convertInputStreamToPublicKey(InputStream certificateInputStream) {
-        try {
-            CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509");
-            X509Certificate x509Certificate = (X509Certificate) certificateFactory.generateCertificate(certificateInputStream);
-            return x509Certificate.getPublicKey();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+    public static PublicKey parsePublicKey(InputStream inputStream) throws Exception {
+        BouncyCastleProvider provider = new BouncyCastleProvider();
+        Security.addProvider(provider);
+        try (DataInputStream dis = new DataInputStream(inputStream)) {
+            byte[] keyBytes = new byte[dis.available()];
+            dis.readFully(keyBytes);
+            X509EncodedKeySpec spec = new X509EncodedKeySpec(keyBytes);
+            KeyFactory keyFactory = KeyFactory.getInstance("RSA", provider);
+
+            return keyFactory.generatePublic(spec);
         }
     }
+
 
     public static InputStream signBill(InputStream billInputStream, InputStream keyStoreInputStream, String keyStorePassword) {
         try {
@@ -125,7 +135,9 @@ public class Cer {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             ks.store(baos, password.toCharArray());
             InputStream andLoadKeyStore = new ByteArrayInputStream(baos.toByteArray());
-            InputStream publickey = new ByteArrayInputStream(keyPair.getPublic().getEncoded());
+            PublicKey aPublic = keyPair.getPublic();
+            InputStream publickey = new ByteArrayInputStream(aPublic.getEncoded());
+
             saveCertificateToDatabase(acc, andLoadKeyStore, publickey);
 
         } catch (Exception e) {

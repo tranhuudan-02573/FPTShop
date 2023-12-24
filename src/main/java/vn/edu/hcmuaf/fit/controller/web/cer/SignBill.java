@@ -62,8 +62,7 @@ public class SignBill extends HttpServlet {
                 bill.setUpdated_at(new java.sql.Timestamp(System.currentTimeMillis()));
                 bill.setDataSign(isok);
                 bill.setCerId(cer.getId());
-
-                BillDAO.getInstance().update(" update bills set status='đã ký' ,cerId = :t.cerId,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
+                BillDAO.getInstance().update(" update bills set status='đã ký' , cerId = :t.cerId,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Ký thành công và đã tiến hành vận chuyển");
 
