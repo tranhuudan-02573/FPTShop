@@ -426,7 +426,7 @@
          aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-                <form action="<%=request.getContextPath() %>/chnage-pass-cer" method="post"
+                <form action="<%=request.getContextPath() %>/change-pass-cer" method="post"
                       onsubmit="return checkPasswordMatch5()">
                     <div class="modal-header text-center">
                         <h4 class="modal-title w-100 font-weight-bold text-uppercase ">đổi pass certificate</h4>
@@ -831,8 +831,8 @@
                                                 class="fa-solid fa-file-arrow-down"></i>
                                             download hóa đơn </a>
                                         <%
-                                            if (!orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký"))
-                                            ){
+                                            if (orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký")
+                                            ) {
                                         %>
 
                                         <a href="<%=request.getContextPath()%>/download-bill-signed?id=<%=orders.get(i).getBillerId()%>"
@@ -850,14 +850,10 @@
                                                 class="fa-solid fa-signature"></i>
                                             ký hóa đơn</a>
                                         <%}%>
-
                                         <%
                                             }
                                         %>
-
-
                                     </td>
-
                                 </tr>
                                 <%
                                         }

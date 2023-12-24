@@ -15,6 +15,7 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -35,8 +36,7 @@ public class CheckoutController extends HttpServlet {
 
             Optional<Certificate> cer = CerDAO.getInstance().getCer(" and userId = " + acc.getId() + " and status = 'SELECTED'");
             if (cer.isPresent()) {
-                if (new Date().after(new Date(String.valueOf(cer.get().getEndDate())))) {
-
+                if (new Timestamp(System.currentTimeMillis()).after(cer.get().getEndDate())) {
                     SessionUntil.set(request, "type", "error3");
                     SessionUntil.set(request, "message", "bạn cần đăng nhập để đặt hàng");
                     response.sendRedirect("/user-profile#panel25#show5");
