@@ -28,14 +28,6 @@ public class Cer {
         Security.addProvider(new BouncyCastleProvider());
     }
 
-    public static void main(String[] args) throws Exception {
-
-        InputStream publicKey = CerDAO.getInstance().getCer(" and id = 18").
-                get().getPublicKey();
-
-        PublicKey publicKey1 = parsePublicKey(publicKey);
-        System.out.println(publicKey1.getAlgorithm());
-    }
 
     public static void createPdfFromInputStream(InputStream inputStream, String outputFilePath) {
         if (inputStream == null) {
@@ -135,10 +127,8 @@ public class Cer {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             ks.store(baos, password.toCharArray());
             InputStream andLoadKeyStore = new ByteArrayInputStream(baos.toByteArray());
-            PublicKey aPublic = keyPair.getPublic();
-            InputStream publickey = new ByteArrayInputStream(aPublic.getEncoded());
 
-            saveCertificateToDatabase(acc, andLoadKeyStore, publickey);
+            saveCertificateToDatabase(acc, andLoadKeyStore);
 
         } catch (Exception e) {
             e.printStackTrace();
@@ -169,13 +159,12 @@ public class Cer {
         return keyPairGenerator.generateKeyPair();
     }
 
-    private static void saveCertificateToDatabase(User acc, InputStream byteArr, InputStream publickey) {
+    private static void saveCertificateToDatabase(User acc, InputStream byteArr) {
         vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
         myCertificate.setUserId(acc.getId());
         java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
         myCertificate.setStartDate(timestamp);
         myCertificate.setData(byteArr);
-        myCertificate.setPublicKey(publickey);
         myCertificate.setCreated_at(timestamp);
         myCertificate.setUpdated_at(timestamp);
         myCertificate.setEndDate(new Timestamp(System.currentTimeMillis() + 365 * 24 * 60 * 60 * 1000L));
