@@ -826,7 +826,7 @@
                                         <%
                                             if (j == 0) {%>
 
-                                        <a href="<%=request.getContextPath()%>/download-bill?id=<%=orders.get(i).getBillerId()%>"
+                                        <a href="<%=request.getContextPath()%>/download-bill?id=<%=orders.get(i).getBillId()%>"
                                            class="download-order"> <i
                                                 class="fa-solid fa-file-arrow-down"></i>
                                             download hóa đơn </a>
@@ -835,7 +835,7 @@
                                             ) {
                                         %>
 
-                                        <a href="<%=request.getContextPath()%>/download-bill-signed?id=<%=orders.get(i).getBillerId()%>"
+                                        <a href="<%=request.getContextPath()%>/download-bill-signed?id=<%=orders.get(i).getBillId()%>"
                                            class="download-order"> <i
                                                 class="fa-solid fa-file-arrow-down"></i>
                                             download hóa đơn đã ký</a>

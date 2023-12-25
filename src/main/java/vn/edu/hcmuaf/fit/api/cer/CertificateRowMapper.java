@@ -13,6 +13,7 @@ public class CertificateRowMapper implements RowMapper<Certificate> {
     @Override
     public Certificate map(ResultSet rs, StatementContext ctx) throws SQLException {
         Certificate certificate = new Certificate();
+        certificate.setId(rs.getInt("id"));
         certificate.setUserId(rs.getInt("userId"));
         certificate.setStartDate(rs.getTimestamp("startDate"));
         certificate.setEndDate(rs.getTimestamp("endDate"));
@@ -22,9 +23,6 @@ public class CertificateRowMapper implements RowMapper<Certificate> {
         certificate.setStatus(rs.getString("status"));
         certificate.setCreated_at(rs.getTimestamp("created_at"));
         certificate.setUpdated_at(rs.getTimestamp("updated_at"));
-        if (rs.getBlob("publicKey") != null) {
-            certificate.setPublicKey(rs.getBlob("publicKey").getBinaryStream());
-        }
         return certificate;
     }
 }

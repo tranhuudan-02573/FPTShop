@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.controller.web.cer;
 
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
+import vn.edu.hcmuaf.fit.api.cer.Certificate;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.helper.cer.Cer;
 import vn.edu.hcmuaf.fit.helper.cer.PDFDigitalSigning;
@@ -37,11 +38,8 @@ public class ChangePassCertificate extends HttpServlet {
             String passwordCerOld = req.getParameter("password_cer_old");
             String passwordCerNew = req.getParameter("password_cer_new");
             User user = (User) SessionUntil.get(req, "USER");
-            InputStream cer = CerDAO.getInstance().getCer(" and userId = " + user.getId() + " and status='SELECTED'").get().getData();
-            cer = get(cer);
-            System.out.println(cer);
-            System.out.println(passwordCerOld);
-            System.out.println(passwordCerNew);
+            Certificate certificate = CerDAO.getInstance().getCer(" and userId = " + user.getId() + " and status='SELECTED'").get();
+            InputStream cer = certificate.getData();
             InputStream inputStream = PDFDigitalSigning.changePasswordKeyStore(cer, passwordCerOld, passwordCerNew);
             if (inputStream == null) {
                 List<String> err = new ArrayList<>();
@@ -49,6 +47,12 @@ public class ChangePassCertificate extends HttpServlet {
                 SessionUntil.set(req, "errors5", err);
                 resp.sendRedirect("/user-profile#panel25#show7");
             } else {
+                Certificate certificate1 = new Certificate();
+                certificate1.setData(inputStream);
+                certificate1.setId(certificate.getId());
+                certificate1.setUpdated_at(new java.sql.Timestamp(System.currentTimeMillis()));
+                System.out.println(certificate1.getId());
+                CerDAO.getInstance().update(" update certificates set data = :t.data , updated_at = :t.updated_at where id= :t.id", certificate1);
                 SessionUntil.set(req, "type", "success");
                 SessionUntil.set(req, "message", "thay đổi thành công");
                 resp.sendRedirect("/user-profile#panel25");
