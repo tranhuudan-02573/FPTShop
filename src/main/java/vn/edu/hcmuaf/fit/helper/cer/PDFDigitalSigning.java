@@ -6,7 +6,20 @@ import com.itextpdf.kernel.pdf.PdfReader;
 import com.itextpdf.kernel.pdf.StampingProperties;
 import com.itextpdf.signatures.*;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import org.bouncycastle.openssl.*;
+import org.bouncycastle.openssl.jcajce.*;
+import org.bouncycastle.util.io.pem.PemObject;
+import org.bouncycastle.util.io.pem.PemWriter;
+import org.bouncycastle.openssl.PEMParser;
+import org.bouncycastle.openssl.PEMKeyPair;
+import org.bouncycastle.openssl.PEMParser;
+import org.bouncycastle.openssl.jcajce.JcaPEMKeyConverter;
+import org.bouncycastle.openssl.jcajce.JcePEMDecryptorProviderBuilder;
+import org.bouncycastle.openssl.PEMKeyPair;
 
+import javax.crypto.EncryptedPrivateKeyInfo;
+import javax.crypto.SecretKeyFactory;
+import javax.crypto.spec.PBEKeySpec;
 import java.io.*;
 import java.security.*;
 import java.security.cert.Certificate;
@@ -49,13 +62,10 @@ public class PDFDigitalSigning {
             PdfSigner signer = new PdfSigner(reader, outputStream, new StampingProperties());
             Rectangle rect = new Rectangle(36, 250, 200, 100);
             PdfSignatureAppearance appearance = signer.getSignatureAppearance();
-            appearance.setReason("Bill Digital Signature").setLocation("Hochiminh City")
-                    .setReuseAppearance(false).setPageRect(rect).setPageNumber(1);
+            appearance.setReason("Bill Digital Signature").setLocation("Hochiminh City").setReuseAppearance(false).setPageRect(rect).setPageNumber(1);
             signer.setFieldName("shopphone");
-            IExternalSignature signature = new PrivateKeySignature(pk, DigestAlgorithms.SHA256,
-                    provider.getName());
-            signer.signDetached(digest, signature, chain, null, null, null, 0,
-                    PdfSigner.CryptoStandard.CMS);
+            IExternalSignature signature = new PrivateKeySignature(pk, DigestAlgorithms.SHA256, provider.getName());
+            signer.signDetached(digest, signature, chain, null, null, null, 0, PdfSigner.CryptoStandard.CMS);
 
 
             // Return the signed document as an InputStream
@@ -98,22 +108,8 @@ public class PDFDigitalSigning {
         return isCheck;
     }
 
-//
-//    public void printPublicKeyInKeyStore() throws KeyStoreException, IOException, CertificateException, NoSuchAlgorithmException {
-//        KeyStore ks = KeyStore.getInstance(KeyStore.getDefaultType());
-//        ks.load(new FileInputStream(KEYSTORE), PASSWORD);
-//        String alias = (String) ks.aliases().nextElement();
-////            char[] pwdArray = "password".toCharArray();
-////            PrivateKey pk = (PrivateKey) ks.getKey(alias, pwdArray);
-//        Certificate cert = ks.getCertificate(alias);
-//        // Get public key
-//        PublicKey publicKey = cert.getPublicKey();
-//        System.out.println(publicKey);
-//    }
-
-    //    keytool -storepasswd -keystore .\newKeyStoreFileName.jks
-    public void changePasswordKeyStoreFile(String keyStoreFilePath, String oldPassword, String newPassword) {
-        String command = "keytool -storepasswd -keystore " + keyStoreFilePath;
+    public static void changePasswordKeyStoreFile(String keyStoreFilePath, String oldPassword, String newPassword) {
+        String command = " keytool -storetype pkcs12 -keystore " + keyStoreFilePath + "  -storepasswd";
 
         try {
             Process process = Runtime.getRuntime().exec(command);
@@ -141,6 +137,55 @@ public class PDFDigitalSigning {
 
     }
 
+    public static InputStream changePasswordKeyStore(InputStream keystoreInputStream, String oldPassword, String newPassword) {
+        try {
+            Security.addProvider(new BouncyCastleProvider());
+            // Load the keystore
+            KeyStore keystore = KeyStore.getInstance("PKCS12");
+            keystore.load(keystoreInputStream, oldPassword.toCharArray());
+
+            // Get the private key
+            String alias = keystore.aliases().nextElement();
+            PrivateKey privateKey = (PrivateKey) keystore.getKey(alias, oldPassword.toCharArray());
+
+            // Convert private key to PEM format
+            StringWriter privateKeyWriter = new StringWriter();
+            try (JcaPEMWriter pemWriter = new JcaPEMWriter(privateKeyWriter)) {
+                pemWriter.writeObject(privateKey);
+            }
+
+            // Parse the PEM private key
+            PEMParser pemParser = new PEMParser(new StringReader(privateKeyWriter.toString()));
+            Object pemObject = pemParser.readObject();
+            pemParser.close();
+
+            if (!(pemObject instanceof PEMKeyPair)) {
+                throw new RuntimeException("Invalid PEM private key format");
+            }
+
+            PEMKeyPair pemKeyPair = (PEMKeyPair) pemObject;
+
+            // Decrypt the PEM private key with the new password
+            JcaPEMKeyConverter converter = new JcaPEMKeyConverter().setProvider("BC");
+            PrivateKey decryptedPrivateKey = converter.getPrivateKey(pemKeyPair.getPrivateKeyInfo());
+
+            // Update the keystore with the new password
+            KeyStore.ProtectionParameter entryPassword = new KeyStore.PasswordProtection(newPassword.toCharArray());
+            KeyStore.Entry entry = new KeyStore.PrivateKeyEntry(decryptedPrivateKey, new java.security.cert.Certificate[]{keystore.getCertificate(alias)});
+            keystore.setEntry(alias, entry, entryPassword);
+
+            // Convert the updated keystore to InputStream
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            keystore.store(outputStream, newPassword.toCharArray());
+            InputStream updatedKeystoreInputStream = new ByteArrayInputStream(outputStream.toByteArray());
+
+            System.out.println("Keystore password changed successfully.");
+            return updatedKeystoreInputStream;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 
     public boolean exportCertificate(String pathKeyStore, String pathDestCSR, String passKeyStore) {
         String command = "keytool -certreq -file " + pathDestCSR + " -alias shopphone -keystore " + pathKeyStore;

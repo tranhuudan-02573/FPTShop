@@ -19,16 +19,15 @@ import java.security.*;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
+import java.security.spec.X509EncodedKeySpec;
 import java.sql.Timestamp;
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Enumeration;
+import java.util.*;
 
 public class Cer {
     static {
         Security.addProvider(new BouncyCastleProvider());
     }
+
 
     public static void createPdfFromInputStream(InputStream inputStream, String outputFilePath) {
         if (inputStream == null) {
@@ -44,16 +43,19 @@ public class Cer {
         }
     }
 
-    public static PublicKey convertInputStreamToPublicKey(InputStream certificateInputStream) {
-        try {
-            CertificateFactory certificateFactory = CertificateFactory.getInstance("X.509");
-            X509Certificate x509Certificate = (X509Certificate) certificateFactory.generateCertificate(certificateInputStream);
-            return x509Certificate.getPublicKey();
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
+    public static PublicKey parsePublicKey(InputStream inputStream) throws Exception {
+        BouncyCastleProvider provider = new BouncyCastleProvider();
+        Security.addProvider(provider);
+        try (DataInputStream dis = new DataInputStream(inputStream)) {
+            byte[] keyBytes = new byte[dis.available()];
+            dis.readFully(keyBytes);
+            X509EncodedKeySpec spec = new X509EncodedKeySpec(keyBytes);
+            KeyFactory keyFactory = KeyFactory.getInstance("RSA", provider);
+
+            return keyFactory.generatePublic(spec);
         }
     }
+
 
     public static InputStream signBill(InputStream billInputStream, InputStream keyStoreInputStream, String keyStorePassword) {
         try {
@@ -125,29 +127,14 @@ public class Cer {
             ByteArrayOutputStream baos = new ByteArrayOutputStream();
             ks.store(baos, password.toCharArray());
             InputStream andLoadKeyStore = new ByteArrayInputStream(baos.toByteArray());
-            InputStream publickey = new ByteArrayInputStream(keyPair.getPublic().getEncoded());
-            saveCertificateToDatabase(acc, andLoadKeyStore, publickey);
+
+            saveCertificateToDatabase(acc, andLoadKeyStore);
 
         } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    private static void saveCertificateToDatabase(User acc, InputStream byteArr, InputStream publickey) {
-        vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
-        myCertificate.setUserId(acc.getId());
-            java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
-        myCertificate.setStartDate(timestamp);
-        myCertificate.setData(byteArr);
-        myCertificate.setPublicKey(publickey);
-        myCertificate.setCreated_at(timestamp);
-        myCertificate.setUpdated_at(timestamp);
-        myCertificate.setEndDate(new Timestamp(System.currentTimeMillis() + 365 * 24 * 60 * 60 * 1000L));
-        myCertificate.setStatus(vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery());
-        CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(), null);
-        CerDAO.getInstance().create(myCertificate);
-
-    }
 
     private static X509Certificate[] generateCertificate(KeyPair keyPair, String urFullname, String orgUnit, String orgName, String city, String state, String countryCode) throws GeneralSecurityException, IOException {
         BouncyCastleProvider provider = new BouncyCastleProvider();
@@ -172,11 +159,24 @@ public class Cer {
         return keyPairGenerator.generateKeyPair();
     }
 
+    private static void saveCertificateToDatabase(User acc, InputStream byteArr) {
+        vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
+        myCertificate.setUserId(acc.getId());
+        java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
+        myCertificate.setStartDate(timestamp);
+        myCertificate.setData(byteArr);
+        myCertificate.setCreated_at(timestamp);
+        myCertificate.setUpdated_at(timestamp);
+        myCertificate.setEndDate(new Timestamp(System.currentTimeMillis() + 365 * 24 * 60 * 60 * 1000L));
+        myCertificate.setStatus(vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery());
+        CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(), null);
+        CerDAO.getInstance().create(myCertificate);
+    }
+
     private static void createSignApperience(PdfSigner signer) {
         Rectangle rect = new Rectangle(36, 250, 200, 100);
         PdfSignatureAppearance appearance = signer.getSignatureAppearance();
         appearance.setReason("Bill").setLocation("HCM")
-
                 // Specify if the appearance before field is signed will be used
                 // as a background for the signed field. The "false" value is the default value.
                 .setReuseAppearance(false).setPageRect(rect).setPageNumber(1);

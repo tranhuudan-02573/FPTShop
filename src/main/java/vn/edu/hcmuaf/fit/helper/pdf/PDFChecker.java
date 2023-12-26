@@ -5,9 +5,12 @@ import com.itextpdf.kernel.pdf.PdfReader;
 import com.itextpdf.signatures.CertificateInfo;
 import com.itextpdf.signatures.PdfPKCS7;
 import com.itextpdf.signatures.SignatureUtil;
+import vn.edu.hcmuaf.fit.api.bills.Bill;
 import vn.edu.hcmuaf.fit.api.bills.BillDAO;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.helper.cer.Cer;
+import vn.edu.hcmuaf.fit.helper.cer.PDFDigitalSigning;
+import vn.edu.hcmuaf.fit.helper.convert.ConvertToBytes;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -31,7 +34,7 @@ public class PDFChecker {
 //        BillDAO.getInstance().update(" update bills set status='đã ký' ,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
 
 
-        InputStream billInputStream = BillDAO.getInstance().getBill(" and id=11").get().getDataSign();
+        InputStream billInputStream = BillDAO.getInstance().getBill(" and id=11").get().getData();
         if (billInputStream.markSupported()) {
             billInputStream.reset();
         } else {
@@ -56,10 +59,11 @@ public class PDFChecker {
     }
 
 
-    public static boolean checkDigitalSignPDF(InputStream inputStream, String nameSign, PublicKey publicKey) {
+    public static boolean checkDigitalSignPDF(InputStream inputStream, String nameSign) {
         try {
-            inputStream = get(inputStream);
-
+            if (inputStream == null) {
+                return false;
+            }
             PdfDocument pdfDoc = new PdfDocument(new PdfReader(inputStream));
             SignatureUtil signUtil = new SignatureUtil(pdfDoc);
             List<String> names = signUtil.getSignatureNames();
@@ -67,10 +71,11 @@ public class PDFChecker {
                 if (name.equals(nameSign)) {
                     PdfPKCS7 pkcs7 = signUtil.readSignatureData(name);
                     boolean signatureIntegrityAndAuthenticity = pkcs7.verifySignatureIntegrityAndAuthenticity();
-                    boolean digitalSignCheck = checkDigitalSign(pkcs7, publicKey);
+//                    boolean digitalSignCheck = checkDigitalSign(pkcs7, publicKey);
+//                    System.out.println("Digital sign check OK? " + digitalSignCheck);
                     pdfDoc.close();
                     inputStream.close();
-                    return signatureIntegrityAndAuthenticity && digitalSignCheck;
+                    return signatureIntegrityAndAuthenticity;
                 }
             }
             pdfDoc.close();
@@ -113,7 +118,10 @@ public class PDFChecker {
 
     private static boolean checkDigitalSign(PdfPKCS7 pkcs7, PublicKey publicKey) {
         try {
-            pkcs7.getSigningCertificate().verify(publicKey);
+            X509Certificate signingCertificate = pkcs7.getSigningCertificate();
+            signingCertificate.verify(publicKey);
+
+//            signingCertificate.verify(signingCertificate.getPublicKey());
             return true;
         } catch (InvalidKeyException | SignatureException | NoSuchProviderException | NoSuchAlgorithmException |
                  CertificateException ex) {

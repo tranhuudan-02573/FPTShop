@@ -62,8 +62,7 @@ public class SignBill extends HttpServlet {
                 bill.setUpdated_at(new java.sql.Timestamp(System.currentTimeMillis()));
                 bill.setDataSign(isok);
                 bill.setCerId(cer.getId());
-
-                BillDAO.getInstance().update(" update bills set status='đã ký' ,cerId = :t.cerId,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
+                BillDAO.getInstance().update(" update bills set status='đã ký' , cerId = :t.cerId,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Ký thành công và đã tiến hành vận chuyển");
 
@@ -83,19 +82,5 @@ public class SignBill extends HttpServlet {
 
     }
 
-    public static void main(String[] args) {
-        InputStream data2 = BillDAO.getInstance().getBill(" and id= 10").get().getData();
-        InputStream data = CerDAO.getInstance().getCer(" and id = 17").get().getData();
 
-        InputStream isok = Cer.signBill(data2, data, "123123");
-        System.out.println(isok);
-        Bill bill = new Bill();
-        bill.setId(10);
-        bill.setUpdated_at(new java.sql.Timestamp(System.currentTimeMillis()));
-        bill.setDataSign(isok);
-
-        BillDAO.getInstance().update(" update bills set status='đã ký' ,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
-
-
-    }
 }

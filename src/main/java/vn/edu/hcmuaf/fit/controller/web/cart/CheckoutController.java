@@ -15,8 +15,11 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.sql.Timestamp;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 
 @WebServlet(name = "checkout", urlPatterns = {"/checkout"})
 public class CheckoutController extends HttpServlet {
@@ -31,26 +34,32 @@ public class CheckoutController extends HttpServlet {
             response.sendRedirect("/home#show");
         } else {
 
-
-            if (CerDAO.getInstance().getCer(" and userId = " + acc.getId() + " and status = 'SELECTED'").isPresent()) {
-                if (carts.getAll(false).size() == 0) {
-                    SessionUntil.set(request, "type", "error");
-                    SessionUntil.set(request, "message", "bạn chưa có sản phẩm nào trong giỏ hàng");
-                    LogDAO.getInstance()
-                            .saveLogInfo(request, "không có sản phẩm khi Vào trang carts", CheckoutController.class);
-
-                    response.sendRedirect("/carts");
-
+            Optional<Certificate> cer = CerDAO.getInstance().getCer(" and userId = " + acc.getId() + " and status = 'SELECTED'");
+            if (cer.isPresent()) {
+                if (new Timestamp(System.currentTimeMillis()).after(cer.get().getEndDate())) {
+                    SessionUntil.set(request, "type", "error3");
+                    SessionUntil.set(request, "message", "bạn cần đăng nhập để đặt hàng");
+                    response.sendRedirect("/user-profile#panel25#show5");
                 } else {
-                    LogDAO.getInstance()
-                            .saveLogInfo(request, " Vào trang carts", CheckoutController.class);
-                    Statics.visits.putIfAbsent("Trang đặt hàng", Statics.visits.getOrDefault("Trang đặt hàng", 0) + 1);
-                    request.getRequestDispatcher("/views/web/checkout.jsp").forward(request, response);
+                    if (carts.getAll(false).size() == 0) {
+                        SessionUntil.set(request, "type", "error");
+                        SessionUntil.set(request, "message", "bạn chưa có sản phẩm nào trong giỏ hàng");
+                        LogDAO.getInstance()
+                                .saveLogInfo(request, "không có sản phẩm khi Vào trang carts", CheckoutController.class);
+
+                        response.sendRedirect("/carts");
+
+                    } else {
+                        LogDAO.getInstance()
+                                .saveLogInfo(request, " Vào trang carts", CheckoutController.class);
+                        Statics.visits.putIfAbsent("Trang đặt hàng", Statics.visits.getOrDefault("Trang đặt hàng", 0) + 1);
+                        request.getRequestDispatcher("/views/web/checkout.jsp").forward(request, response);
+                    }
                 }
             } else {
                 List<String> err = new ArrayList<>();
                 err.add(" tạo chứng thư trước khi đặt hàng");
-                SessionUntil.set(request, "error2", err);
+                SessionUntil.set(request, "errors3", err);
                 response.sendRedirect("/user-profile#panel25#show5");
             }
         }

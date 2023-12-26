@@ -105,7 +105,7 @@ public class GenderPdf {
             document.close();
             return new ByteArrayInputStream(outputStream.toByteArray());
 
-        
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

@@ -343,3 +343,9 @@ h
 8src/main/java/vn/edu/hcmuaf/fit/api/bills/VerifyAPI.java,6/1/6132a0f3aec453ebbdd122d9954af782bab54c68
 a
 1src/main/webapp/views/admin/manage/bill/index.jsp,c/e/ce2c527cf753eca29e48be7d8e87c01ee98b2bed
+}
+Msrc/main/java/vn/edu/hcmuaf/fit/controller/web/cer/ChangePassCertificate.java,7/4/74879fbb21823a015bc34ee1e7c64e92d55f5ec3
+g
+7src/main/java/vn/edu/hcmuaf/fit/api/cer/ViewCerAPI.java,4/6/46ebda80535bd22fee9ac35895fea07130188b77
+p
+@src/main/java/vn/edu/hcmuaf/fit/api/bills/DownloadSignedAPI.java,0/1/01fa8130c0db162b768ba8cc8b84129a90d2e72d
