@@ -15,6 +15,7 @@ import javax.servlet.http.*;
 import javax.servlet.annotation.*;
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
 @WebServlet(value = {"/revealed-cer"})
@@ -29,18 +30,15 @@ public class RevealedCertificate extends HttpServlet {
         request.setCharacterEncoding("UTF-8");
         response.setContentType("application/json");
         User acc = (User) SessionUntil.get(request, "USER");
-        Certificate cer = CerDAO.getInstance().getCer(" and userId  = " + acc.getId() + " and status='SELECTED'").get();
-        if (cer == null) return;
+        Optional<Certificate> cer = CerDAO.getInstance().getCer(" and userId  = " + acc.getId() + " and status='SELECTED'");
+        if (cer == null || cer.isEmpty()) response.sendRedirect("/user-profile#panel25#show5");
         java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
-
+        CerDAO.getInstance().update(" update certificates set status = 'EXPIRED', endDate = '" + timestamp + "' where userId = " + acc.getId(), null);
 
         CerDAO.getInstance().update(" UPDATE orders" +
-                " JOIN bills ON orders.billId = bills.id AND bills.cerId = " + cer.getId() + "" +
-                " SET orders.status = 'Đã hủy'" +
-                " WHERE orders.status IN ('Chờ xác nhận', 'đã xác nhận') ", null);
+                " SET orders.status = 'Đã hủy do lộ chứng thư'" +
+                " WHERE orders.status NOT IN ('đang vận chuyển', 'đã vẩn chuyển') AND orders.created_at > '" + cer.get().getCreated_at() + "' AND orders.created_at < '" + cer.get().getEndDate() + "'" + "", null);
 
-//        Change status certificate
-        CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(), null);
         Gson gson = new Gson();
         response.getWriter().write(gson.toJson("success"));
     }

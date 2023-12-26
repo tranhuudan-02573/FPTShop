@@ -20,6 +20,8 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportModel" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.cer.Certificate" %>
+<%@ page import="java.util.Optional" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.cer.CerDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -838,8 +840,17 @@
                             <h5 class="my-2 h5 text-danger d-inline-block">Ngày tạo
                                 key: <%=FormatTime.format(user.getCreated_at(), false)%>
                             </h5>
+                            <%
+                                Optional<Certificate> cer = CerDAO.getInstance().getCer(" and userId  = " + user.getId() + " and status='SELECTED'");
+                                if (cer != null && !cer.isEmpty()) {
+
+
+                            %>
                             <a class="btn btn-danger btn-sm float-right" id="inform_revealed">Thông báo key bị
                                 lộ</a>
+
+                            <%
+                                }%>
 
                             <a class="btn btn-danger btn-sm float-right" id="create_cer">Tạo cer</a>
                         </div>
