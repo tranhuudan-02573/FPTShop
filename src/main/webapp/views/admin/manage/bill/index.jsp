@@ -141,6 +141,8 @@
                                     <a val="<%=bills.get(i).getId()%>" class="sign_document"><i
                                             class="fa-solid fa-signature"></i></a>
 
+                                    <a val="<%=bills.get(i).getId()%>"><i
+                                            class="fa-regular fa-eye"></i></a>
 
                                 </td>
                             </tr>

@@ -94,7 +94,6 @@ public class PDFDigitalSigning {
                 System.out.println("Signature covers whole document: " + signUtil.signatureCoversWholeDocument(name));
                 System.out.println("Document revision: " + signUtil.getRevision(name) + " of " + signUtil.getTotalRevisions());
                 PdfPKCS7 pkcs7 = signUtil.readSignatureData(name);
-
                 System.out.println("Subject: " + CertificateInfo.getSubjectFields(pkcs7.getSigningCertificate()));
                 System.out.println("Integrity check OK? " + pkcs7.verifySignatureIntegrityAndAuthenticity());
             }
