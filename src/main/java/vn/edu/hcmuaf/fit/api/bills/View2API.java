@@ -26,7 +26,7 @@ import java.util.Map;
 
 import static vn.edu.hcmuaf.fit.helper.pdf.PDFChecker.verifyPdfSignedIntegrity;
 
-@WebServlet(value = "/view-bill2")
+@WebServlet(value = "/api/view-bill")
 public class View2API extends HttpServlet {
 
     @Override
