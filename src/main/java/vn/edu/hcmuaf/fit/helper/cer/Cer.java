@@ -171,14 +171,12 @@ public class Cer {
         myCertificate.setStatus(vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery());
         CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(), null);
         CerDAO.getInstance().create(myCertificate);
-
     }
 
     private static void createSignApperience(PdfSigner signer) {
         Rectangle rect = new Rectangle(36, 250, 200, 100);
         PdfSignatureAppearance appearance = signer.getSignatureAppearance();
         appearance.setReason("Bill").setLocation("HCM")
-
                 // Specify if the appearance before field is signed will be used
                 // as a background for the signed field. The "false" value is the default value.
                 .setReuseAppearance(false).setPageRect(rect).setPageNumber(1);

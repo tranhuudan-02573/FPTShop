@@ -20,6 +20,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportModel" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.transport.TransportDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.cer.Certificate" %>
+<%@ page import="java.util.Optional" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.cer.CerDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
@@ -840,7 +841,6 @@
                                                 class="fa-solid fa-file-arrow-down"></i>
                                             download hóa đơn đã ký</a>
                                         <%}%>
-
                                         <%
                                             if (!orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký") &&
                                                     orders.get(i)._bill().getCreated_at().after(new Timestamp(System.currentTimeMillis() - 60 * 60 * 1000))
@@ -951,8 +951,17 @@
                             <h5 class="my-2 h5 text-danger d-inline-block">Ngày tạo
                                 key: <%=FormatTime.format(user.getCreated_at(), false)%>
                             </h5>
+                            <%
+                                Optional<Certificate> cer = CerDAO.getInstance().getCer(" and userId  = " + user.getId() + " and status='SELECTED'");
+                                if (cer != null && !cer.isEmpty()) {
+
+
+                            %>
                             <a class="btn btn-danger btn-sm float-right" id="inform_revealed">Thông báo key bị
                                 lộ</a>
+
+                            <%
+                                }%>
 
                             <a class="btn btn-danger btn-sm float-right" id="create_cer">Tạo cer</a>
                             <%
@@ -1615,7 +1624,23 @@
                     cancelButtonColor: '#d33',
                     confirmButtonText: 'Yes, it is revealed!'
                 }).then((result) => {
+                    if (result.value === true) {
+                        $("div.loading").show();
+                        $.ajax({
+                            type: 'POST', url: "/revealed-cer",
+                            dataType: 'json',
+                            contentType: 'application/json',
+                            data: JSON.stringify({}),
+                        }).done(function (responseText) {
+                            alert('Disable certificate successfully.', 'success');
+                            window.location.reload();
+                        }).fail(function (jqXHR, status, error) {
+                            if (jqXHR.status !== 500) {
+                                warningAlert(jqXHR.responseText);
+                            } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin để sửa lỗi.");
+                        })
 
+                    }
                 })
             });
 
