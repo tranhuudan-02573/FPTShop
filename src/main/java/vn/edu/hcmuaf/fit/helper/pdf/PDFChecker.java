@@ -5,6 +5,7 @@ import com.itextpdf.kernel.pdf.PdfReader;
 import com.itextpdf.signatures.CertificateInfo;
 import com.itextpdf.signatures.PdfPKCS7;
 import com.itextpdf.signatures.SignatureUtil;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import vn.edu.hcmuaf.fit.api.bills.Bill;
 import vn.edu.hcmuaf.fit.api.bills.BillDAO;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
@@ -18,45 +19,11 @@ import java.io.InputStream;
 import java.security.*;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class PDFChecker {
-    public static void main(String[] args) throws GeneralSecurityException, IOException {
-        InputStream data2 = BillDAO.getInstance().getBill(" and id= 11").get().getData();
-        InputStream data = CerDAO.getInstance().getCer(" and id = 17").get().getData();
-
-        InputStream isok = Cer.signBill(data2, data, "123123");
-//        Bill bill = new Bill();
-//        bill.setId(11);
-//        bill.setUpdated_at(new java.sql.Timestamp(System.currentTimeMillis()));
-//        bill.setDataSign(isok);
-
-//        BillDAO.getInstance().update(" update bills set status='đã ký' ,  data_sign = :t.dataSign, updated_at = :t.updated_at where id = :t.id", bill);
-
-
-        InputStream billInputStream = BillDAO.getInstance().getBill(" and id=11").get().getData();
-        if (billInputStream.markSupported()) {
-            billInputStream.reset();
-        } else {
-            // If mark is not supported, create a new ByteArrayInputStream
-            byte[] billBytes = billInputStream.readAllBytes();
-            billInputStream = new ByteArrayInputStream(billBytes);
-
-        }
-        verifyPdfSignedIntegrity(billInputStream);
-    }
-
-    public static InputStream get(InputStream in) throws IOException {
-        if (in.markSupported()) {
-            in.reset();
-        } else {
-            // If mark is not supported, create a new ByteArrayInputStream
-            byte[] billBytes = in.readAllBytes();
-            in = new ByteArrayInputStream(billBytes);
-
-        }
-        return in;
-    }
 
 
     public static boolean checkDigitalSignPDF(InputStream inputStream, String nameSign) {
@@ -86,26 +53,36 @@ public class PDFChecker {
         return false;
     }
 
-    public static void verifyPdfSignedIntegrity(InputStream resource) throws IOException, GeneralSecurityException {
+    public static Map<String, String> verifyPdfSignedIntegrity(InputStream resource) throws IOException, GeneralSecurityException {
+        BouncyCastleProvider provider = new BouncyCastleProvider();
+        Security.addProvider(provider);
         PdfDocument pdfDoc = new PdfDocument(new PdfReader(resource));
         SignatureUtil signUtil = new SignatureUtil(pdfDoc);
         List<String> names = signUtil.getSignatureNames();
+        Map<String, String> map = new HashMap<>();
         for (String name : names) {
-            System.out.println("===== " + name + " =====");
-            System.out.println("Signature covers whole document: " + signUtil.signatureCoversWholeDocument(name));
-            System.out.println("Document revision: " + signUtil.getRevision(name) + " of " + signUtil.getTotalRevisions());
+            map.put("name", name);
+            map.put("revision", signUtil.getRevision(name) + " of " + signUtil.getTotalRevisions());
+            map.put("signatureCoversWholeDocument", signUtil.signatureCoversWholeDocument(name) + "");
             try {
                 PdfPKCS7 pkcs7 = signUtil.readSignatureData(name);
-                System.out.println("Subject: " + CertificateInfo.getSubjectFields(pkcs7.getSigningCertificate()));
-                System.out.println("Integrity check OK? " + pkcs7.verifySignatureIntegrityAndAuthenticity());
                 X509Certificate signingCertificate = pkcs7.getSigningCertificate();
-                System.out.println("Subject: " + signingCertificate.getSubjectDN());
-                System.out.println("Issuer: " + signingCertificate.getIssuerDN());
-                System.out.println("Serial Number: " + signingCertificate.getSerialNumber());
-                System.out.println("Not Before: " + signingCertificate.getNotBefore());
-                System.out.println("Not After: " + signingCertificate.getNotAfter());
-                System.out.println("Integrity check OK? " + pkcs7.verifySignatureIntegrityAndAuthenticity());
-
+                CertificateInfo.X500Name subjectFields = CertificateInfo.getSubjectFields(pkcs7.getSigningCertificate());
+                map.put("ST", subjectFields.getField("ST"));
+                map.put("CN", subjectFields.getField("CN"));
+                map.put("OU", subjectFields.getField("OU"));
+                map.put("O", subjectFields.getField("O"));
+                map.put("L", subjectFields.getField("L"));
+                map.put("C", subjectFields.getField("C"));
+                map.put("signatureIntegrityAndAuthenticity", pkcs7.verifySignatureIntegrityAndAuthenticity() + "");
+                map.put("seri", signingCertificate.getSerialNumber() + "");
+                map.put("before", signingCertificate.getNotBefore() + "");
+                map.put("after", signingCertificate.getNotAfter() + "");
+                map.put("algorithm", signingCertificate.getSigAlgName() + "");
+                map.put("version", signingCertificate.getVersion() + "");
+                map.put("subjectDN", signingCertificate.getSubjectDN() + "");
+                map.put("issuerDN", signingCertificate.getIssuerDN() + "");
+                map.put("subjectAlternativeNames", signingCertificate.getSubjectAlternativeNames() + "");
             } catch (InvalidKeyException e) {
                 System.out.println("Error reading signature data for " + name + ": Invalid Key - " + e.getMessage());
             } catch (Exception e) {
@@ -113,7 +90,8 @@ public class PDFChecker {
             }
         }
         pdfDoc.close();
-        System.out.println();
+        resource.close();
+        return map;
     }
 
     private static boolean checkDigitalSign(PdfPKCS7 pkcs7, PublicKey publicKey) {

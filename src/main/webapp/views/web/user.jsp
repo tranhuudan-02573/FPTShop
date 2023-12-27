@@ -422,6 +422,92 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <!--Header-->
+                <div class="modal-header">
+                    <h4 class="modal-title" id="myModalLabel">thông tin chi tiết</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <!--Body-->
+
+                <div class="modal-body">
+
+                    <table class="table table-hover border">
+                        <thead>
+
+                        </thead>
+                        <tbody>
+
+                        <tr>
+                            <th>C</th>
+                            <td class="font-weight-normal align-left-10 detail-c"></td>
+                        </tr>
+                        <tr>
+                            <th>Before</th>
+                            <td class="font-weight-normal align-left-10 detail-before"></td>
+                        </tr>
+                        <tr>
+                            <th>OU</th>
+                            <td class="font-weight-normal align-left-10 detail-ou"></td>
+                        </tr>
+                        <tr>
+                            <th>Issuer DN</th>
+                            <td class="font-weight-normal align-left-10 detail-issuerDN"></td>
+                        </tr>
+                        <tr>
+                            <th>Name</th>
+                            <td class="font-weight-normal align-left-10 detail-name"></td>
+                        </tr>
+                        <tr>
+                            <th>Revision</th>
+                            <td class="font-weight-normal align-left-10 detail-revision"></td>
+                        </tr>
+                        <tr>
+                            <th>Seri</th>
+                            <td class="font-weight-normal align-left-10 detail-seri"></td>
+                        </tr>
+                        <tr>
+                            <th>Signature Covers Whole Document</th>
+                            <td class="font-weight-normal align-left-10 detail-signatureCoversWholeDocument"></td>
+                        </tr>
+                        <tr>
+                            <th>Signature Integrity And Authenticity</th>
+                            <td class="font-weight-normal align-left-10 detail-signatureIntegrityAndAuthenticity"></td>
+                        </tr>
+                        <tr>
+                            <th>Subject Alternative Names</th>
+                            <td class="font-weight-normal align-left-10 detail-subjectAlternativeNames"></td>
+                        </tr>
+                        <tr>
+                            <th>Subject DN</th>
+                            <td class="font-weight-normal align-left-10 detail-subjectDN"></td>
+                        </tr>
+                        <tr>
+                            <th>Version</th>
+                            <td class="font-weight-normal align-left-10 detail-version"></td>
+                        </tr>
+                        <!-- Add more rows for other fields -->
+
+
+                        </tbody>
+                    </table>
+
+                </div>
+                <!--Footer-->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-default text-uppercase" id="delete" val="">
+                        close
+                    </button>
+                    <a href="" id="edit" class="btn btn-default text-uppercase edit">chỉnh sửa</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div class="modal fade" id="modal_change_pass_cer" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2"
          aria-hidden="true">
@@ -840,6 +926,12 @@
                                            class="download-order"> <i
                                                 class="fa-solid fa-file-arrow-down"></i>
                                             download hóa đơn đã ký</a>
+
+
+
+                                        <a><i val="<%=orders.get(i).getBillId()%>"
+                                              class="fa-regular fa-eye fa-eye2"></i></a>
+
                                         <%}%>
                                         <%
                                             if (!orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký") &&
@@ -1904,7 +1996,32 @@
             $('#dtMaterialDesignExample3_paginate .pagination').addClass('pg-red');
         });
 
+        $(".fa-eye2").click(function () {
+            let id_o = $(this).attr('val')
+            $.ajax({
+                url: "/api/view-bill?id=" + id_o,
+            }).done(function (responseText) {
+                $('#viewDetail').modal();
+                $('#viewDetail .detail-st').text(responseText.ST);
+                $('#viewDetail .detail-c').text(responseText.C);
+                $('#viewDetail .detail-before').text(responseText.before);
+                $('#viewDetail .detail-ou').text(responseText.OU);
+                $('#viewDetail .detail-issuerDN').text(responseText.issuerDN);
+                $('#viewDetail .detail-name').text(responseText.name);
+                $('#viewDetail .detail-revision').text(responseText.revision);
+                $('#viewDetail .detail-seri').text(responseText.seri);
+                $('#viewDetail .detail-signatureCoversWholeDocument').text(responseText.signatureCoversWholeDocument);
+                $('#viewDetail .detail-signatureIntegrityAndAuthenticity').text(responseText.signatureIntegrityAndAuthenticity);
+                $('#viewDetail .detail-subjectAlternativeNames').text(responseText.subjectAlternativeNames);
+                $('#viewDetail .detail-subjectDN').text(responseText.subjectDN);
+                $('#viewDetail .detail-version').text(responseText.version);
 
+            }).fail(function () {
+                if (jqXHR.status !== 500) {
+                    warningAlert('Lỗi liệu lỗi');
+                } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+            });
+        });
     </script>
     <%@include file="/common/web/apicart.jsp" %>
 </content>
