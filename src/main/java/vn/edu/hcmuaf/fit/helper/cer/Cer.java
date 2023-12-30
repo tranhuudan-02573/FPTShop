@@ -16,9 +16,8 @@ import javax.security.auth.x500.X500Principal;
 import java.io.*;
 import java.math.BigInteger;
 import java.security.*;
+import java.security.cert.*;
 import java.security.cert.Certificate;
-import java.security.cert.CertificateFactory;
-import java.security.cert.X509Certificate;
 import java.security.spec.X509EncodedKeySpec;
 import java.sql.Timestamp;
 import java.util.*;
@@ -210,24 +209,19 @@ public class Cer {
                 certificateDetails.put("Certificate Signature", x509Certificate.getSignature().toString());
                 certificateDetails.put("Certificate Signature Algorithm", x509Certificate.getSigAlgName());
                 certificateDetails.put("Certificate Signature Algorithm OID", x509Certificate.getSigAlgOID());
-                certificateDetails.put("Certificate Signature Algorithm Parameters", x509Certificate.getSigAlgParams().toString());
+//                certificateDetails.put("Certificate Signature Algorithm Parameters", x509Certificate.getSigAlgParams().toString());
                 certificateDetails.put("Certificate Signature Value", x509Certificate.getSignature().toString());
-
-                // Add more details as needed...
-
-            } else {
-                certificateDetails.put("Error", "The provided certificate is not an X.509 certificate.");
             }
 
-        } catch (Exception e) {
-            certificateDetails.put("Error", e.getMessage());
+        } catch (CertificateException | KeyStoreException | IOException | NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
         }
 
         return certificateDetails;
     }
 
     public static void main(String[] args) {
-        CerDAO.getInstance().getCer(" and id  =20").ifPresent(cer -> {
+        CerDAO.getInstance().getCer(" and id  =17").ifPresent(cer -> {
             try {
                 System.out.println(viewCertificateDetails(cer.getData(), "123123"));
             } catch (Exception e) {
