@@ -33,7 +33,6 @@ public class DownloadJKSFileAPI extends HttpServlet {
 
         try (BufferedInputStream bis = new BufferedInputStream(new FileInputStream(file));
              ServletOutputStream sos = response.getOutputStream()) {
-
             String mimeType = context.getMimeType(file.getAbsolutePath());
             response.setContentType(mimeType != null ? mimeType : "application/octet-stream");
             response.setContentLength((int) file.length());

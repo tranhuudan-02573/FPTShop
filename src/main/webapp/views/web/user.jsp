@@ -1797,7 +1797,14 @@
                                     </td>
                                     <td><a val="<%=h.getId()%>" class="xem-cer"> <i
                                             class="fa-solid fa-arrows-to-eye"></i>
-                                        chi tiết </a></td>
+                                        chi tiết </a>
+                                        <br/>
+
+                                        <a href="/download-cer?id=<%=h.getId()%>">
+                                            <i class="fa-solid fa-download"></i>
+                                            download cer </a>
+
+                                    </td>
                                 </tr>
 
                                 <%}%>
