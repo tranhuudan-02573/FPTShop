@@ -226,9 +226,11 @@
 
                                     <a val="<%=bills.get(i).getId()%>" class="sign_document"><i
                                             class="fa-solid fa-signature"></i></a>
-
+                                    <%if (bills.get(i).getStatus().equals("đã ký")) {%>
                                     <a><i val="<%=bills.get(i).getId()%>"
-                                          class="fa-regular fa-eye"></i></a>
+                                          class="fa-solid fa-arrows-to-eye"></i></a>
+
+                                    <%}%>
 
                                 </td>
                             </tr>
@@ -252,7 +254,32 @@
 
     <script>
         $(document).ready(function () {
+            $(".fa-arrows-to-eye").click(function () {
+                let id_o = $(this).attr('val')
+                $.ajax({
+                    url: "/api/view-bill?id=" + id_o,
+                }).done(function (responseText) {
+                    $('#viewDetail').modal();
+                    $('#viewDetail .detail-st').text(responseText.ST);
+                    $('#viewDetail .detail-c').text(responseText.C);
+                    $('#viewDetail .detail-before').text(responseText.before);
+                    $('#viewDetail .detail-ou').text(responseText.OU);
+                    $('#viewDetail .detail-issuerDN').text(responseText.issuerDN);
+                    $('#viewDetail .detail-name').text(responseText.name);
+                    $('#viewDetail .detail-revision').text(responseText.revision);
+                    $('#viewDetail .detail-seri').text(responseText.seri);
+                    $('#viewDetail .detail-signatureCoversWholeDocument').text(responseText.signatureCoversWholeDocument);
+                    $('#viewDetail .detail-signatureIntegrityAndAuthenticity').text(responseText.signatureIntegrityAndAuthenticity);
+                    $('#viewDetail .detail-subjectAlternativeNames').text(responseText.subjectAlternativeNames);
+                    $('#viewDetail .detail-subjectDN').text(responseText.subjectDN);
+                    $('#viewDetail .detail-version').text(responseText.version);
 
+                }).fail(function () {
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                });
+            });
             $(' tbody').on('click', 'i.fa-trash-alt', function () {
                 data = {
 
@@ -284,32 +311,7 @@
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
                 });
             });
-            $(".fa-eye").click(function () {
-                let id_o = $(this).attr('val')
-                $.ajax({
-                    url: "/api/view-bill?id=" + id_o,
-                }).done(function (responseText) {
-                    $('#viewDetail').modal();
-                    $('#viewDetail .detail-st').text(responseText.ST);
-                    $('#viewDetail .detail-c').text(responseText.C);
-                    $('#viewDetail .detail-before').text(responseText.before);
-                    $('#viewDetail .detail-ou').text(responseText.OU);
-                    $('#viewDetail .detail-issuerDN').text(responseText.issuerDN);
-                    $('#viewDetail .detail-name').text(responseText.name);
-                    $('#viewDetail .detail-revision').text(responseText.revision);
-                    $('#viewDetail .detail-seri').text(responseText.seri);
-                    $('#viewDetail .detail-signatureCoversWholeDocument').text(responseText.signatureCoversWholeDocument);
-                    $('#viewDetail .detail-signatureIntegrityAndAuthenticity').text(responseText.signatureIntegrityAndAuthenticity);
-                    $('#viewDetail .detail-subjectAlternativeNames').text(responseText.subjectAlternativeNames);
-                    $('#viewDetail .detail-subjectDN').text(responseText.subjectDN);
-                    $('#viewDetail .detail-version').text(responseText.version);
 
-                }).fail(function () {
-                    if (jqXHR.status !== 500) {
-                        warningAlert('Lỗi liệu lỗi');
-                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                });
-            });
             $('table#detail').DataTable({
                 "scrollY": "100vh",
                 "scrollCollapse": true,

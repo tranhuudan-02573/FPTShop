@@ -159,6 +159,83 @@ public class Cer {
         return keyPairGenerator.generateKeyPair();
     }
 
+
+    private static void createSignApperience(PdfSigner signer) {
+        Rectangle rect = new Rectangle(36, 250, 200, 100);
+        PdfSignatureAppearance appearance = signer.getSignatureAppearance();
+        appearance.setReason("Bill").setLocation("HCM")
+                // Specify if the appearance before field is signed will be used
+                // as a background for the signed field. The "false" value is the default value.
+                .setReuseAppearance(false).setPageRect(rect).setPageNumber(1);
+        signer.setFieldName("sig");
+    }
+
+    public static Map<String, String> viewCertificateDetails(InputStream keystoreInputStream, String pass) {
+        Map<String, String> certificateDetails = new HashMap<>();
+
+        try {
+            // Load the keystore from the InputStream
+            KeyStore ks = KeyStore.getInstance("PKCS12");
+            ks.load(keystoreInputStream, pass.toCharArray());
+
+            // Get the certificate
+            Certificate certificate = ks.getCertificate("shopphone");
+
+            // Check if it's an X.509 certificate
+            if (certificate instanceof X509Certificate) {
+                X509Certificate x509Certificate = (X509Certificate) certificate;
+
+                // Add certificate details to the map
+                certificateDetails.put("Subject DN", x509Certificate.getSubjectDN().toString());
+                certificateDetails.put("Issuer DN", x509Certificate.getIssuerDN().toString());
+                certificateDetails.put("Serial Number", x509Certificate.getSerialNumber().toString());
+                certificateDetails.put("Not Before", x509Certificate.getNotBefore().toString());
+                certificateDetails.put("Not After", x509Certificate.getNotAfter().toString());
+                certificateDetails.put("Signature Algorithm", x509Certificate.getSigAlgName());
+                certificateDetails.put("Version", String.valueOf(x509Certificate.getVersion()));
+                certificateDetails.put("Public Key Algorithm", x509Certificate.getPublicKey().getAlgorithm());
+                certificateDetails.put("Public Key Format", x509Certificate.getPublicKey().getFormat());
+                certificateDetails.put("Public Key", x509Certificate.getPublicKey().toString());
+                certificateDetails.put("Certificate Type", x509Certificate.getType());
+                certificateDetails.put("Certificate Hash Code", String.valueOf(x509Certificate.hashCode()));
+                certificateDetails.put("Certificate Extensions", Arrays.toString(x509Certificate.getExtensionValue(" ")));
+                certificateDetails.put("Certificate Basic Constraints", String.valueOf(x509Certificate.getBasicConstraints()));
+                certificateDetails.put("Certificate Key Usage", String.valueOf(x509Certificate.getKeyUsage()));
+                certificateDetails.put("Certificate Extended Key Usage", String.valueOf(x509Certificate.getExtendedKeyUsage()));
+                certificateDetails.put("Certificate Subject Alternative Names", String.valueOf(x509Certificate.getSubjectAlternativeNames()));
+                certificateDetails.put("Certificate Subject Unique ID", String.valueOf(x509Certificate.getSubjectUniqueID()));
+                certificateDetails.put("Certificate Issuer Unique ID", String.valueOf(x509Certificate.getIssuerUniqueID()));
+                certificateDetails.put("Certificate Issuer DN", x509Certificate.getIssuerDN().toString());
+                certificateDetails.put("Certificate TBSCertificate", x509Certificate.getTBSCertificate().toString());
+                certificateDetails.put("Certificate Signature", x509Certificate.getSignature().toString());
+                certificateDetails.put("Certificate Signature Algorithm", x509Certificate.getSigAlgName());
+                certificateDetails.put("Certificate Signature Algorithm OID", x509Certificate.getSigAlgOID());
+                certificateDetails.put("Certificate Signature Algorithm Parameters", x509Certificate.getSigAlgParams().toString());
+                certificateDetails.put("Certificate Signature Value", x509Certificate.getSignature().toString());
+
+                // Add more details as needed...
+
+            } else {
+                certificateDetails.put("Error", "The provided certificate is not an X.509 certificate.");
+            }
+
+        } catch (Exception e) {
+            certificateDetails.put("Error", e.getMessage());
+        }
+
+        return certificateDetails;
+    }
+
+    public static void main(String[] args) {
+        CerDAO.getInstance().getCer(" and id  =20").ifPresent(cer -> {
+            try {
+                System.out.println(viewCertificateDetails(cer.getData(), "123123"));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+    }
+
     private static void saveCertificateToDatabase(User acc, InputStream byteArr) {
         vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
         myCertificate.setUserId(acc.getId());
@@ -173,14 +250,5 @@ public class Cer {
         CerDAO.getInstance().create(myCertificate);
     }
 
-    private static void createSignApperience(PdfSigner signer) {
-        Rectangle rect = new Rectangle(36, 250, 200, 100);
-        PdfSignatureAppearance appearance = signer.getSignatureAppearance();
-        appearance.setReason("Bill").setLocation("HCM")
-                // Specify if the appearance before field is signed will be used
-                // as a background for the signed field. The "false" value is the default value.
-                .setReuseAppearance(false).setPageRect(rect).setPageNumber(1);
-        signer.setFieldName("sig");
-    }
 
 }

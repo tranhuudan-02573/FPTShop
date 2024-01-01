@@ -7,8 +7,6 @@ f
 6src/main/java/vn/edu/hcmuaf/fit/api/bills/BillDAO.java,7/7/77c4501d89fe5cefcdd8aacd2971b0403d0b6e77
 j
 :src/main/java/vn/edu/hcmuaf/fit/api/bills/DownloadAPI.java,a/e/ae66b8e57a37bcdc2fb4ea83f3411dfe07de6603
-f
-6src/main/java/vn/edu/hcmuaf/fit/api/bills/ViewAPI.java,1/a/1a94c91bb9ca4880ff4b8307f6a660824daef107
 c
 3src/main/java/vn/edu/hcmuaf/fit/api/cer/CerDAO.java,5/9/59e62eca43591752ee8e002f4800b47b702269e4
 d
@@ -321,8 +319,6 @@ i
 9src/main/java/vn/edu/hcmuaf/fit/constant/Certificate.java,a/a/aaa86cf01ebc831be5232806c7ea6381464eb2e8
 U
 %src/main/webapp/common/web/header.jsp,7/e/7e48d40bfbad431adc50554be3e75782df02cc73
-r
-Bsrc/main/java/vn/edu/hcmuaf/fit/helper/convert/ConvertToBytes.java,e/5/e59ccc816c7dd1ee04d7489cf348f020a9031f49
 ~
 Nsrc/main/java/vn/edu/hcmuaf/fit/helper/convert/InputStreamArgumentFactory.java,8/2/821d3f0d69b923568c4383f0a8c9a6175c283597
 g
@@ -349,3 +345,13 @@ g
 7src/main/java/vn/edu/hcmuaf/fit/api/cer/ViewCerAPI.java,4/6/46ebda80535bd22fee9ac35895fea07130188b77
 p
 @src/main/java/vn/edu/hcmuaf/fit/api/bills/DownloadSignedAPI.java,0/1/01fa8130c0db162b768ba8cc8b84129a90d2e72d
+W
+'src/main/webapp/views/admin/history.jsp,a/7/a7301b251adf8c5c7850790f59845024b74b3911
+g
+7src/main/java/vn/edu/hcmuaf/fit/api/bills/View2API.java,4/0/403d9b4765a2af6d3add961e65ebe173bc5dacb0
+{
+Ksrc/main/java/vn/edu/hcmuaf/fit/controller/web/cer/RevealedCertificate.java,f/c/fc57631657e4f44e95978c94888b60cc5c40b30f
+W
+'src/main/webapp/common/admin/header.jsp,0/e/0e5d246f323a2ab5f5ec8095f1aeb8fceaeb105c
+Z
+*src/main/webapp/views/admin/store/user.jsp,3/4/347dcf4b7274957b7254bf3053044b296d30d249

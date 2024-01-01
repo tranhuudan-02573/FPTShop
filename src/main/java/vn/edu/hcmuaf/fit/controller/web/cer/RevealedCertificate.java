@@ -31,13 +31,13 @@ public class RevealedCertificate extends HttpServlet {
         response.setContentType("application/json");
         User acc = (User) SessionUntil.get(request, "USER");
         Optional<Certificate> cer = CerDAO.getInstance().getCer(" and userId  = " + acc.getId() + " and status='SELECTED'");
-        if (cer == null || cer.isEmpty()) response.sendRedirect("/user-profile#panel25#show5");
+        if (cer.isEmpty()) response.sendRedirect("/user-profile#panel25#show5");
         java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
         CerDAO.getInstance().update(" update certificates set status = 'EXPIRED', endDate = '" + timestamp + "' where userId = " + acc.getId(), null);
 
         CerDAO.getInstance().update(" UPDATE orders" +
                 " SET orders.status = 'Đã hủy do lộ chứng thư'" +
-                " WHERE orders.status NOT IN ('đang vận chuyển', 'đã vẩn chuyển') AND orders.created_at > '" + cer.get().getCreated_at() + "' AND orders.created_at < '" + cer.get().getEndDate() + "'" + "", null);
+                " WHERE orders.status NOT IN ('đang vận chuyển', 'đã vận chuyển') AND orders.created_at > '" + cer.get().getCreated_at() + "' AND orders.created_at < '" + cer.get().getEndDate() + "'" + "", null);
 
         Gson gson = new Gson();
         response.getWriter().write(gson.toJson("success"));

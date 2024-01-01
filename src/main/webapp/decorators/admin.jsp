@@ -90,33 +90,34 @@
     });
     var isLoading = false;
 
-    $(window).on('beforeunload', function () {
-        isLoading = true;
-        // Hiển thị biểu tượng tải
-        $('.loader').show();
-    });
-
-
     $(document).ready(function () {
         // Ẩn biểu tượng tải sau khi trang web đã tải hoàn tất
-
         isLoading = false;
-        $('.loader').fadeOut('slow')
+        $('.loader').fadeOut('slow');
+    });
+
+    $(window).on('beforeunload', function () {
+        isLoading = true;
+        // Hiển thị biểu tượng tải (nếu cần)
+        // $('.loader').show();
     });
 
     $(window).on('unload', function () {
         if (isLoading) {
-            $('.loader').fadeOut('slow')
+            // Ẩn biểu tượng tải nếu trang đang tải
+            $('.loader').fadeOut('slow');
         }
     });
 
     $(window).on('load', function () {
-        // clearTimeout(loaderTimeout);
-
-        isLoading = false;
-        $('.loader').fadeOut('slow')
-
+        // Xác định rằng trang đã tải hoàn tất
+        if (isLoading) {
+            // Ẩn biểu tượng tải (nếu cần)
+            $('.loader').fadeOut('slow');
+            isLoading = false;
+        }
     });
+
     Fancybox.bind('[data-fancybox="gallery"]', {
         Slideshow: {
             progressParentEl: (slideshow) => {
