@@ -22,6 +22,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.cer.Certificate" %>
 <%@ page import="java.util.Optional" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.cer.CerDAO" %>
+<%@ page import="java.util.ArrayList" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -44,6 +45,7 @@
 
 <main>
     <%
+        Map<String, String> stringStringMap = (Map<String, String>) SessionUntil.get(request, "stringStringMap");
 
         List<String> errors = (List<String>) request.getAttribute("errors");
 
@@ -51,6 +53,7 @@
 
         List<String> errors3 = (List<String>) SessionUntil.get(request, "errors3");
         List<String> errors4 = (List<String>) SessionUntil.get(request, "errors4");
+        List<String> errors7 = (List<String>) SessionUntil.get(request, "errors7");
 
         List<String> errors5 = (List<String>) SessionUntil.get(request, "errors5");
         User user = (User) session.getAttribute(Variable.Global.USER.toString());
@@ -195,8 +198,50 @@
             </div>
         </div>
     </div>
-
+    <% if (stringStringMap != null) { %>
     <div class="modal fade" id="viewDetail_cer" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2"
+         aria-hidden="true">
+        <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <!--Header-->
+                <div class="modal-header">
+                    <h4 class="modal-title">thông tin chi tiết cer</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <!--Body-->
+                <div class="modal-body">
+
+                    <table class="table table-hover border">
+                        <thead>
+                        </thead>
+                        <tbody>
+                        <% List<String> skey = new ArrayList<>(stringStringMap.keySet());
+                            for (String s : skey) {
+                        %>
+                        <tr>
+                            <th><%= s%>
+                            </th>
+                            <td class="font-weight-normal align-left-10  "><%=stringStringMap.get(s)%>
+                            </td>
+                        </tr>
+                        <%
+                            }
+                        %>
+                        </tbody>
+                    </table>
+
+                </div>
+                <!--Footer-->
+                <div class="modal-footer">
+                    <a href="" class="btn btn-danger text-uppercase" data-dismiss="modal">đóng</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <%}%>
+    <div class="modal fade" id="viewDetail_cerBill" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2"
          aria-hidden="true">
         <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -273,6 +318,49 @@
                 <div class="modal-footer">
                     <a href="" class="btn btn-danger text-uppercase" data-dismiss="modal">đóng</a>
                 </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="viewDetail_cerPass" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="/view-cer" method="post">
+                    <div class="modal-header text-center">
+                        <h4 class="modal-title w-100 font-weight-bold text-uppercase ">nhập password cer</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-3">
+                        <%
+                            if (errors7 != null && !errors7.isEmpty()) { %>
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <% for (String error : errors7) { %> <strong><%= error %>
+                        </strong> <br> <% } %>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <%
+                                SessionUntil.delItem(request, "errors7");
+                            }
+
+                        %>
+                        <div class="md-form mb-5">
+                            <i class="fas fa-envelope prefix grey-text text-danger"></i>
+                            <input type="password" id="pass-cer" required minlength="6"
+                                   title="Password must be at least 6 character"
+                                   name="pass-cer" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="pass-cer">Mật khẩu cer</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer d-flex justify-content-between">
+                        <button type="submit"
+                                class="btn btn-danger waves-effect ">xem
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -676,7 +764,12 @@
             <div class="d-flex justify-content-between align-items-center">
                 <ul class="nav nav-tabs" id="myTabProductList" role="tablist">
                     <%
-                        if (user != null) {
+                        if
+                        (
+                                user
+                                        !=
+                                        null
+                        ) {
                     %>
                     <li class="nav-item mr-2">
                         <a class="nav-link text-dark bg-light active" style="font-size: 15px;" id="info"
@@ -724,11 +817,23 @@
 
                 </ul>
                 <%
-                    if (user != null) {%>
+                    if
+                    (
+                            user
+                                    !=
+                                    null
+                    ) {%>
                 <div class="">
                     <a class="btn btn-danger btn-sm float-right" href="/logout">Thoát</a>
                     <%
-                        if (user.getMethod_pass()) {
+                        if
+                        (
+                                user
+                                        .
+                                        getMethod_pass
+                                                (
+                                                )
+                        ) {
                     %>
                     <a id="btn_change_pass"
                        class="btn btn-danger btn-sm float-right">Đổi mật khẩu
@@ -741,21 +846,55 @@
 
             <div class="tab-content p-0" id="pills-tabContent">
                 <%
-                    if (user != null) {
+                    if
+                    (
+                            user
+                                    !=
+                                    null
+                    ) {
                 %>
                 <div class="tab-pane fade show active" id="panel21" aria-labelledby="panel21-tab">
                     <div class="card">
                         <div class="card-header   ">
                             <h5 class="my-2 h5  text-danger d-inline-block">Ngày cập nhật cuối
-                                cùng: <%=FormatTime.format(user.getUpdated_at(), false)%>
+                                cùng: <%=FormatTime
+                                        .
+                                        format
+                                                (
+                                                        user
+                                                                .
+                                                                getUpdated_at
+                                                                        (
+                                                                        )
+                                                        ,
+                                                        false
+                                                )%>
                             </h5>
                         </div>
                         <div class="card-body mx-4">
                             <%
 
-                                if (errors != null && !errors.isEmpty()) { %>
+                                if
+                                (
+                                        errors
+                                                !=
+                                                null
+                                                &&
+                                                !
+                                                        errors
+                                                                .
+                                                                isEmpty
+                                                                        (
+                                                                        )
+                                ) { %>
                             <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                                <% for (String error : errors) { %> <strong><%= error %>
+                                <% for
+                                (
+                                        String
+                                                error
+                                        :
+                                        errors
+                                ) { %> <strong><%= error %>
                             </strong> <br> <% } %>
                                 <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                                     <span aria-hidden="true">&times;</span>
@@ -865,13 +1004,60 @@
                         <div class="card-header">
 
                             <h5 class="my-2 text-danger  h5 d-inline-block">
-                                <%=(user.nearBuy() != null) ? "Ngày mua cuối cùng: " + FormatTime.format(user.nearBuy(), false) : "Bạn chưa mua sản phẩm nào" %>
+                                <%=(
+                                        user
+                                                .
+                                                nearBuy
+                                                        (
+                                                        )
+                                                !=
+                                                null
+                                )
+                                        ?
+                                        "Ngày mua cuối cùng: "
+                                                +
+                                                FormatTime
+                                                        .
+                                                        format
+                                                                (
+                                                                        user
+                                                                                .
+                                                                                nearBuy
+                                                                                        (
+                                                                                        )
+                                                                        ,
+                                                                        false
+                                                                )
+                                        :
+                                        "Bạn chưa mua sản phẩm nào" %>
                             </h5>
                         </div>
 
                         <div class="card-body">
-                            <% List<Order> orders = user._orders();
-                                if (orders != null && !orders.isEmpty()) {%>
+                            <% List
+                                    <
+                                            Order
+                                            >
+                                    orders
+                                    =
+                                    user
+                                            .
+                                            _orders
+                                                    (
+                                                    );
+                                if
+                                (
+                                        orders
+                                                !=
+                                                null
+                                                &&
+                                                !
+                                                        orders
+                                                                .
+                                                                isEmpty
+                                                                        (
+                                                                        )
+                                ) {%>
 
                             <%--                            Note--%>
                             <table id="dtMaterialDesignExample" class="table " cellspacing="0" width="100%">
@@ -890,19 +1076,106 @@
                                 <%
 
 
-                                    for (int i = 0; i < orders.size(); i++
+                                    for
+                                    (
+                                            int
+                                            i
+                                            =
+                                            0
+                                            ;
+                                            i
+                                                    <
+                                                    orders
+                                                            .
+                                                            size
+                                                                    (
+                                                                    )
+                                            ;
+                                            i
+                                                    ++
                                     ) {
-                                        List<OrderDetail> orderDetails = orders.get(i)._orderDetails();
-                                        for (int j = 0; j < orderDetails.size(); j++
+                                        List
+                                                <
+                                                        OrderDetail
+                                                        >
+                                                orderDetails
+                                                =
+                                                orders
+                                                        .
+                                                        get
+                                                                (
+                                                                        i
+                                                                )
+                                                                .
+                                                        _orderDetails
+                                                                (
+                                                                );
+                                        for
+                                        (
+                                                int
+                                                j
+                                                =
+                                                0
+                                                ;
+                                                j
+                                                        <
+                                                        orderDetails
+                                                                .
+                                                                size
+                                                                        (
+                                                                        )
+                                                ;
+                                                j
+                                                        ++
                                         ) {
-                                            PhoneColor pc = orderDetails.get(j)._phoneColor();
-                                            Phone p = pc._phone();
-                                            PhoneCap phc = orderDetails.get(j)._phoneCap();
+                                            PhoneColor
+                                                    pc
+                                                    =
+                                                    orderDetails
+                                                            .
+                                                            get
+                                                                    (
+                                                                            j
+                                                                    )
+                                                                    .
+                                                            _phoneColor
+                                                                    (
+                                                                    );
+                                            Phone
+                                                    p
+                                                    =
+                                                    pc
+                                                            .
+                                                            _phone
+                                                                    (
+                                                                    );
+                                            PhoneCap
+                                                    phc
+                                                    =
+                                                    orderDetails
+                                                            .
+                                                            get
+                                                                    (
+                                                                            j
+                                                                    )
+                                                                    .
+                                                            _phoneCap
+                                                                    (
+                                                                    );
 
 
                                 %>
                                 <tr>
-                                    <th scope="row" class="align-middle text-primary"><%=orders.get(i).getId()%>
+                                    <th scope="row" class="align-middle text-primary"><%=orders
+                                            .
+                                            get
+                                                    (
+                                                            i
+                                                    )
+                                                    .
+                                            getId
+                                                    (
+                                                    )%>
                                     </th>
                                     <td style="width: 30%;">
                                         <a href="" style="width: 50px;" class="float-left">
@@ -912,7 +1185,11 @@
                                         </a>
                                         <div style="margin-left: 60px;">
                                             <a href=""
-                                               class="text-truncate w-50 text-truncate text-wrap text-break text-ellipsis overflow-hidden"><%=phc.buildName()%>
+                                               class="text-truncate w-50 text-truncate text-wrap text-break text-ellipsis overflow-hidden"><%=phc
+                                                    .
+                                                    buildName
+                                                            (
+                                                            )%>
                                             </a>
                                             <div class="d-block mb-1 ">
                                                 <a href="/phone-detail?id=<%=p.getId()%>&colorId=<%=pc.getColorId()%>&capId=<%=phc.getCapId()%>"
@@ -923,23 +1200,128 @@
                                         </div>
                                     </td>
                                     <td class="text-danger">
-                                        <p style="text-decoration: line-through"><%=FormatMoney.format(orderDetails.get(j).getPriceOr())%>
+                                        <p style="text-decoration: line-through"><%=FormatMoney
+                                                .
+                                                format
+                                                        (
+                                                                orderDetails
+                                                                        .
+                                                                        get
+                                                                                (
+                                                                                        j
+                                                                                )
+                                                                                .
+                                                                        getPriceOr
+                                                                                (
+                                                                                )
+                                                        )%>
                                         </p>
-                                        <p><%=FormatMoney.format(orderDetails.get(j).getPriceSale())%>
+                                        <p><%=FormatMoney
+                                                .
+                                                format
+                                                        (
+                                                                orderDetails
+                                                                        .
+                                                                        get
+                                                                                (
+                                                                                        j
+                                                                                )
+                                                                                .
+                                                                        getPriceSale
+                                                                                (
+                                                                                )
+                                                        )%>
                                         </p>
 
                                     </td>
-                                    <td><%=orderDetails.get(j).getCreated_at()%>
+                                    <td><%=orderDetails
+                                            .
+                                            get
+                                                    (
+                                                            j
+                                                    )
+                                                    .
+                                            getCreated_at
+                                                    (
+                                                    )%>
                                     </td>
                                     <td class="text-danger">
-                                        <%=orders.get(i).getStatus()%>
+                                        <%=orders
+                                                .
+                                                get
+                                                        (
+                                                                i
+                                                        )
+                                                        .
+                                                getStatus
+                                                        (
+                                                        )%>
                                     </td>
 
 
                                     <td class="text-danger d-flex flex-column align-items-start">
                                         <%
-                                            if (new Timestamp(System.currentTimeMillis()).before(orders.get(i).getTimeTran()) && orders.get(i).getTranportId() != null && orders.get(i).getStatus().equalsIgnoreCase("Đang vận chuyển")) {
-                                                if (j == 0) {%>
+                                            if
+                                            (
+                                                    new
+                                                            Timestamp
+                                                            (
+                                                                    System
+                                                                            .
+                                                                            currentTimeMillis
+                                                                                    (
+                                                                                    )
+                                                            )
+                                                            .
+                                                            before
+                                                                    (
+                                                                            orders
+                                                                                    .
+                                                                                    get
+                                                                                            (
+                                                                                                    i
+                                                                                            )
+                                                                                            .
+                                                                                    getTimeTran
+                                                                                            (
+                                                                                            )
+                                                                    )
+                                                            &&
+                                                            orders
+                                                                    .
+                                                                    get
+                                                                            (
+                                                                                    i
+                                                                            )
+                                                                            .
+                                                                    getTranportId
+                                                                            (
+                                                                            )
+                                                                    !=
+                                                                    null
+                                                            &&
+                                                            orders
+                                                                    .
+                                                                    get
+                                                                            (
+                                                                                    i
+                                                                            )
+                                                                            .
+                                                                    getStatus
+                                                                            (
+                                                                            )
+                                                                            .
+                                                                    equalsIgnoreCase
+                                                                            (
+                                                                                    "Đang vận chuyển"
+                                                                            )
+                                            ) {
+                                                if
+                                                (
+                                                        j
+                                                                ==
+                                                                0
+                                                ) {%>
                                         <a
                                                 class="huy"
                                                 val="<%=orders.get(i).getId()%>"><i
@@ -954,14 +1336,39 @@
                                                 class="fa-solid fa-arrows-to-eye"></i>
                                             chi tiết </a>
                                         <%
-                                            if (j == 0) {%>
+                                            if
+                                            (
+                                                    j
+                                                            ==
+                                                            0
+                                            ) {%>
 
                                         <a href="<%=request.getContextPath()%>/download-bill?id=<%=orders.get(i).getBillId()%>"
                                            class="download-order"> <i
                                                 class="fa-solid fa-file-arrow-down"></i>
                                             download hóa đơn </a>
                                         <%
-                                            if (orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký")
+                                            if
+                                            (
+                                                    orders
+                                                            .
+                                                            get
+                                                                    (
+                                                                            i
+                                                                    )
+                                                                    .
+                                                            _bill
+                                                                    (
+                                                                    )
+                                                                    .
+                                                            getStatus
+                                                                    (
+                                                                    )
+                                                                    .
+                                                            equalsIgnoreCase
+                                                                    (
+                                                                            "đã ký"
+                                                                    )
                                             ) {
                                         %>
 
@@ -979,8 +1386,62 @@
 
                                         <%}%>
                                         <%
-                                            if (!orders.get(i)._bill().getStatus().equalsIgnoreCase("đã ký") &&
-                                                    orders.get(i)._bill().getCreated_at().after(new Timestamp(System.currentTimeMillis() - 60 * 60 * 1000))
+                                            if
+                                            (
+                                                    !
+                                                            orders
+                                                                    .
+                                                                    get
+                                                                            (
+                                                                                    i
+                                                                            )
+                                                                            .
+                                                                    _bill
+                                                                            (
+                                                                            )
+                                                                            .
+                                                                    getStatus
+                                                                            (
+                                                                            )
+                                                                            .
+                                                                    equalsIgnoreCase
+                                                                            (
+                                                                                    "đã ký"
+                                                                            )
+                                                            &&
+                                                            orders
+                                                                    .
+                                                                    get
+                                                                            (
+                                                                                    i
+                                                                            )
+                                                                            .
+                                                                    _bill
+                                                                            (
+                                                                            )
+                                                                            .
+                                                                    getCreated_at
+                                                                            (
+                                                                            )
+                                                                            .
+                                                                    after
+                                                                            (
+                                                                                    new
+                                                                                            Timestamp
+                                                                                            (
+                                                                                                    System
+                                                                                                            .
+                                                                                                            currentTimeMillis
+                                                                                                                    (
+                                                                                                                    )
+                                                                                                            -
+                                                                                                            60
+                                                                                                                    *
+                                                                                                                    60
+                                                                                                                    *
+                                                                                                                    1000
+                                                                                            )
+                                                                            )
                                             ) {
                                         %>
                                         <a val="<%=orders.get(i).getId()%>" class="sign_document"> <i
@@ -998,7 +1459,9 @@
                                 %>
                                 </tbody>
                             </table>
-                            <%} else {%>
+                            <%
+                            } else {
+                            %>
                             <div class=" text-center d-flex justify-content-center align-items-center ">
                                 <a href="/phone-filter"
                                    class="btn btn-danger btn-lg px-5 ">Mua sắm</a>
@@ -1018,13 +1481,46 @@
                     <div class="card">
                         <div class="card-header">
                             <h5 class="my-2 h5 text-danger d-inline-block">Ngày đăng nhập cuối
-                                cùng: <%=FormatTime.format(user.nearLogin(), false)%>
+                                cùng: <%=FormatTime
+                                        .
+                                        format
+                                                (
+                                                        user
+                                                                .
+                                                                nearLogin
+                                                                        (
+                                                                        )
+                                                        ,
+                                                        false
+                                                )%>
                             </h5>
                             <a class="btn btn-danger btn-sm float-right" id="delete-log-all">Xóa tất cả</a>
                         </div>
                         <div class="card-body">
-                            <% List<HistoryLogin> hl = user._historyLogin();
-                                if (hl != null && !hl.isEmpty()) {
+                            <% List
+                                    <
+                                            HistoryLogin
+                                            >
+                                    hl
+                                    =
+                                    user
+                                            .
+                                            _historyLogin
+                                                    (
+                                                    );
+                                if
+                                (
+                                        hl
+                                                !=
+                                                null
+                                                &&
+                                                !
+                                                        hl
+                                                                .
+                                                                isEmpty
+                                                                        (
+                                                                        )
+                                ) {
                             %>
                             <table id="dtMaterialDesignExample4" class="table " cellspacing="0" width="100%">
                                 <thead>
@@ -1041,21 +1537,46 @@
                                 </thead>
                                 <tbody>
                                 <%
-                                    for (HistoryLogin h : hl
+                                    for
+                                    (
+                                            HistoryLogin
+                                                    h
+                                            :
+                                            hl
                                     ) {
 
                                 %>
                                 <tr>
 
-                                    <td class="align-middle justify-content-center"><%=h.getUserAgent()%>
+                                    <td class="align-middle justify-content-center"><%=h
+                                            .
+                                            getUserAgent
+                                                    (
+                                                    )%>
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=h.getIp()%>
+                                    <td class="justify-content-center align-middle"><%=h
+                                            .
+                                            getIp
+                                                    (
+                                                    )%>
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=h.getDevice()%>
+                                    <td class="justify-content-center align-middle"><%=h
+                                            .
+                                            getDevice
+                                                    (
+                                                    )%>
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=h.getBrowser()%>
+                                    <td class="justify-content-center align-middle"><%=h
+                                            .
+                                            getBrowser
+                                                    (
+                                                    )%>
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=h.getCreated_at()%>
+                                    <td class="justify-content-center align-middle"><%=h
+                                            .
+                                            getCreated_at
+                                                    (
+                                                    )%>
                                     </td>
                                     <td class="justify-content-center align-middle">
 
@@ -1068,7 +1589,9 @@
                                 <%}%>
                                 </tbody>
                             </table>
-                            <%} else {%>
+                            <%
+                            } else {
+                            %>
                             <div class="alert alert-warning alert-dismissible fade show" role="alert">
                                 <strong>Bạn chưa có lần đăng nhập nào</strong>
                                 <button type="button" class="close" data-dismiss="alert" aria-label="Close">
@@ -1086,11 +1609,57 @@
                     <div class="card">
                         <div class="card-header">
                             <h5 class="my-2 h5 text-danger d-inline-block">Ngày tạo
-                                key: <%=FormatTime.format(user.getCreated_at(), false)%>
+                                key: <%=FormatTime
+                                        .
+                                        format
+                                                (
+                                                        user
+                                                                .
+                                                                getCreated_at
+                                                                        (
+                                                                        )
+                                                        ,
+                                                        false
+                                                )%>
                             </h5>
                             <%
-                                Optional<Certificate> cer = CerDAO.getInstance().getCer(" and userId  = " + user.getId() + " and status='SELECTED'");
-                                if (cer != null && !cer.isEmpty()) {
+                                Optional
+                                        <
+                                                Certificate
+                                                >
+                                        cer
+                                        =
+                                        CerDAO
+                                                .
+                                                getInstance
+                                                        (
+                                                        )
+                                                        .
+                                                getCer
+                                                        (
+                                                                " and userId  = "
+                                                                        +
+                                                                        user
+                                                                                .
+                                                                                getId
+                                                                                        (
+                                                                                        )
+                                                                        +
+                                                                        " and status='SELECTED'"
+                                                        );
+                                if
+                                (
+                                        cer
+                                                !=
+                                                null
+                                                &&
+                                                !
+                                                        cer
+                                                                .
+                                                                isEmpty
+                                                                        (
+                                                                        )
+                                ) {
 
 
                             %>
@@ -1102,15 +1671,61 @@
 
                             <a class="btn btn-danger btn-sm float-right" id="create_cer">Tạo cer</a>
                             <%
-                                if (CerDAO.getInstance().getCer(" and userId = " + user.getId() + " and status='SELECTED'").isPresent()) {
+                                if
+                                (
+                                        CerDAO
+                                                .
+                                                getInstance
+                                                        (
+                                                        )
+                                                        .
+                                                getCer
+                                                        (
+                                                                " and userId = "
+                                                                        +
+                                                                        user
+                                                                                .
+                                                                                getId
+                                                                                        (
+                                                                                        )
+                                                                        +
+                                                                        " and status='SELECTED'"
+                                                        )
+                                                        .
+                                                isPresent
+                                                        (
+                                                        )
+                                ) {
 
                             %>
                             <a class="btn btn-danger btn-sm float-right" id="change_pass_cer">đổi password cer</a>
                             <%}%>
                         </div>
                         <div class="card-body">
-                            <% List<Certificate> cers = user._certificates();
-                                if (cers != null && !cers.isEmpty()) {
+                            <% List
+                                    <
+                                            Certificate
+                                            >
+                                    cers
+                                    =
+                                    user
+                                            .
+                                            _certificates
+                                                    (
+                                                    );
+                                if
+                                (
+                                        cers
+                                                !=
+                                                null
+                                                &&
+                                                !
+                                                        cers
+                                                                .
+                                                                isEmpty
+                                                                        (
+                                                                        )
+                                ) {
                             %>
                             <table id="dtMaterialDesignExample3" class="table " cellspacing="0" width="100%">
                                 <thead>
@@ -1124,19 +1739,61 @@
                                 </thead>
                                 <tbody>
                                 <%
-                                    for (Certificate h : cers
+                                    for
+                                    (
+                                            Certificate
+                                                    h
+                                            :
+                                            cers
                                     ) {
 
                                 %>
                                 <tr>
 
-                                    <td class="align-middle justify-content-center"><%=FormatTime.format(h.getCreated_at(), false)%>
+                                    <td class="align-middle justify-content-center"><%=FormatTime
+                                            .
+                                            format
+                                                    (
+                                                            h
+                                                                    .
+                                                                    getCreated_at
+                                                                            (
+                                                                            )
+                                                            ,
+                                                            false
+                                                    )%>
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=FormatTime.format(h.getEndDate(), false)%>
+                                    <td class="justify-content-center align-middle"><%=FormatTime
+                                            .
+                                            format
+                                                    (
+                                                            h
+                                                                    .
+                                                                    getEndDate
+                                                                            (
+                                                                            )
+                                                            ,
+                                                            false
+                                                    )%>
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=FormatTime.format(h.getUpdated_at(), false)%>
+                                    <td class="justify-content-center align-middle"><%=FormatTime
+                                            .
+                                            format
+                                                    (
+                                                            h
+                                                                    .
+                                                                    getUpdated_at
+                                                                            (
+                                                                            )
+                                                            ,
+                                                            false
+                                                    )%>
                                     </td>
-                                    <td class="justify-content-center align-middle"><%=h.getStatus()%>
+                                    <td class="justify-content-center align-middle"><%=h
+                                            .
+                                            getStatus
+                                                    (
+                                                    )%>
                                     </td>
                                     <td><a val="<%=h.getId()%>" class="xem-cer"> <i
                                             class="fa-solid fa-arrows-to-eye"></i>
@@ -1146,7 +1803,9 @@
                                 <%}%>
                                 </tbody>
                             </table>
-                            <%} else {%>
+                            <%
+                            } else {
+                            %>
                             <div class="alert alert-warning alert-dismissible fade show" role="alert">
                                 <strong>Bạn chưa cer nào vui lòng tạo để mua hàng</strong>
                                 <button type="button" class="close" data-dismiss="alert" aria-label="Close">
@@ -1199,7 +1858,15 @@
                                     }
                                 }%>
                             <h5 class="my-2 h5 text-danger d-inline-block" id="mount_wish">Số lượng vận
-                                chuyển <%=user.tranning().size()%>
+                                chuyển <%=user
+                                        .
+                                        tranning
+                                                (
+                                                )
+                                                .
+                                        size
+                                                (
+                                                )%>
                             </h5>
                         </div>
                         <div class="card-body">
@@ -1276,7 +1943,12 @@
                             <%
                                 if
                                 (
-                                        !keys.isEmpty()
+                                        !
+                                                keys
+                                                        .
+                                                        isEmpty
+                                                                (
+                                                                )
                                 ) {
                             %>
 
@@ -1447,6 +2119,11 @@
 <content tag="local_script">
     <script src="${pageContext.request.contextPath}/lib/mdb4/js/addons/datatables.min.js"></script>
     <script>
+
+        <%if(stringStringMap !=null){%>
+        $('#viewDetail_cer').modal();
+        <%}%>
+
         function checkPasswordMatch() {
             var password = document.getElementById("password_cer").value;
             var repassword = document.getElementById("repassword_cer").value;
@@ -1793,7 +2470,9 @@
                     }
                 })
             });
-
+            $('#viewDetail_cer').on("hidden.bs.modal", function () {
+                <% SessionUntil.delItem(request,"stringStringMap"); %>
+            });
             $('.xem-order').on('click', function (e) {
                 const id = $(this).attr('val');
                 console.log(id)
@@ -1838,21 +2517,7 @@
                 })
             })
             $('.xem-cer').on('click', function (e) {
-                const id = $(this).attr('val');
-                $.ajax({
-                    type: 'GET', url: "/view-cer" + "?id=" + id
-                }).done(function (responseText) {
-                    $('#viewDetail_cer').modal();
-                    $('#viewDetail .width').text(responseText.width);
-                    $('#viewDetail .status').text(responseText.status);
-                    $('#viewDetail .huy').attr('val', responseText['order-id'])
-                    $('#viewDetail .img img').attr('src', responseText['img'])
-
-                }).fail(function (jqXHR, status, error) {
-                    if (jqXHR.status !== 500) {
-                        warningAlert('Lỗi liệu lỗi');
-                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                })
+                $('#viewDetail_cerPass').modal();
             })
 
 
@@ -2077,20 +2742,20 @@
             $.ajax({
                 url: "/api/view-bill?id=" + id_o,
             }).done(function (responseText) {
-                $('#viewDetail_cer').modal();
-                $('#viewDetail_cer .detail-st').text(responseText.ST);
-                $('#viewDetail_cer .detail-c').text(responseText.C);
-                $('#viewDetail_cer .detail-before').text(responseText.before);
-                $('#viewDetail_cer .detail-ou').text(responseText.OU);
-                $('#viewDetail_cer .detail-issuerDN').text(responseText.issuerDN);
-                $('#viewDetail_cer .detail-name').text(responseText.name);
-                $('#viewDetail_cer .detail-revision').text(responseText.revision);
-                $('#viewDetail_cer .detail-seri').text(responseText.seri);
-                $('#viewDetail_cer .detail-signatureCoversWholeDocument').text(responseText.signatureCoversWholeDocument);
-                $('#viewDetail_cer .detail-signatureIntegrityAndAuthenticity').text(responseText.signatureIntegrityAndAuthenticity);
-                $('#viewDetail_cer .detail-subjectAlternativeNames').text(responseText.subjectAlternativeNames);
-                $('#viewDetail_cer .detail-subjectDN').text(responseText.subjectDN);
-                $('#viewDetail_cer .detail-version').text(responseText.version);
+                $('#viewDetail_cerBill').modal();
+                $('#viewDetail_cerBill .detail-st').text(responseText.ST);
+                $('#viewDetail_cerBill .detail-c').text(responseText.C);
+                $('#viewDetail_cerBill .detail-before').text(responseText.before);
+                $('#viewDetail_cerBill .detail-ou').text(responseText.OU);
+                $('#viewDetail_cerBill .detail-issuerDN').text(responseText.issuerDN);
+                $('#viewDetail_cerBill .detail-name').text(responseText.name);
+                $('#viewDetail_cerBill .detail-revision').text(responseText.revision);
+                $('#viewDetail_cerBill .detail-seri').text(responseText.seri);
+                $('#viewDetail_cerBill .detail-signatureCoversWholeDocument').text(responseText.signatureCoversWholeDocument);
+                $('#viewDetail_cerBill .detail-signatureIntegrityAndAuthenticity').text(responseText.signatureIntegrityAndAuthenticity);
+                $('#viewDetail_cerBill .detail-subjectAlternativeNames').text(responseText.subjectAlternativeNames);
+                $('#viewDetail_cerBill .detail-subjectDN').text(responseText.subjectDN);
+                $('#viewDetail_cerBill .detail-version').text(responseText.version);
 
             }).fail(function () {
                 if (jqXHR.status !== 500) {
