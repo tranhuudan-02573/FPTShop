@@ -3,7 +3,7 @@ package vn.edu.hcmuaf.fit.controller.web.cer;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.api.cer.Certificate;
 import vn.edu.hcmuaf.fit.api.users.User;
-import vn.edu.hcmuaf.fit.helper.cer.PDFDigitalSigning;
+import vn.edu.hcmuaf.fit.helper.cer.Cer;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
@@ -40,7 +40,7 @@ public class ExtendCertificate extends HttpServlet {
             User user = (User) SessionUntil.get(req, "USER");
             Certificate certificate = CerDAO.getInstance().getCer(" and userId = " + user.getId() + " and status='SELECTED'").get();
             InputStream cer = certificate.getData();
-            InputStream inputStream = PDFDigitalSigning.changePasswordKeyStore(cer, passwordCerOld, passwordCerNew);
+            InputStream inputStream = Cer.changePasswordKeyStore(cer, passwordCerOld, passwordCerNew);
             if (inputStream == null) {
                 List<String> err = new ArrayList<>();
                 err.add("mật khẩu cũ không đúng");

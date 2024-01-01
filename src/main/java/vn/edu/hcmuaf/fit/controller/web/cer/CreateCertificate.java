@@ -5,7 +5,6 @@ import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.helper.cer.Cer;
-import vn.edu.hcmuaf.fit.helper.cer.MyPairKey;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletContext;
@@ -41,6 +40,8 @@ public class CreateCertificate extends HttpServlet {
             String passKeyStore = req.getParameter("passKeyStore");
             User acc = (User) SessionUntil.get(req, "USER");
             Cer.generateAndLoadKeyStore2(acc, passKeyStore, cn, ou, o, s, l, c);
+            SessionUntil.set(req, "type", "success");
+            SessionUntil.set(req, "message", "tạo cer thành công");
             resp.sendRedirect("/user-profile#panel25");
         } catch (Exception e) {
             e.printStackTrace();
