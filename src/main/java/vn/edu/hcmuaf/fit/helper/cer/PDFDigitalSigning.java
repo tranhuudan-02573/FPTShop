@@ -16,6 +16,7 @@ import org.bouncycastle.openssl.PEMParser;
 import org.bouncycastle.openssl.jcajce.JcaPEMKeyConverter;
 import org.bouncycastle.openssl.jcajce.JcePEMDecryptorProviderBuilder;
 import org.bouncycastle.openssl.PEMKeyPair;
+import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 
 import javax.crypto.EncryptedPrivateKeyInfo;
 import javax.crypto.SecretKeyFactory;
@@ -186,6 +187,29 @@ public class PDFDigitalSigning {
         return null;
     }
 
+    public static InputStream exportCertificate(InputStream keystoreStream, String password) {
+        try {
+            // Load keystore
+            KeyStore ks = KeyStore.getInstance("PKCS12");
+            ks.load(keystoreStream, password.toCharArray());
+
+            // Get the certificate
+            Certificate cert = ks.getCertificate("shopphone");
+
+            // Convert certificate to InputStream
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            ObjectOutputStream oos = new ObjectOutputStream(baos);
+            oos.writeObject(cert);
+            oos.close();
+
+            return new ByteArrayInputStream(baos.toByteArray());
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
     public boolean exportCertificate(String pathKeyStore, String pathDestCSR, String passKeyStore) {
         String command = "keytool -certreq -file " + pathDestCSR + " -alias shopphone -keystore " + pathKeyStore;
         System.out.println(command);
@@ -211,6 +235,18 @@ public class PDFDigitalSigning {
             e.printStackTrace();
             return false;
         }
+    }
+
+    public static void main(String[] args) {
+        CerDAO.getInstance().getCer(" and id = 19").ifPresent(cer -> {
+            try {
+                InputStream keystoreStream = cer.getData();
+                InputStream inputStream = exportCertificate(keystoreStream, "123456");
+                System.out.println(inputStream);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
     }
 
 

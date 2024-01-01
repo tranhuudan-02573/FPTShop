@@ -6,19 +6,14 @@ import com.itextpdf.signatures.CertificateInfo;
 import com.itextpdf.signatures.PdfPKCS7;
 import com.itextpdf.signatures.SignatureUtil;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
-import vn.edu.hcmuaf.fit.api.bills.Bill;
-import vn.edu.hcmuaf.fit.api.bills.BillDAO;
-import vn.edu.hcmuaf.fit.api.cer.CerDAO;
-import vn.edu.hcmuaf.fit.helper.cer.Cer;
-import vn.edu.hcmuaf.fit.helper.cer.PDFDigitalSigning;
-import vn.edu.hcmuaf.fit.helper.convert.ConvertToBytes;
+import org.bouncycastle.tsp.TimeStampToken;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.*;
 import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -82,6 +77,25 @@ public class PDFChecker {
                 map.put("version", signingCertificate.getVersion() + "");
                 map.put("subjectDN", signingCertificate.getSubjectDN() + "");
                 map.put("issuerDN", signingCertificate.getIssuerDN() + "");
+                map.put("location", pkcs7.getLocation());
+                map.put("reason", pkcs7.getReason());
+                Calendar timeStampDate = pkcs7.getTimeStampDate();
+                if (timeStampDate != null) {
+                    map.put("timeStampDate", timeStampDate + "");
+                }
+                TimeStampToken timeStampToken = pkcs7.getTimeStampToken();
+                if (timeStampToken != null) {
+                    map.put("timeStampToken", timeStampToken.getTimeStampInfo().getTsa() + "");
+                } else {
+                    map.put("timeStampToken", pkcs7.verifyTimestampImprint() + "");
+                }
+                map.put("signDate", pkcs7.getSignDate().get(Calendar.YEAR) + "-" +
+                        (pkcs7.getSignDate().get(Calendar.MONTH) + 1) + "-" +
+                        pkcs7.getSignDate().get(Calendar.DAY_OF_MONTH) + " " +
+                        pkcs7.getSignDate().get(Calendar.HOUR_OF_DAY) + ":" +
+                        pkcs7.getSignDate().get(Calendar.MINUTE) + ":" +
+                        pkcs7.getSignDate().get(Calendar.SECOND));
+
                 map.put("subjectAlternativeNames", signingCertificate.getSubjectAlternativeNames() + "");
             } catch (InvalidKeyException e) {
                 System.out.println("Error reading signature data for " + name + ": Invalid Key - " + e.getMessage());

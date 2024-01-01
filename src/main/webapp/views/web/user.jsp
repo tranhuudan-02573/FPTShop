@@ -196,7 +196,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="viewDetail_cer" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    <div class="modal fade" id="viewDetail_cer" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel2"
          aria-hidden="true">
         <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
             <div class="modal-content">
@@ -214,14 +214,57 @@
                         <thead>
                         </thead>
                         <tbody>
+
                         <tr>
-                            <th>tổng chiều rộng</th>
-                            <td class="font-weight-normal align-left-10 width"></td>
+                            <th>C</th>
+                            <td class="font-weight-normal align-left-10 detail-c"></td>
                         </tr>
                         <tr>
-                            <th>trạng thái</th>
-                            <td class="font-weight-normal align-left-10 status"></td>
+                            <th>Before</th>
+                            <td class="font-weight-normal align-left-10 detail-before"></td>
                         </tr>
+                        <tr>
+                            <th>OU</th>
+                            <td class="font-weight-normal align-left-10 detail-ou"></td>
+                        </tr>
+                        <tr>
+                            <th>Issuer DN</th>
+                            <td class="font-weight-normal align-left-10 detail-issuerDN"></td>
+                        </tr>
+                        <tr>
+                            <th>Name</th>
+                            <td class="font-weight-normal align-left-10 detail-name"></td>
+                        </tr>
+                        <tr>
+                            <th>Revision</th>
+                            <td class="font-weight-normal align-left-10 detail-revision"></td>
+                        </tr>
+                        <tr>
+                            <th>Seri</th>
+                            <td class="font-weight-normal align-left-10 detail-seri"></td>
+                        </tr>
+                        <tr>
+                            <th>Signature Covers Whole Document</th>
+                            <td class="font-weight-normal align-left-10 detail-signatureCoversWholeDocument"></td>
+                        </tr>
+                        <tr>
+                            <th>Signature Integrity And Authenticity</th>
+                            <td class="font-weight-normal align-left-10 detail-signatureIntegrityAndAuthenticity"></td>
+                        </tr>
+                        <tr>
+                            <th>Subject Alternative Names</th>
+                            <td class="font-weight-normal align-left-10 detail-subjectAlternativeNames"></td>
+                        </tr>
+                        <tr>
+                            <th>Subject DN</th>
+                            <td class="font-weight-normal align-left-10 detail-subjectDN"></td>
+                        </tr>
+                        <tr>
+                            <th>Version</th>
+                            <td class="font-weight-normal align-left-10 detail-version"></td>
+                        </tr>
+                        <!-- Add more rows for other fields -->
+
                         </tbody>
                     </table>
 
@@ -428,7 +471,7 @@
             <div class="modal-content">
                 <!--Header-->
                 <div class="modal-header">
-                    <h4 class="modal-title" id="myModalLabel">thông tin chi tiết</h4>
+                    <h4 class="modal-title">thông tin chi tiết</h4>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">×</span>
                     </button>
@@ -928,9 +971,11 @@
                                             download hóa đơn đã ký</a>
 
 
-
                                         <a><i val="<%=orders.get(i).getBillId()%>"
-                                              class="fa-regular fa-eye fa-eye2"></i></a>
+                                              class="fa-regular fa-eye  ">
+
+
+                                        </i>xem thông tin cer của hóa đơn</a>
 
                                         <%}%>
                                         <%
@@ -981,7 +1026,7 @@
                             <% List<HistoryLogin> hl = user._historyLogin();
                                 if (hl != null && !hl.isEmpty()) {
                             %>
-                            <table id="dtMaterialDesignExample3" class="table " cellspacing="0" width="100%">
+                            <table id="dtMaterialDesignExample4" class="table " cellspacing="0" width="100%">
                                 <thead>
                                 <tr>
                                     <th scope="col">User-Agent</th>
@@ -1432,6 +1477,7 @@
             String token = TranportUntil.getAccessToken();
             %>
         let table2;
+        let table4;
 
         function checkPasswordMatch2() {
             const password = $("#password");
@@ -1724,8 +1770,20 @@
                             contentType: 'application/json',
                             data: JSON.stringify({}),
                         }).done(function (responseText) {
-                            alert('Disable certificate successfully.', 'success');
-                            window.location.reload();
+                            // table4.ajax.reload();
+                            $("div.loading").hide();
+                            Swal.fire({
+                                title: 'Xóa thành công',
+                                icon: 'Success',
+                                showCancelButton: true,
+                                confirmButtonColor: '#3085d6',
+                                cancelButtonColor: '#d33',
+                                confirmButtonText: 'Yes, '
+                            }).then((result) => {
+                                location.reload();
+
+                            })
+
                         }).fail(function (jqXHR, status, error) {
                             if (jqXHR.status !== 500) {
                                 warningAlert(jqXHR.responseText);
@@ -1888,6 +1946,7 @@
 
             $('#dtMaterialDesignExample').DataTable();
             table2 = $('#dtMaterialDesignExample3').DataTable();
+            table4 = $('#dtMaterialDesignExample4').DataTable();
 
             $('#dtMaterialDesignExample_wrapper').find('label').each(function () {
                 $(this).parent().append($(this).children());
@@ -1994,27 +2053,44 @@
             $('#dtMaterialDesignExample3_wrapper .mdb-select').materialSelect();
             $('#dtMaterialDesignExample3_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample3_paginate .pagination').addClass('pg-red');
+
+            $('#dtMaterialDesignExample4_wrapper').find('label').each(function () {
+                $(this).parent().append($(this).children());
+            });
+            $('#dtMaterialDesignExample4_wrapper .dataTables_filter').find('input').each(function () {
+                const $this = $(this);
+                $this.attr("placeholder", "Search");
+                $this.removeClass('form-control-sm');
+            });
+            $('#dtMaterialDesignExample4_wrapper .dataTables_length').addClass('d-flex flex-row');
+            $('#dtMaterialDesignExample4_wrapper .dataTables_filter').addClass('md-form');
+            $('#dtMaterialDesignExample4_wrapper select').removeClass(
+                'custom-select custom-select-sm form-control form-control-sm');
+            $('#dtMaterialDesignExample4_wrapper select').addClass('mdb-select');
+            $('#dtMaterialDesignExample4_wrapper .mdb-select').materialSelect();
+            $('#dtMaterialDesignExample4_wrapper .dataTables_filter').find('label').remove();
+            $('#dtMaterialDesignExample4_wrapper .pagination').addClass('pg-red');
         });
 
-        $(".fa-eye2").click(function () {
+        $(".fa-eye").click(function () {
             let id_o = $(this).attr('val')
             $.ajax({
                 url: "/api/view-bill?id=" + id_o,
             }).done(function (responseText) {
-                $('#viewDetail').modal();
-                $('#viewDetail .detail-st').text(responseText.ST);
-                $('#viewDetail .detail-c').text(responseText.C);
-                $('#viewDetail .detail-before').text(responseText.before);
-                $('#viewDetail .detail-ou').text(responseText.OU);
-                $('#viewDetail .detail-issuerDN').text(responseText.issuerDN);
-                $('#viewDetail .detail-name').text(responseText.name);
-                $('#viewDetail .detail-revision').text(responseText.revision);
-                $('#viewDetail .detail-seri').text(responseText.seri);
-                $('#viewDetail .detail-signatureCoversWholeDocument').text(responseText.signatureCoversWholeDocument);
-                $('#viewDetail .detail-signatureIntegrityAndAuthenticity').text(responseText.signatureIntegrityAndAuthenticity);
-                $('#viewDetail .detail-subjectAlternativeNames').text(responseText.subjectAlternativeNames);
-                $('#viewDetail .detail-subjectDN').text(responseText.subjectDN);
-                $('#viewDetail .detail-version').text(responseText.version);
+                $('#viewDetail_cer').modal();
+                $('#viewDetail_cer .detail-st').text(responseText.ST);
+                $('#viewDetail_cer .detail-c').text(responseText.C);
+                $('#viewDetail_cer .detail-before').text(responseText.before);
+                $('#viewDetail_cer .detail-ou').text(responseText.OU);
+                $('#viewDetail_cer .detail-issuerDN').text(responseText.issuerDN);
+                $('#viewDetail_cer .detail-name').text(responseText.name);
+                $('#viewDetail_cer .detail-revision').text(responseText.revision);
+                $('#viewDetail_cer .detail-seri').text(responseText.seri);
+                $('#viewDetail_cer .detail-signatureCoversWholeDocument').text(responseText.signatureCoversWholeDocument);
+                $('#viewDetail_cer .detail-signatureIntegrityAndAuthenticity').text(responseText.signatureIntegrityAndAuthenticity);
+                $('#viewDetail_cer .detail-subjectAlternativeNames').text(responseText.subjectAlternativeNames);
+                $('#viewDetail_cer .detail-subjectDN').text(responseText.subjectDN);
+                $('#viewDetail_cer .detail-version').text(responseText.version);
 
             }).fail(function () {
                 if (jqXHR.status !== 500) {
