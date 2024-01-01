@@ -1,5 +1,8 @@
 package vn.edu.hcmuaf.fit.controller.web.user;
 
+import com.amazonaws.services.dynamodbv2.xspec.S;
+import vn.edu.hcmuaf.fit.api.cer.CerDAO;
+import vn.edu.hcmuaf.fit.api.cer.Certificate;
 import vn.edu.hcmuaf.fit.config.logs.LogDAO;
 import vn.edu.hcmuaf.fit.constant.Variable;
 import vn.edu.hcmuaf.fit.api.users.User;
@@ -23,6 +26,13 @@ public class UserController extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         new LogDAO().saveLogInfo(request, " Vào trang user", UserController.class);
 
+        User u = (User) SessionUntil.get(request, Variable.Global.USER.toString());
+        if (u != null) {
+            Certificate certificate = CerDAO.getInstance().getCer(" and status ='SELECTED' and userId  = " + u.getId()).get();
+            if (certificate.getEndDate().before(new Timestamp(System.currentTimeMillis())) && certificate.getStatus().equals("SELECTED")) {
+                CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where id = " + certificate.getId(), null);
+            }
+        }
         request.getRequestDispatcher("/views/web/user.jsp").forward(request, response);
     }
 
@@ -58,8 +68,7 @@ public class UserController extends HttpServlet {
             u.setEmail(email);
             u.setPhone(phone);
             u.setAddress(address);
-            UserDAO.getInstance()
-                    .update(u);
+            UserDAO.getInstance().update(u);
             if (UserDAO.getInstance().update(u)) {
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Đã cập nhật thành công");

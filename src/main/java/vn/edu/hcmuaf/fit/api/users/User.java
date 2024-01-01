@@ -172,23 +172,25 @@ public class User implements Serializable, HttpSessionBindingListener {
 
         } else if (attributeName.equals("ADMIN")) {
             Statics.adminO.add(((User) event.getValue()).getId());
-            HttpServletRequest request = RequestUtil.getRequest();
-            if (request != null) {
-                String userAgentString = request.getHeader("User-Agent");
-                UserAgent userAgent = UserAgent.parseUserAgentString(userAgentString);
-                OperatingSystem os = userAgent.getOperatingSystem();//getName
-                String browser = userAgent.getBrowser().getName();//
-                String clientIpAddress = request.getRemoteAddr();//
 
-                HistoryLogin historyLogin = new HistoryLogin();
 
-                historyLogin.setBrowser(browser);
-                historyLogin.setUserId(user.getId());
-                historyLogin.setIp(clientIpAddress);
-                historyLogin.setDevice(os.getName());
-                historyLogin.setUserAgent(userAgentString);
-                int id = new HistoryDAO().save(historyLogin);
-            }
+        }
+        HttpServletRequest request = RequestUtil.getRequest();
+        if (request != null) {
+            String userAgentString = request.getHeader("User-Agent");
+            UserAgent userAgent = UserAgent.parseUserAgentString(userAgentString);
+            OperatingSystem os = userAgent.getOperatingSystem();//getName
+            String browser = userAgent.getBrowser().getName();//
+            String clientIpAddress = request.getRemoteAddr();//
+
+            HistoryLogin historyLogin = new HistoryLogin();
+
+            historyLogin.setBrowser(browser);
+            historyLogin.setUserId(user.getId());
+            historyLogin.setIp(clientIpAddress);
+            historyLogin.setDevice(os.getName());
+            historyLogin.setUserAgent(userAgentString);
+            int id = new HistoryDAO().save(historyLogin);
         }
     }
 
@@ -212,9 +214,10 @@ public class User implements Serializable, HttpSessionBindingListener {
         }
         if (attributeName.equals("ADMIN")) {
             Statics.adminO.remove(((User) event.getValue()).getId());
-            HistoryLogin historyLogin = new HistoryDAO().get(" and userId=" + user.getId() + " and updated_at is null", HistoryLogin.class, null).orElse(null);
-            if (historyLogin != null) new HistoryDAO().updateOut(historyLogin);
 
         }
+        HistoryLogin historyLogin = new HistoryDAO().get(" and userId=" + user.getId() + " and updated_at is null", HistoryLogin.class, null).orElse(null);
+        if (historyLogin != null) new HistoryDAO().updateOut(historyLogin);
+
     }
 }
