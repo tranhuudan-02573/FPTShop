@@ -8,6 +8,10 @@ import com.itextpdf.kernel.pdf.StampingProperties;
 import com.itextpdf.layout.Document;
 import com.itextpdf.signatures.*;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
+import org.bouncycastle.openssl.PEMKeyPair;
+import org.bouncycastle.openssl.PEMParser;
+import org.bouncycastle.openssl.jcajce.JcaPEMKeyConverter;
+import org.bouncycastle.openssl.jcajce.JcaPEMWriter;
 import org.bouncycastle.x509.X509V3CertificateGenerator;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
@@ -26,35 +30,6 @@ public class Cer {
     static {
         Security.addProvider(new BouncyCastleProvider());
     }
-
-
-    public static void createPdfFromInputStream(InputStream inputStream, String outputFilePath) {
-        if (inputStream == null) {
-            System.err.println("Input stream is null. Cannot create PDF.");
-            return;
-        }
-
-        try (PdfReader pdfReader = new PdfReader(inputStream); PdfWriter pdfWriter = new PdfWriter(new FileOutputStream(outputFilePath)); PdfDocument pdfDocument = new PdfDocument(pdfReader, pdfWriter); Document document = new Document(pdfDocument)) {
-            // Perform operations on the Document here if needed
-            System.out.println("PDF file created successfully.");
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public static PublicKey parsePublicKey(InputStream inputStream) throws Exception {
-        BouncyCastleProvider provider = new BouncyCastleProvider();
-        Security.addProvider(provider);
-        try (DataInputStream dis = new DataInputStream(inputStream)) {
-            byte[] keyBytes = new byte[dis.available()];
-            dis.readFully(keyBytes);
-            X509EncodedKeySpec spec = new X509EncodedKeySpec(keyBytes);
-            KeyFactory keyFactory = KeyFactory.getInstance("RSA", provider);
-
-            return keyFactory.generatePublic(spec);
-        }
-    }
-
 
     public static InputStream signBill(InputStream billInputStream, InputStream keyStoreInputStream, String keyStorePassword) {
         try {
@@ -220,15 +195,6 @@ public class Cer {
         return certificateDetails;
     }
 
-    public static void main(String[] args) {
-        CerDAO.getInstance().getCer(" and id  =17").ifPresent(cer -> {
-            try {
-                System.out.println(viewCertificateDetails(cer.getData(), "123123"));
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        });
-    }
 
     public static void saveCertificateToDatabase(User acc, InputStream byteArr) {
         vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
@@ -245,4 +211,150 @@ public class Cer {
     }
 
 
+    public InputStream sign(InputStream billPath, String keyStorePassword, InputStream keyStoreData) {
+        try {
+            BouncyCastleProvider provider = new BouncyCastleProvider();
+            Security.addProvider(provider);
+
+            KeyStore ks = KeyStore.getInstance("pkcs12");
+            char[] keystorePassArr = keyStorePassword.toCharArray();
+            ks.load(keyStoreData, keystorePassArr);
+
+            String alias = null;
+            Enumeration<String> aliases = ks.aliases();
+            if (aliases.hasMoreElements()) {
+                alias = aliases.nextElement();
+            } else {
+                return null;
+            }
+
+            char[] privateKeyPassArr = keyStorePassword.toCharArray();
+            PrivateKey pk = (PrivateKey) ks.getKey(alias, privateKeyPassArr);
+            Certificate[] chain = ks.getCertificateChain(alias);
+
+            IExternalDigest digest = new BouncyCastleDigest();
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+
+            PdfReader reader = new PdfReader(billPath);
+            PdfSigner signer = new PdfSigner(reader, outputStream, new StampingProperties());
+            Rectangle rect = new Rectangle(36, 250, 200, 100);
+            PdfSignatureAppearance appearance = signer.getSignatureAppearance();
+            appearance.setReason("Bill Digital Signature").setLocation("Hochiminh City").setReuseAppearance(false).setPageRect(rect).setPageNumber(1);
+            signer.setFieldName("shopphone");
+            IExternalSignature signature = new PrivateKeySignature(pk, DigestAlgorithms.SHA256, provider.getName());
+            signer.signDetached(digest, signature, chain, null, null, null, 0, PdfSigner.CryptoStandard.CMS);
+
+
+            // Return the signed document as an InputStream
+            return new ByteArrayInputStream(outputStream.toByteArray());
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+
+
+    public static InputStream changePasswordKeyStore(InputStream keystoreInputStream, String oldPassword, String newPassword) {
+        try {
+            Security.addProvider(new BouncyCastleProvider());
+            // Load the keystore
+            KeyStore keystore = KeyStore.getInstance("PKCS12");
+            keystore.load(keystoreInputStream, oldPassword.toCharArray());
+
+            // Get the private key
+            String alias = keystore.aliases().nextElement();
+            PrivateKey privateKey = (PrivateKey) keystore.getKey(alias, oldPassword.toCharArray());
+
+            // Convert private key to PEM format
+            StringWriter privateKeyWriter = new StringWriter();
+            try (JcaPEMWriter pemWriter = new JcaPEMWriter(privateKeyWriter)) {
+                pemWriter.writeObject(privateKey);
+            }
+
+            // Parse the PEM private key
+            PEMParser pemParser = new PEMParser(new StringReader(privateKeyWriter.toString()));
+            Object pemObject = pemParser.readObject();
+            pemParser.close();
+
+            if (!(pemObject instanceof PEMKeyPair)) {
+                throw new RuntimeException("Invalid PEM private key format");
+            }
+
+            PEMKeyPair pemKeyPair = (PEMKeyPair) pemObject;
+
+            // Decrypt the PEM private key with the new password
+            JcaPEMKeyConverter converter = new JcaPEMKeyConverter().setProvider("BC");
+            PrivateKey decryptedPrivateKey = converter.getPrivateKey(pemKeyPair.getPrivateKeyInfo());
+
+            // Update the keystore with the new password
+            KeyStore.ProtectionParameter entryPassword = new KeyStore.PasswordProtection(newPassword.toCharArray());
+            KeyStore.Entry entry = new KeyStore.PrivateKeyEntry(decryptedPrivateKey, new java.security.cert.Certificate[]{keystore.getCertificate(alias)});
+            keystore.setEntry(alias, entry, entryPassword);
+
+            // Convert the updated keystore to InputStream
+            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+            keystore.store(outputStream, newPassword.toCharArray());
+            InputStream updatedKeystoreInputStream = new ByteArrayInputStream(outputStream.toByteArray());
+
+            System.out.println("Keystore password changed successfully.");
+            return updatedKeystoreInputStream;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public static InputStream exportCertificate(InputStream keystoreStream, String password) {
+        try {
+            // Load keystore
+            KeyStore ks = KeyStore.getInstance("PKCS12");
+            ks.load(keystoreStream, password.toCharArray());
+
+            // Get the certificate
+            Certificate cert = ks.getCertificate("shopphone");
+
+            // Convert certificate to InputStream
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            ObjectOutputStream oos = new ObjectOutputStream(baos);
+            oos.writeObject(cert);
+            oos.close();
+
+            return new ByteArrayInputStream(baos.toByteArray());
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public boolean exportCertificate(String pathKeyStore, String pathDestCSR, String passKeyStore) {
+        String command = "keytool -certreq -file " + pathDestCSR + " -alias shopphone -keystore " + pathKeyStore;
+        System.out.println(command);
+
+        try {
+            Process process = Runtime.getRuntime().exec(command);
+
+            BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(process.getOutputStream()));
+            writer.write(passKeyStore);
+            writer.write('\n');
+            writer.flush();
+
+            writer.close();
+
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println(line);
+            }
+            reader.close();
+            return true;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 }
+

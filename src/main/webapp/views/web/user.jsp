@@ -579,6 +579,40 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modal_import_bill_signed" tabindex="-1" role="dialog"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="<%=request.getContextPath() %>/import-bill-signed" method="post"
+                      enctype="multipart/form-data">
+
+                    <div class="modal-header text-center">
+                        <h4 class="modal-title w-100 font-weight-bold text-uppercase ">import bill signed</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-3">
+                        <input type="hidden" name="import_bill_signed_id" id="import_bill_signed_id">
+                        <div class="md-form mb-5">
+                            <i class="fas fa-map-location-dot prefix text-danger"></i>
+                            <div class="md-form mb-4">
+                                <i class="fas fa-file-upload prefix grey-text text-danger"></i>
+                                <input type="file" id="import_bill_signed_file" name="import_bill_signed_file" required
+                                       class="form-control validate" accept=".pdf">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button type="submit"
+                                class="btn btn-danger waves-effect ">import
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
 
     <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
          aria-hidden="true">
@@ -1539,6 +1573,10 @@
                                         <a val="<%=orders.get(i).getId()%>" class="sign_document"> <i
                                                 class="fa-solid fa-signature"></i>
                                             ký hóa đơn</a>
+
+                                        <a val="<%=orders.get(i).getId()%>" class="import_bill_signed"> <i
+                                                class="fa-solid fa-signature"></i>
+                                            import hóa đơn đã ký</a>
                                         <%}%>
                                         <%
                                             }
@@ -2461,6 +2499,14 @@
                 $('#modal_sign_document').modal();
             });
 
+            $(".import_bill_signed").click(function () {
+                let id_o = $(this).attr('val')
+                $('#import_bill_signed_id').val(id_o);
+                const newUrl = "/user-profile" + tabId + "#show10";
+                window.history.replaceState("", "", newUrl);
+
+                $('#modal_import_bill_signed').modal();
+            });
             $('#modal_create_cer').on('hide.bs.modal', function () {
                 window.history.replaceState("", "", "/user-profile" + tabId);
             });
@@ -2679,6 +2725,9 @@
                 if (url.endsWith("#show6")) {
                     $('#modal_sign_document').modal();
                 }
+                if (url.endsWith("#show10")) {
+                    $('#modal_import_bill_signed').modal();
+                }
 // Load the tab associated with the hash value in the URL
                 if (location.hash) {
                     const hash = url.split("#")[1];
@@ -2744,7 +2793,13 @@
                 $('#modal_sign_document').on('hide.bs.modal', function () {
                     window.history.replaceState("", "", "/user-profile" + tabId);
                 });
+                $('#modal_import_bill_signed').on('show.bs.modal', function () {
+                    window.history.replaceState("", "", '/user-profile' + tabId + '#show10');
+                });
 
+                $('#modal_import_bill_signed').on('hide.bs.modal', function () {
+                    window.history.replaceState("", "", "/user-profile" + tabId);
+                });
 // Update the URL when the "Change Password" button is clicked
                 $("#btn_change_pass").click(function () {
                     const newUrl = "/user-profile" + tabId + "#show2";
