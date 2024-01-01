@@ -45,7 +45,7 @@ public class ChangePassCertificate extends HttpServlet {
                 List<String> err = new ArrayList<>();
                 err.add("mật khẩu cũ không đúng");
                 SessionUntil.set(req, "errors5", err);
-                resp.sendRedirect("/user-profile#panel25#show7");
+                resp.sendRedirect("/user-profile#panel25#show8");
             } else {
                 Certificate certificate1 = new Certificate();
                 certificate1.setData(inputStream);

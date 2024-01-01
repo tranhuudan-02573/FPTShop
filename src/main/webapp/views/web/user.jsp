@@ -64,13 +64,6 @@
         String log = (String) SessionUntil.get(request, "log");
 
         String name = (String) request.getAttribute("name");
-        String organization_name = (String) request.getAttribute("organization_name");
-        String organization_unit = (String) request.getAttribute("organization_unit");
-        String country = (String) request.getAttribute("country");
-        String state = (String) request.getAttribute("state");
-        String locality = (String) request.getAttribute("locality");
-
-
     %>
     <%if (user != null) {%>
     <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -554,6 +547,39 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="modal_import_cer" tabindex="-1" role="dialog"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="<%=request.getContextPath() %>/import-cer" method="post" enctype="multipart/form-data">
+
+                    <div class="modal-header text-center">
+                        <h4 class="modal-title w-100 font-weight-bold text-uppercase ">import certificate</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-3">
+                        <div class="md-form mb-5">
+                            <i class="fas fa-map-location-dot prefix text-danger"></i>
+                            <div class="md-form mb-4">
+                                <i class="fas fa-file-upload prefix grey-text text-danger"></i>
+                                <input type="file" id="file_cer" name="file_cer" required
+                                       class="form-control validate" accept=".jks">
+                            </div>
+                            <label data-error="wrong" data-success="right" for="file_cer">file cer (jks)</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer d-flex justify-content-center">
+                        <button type="submit"
+                                class="btn btn-danger waves-effect ">Tạo
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="viewDetail" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
          aria-hidden="true">
         <div class="modal-dialog-scrollable modal-dialog modal-lg" role="document">
@@ -721,7 +747,6 @@
                     </div>
                     <div class="modal-body mx-3">
                         <%
-
                             if (errors8 != null && !errors8.isEmpty()) { %>
                         <div class="alert alert-warning alert-dismissible fade show" role="alert">
                             <% for (String error : errors8) { %> <strong><%= error %>
@@ -1735,7 +1760,7 @@
 
                             <%
                                 }%>
-
+                            <a class="btn btn-danger btn-sm float-right" id="import_cer">import cer</a>
                             <a class="btn btn-danger btn-sm float-right" id="create_cer">Tạo cer</a>
                             <%
                                 if
@@ -1765,6 +1790,7 @@
                                 ) {
 
                             %>
+
                             <a class="btn btn-danger btn-sm float-right" id="change_pass_cer">đổi password cer</a>
                             <%}%>
                         </div>
@@ -1872,7 +1898,7 @@
                                             download cer </a>
                                         <% if (h.getStatus().equals("EXPIRED")) { %>
                                         <br/>
-                                        <a   class="extend-cer"> <i class="fa-solid fa-recycle"></i> gia hạn</a>
+                                        <a class="extend-cer"> <i class="fa-solid fa-recycle"></i> gia hạn</a>
                                         <%}%>
                                     </td>
                                 </tr>
@@ -2416,6 +2442,9 @@
             $('#modal_create_cer').on('show.bs.modal', function () {
                 window.history.replaceState("", "", '/user-profile' + tabId + '#show5');
             });
+            $('#modal_import_cer').on('show.bs.modal', function () {
+                window.history.replaceState("", "", '/user-profile' + tabId + '#show9');
+            });
             $('#modal_change_pass_cer').on('show.bs.modal', function () {
                 window.history.replaceState("", "", '/user-profile' + tabId + '#show8');
             });
@@ -2435,6 +2464,9 @@
             $('#modal_create_cer').on('hide.bs.modal', function () {
                 window.history.replaceState("", "", "/user-profile" + tabId);
             });
+            $('#modal_import_cer').on('hide.bs.modal', function () {
+                window.history.replaceState("", "", "/user-profile" + tabId);
+            });
             $('#modal_change_pass_cer').on('hide.bs.modal', function () {
                 window.history.replaceState("", "", "/user-profile" + tabId);
             });
@@ -2447,13 +2479,18 @@
                 window.history.replaceState("", "", newUrl);
                 $('#modal_create_cer').modal();
             });
+            $("#import_cer").click(function () {
+                const newUrl = "/user-profile" + tabId + "#show9";
+                window.history.replaceState("", "", newUrl);
+                $('#modal_import_cer').modal();
+            });
             $("#change_pass_cer").click(function () {
                 const newUrl = "/user-profile" + tabId + "#show5";
                 window.history.replaceState("", "", newUrl);
                 $('#modal_change_pass_cer').modal();
             });
             $(".extend-cer").click(function () {
-                const newUrl = "/user-profile" + tabId + "#show8";
+                const newUrl = "/user-profile" + tabId + "#show7";
                 window.history.replaceState("", "", newUrl);
                 $('#modal_extend_cer').modal();
             });
@@ -2630,11 +2667,14 @@
                 if (url.endsWith("#show5")) {
                     $('#modal_create_cer').modal();
                 }
+                if (url.endsWith("#show9")) {
+                    $('#modal_import_cer').modal();
+                }
                 if (url.endsWith("#show7")) {
-                    $('#modal_change_pass_cer').modal();
+                    $('#modal_extend_cer').modal();
                 }
                 if (url.endsWith("#show8")) {
-                    $('#modal_extend_cer').modal();
+                    $('#modal_change_pass_cer').modal();
                 }
                 if (url.endsWith("#show6")) {
                     $('#modal_sign_document').modal();
@@ -2672,10 +2712,14 @@
                 <% } %>
                 <% if (errors5 != null && !errors5.isEmpty()) { %>
 // Show the modal if there are errors
-                window.history.replaceState("", "", tabId + "#show5");
-                $('#modal_change_pass_cer').modal();
                 window.history.replaceState("", "", tabId + "#show8");
+                $('#modal_change_pass_cer').modal();
+
+                <% } %>  <% if (errors8 != null && !errors8.isEmpty()) { %>
+// Show the modal if there are errors
+                window.history.replaceState("", "", tabId + "#show7");
                 $('#modal_extend_cer').modal();
+
                 <% } %>
 // Update the URL when a tab is clicked
                 $('a[data-toggle="tab"]').on("click", function () {
