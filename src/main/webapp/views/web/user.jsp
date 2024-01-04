@@ -23,6 +23,8 @@
 <%@ page import="java.util.Optional" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.cer.CerDAO" %>
 <%@ page import="java.util.ArrayList" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.bills.Bill" %>
+<%@ page import="vn.edu.hcmuaf.fit.api.bills.BillDAO" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -358,6 +360,50 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="download_cerPass" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <form action="/download-csr" method="post">
+                    <div class="modal-header text-center">
+                        <h4 class="modal-title w-100 font-weight-bold text-uppercase ">nhập password cer</h4>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body mx-3">
+                        <%
+                            if (errors7 != null && !errors7.isEmpty()) { %>
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <% for (String error : errors7) { %> <strong><%= error %>
+                        </strong> <br> <% } %>
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <%
+                                SessionUntil.delItem(request, "errors7");
+                            }
+
+                        %>
+                        <div class="md-form mb-5">
+                            <i class="fas fa-envelope prefix grey-text text-danger"></i>
+                            <input type="password" id="password-cer-download" required minlength="6"
+                                   title="Password must be at least 6 character"
+                                   name="password-cer-download" class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="password-cer-download">Mật khẩu cer</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer d-flex justify-content-between">
+                        <button type="submit"
+                                class="btn btn-danger waves-effect ">Down
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
     <div class="modal fade" id="modal_change_pass" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -1497,6 +1543,17 @@
                                                                     )
                                             ) {
                                         %>
+                                        <%
+                                            Optional<Bill> optionalBill = BillDAO.getInstance().getBill(" and id=" + orders.get(i).getBillId());
+
+                                            if (optionalBill.isPresent()) {
+
+
+                                        %>
+                                        <a val="<%=optionalBill.get().getCerId()%>" class="down-cer"> <i
+                                                class="fa-solid fa-arrows-to-eye"></i>
+                                            download cer </a>
+                                        <% }%>
 
                                         <a href="<%=request.getContextPath()%>/download-bill-signed?id=<%=orders.get(i).getBillId()%>"
                                            class="download-order"> <i
@@ -2700,7 +2757,9 @@
             $('.xem-cer').on('click', function (e) {
                 $('#viewDetail_cerPass').modal();
             })
-
+            $('.down-cer').on('click', function (e) {
+                $('#download_cerPass').modal();
+            })
 
             $(window).on('load', function () {
                 const url = location.href.replace(/\/$/, "");
