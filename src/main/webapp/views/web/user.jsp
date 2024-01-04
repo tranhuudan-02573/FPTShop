@@ -58,6 +58,7 @@
         List<String> errors7 = (List<String>) SessionUntil.get(request, "errors7");
         List<String> errors8 = (List<String>) SessionUntil.get(request, "errors8");
 
+        List<String> errors9 = (List<String>) SessionUntil.get(request, "errors9");
         List<String> errors5 = (List<String>) SessionUntil.get(request, "errors5");
         User user = (User) session.getAttribute(Variable.Global.USER.toString());
         Carts carts = (Carts) session.getAttribute(Variable.Global.CART.toString());
@@ -373,16 +374,16 @@
                     </div>
                     <div class="modal-body mx-3">
                         <%
-                            if (errors7 != null && !errors7.isEmpty()) { %>
+                            if (errors9 != null && !errors9.isEmpty()) { %>
                         <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                            <% for (String error : errors7) { %> <strong><%= error %>
+                            <% for (String error : errors9) { %> <strong><%= error %>
                         </strong> <br> <% } %>
                             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                                 <span aria-hidden="true">&times;</span>
                             </button>
                         </div>
                         <%
-                                SessionUntil.delItem(request, "errors7");
+                                SessionUntil.delItem(request, "errors9");
                             }
 
                         %>
@@ -1544,17 +1545,6 @@
                                                                     )
                                             ) {
                                         %>
-                                        <%
-                                            Optional<Bill> optionalBill = BillDAO.getInstance().getBill(" and id=" + orders.get(i).getBillId());
-
-                                            if (optionalBill.isPresent()) {
-
-
-                                        %>
-                                        <a val="<%=optionalBill.get().getCerId()%>" class="down-cer"><i
-                                                class="fa-solid fa-file-arrow-down"></i>
-                                            download cer </a>
-                                        <% }%>
 
                                         <a href="<%=request.getContextPath()%>/download-bill-signed?id=<%=orders.get(i).getBillId()%>"
                                            class="download-order"> <i
@@ -1992,6 +1982,10 @@
                                         <a href="/download-cer?id=<%=h.getId()%>">
                                             <i class="fa-solid fa-download"></i>
                                             download cer </a>
+                                        <br/>
+                                        <a val="<%=h.getId()%>" class="down-cer"><i
+                                                class="fa-solid fa-file-arrow-down"></i>
+                                            download detail cer </a>
                                         <% if (h.getStatus().equals("EXPIRED")) { %>
                                         <br/>
                                         <a class="extend-cer"> <i class="fa-solid fa-recycle"></i> gia hạn</a>
@@ -2544,6 +2538,9 @@
             $('#modal_change_pass_cer').on('show.bs.modal', function () {
                 window.history.replaceState("", "", '/user-profile' + tabId + '#show8');
             });
+            $('#download_cerPass').on('show.bs.modal', function () {
+                window.history.replaceState("", "", '/user-profile' + tabId + '#show11');
+            });
             $('#modal_extend_cer').on('show.bs.modal', function () {
                 window.history.replaceState("", "", '/user-profile' + tabId + '#show7');
             });
@@ -2572,6 +2569,9 @@
                 window.history.replaceState("", "", "/user-profile" + tabId);
             });
             $('#modal_change_pass_cer').on('hide.bs.modal', function () {
+                window.history.replaceState("", "", "/user-profile" + tabId);
+            });
+            $('#download_cerPass').on('hide.bs.modal', function () {
                 window.history.replaceState("", "", "/user-profile" + tabId);
             });
             $('#modal_extend_cer').on('hide.bs.modal', function () {
@@ -2759,6 +2759,8 @@
                 $('#viewDetail_cerPass').modal();
             })
             $('.down-cer').on('click', function (e) {
+                const newUrl = "/user-profile" + tabId + "#show11";
+                window.history.replaceState("", "", newUrl);
                 $('#download_cerPass').modal();
             })
 
@@ -2781,6 +2783,9 @@
                 }
                 if (url.endsWith("#show8")) {
                     $('#modal_change_pass_cer').modal();
+                }
+                if (url.endsWith("#show11")) {
+                    $('#download_cerPass').modal();
                 }
                 if (url.endsWith("#show6")) {
                     $('#modal_sign_document').modal();
@@ -2824,7 +2829,12 @@
                 window.history.replaceState("", "", tabId + "#show8");
                 $('#modal_change_pass_cer').modal();
 
-                <% } %>  <% if (errors8 != null && !errors8.isEmpty()) { %>
+                <% } %>  <% if (errors9 != null && !errors9.isEmpty()) { %>
+// Show the modal if there are errors
+                window.history.replaceState("", "", tabId + "#show11");
+                $('#download_cerPass').modal();
+
+                <% } %><% if (errors8 != null && !errors8.isEmpty()) { %>
 // Show the modal if there are errors
                 window.history.replaceState("", "", tabId + "#show7");
                 $('#modal_extend_cer').modal();
