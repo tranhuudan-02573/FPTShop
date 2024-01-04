@@ -391,7 +391,8 @@
                             <input type="password" id="password-cer-download" required minlength="6"
                                    title="Password must be at least 6 character"
                                    name="password-cer-download" class="form-control validate">
-                            <label data-error="wrong" data-success="right" for="password-cer-download">Mật khẩu cer</label>
+                            <label data-error="wrong" data-success="right" for="password-cer-download">Mật khẩu
+                                cer</label>
                         </div>
                     </div>
                     <div class="modal-footer d-flex justify-content-between">
@@ -1550,8 +1551,8 @@
 
 
                                         %>
-                                        <a val="<%=optionalBill.get().getCerId()%>" class="down-cer"> <i
-                                                class="fa-solid fa-arrows-to-eye"></i>
+                                        <a val="<%=optionalBill.get().getCerId()%>" class="down-cer"><i
+                                                class="fa-solid fa-file-arrow-down"></i>
                                             download cer </a>
                                         <% }%>
 
