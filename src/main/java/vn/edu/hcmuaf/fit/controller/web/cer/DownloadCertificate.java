@@ -11,13 +11,14 @@ import javax.servlet.http.*;
 import javax.servlet.annotation.*;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 
 @WebServlet(urlPatterns = {"/download-csr"})
 public class DownloadCertificate extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-
     }
 
     @Override
@@ -27,44 +28,35 @@ public class DownloadCertificate extends HttpServlet {
         String passwordCer = request.getParameter("password-cer-download");
 
         Optional<Certificate> optionalCer = CerDAO.getInstance().getCer(" and userId=" + user.getId() + " and status = 'SELECTED'");
-
-        if (optionalCer.isPresent()) {
-            try {
-                // Set response headers for PDF download
-                response.setContentType("application/pkcs12");
-                response.setHeader("Content-Disposition", "attachment; filename=\"cer-" + optionalCer.get().getId() + ".csr\"");
-
-                // Read the entire input stream into a byte array
-                InputStream inputStream = Cer.exportCSR(optionalCer.get().getData(), passwordCer);
-                if (inputStream == null) {
-                    SessionUntil.set(request, "type", "error");
-                    SessionUntil.set(request, "message", "Mật khẩu không đúng!");
-                    response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                    response.sendRedirect("/user-profile#panel22");
-                    return;
-                }
+        List<String> error = new ArrayList<>();
+        try {
+            InputStream inputStream = Cer.exportCSR(optionalCer.get().getData(), passwordCer);
+            if (inputStream == null) {
+                SessionUntil.set(request, "type", "error");
+                SessionUntil.set(request, "message", "Mật khẩu không đúng!");
+                error.add("Mật khẩu không đúng!");
+                response.setStatus(HttpServletResponse.SC_NOT_FOUND);
+            } else {
                 byte[] dataBytes = inputStream.readAllBytes();
-
-                // Send the byte array as the response output stream
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Download thành công!");
                 response.getOutputStream().write(dataBytes);
                 response.setStatus(HttpServletResponse.SC_ACCEPTED);
-                response.sendRedirect("/user-profile#panel22");
-
-            } catch (IOException e) {
-                e.printStackTrace();  // Consider logging the error
-                SessionUntil.set(request, "type", "error");
-                SessionUntil.set(request, "message", "Something's went wrong!");
-                response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
-                response.sendRedirect("/user-profile#panel22");
+                response.setContentType("application/pkcs12");
+                response.setHeader("Content-Disposition", "attachment; filename=\"cer-" + optionalCer.get().getId() + ".csr\"");
             }
-        } else {
+        } catch (IOException e) {
+            error.add("Something's went wrong!");
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "Something's went wrong!");
-            response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-            response.sendRedirect("/user-profile#panel22");
-
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         }
+
+        if (!error.isEmpty()) {
+            SessionUntil.set(request, "errors11", error);
+            response.sendRedirect("/user-profile#panel22#show11");
+        }
+
+
     }
 }

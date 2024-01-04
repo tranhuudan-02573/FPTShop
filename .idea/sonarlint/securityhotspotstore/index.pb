@@ -13,14 +13,6 @@ d
 4src/main/java/vn/edu/hcmuaf/fit/dao/AbstractDAO.java,c/b/cb10d0baf38e73d14d9f10a9b868674a3b071f5a
 h
 8src/main/java/vn/edu/hcmuaf/fit/api/cer/Certificate.java,0/5/05997c05cfaf66ff75ba06a7e9a99b6588438175
-o
-?src/main/java/vn/edu/hcmuaf/fit/api/cer/DownloadJKSFileAPI.java,7/7/77efb68ada314fe9975dcb77db98046e78f91897
-u
-Esrc/main/java/vn/edu/hcmuaf/fit/api/cer/UploadCertificateFileAPI.java,d/4/d4522e5aafd93516f8c878c89c2634615e3aa749
-{
-Ksrc/main/java/vn/edu/hcmuaf/fit/controller/web/invoice/DownloadInvoice.java,c/8/c80e18aac5875d9f9e76ec6783b353607cc39029
-y
-Isrc/main/java/vn/edu/hcmuaf/fit/controller/web/invoice/UploadInvoice.java,6/5/650008e281e05186778ea7ecd33cea739209ab45
 c
 3src/main/java/vn/edu/hcmuaf/fit/api/bills/Bill.java,b/d/bd4b45224d6ab57dbda9e28af06225410222cd15
 e
@@ -45,8 +37,6 @@ e
 5src/main/java/vn/edu/hcmuaf/fit/db/JDBiConnector.java,1/8/18f86809c3ea0cf710f7cb8ea736063585a69f44
 d
 4src/main/java/vn/edu/hcmuaf/fit/db/DBProperties.java,9/0/904c1dac907523c79036dea408207c1f8ff15230
-q
-Asrc/main/java/vn/edu/hcmuaf/fit/helper/cer/PDFDigitalSigning.java,1/b/1bf57ad7f0dcca1862a5a0c005eecdec3a9b607c
 4
 task,7/f/7fbb727db4b2b6715b092505673cb5922a0d63a8
 B
@@ -291,8 +281,6 @@ i
 9src/main/java/vn/edu/hcmuaf/fit/helper/s3/S3Uploader.java,b/9/b9ecd38ec3304c631d8030ebfbc11eec826aff2d
 j
 :src/main/java/vn/edu/hcmuaf/fit/helper/pdf/PDFChecker.java,0/9/099d70e58a56afc40e14714e82828730f7586263
-i
-9src/main/java/vn/edu/hcmuaf/fit/helper/cer/MyPairKey.java,7/1/7175ed9771345286541913aaebd69aed76ba617e
 g
 7src/main/java/vn/edu/hcmuaf/fit/api/actions/Action.java,9/2/92a37b5ad5eff573ae315da3c56f51e94460e8bc
 f
@@ -347,8 +335,6 @@ p
 @src/main/java/vn/edu/hcmuaf/fit/api/bills/DownloadSignedAPI.java,0/1/01fa8130c0db162b768ba8cc8b84129a90d2e72d
 W
 'src/main/webapp/views/admin/history.jsp,a/7/a7301b251adf8c5c7850790f59845024b74b3911
-g
-7src/main/java/vn/edu/hcmuaf/fit/api/bills/View2API.java,4/0/403d9b4765a2af6d3add961e65ebe173bc5dacb0
 {
 Ksrc/main/java/vn/edu/hcmuaf/fit/controller/web/cer/RevealedCertificate.java,f/c/fc57631657e4f44e95978c94888b60cc5c40b30f
 W
@@ -367,3 +353,7 @@ k
 keyStoreFile.jks,8/c/8c4a6ef4733ca6ea7c12fd9bd4ee0f4855349cb6
 f
 6src/main/java/vn/edu/hcmuaf/fit/api/bills/ViewAPI.java,1/a/1a94c91bb9ca4880ff4b8307f6a660824daef107
+{
+Ksrc/main/java/vn/edu/hcmuaf/fit/controller/web/cer/DownloadCertificate.java,f/d/fd1bceb6938299f28e211d0610d4ba2ef600e29c
+|
+Lsrc/main/java/vn/edu/hcmuaf/fit/controller/web/cer/DownloadCertificate2.java,c/7/c7d3c0d13a6e9e6e6bda27dee1d057fa22f89d38
