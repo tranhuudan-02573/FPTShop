@@ -12,6 +12,11 @@ import org.bouncycastle.openssl.PEMKeyPair;
 import org.bouncycastle.openssl.PEMParser;
 import org.bouncycastle.openssl.jcajce.JcaPEMKeyConverter;
 import org.bouncycastle.openssl.jcajce.JcaPEMWriter;
+import org.bouncycastle.operator.ContentSigner;
+import org.bouncycastle.operator.OperatorCreationException;
+import org.bouncycastle.operator.jcajce.JcaContentSignerBuilder;
+import org.bouncycastle.pkcs.PKCS10CertificationRequest;
+import org.bouncycastle.pkcs.jcajce.JcaPKCS10CertificationRequestBuilder;
 import org.bouncycastle.x509.X509V3CertificateGenerator;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
@@ -255,7 +260,6 @@ public class Cer {
     }
 
 
-
     public static InputStream changePasswordKeyStore(InputStream keystoreInputStream, String oldPassword, String newPassword) {
         try {
             Security.addProvider(new BouncyCastleProvider());
@@ -355,6 +359,48 @@ public class Cer {
             return false;
         }
     }
+
+    public static InputStream exportCSR(InputStream jksInputStream, String password) {
+        try {
+            // Load keystore from InputStream
+            KeyStore ks = KeyStore.getInstance("PKCS12");
+            ks.load(jksInputStream, password.toCharArray());
+
+            // Get private key and certificate from keystore
+            String alias = "shopphone"; // Change this to your alias
+            KeyPair keyPair = getKeyPair(ks, alias, password);
+            X509Certificate cert = (X509Certificate) ks.getCertificate(alias);
+
+            // Create PKCS10 Certification Request
+            PKCS10CertificationRequest csr = generateCSR(keyPair, cert.getSubjectX500Principal());
+
+            // Convert CSR to InputStream
+            ByteArrayOutputStream baos = new ByteArrayOutputStream();
+            try (JcaPEMWriter pemWriter = new JcaPEMWriter(new OutputStreamWriter(baos))) {
+                pemWriter.writeObject(csr);
+            }
+
+
+            return new ByteArrayInputStream(baos.toByteArray());
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    private static KeyPair getKeyPair(KeyStore ks, String alias, String password) throws Exception {
+        PrivateKey privateKey = (PrivateKey) ks.getKey(alias, password.toCharArray());
+        Certificate cert = ks.getCertificate(alias);
+        PublicKey publicKey = cert.getPublicKey();
+        return new KeyPair(publicKey, privateKey);
+    }
+
+    private static PKCS10CertificationRequest generateCSR(KeyPair keyPair, X500Principal subjectDN) throws IOException, OperatorCreationException {
+        JcaPKCS10CertificationRequestBuilder csrBuilder = new JcaPKCS10CertificationRequestBuilder(subjectDN, keyPair.getPublic());
+        ContentSigner contentSigner = new JcaContentSignerBuilder("SHA256withRSA").build(keyPair.getPrivate());
+        return csrBuilder.build(contentSigner);
+    }
+
 
 }
 
