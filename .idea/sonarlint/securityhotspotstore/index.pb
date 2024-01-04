@@ -355,5 +355,3 @@ f
 6src/main/java/vn/edu/hcmuaf/fit/api/bills/ViewAPI.java,1/a/1a94c91bb9ca4880ff4b8307f6a660824daef107
 {
 Ksrc/main/java/vn/edu/hcmuaf/fit/controller/web/cer/DownloadCertificate.java,f/d/fd1bceb6938299f28e211d0610d4ba2ef600e29c
-|
-Lsrc/main/java/vn/edu/hcmuaf/fit/controller/web/cer/DownloadCertificate2.java,c/7/c7d3c0d13a6e9e6e6bda27dee1d057fa22f89d38

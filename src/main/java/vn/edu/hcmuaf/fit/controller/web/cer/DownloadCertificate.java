@@ -53,7 +53,7 @@ public class DownloadCertificate extends HttpServlet {
         }
 
         if (!error.isEmpty()) {
-            SessionUntil.set(request, "errors11", error);
+            SessionUntil.set(request, "errors9", error);
             response.sendRedirect("/user-profile#panel22#show11");
         }
 
