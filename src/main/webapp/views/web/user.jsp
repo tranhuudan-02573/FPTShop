@@ -344,6 +344,7 @@
                             }
 
                         %>
+                        <input type="hidden" name="viewcer-id" id="viewcer-id"/>
                         <div class="md-form mb-5">
                             <i class="fas fa-envelope prefix grey-text text-danger"></i>
                             <input type="password" id="pass-cer" required minlength="6"
@@ -2756,6 +2757,8 @@
                 })
             })
             $('.xem-cer').on('click', function (e) {
+                const id = $(this).attr('val');
+                $('#viewcer-id').val(id);
                 $('#viewDetail_cerPass').modal();
             })
             $('.down-cer').on('click', function (e) {
