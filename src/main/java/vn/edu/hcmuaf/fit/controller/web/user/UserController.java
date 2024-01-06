@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @WebServlet(urlPatterns = {"/user-profile"})
 public class UserController extends HttpServlet {
@@ -28,9 +29,12 @@ public class UserController extends HttpServlet {
 
         User u = (User) SessionUntil.get(request, Variable.Global.USER.toString());
         if (u != null) {
-            Certificate certificate = CerDAO.getInstance().getCer(" and status ='SELECTED' and userId  = " + u.getId()).get();
-            if (certificate.getEndDate().before(new Timestamp(System.currentTimeMillis())) && certificate.getStatus().equals("SELECTED")) {
-                CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where id = " + certificate.getId(), null);
+            Optional<Certificate> certificate = CerDAO.getInstance().getCer(" and status ='SELECTED' and userId  = " + u.getId());
+            if (certificate.isPresent()) {
+
+                if (certificate.get().getEndDate().before(new Timestamp(System.currentTimeMillis())) && certificate.get().getStatus().equals("SELECTED")) {
+                    CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where id = " + certificate.get().getId(), null);
+                }
             }
         }
         request.getRequestDispatcher("/views/web/user.jsp").forward(request, response);

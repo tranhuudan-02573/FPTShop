@@ -396,6 +396,8 @@
                                 cer</label>
                         </div>
                     </div>
+                    <input type="hidden" name="download-cer-id" id="download-cer-id"/>
+
                     <div class="modal-footer d-flex justify-content-between">
                         <button type="submit"
                                 class="btn btn-danger waves-effect ">Down
@@ -2759,10 +2761,12 @@
                 $('#viewDetail_cerPass').modal();
             })
             $('.down-cer').on('click', function (e) {
+                const id = $(this).attr('val');
+                $('#download-cer-id').val(id);
                 const newUrl = "/user-profile" + tabId + "#show11";
                 window.history.replaceState("", "", newUrl);
                 $('#download_cerPass').modal();
-            })
+            });
 
             $(window).on('load', function () {
                 const url = location.href.replace(/\/$/, "");
