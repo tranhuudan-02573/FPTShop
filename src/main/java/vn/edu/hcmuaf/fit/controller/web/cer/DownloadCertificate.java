@@ -24,10 +24,11 @@ public class DownloadCertificate extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         User user = (User) SessionUntil.get(request, "USER");
-
         String passwordCer = request.getParameter("password-cer-download");
-
-        Optional<Certificate> optionalCer = CerDAO.getInstance().getCer(" and userId=" + user.getId() + " and status = 'SELECTED'");
+        String idCer = (request.getParameter("download-cer-id"));
+        System.out.println("CER ID: " + idCer);
+        System.out.println("USER ID: " + user.getId());
+        Optional<Certificate> optionalCer = CerDAO.getInstance().getCer(" and id= " + (idCer) + " and userId=" + user.getId());
         List<String> error = new ArrayList<>();
         try {
             InputStream inputStream = Cer.exportCSR(optionalCer.get().getData(), passwordCer);
@@ -54,7 +55,7 @@ public class DownloadCertificate extends HttpServlet {
 
         if (!error.isEmpty()) {
             SessionUntil.set(request, "errors9", error);
-            response.sendRedirect("/user-profile#panel22#show11");
+            response.sendRedirect("/user-profile#panel25");
         }
 
 
