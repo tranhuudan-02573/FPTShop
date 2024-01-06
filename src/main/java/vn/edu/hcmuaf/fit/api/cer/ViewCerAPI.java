@@ -26,9 +26,9 @@ public class ViewCerAPI extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String password = request.getParameter("pass-cer");
+        String viewcerId = request.getParameter("viewcer-id");
         User user = (User) SessionUntil.get(request, "USER");
-        Certificate certificate = CerDAO.getInstance().getCer(" and status ='SELECTED' and userId=" + user.getId()).get();
-        System.out.println("certificate = " + certificate);
+        Certificate certificate = CerDAO.getInstance().getCer(" and id =" + viewcerId + " and userId=" + user.getId()).get();
         Map<String, String> stringStringMap = Cer.viewCertificateDetails(certificate.getData(), password);
         List<String> errors = new ArrayList<>();
         if (!stringStringMap.isEmpty()) {
