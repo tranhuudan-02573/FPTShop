@@ -36,9 +36,7 @@ public class DownloadCertificate extends HttpServlet {
                 SessionUntil.set(request, "type", "error");
                 SessionUntil.set(request, "message", "Mật khẩu không đúng!");
                 error.add("Mật khẩu không đúng!");
-                SessionUntil.set(request, "errors9", error);
                 response.setStatus(HttpServletResponse.SC_NOT_FOUND);
-                response.sendRedirect("/user-profile#panel25");
             } else {
                 byte[] dataBytes = inputStream.readAllBytes();
                 SessionUntil.set(request, "type", "success");
@@ -47,15 +45,19 @@ public class DownloadCertificate extends HttpServlet {
                 response.setStatus(HttpServletResponse.SC_ACCEPTED);
                 response.setContentType("application/pkcs12");
                 response.setHeader("Content-Disposition", "attachment; filename=\"cer-" + optionalCer.get().getId() + ".csr\"");
-                response.sendRedirect("/user-profile#panel25");
             }
         } catch (IOException e) {
             error.add("Something's went wrong!");
-            SessionUntil.set(request, "errors9", error);
             SessionUntil.set(request, "type", "error");
             SessionUntil.set(request, "message", "Something's went wrong!");
             response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+        }
+
+        if (!error.isEmpty()) {
+            SessionUntil.set(request, "errors9", error);
             response.sendRedirect("/user-profile#panel25");
         }
+
+
     }
 }
