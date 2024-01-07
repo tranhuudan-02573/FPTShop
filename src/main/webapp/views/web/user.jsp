@@ -618,7 +618,6 @@
                                 <input type="file" id="file_cer" name="file_cer" required
                                        class="form-control validate" accept=".jks">
                             </div>
-                            <label data-error="wrong" data-success="right" for="file_cer">file cer (jks)</label>
                         </div>
                     </div>
                     <div class="modal-footer d-flex justify-content-center">
