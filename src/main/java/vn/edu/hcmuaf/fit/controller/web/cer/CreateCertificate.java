@@ -1,29 +1,15 @@
 package vn.edu.hcmuaf.fit.controller.web.cer;
 
-import com.google.gson.Gson;
-import org.bouncycastle.jce.provider.BouncyCastleProvider;
-import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.api.users.User;
 import vn.edu.hcmuaf.fit.helper.cer.Cer;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
-import javax.servlet.ServletContext;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.Part;
-import java.io.*;
-import java.net.URL;
-import java.security.KeyStore;
-import java.security.PrivateKey;
-import java.security.Security;
-import java.security.cert.Certificate;
-import java.sql.Timestamp;
-import java.util.Arrays;
-import java.util.Base64;
-import java.util.Calendar;
+import java.io.IOException;
 
 @WebServlet(value = {"/create-cer"})
 public class CreateCertificate extends HttpServlet {

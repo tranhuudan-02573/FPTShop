@@ -45,6 +45,8 @@ public class ExtendCertificate extends HttpServlet {
                 List<String> err = new ArrayList<>();
                 err.add("mật khẩu cũ không đúng");
                 SessionUntil.set(req, "errors8", err);
+                SessionUntil.set(req, "type", "error");
+                SessionUntil.set(req, "message", "mật khẩu cũ không đúng");
                 resp.sendRedirect("/user-profile#panel25#show8");
             } else {
                 Certificate certificate1 = new Certificate();
@@ -60,7 +62,8 @@ public class ExtendCertificate extends HttpServlet {
             }
 
         } catch (Exception e) {
-            e.printStackTrace();
+            SessionUntil.set(req, "type", "error");
+            SessionUntil.set(req, "message", "Something's went wrong!");
             resp.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Internal Server Error");
         }
     }

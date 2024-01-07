@@ -259,20 +259,25 @@
                 $.ajax({
                     url: "/api/view-bill?id=" + id_o,
                 }).done(function (responseText) {
-                    $('#viewDetail').modal();
-                    $('#viewDetail .detail-st').text(responseText.ST);
-                    $('#viewDetail .detail-c').text(responseText.C);
-                    $('#viewDetail .detail-before').text(responseText.before);
-                    $('#viewDetail .detail-ou').text(responseText.OU);
-                    $('#viewDetail .detail-issuerDN').text(responseText.issuerDN);
-                    $('#viewDetail .detail-name').text(responseText.name);
-                    $('#viewDetail .detail-revision').text(responseText.revision);
-                    $('#viewDetail .detail-seri').text(responseText.seri);
-                    $('#viewDetail .detail-signatureCoversWholeDocument').text(responseText.signatureCoversWholeDocument);
-                    $('#viewDetail .detail-signatureIntegrityAndAuthenticity').text(responseText.signatureIntegrityAndAuthenticity);
-                    $('#viewDetail .detail-subjectAlternativeNames').text(responseText.subjectAlternativeNames);
-                    $('#viewDetail .detail-subjectDN').text(responseText.subjectDN);
-                    $('#viewDetail .detail-version').text(responseText.version);
+                    if (responseText == null) {
+                        alert('sai mật khẩu', 'error')
+                    } else {
+                        $('#viewDetail').modal();
+                        $('#viewDetail .detail-st').text(responseText.ST);
+                        $('#viewDetail .detail-c').text(responseText.C);
+                        $('#viewDetail .detail-before').text(responseText.before);
+                        $('#viewDetail .detail-ou').text(responseText.OU);
+                        $('#viewDetail .detail-issuerDN').text(responseText.issuerDN);
+                        $('#viewDetail .detail-name').text(responseText.name);
+                        $('#viewDetail .detail-revision').text(responseText.revision);
+                        $('#viewDetail .detail-seri').text(responseText.seri);
+                        $('#viewDetail .detail-signatureCoversWholeDocument').text(responseText.signatureCoversWholeDocument);
+                        $('#viewDetail .detail-signatureIntegrityAndAuthenticity').text(responseText.signatureIntegrityAndAuthenticity);
+                        $('#viewDetail .detail-subjectAlternativeNames').text(responseText.subjectAlternativeNames);
+                        $('#viewDetail .detail-subjectDN').text(responseText.subjectDN);
+                        $('#viewDetail .detail-version').text(responseText.version);
+                    }
+
 
                 }).fail(function () {
                     if (jqXHR.status !== 500) {

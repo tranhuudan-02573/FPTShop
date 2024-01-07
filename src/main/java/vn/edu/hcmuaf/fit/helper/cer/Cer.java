@@ -61,7 +61,6 @@ public class Cer {
             if (billInputStream.markSupported()) {
                 billInputStream.reset();
             } else {
-                // If mark is not supported, create a new ByteArrayInputStream
                 byte[] billBytes = billInputStream.readAllBytes();
                 billInputStream = new ByteArrayInputStream(billBytes);
             }
@@ -79,12 +78,19 @@ public class Cer {
 
             return new ByteArrayInputStream(signedPdfStream.toByteArray());
         } catch (Exception e) {
-            e.printStackTrace();
-            System.out.println(("Error when sign bill: " + e.getMessage()));
             return null;
         }
     }
 
+    public static boolean verifyKeyStorePassword(InputStream keystoreInputStream, String password) {
+        try {
+            KeyStore ks = KeyStore.getInstance("PKCS12");
+            ks.load(keystoreInputStream, password.toCharArray());
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
 
     public static void generateAndLoadKeyStore2(User acc, String password, String urFullname, String orgName, String orgUnit, String city, String state, String countryCode) {
         try {
@@ -189,15 +195,13 @@ public class Cer {
                 certificateDetails.put("Certificate Signature", x509Certificate.getSignature().toString());
                 certificateDetails.put("Certificate Signature Algorithm", x509Certificate.getSigAlgName());
                 certificateDetails.put("Certificate Signature Algorithm OID", x509Certificate.getSigAlgOID());
-//                certificateDetails.put("Certificate Signature Algorithm Parameters", x509Certificate.getSigAlgParams().toString());
                 certificateDetails.put("Certificate Signature Value", x509Certificate.getSignature().toString());
             }
-
+            return certificateDetails;
         } catch (CertificateException | KeyStoreException | IOException | NoSuchAlgorithmException e) {
-            throw new RuntimeException(e);
+            return null;
         }
 
-        return certificateDetails;
     }
 
 
@@ -213,50 +217,6 @@ public class Cer {
         myCertificate.setStatus(vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery());
         CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(), null);
         CerDAO.getInstance().create(myCertificate);
-    }
-
-
-    public InputStream sign(InputStream billPath, String keyStorePassword, InputStream keyStoreData) {
-        try {
-            BouncyCastleProvider provider = new BouncyCastleProvider();
-            Security.addProvider(provider);
-
-            KeyStore ks = KeyStore.getInstance("pkcs12");
-            char[] keystorePassArr = keyStorePassword.toCharArray();
-            ks.load(keyStoreData, keystorePassArr);
-
-            String alias = null;
-            Enumeration<String> aliases = ks.aliases();
-            if (aliases.hasMoreElements()) {
-                alias = aliases.nextElement();
-            } else {
-                return null;
-            }
-
-            char[] privateKeyPassArr = keyStorePassword.toCharArray();
-            PrivateKey pk = (PrivateKey) ks.getKey(alias, privateKeyPassArr);
-            Certificate[] chain = ks.getCertificateChain(alias);
-
-            IExternalDigest digest = new BouncyCastleDigest();
-            ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
-
-            PdfReader reader = new PdfReader(billPath);
-            PdfSigner signer = new PdfSigner(reader, outputStream, new StampingProperties());
-            Rectangle rect = new Rectangle(36, 250, 200, 100);
-            PdfSignatureAppearance appearance = signer.getSignatureAppearance();
-            appearance.setReason("Bill Digital Signature").setLocation("Hochiminh City").setReuseAppearance(false).setPageRect(rect).setPageNumber(1);
-            signer.setFieldName("shopphone");
-            IExternalSignature signature = new PrivateKeySignature(pk, DigestAlgorithms.SHA256, provider.getName());
-            signer.signDetached(digest, signature, chain, null, null, null, 0, PdfSigner.CryptoStandard.CMS);
-
-
-            // Return the signed document as an InputStream
-            return new ByteArrayInputStream(outputStream.toByteArray());
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
     }
 
 
@@ -305,60 +265,10 @@ public class Cer {
             System.out.println("Keystore password changed successfully.");
             return updatedKeystoreInputStream;
         } catch (Exception e) {
-            e.printStackTrace();
-        }
-        return null;
-    }
-
-    public static InputStream exportCertificate(InputStream keystoreStream, String password) {
-        try {
-            // Load keystore
-            KeyStore ks = KeyStore.getInstance("PKCS12");
-            ks.load(keystoreStream, password.toCharArray());
-
-            // Get the certificate
-            Certificate cert = ks.getCertificate("shopphone");
-
-            // Convert certificate to InputStream
-            ByteArrayOutputStream baos = new ByteArrayOutputStream();
-            ObjectOutputStream oos = new ObjectOutputStream(baos);
-            oos.writeObject(cert);
-            oos.close();
-
-            return new ByteArrayInputStream(baos.toByteArray());
-
-        } catch (Exception e) {
-            e.printStackTrace();
             return null;
         }
     }
 
-    public boolean exportCertificate(String pathKeyStore, String pathDestCSR, String passKeyStore) {
-        String command = "keytool -certreq -file " + pathDestCSR + " -alias shopphone -keystore " + pathKeyStore;
-        System.out.println(command);
-
-        try {
-            Process process = Runtime.getRuntime().exec(command);
-
-            BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(process.getOutputStream()));
-            writer.write(passKeyStore);
-            writer.write('\n');
-            writer.flush();
-
-            writer.close();
-
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                System.out.println(line);
-            }
-            reader.close();
-            return true;
-        } catch (IOException e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
 
     public static InputStream exportCSR(InputStream jksInputStream, String password) {
         try {
@@ -383,9 +293,8 @@ public class Cer {
 
             return new ByteArrayInputStream(baos.toByteArray());
         } catch (Exception e) {
-            e.printStackTrace();
+            return null;
         }
-        return null;
     }
 
     private static KeyPair getKeyPair(KeyStore ks, String alias, String password) throws Exception {
@@ -400,7 +309,6 @@ public class Cer {
         ContentSigner contentSigner = new JcaContentSignerBuilder("SHA256withRSA").build(keyPair.getPrivate());
         return csrBuilder.build(contentSigner);
     }
-
 
 }
 

@@ -33,11 +33,20 @@ public class ImportCer extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         User user = (User) SessionUntil.get(request, "USER");
+        String password = request.getParameter("import-pass-cer");
         Part filePart = request.getPart("file_cer");
-        InputStream inputStream = filePart.getInputStream();
-        saveCertificateToDatabase(user, inputStream);
-        SessionUntil.set(request, "type", "success");
-        SessionUntil.set(request, "message", "import thành công");
-        response.sendRedirect("/user-profile#panel25");
+        InputStream inputStream1 = filePart.getInputStream();
+        if (!Cer.verifyKeyStorePassword(inputStream1, password)) {
+            InputStream inputStream = filePart.getInputStream();
+            saveCertificateToDatabase(user, inputStream);
+            SessionUntil.set(request, "type", "success");
+            SessionUntil.set(request, "message", "import thành công");
+            response.sendRedirect("/user-profile#panel25");
+        } else {
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "sai mật khẩu");
+            response.sendRedirect("/user-profile#panel25");
+        }
+
     }
 }
