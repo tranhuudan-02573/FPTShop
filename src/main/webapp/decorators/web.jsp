@@ -167,11 +167,11 @@
 
     var isLoading = false;
 
-    $(window).on('beforeunload', function () {
-        isLoading = true;
-        // Hiển thị biểu tượng tải
-        $('.loader').show();
-    });
+    // $(window).on('beforeunload', function () {
+    //     isLoading = true;
+    //     // Hiển thị biểu tượng tải
+    //     $('.loader').show();
+    // });
 
 
     $(document).ready(function () {
@@ -188,22 +188,22 @@
             $('#modal_city').modal();
         });
         isLoading = false;
-        $('.loader').fadeOut('slow')
+        // $('.loader').fadeOut('slow')
     });
 
-    $(window).on('unload', function () {
-        if (isLoading) {
-            $('.loader').fadeOut('slow')
-        }
-    });
-
-    $(window).on('load', function () {
-        // clearTimeout(loaderTimeout);
-
-        isLoading = false;
-        $('.loader').fadeOut('slow')
-
-    });
+    // $(window).on('unload', function () {
+    //     if (isLoading) {
+    //         $('.loader').fadeOut('slow')
+    //     }
+    // });
+    //
+    // $(window).on('load', function () {
+    //     // clearTimeout(loaderTimeout);
+    //
+    //     isLoading = false;
+    //     $('.loader').fadeOut('slow')
+    //
+    // });
 
 
     // $(document).ready(function () {
