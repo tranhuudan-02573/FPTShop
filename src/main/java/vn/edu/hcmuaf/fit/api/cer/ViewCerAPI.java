@@ -31,15 +31,18 @@ public class ViewCerAPI extends HttpServlet {
         Certificate certificate = CerDAO.getInstance().getCer(" and id =" + viewcerId + " and userId=" + user.getId()).get();
         Map<String, String> stringStringMap = Cer.viewCertificateDetails(certificate.getData(), password);
         List<String> errors = new ArrayList<>();
-        if (!stringStringMap.isEmpty()) {
-            System.out.println("stringStringMap = " + stringStringMap);
-            SessionUntil.set(request, "stringStringMap", stringStringMap);
-        } else {
+        if (stringStringMap == null) {
+            SessionUntil.set(request, "stringStringMap", null);
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "Mật khẩu không đúng");
             errors.add("Mật khẩu không đúng");
-            System.out.println("errors = " + errors);
             SessionUntil.set(request, "errors7", errors);
+            response.sendRedirect("/user-profile#panel25#show12");
+        } else {
+            SessionUntil.set(request, "stringStringMap", stringStringMap);
+            response.sendRedirect("/user-profile#panel25");
         }
-        response.sendRedirect("/user-profile#panel25");
+
     }
 }
 

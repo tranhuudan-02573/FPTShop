@@ -516,7 +516,6 @@
                             }
 
                         %>
-                        <input type="hidden" id="tab" name="tab" value="">
                         <div class="md-form mb-5">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
                             <input type="password" id="password_cer" name="passKeyStore" required
@@ -611,6 +610,14 @@
                         </button>
                     </div>
                     <div class="modal-body mx-3">
+                        <div class="md-form mb-5">
+                            <i class="fas fa-lock prefix grey-text text-danger"></i>
+                            <input type="password" id="import-pass-cer" name="import-pass-cer" required
+                                   minlength="6"
+                                   title="Password must be at least 6 character"
+                                   class="form-control validate">
+                            <label data-error="wrong" data-success="right" for="password">Mật khẩu certificate</label>
+                        </div>
                         <div class="md-form mb-5">
                             <i class="fas fa-map-location-dot prefix text-danger"></i>
                             <div class="md-form mb-4">
@@ -779,7 +786,6 @@
                             }
 
                         %>
-                        <input type="hidden" id="tab" name="tab" value="">
                         <div class="md-form mb-5">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
                             <input type="password" id="password_cer_old" name="password_cer_old" required
@@ -844,7 +850,6 @@
                             }
 
                         %>
-                        <input type="hidden" id="tab" name="tab" value="">
                         <div class="md-form mb-5">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
                             <input type="password" id="password_cer_old_2" name="password_cer_old_2" required
@@ -979,7 +984,7 @@
                         <a class="nav-link text-dark bg-light  "
                            style="font-size: 15px;" id="abc" data-toggle="tab"
                            href="#panel27"
-                           role="tab" aria-controls="panel23-tab" aria-selected="false">Danh sách đang vận
+                           role="tab" aria-controls="panel27-tab" aria-selected="false">Danh sách đang vận
                             chuyển</a>
                     </li>
                     <%}%>
@@ -1519,10 +1524,11 @@
                                                             0
                                             ) {%>
 
-                                        <a href="<%=request.getContextPath()%>/download-bill?id=<%=orders.get(i).getBillId()%>"
-                                           class="download-order"> <i
-                                                class="fa-solid fa-file-arrow-down"></i>
-                                            download hóa đơn </a>
+                                        <a
+                                                onclick="downloadBill(this,'/download-bill?id=<%=orders.get(i).getBillId()%>')"
+                                                class="download-order">
+                                            <i class="fa-solid fa-file-arrow-down"></i> download hóa đơn
+                                        </a>
                                         <%
                                             if
                                             (
@@ -1548,8 +1554,8 @@
                                             ) {
                                         %>
 
-                                        <a href="<%=request.getContextPath()%>/download-bill-signed?id=<%=orders.get(i).getBillId()%>"
-                                           class="download-order"> <i
+                                        <a onclick="downloadBill(this,'/download-bill-signed?id=<%=orders.get(i).getBillId()%>')"
+                                           class="download-order-signed"> <i
                                                 class="fa-solid fa-file-arrow-down"></i>
                                             download hóa đơn đã ký</a>
 
@@ -1981,7 +1987,10 @@
                                         chi tiết </a>
                                         <br/>
 
-                                        <a href="/download-cer?id=<%=h.getId()%>">
+                                        <a
+
+                                                onclick="downloadBill(this,'/download-cer?id=<%=h.getId()%>')"
+                                        >
                                             <i class="fa-solid fa-download"></i>
                                             download cer </a>
                                         <br/>
@@ -2314,6 +2323,18 @@
 <content tag="local_script">
     <script src="${pageContext.request.contextPath}/lib/mdb4/js/addons/datatables.min.js"></script>
     <script>
+        // $('.download-order').click(function () {
+        //     console.log("da");
+        //     const id = $(this).data('bill-id');
+        //     window.location.assign('/download-bill?id=' + id);
+        //     alert('thành công', 'success')
+        // });
+
+        function downloadBill(element, url) {
+            window.location.assign(url);
+            alert('thành công', 'success');
+        }
+
 
         <%if(stringStringMap !=null){%>
         $('#viewDetail_cer').modal();
@@ -2546,7 +2567,9 @@
             $('#modal_extend_cer').on('show.bs.modal', function () {
                 window.history.replaceState("", "", '/user-profile' + tabId + '#show7');
             });
-
+            $('#viewDetail_cerPass').on('show.bs.modal', function () {
+                window.history.replaceState("", "", '/user-profile' + tabId + '#show12');
+            });
             $(".sign_document").click(function () {
                 let id_o = $(this).attr('val')
                 $("#order_id").val(id_o);
@@ -2577,6 +2600,9 @@
                 window.history.replaceState("", "", "/user-profile" + tabId);
             });
             $('#modal_extend_cer').on('hide.bs.modal', function () {
+                window.history.replaceState("", "", "/user-profile" + tabId);
+            });
+            $('#viewDetail_cerPass').on('hide.bs.modal', function () {
                 window.history.replaceState("", "", "/user-profile" + tabId);
             });
 // Update the URL when the "Change Password" button is clicked
@@ -2761,6 +2787,9 @@
                 const id = $(this).attr('val');
                 $('#viewcer-id').val(id);
                 $('#viewDetail_cerPass').modal();
+
+                const newUrl = "/user-profile" + tabId + "#show12";
+                window.history.replaceState("", "", newUrl);
             })
             $('.down-cer').on('click', function (e) {
                 const id = $(this).attr('val');
@@ -2820,6 +2849,7 @@
                     }, 400);
                 }
 
+
                 <% if (errors2 != null && !errors2.isEmpty()) { %>
 // Show the modal if there are errors
                 window.history.replaceState("", "", tabId + "#show2");
@@ -2845,12 +2875,19 @@
                 window.history.replaceState("", "", tabId + "#show7");
                 $('#modal_extend_cer').modal();
 
+                <% } %>   <% if (errors7 != null && !errors7.isEmpty()) { %>
+// Show the modal if there are errors
+                window.history.replaceState("", "", tabId + "#show12");
+                $('#viewDetail_cerPass').modal();
+
                 <% } %>
 // Update the URL when a tab is clicked
                 $('a[data-toggle="tab"]').on("click", function () {
                     tabId = $(this).attr("href");
                     if (tabId === '#panel21') getTinh();
-                    const newUrl = url.split("#")[0] + tabId;
+                    const currentUrl = window.location.href;
+                    console.log(tabId)
+                    const newUrl = currentUrl.split("#")[0] + tabId;
                     history.replaceState(null, null, newUrl);
                 });
 

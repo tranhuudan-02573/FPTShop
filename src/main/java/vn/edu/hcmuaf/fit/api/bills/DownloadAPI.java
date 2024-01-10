@@ -5,6 +5,7 @@ import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfReader;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
 import javax.servlet.ServletOutputStream;
@@ -42,9 +43,7 @@ public class DownloadAPI extends HttpServlet {
                      Document document = new Document(pdfDocument)) {
                     // Perform operations on the Document here if needed
                 }
-
             } catch (IOException e) {
-                e.printStackTrace();
                 response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
             }
         } else {
@@ -53,9 +52,5 @@ public class DownloadAPI extends HttpServlet {
     }
 
 
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        response.sendRedirect(request.getContextPath() + "/all-bill");
-    }
 }
 

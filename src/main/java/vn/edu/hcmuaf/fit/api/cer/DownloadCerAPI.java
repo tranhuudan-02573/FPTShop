@@ -7,6 +7,7 @@ import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
 import vn.edu.hcmuaf.fit.api.bills.Bill;
 import vn.edu.hcmuaf.fit.api.bills.BillDAO;
+import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -33,7 +34,6 @@ public class DownloadCerAPI extends HttpServlet {
 
                 // Read the entire input stream into a byte array
                 byte[] dataBytes = optionalCer.get().getData().readAllBytes();
-
                 // Send the byte array as the response output stream
                 response.getOutputStream().write(dataBytes);
             } catch (IOException e) {
@@ -46,9 +46,5 @@ public class DownloadCerAPI extends HttpServlet {
     }
 
 
-    @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        response.sendRedirect(request.getContextPath() + "/all-bill");
-    }
 }
 
