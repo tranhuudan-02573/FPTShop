@@ -24,30 +24,23 @@ import java.util.Map;
 public class PDFChecker {
 
 
-    public static boolean checkDigitalSignPDF(InputStream inputStream, String nameSign) {
-        try {
-            if (inputStream == null) {
-                return false;
-            }
-            PdfDocument pdfDoc = new PdfDocument(new PdfReader(inputStream));
-            SignatureUtil signUtil = new SignatureUtil(pdfDoc);
-            List<String> names = signUtil.getSignatureNames();
-            for (String name : names) {
-                if (name.equals(nameSign)) {
-                    PdfPKCS7 pkcs7 = signUtil.readSignatureData(name);
-                    boolean signatureIntegrityAndAuthenticity = pkcs7.verifySignatureIntegrityAndAuthenticity();
+    public static boolean checkDigitalSignPDF(InputStream inputStream, String nameSign) throws IOException, GeneralSecurityException {
+        PdfDocument pdfDoc = new PdfDocument(new PdfReader(inputStream));
+        SignatureUtil signUtil = new SignatureUtil(pdfDoc);
+        List<String> names = signUtil.getSignatureNames();
+        for (String name : names) {
+            if (name.equals(nameSign)) {
+                PdfPKCS7 pkcs7 = signUtil.readSignatureData(name);
+                boolean signatureIntegrityAndAuthenticity = pkcs7.verifySignatureIntegrityAndAuthenticity();
 //                    boolean digitalSignCheck = checkDigitalSign(pkcs7, publicKey);
 //                    System.out.println("Digital sign check OK? " + digitalSignCheck);
-                    pdfDoc.close();
-                    inputStream.close();
-                    return signatureIntegrityAndAuthenticity;
-                }
+                pdfDoc.close();
+                inputStream.close();
+                return signatureIntegrityAndAuthenticity;
             }
-            pdfDoc.close();
-            inputStream.close();
-        } catch (IOException | GeneralSecurityException e) {
-            e.printStackTrace();
         }
+        pdfDoc.close();
+        inputStream.close();
         return false;
     }
 

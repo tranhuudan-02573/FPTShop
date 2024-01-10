@@ -11,6 +11,8 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.security.GeneralSecurityException;
+import java.util.List;
 
 
 @WebServlet(name = "ViewBillServlet", value = "/api/verify-bill")
@@ -31,12 +33,39 @@ public class VerifyAPI extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String id = request.getParameter("id");
-        Bill bill = BillDAO.getInstance().getBill(" and id=" + id).get();
-        boolean verificationResult = PDFChecker.checkDigitalSignPDF(bill.getDataSign(), "sig");
-        Gson gson = new Gson();
-        String json = gson.toJson(verificationResult);
-        response.setContentType("application/json");
-        response.setCharacterEncoding("UTF-8");
-        response.getWriter().write(json);
+        System.out.println(id);
+        if (id == null) {
+            List<Bill> bills = BillDAO.getInstance().listBill("");
+            boolean json = true;
+            Gson gson = new Gson();
+            for (Bill bill : bills
+            ) {
+                try {
+                    PDFChecker.checkDigitalSignPDF(bill.getDataSign(), "sig");
+                } catch (GeneralSecurityException e) {
+                    json = false;
+                }
+            }
+
+            String json1 = gson.toJson(json);
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            response.getWriter().write(json1);
+        } else {
+            Bill bill = BillDAO.getInstance().getBill(" and id=" + id).get();
+            String json;
+            Gson gson = new Gson();
+            try {
+                boolean verificationResult = PDFChecker.checkDigitalSignPDF(bill.getDataSign(), "sig");
+                json = gson.toJson(verificationResult ? "success" : "warning");
+            } catch (GeneralSecurityException e) {
+
+                json = gson.toJson("error");
+            }
+
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            response.getWriter().write(json);
+        }
     }
 }

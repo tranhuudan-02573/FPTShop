@@ -359,3 +359,5 @@ e
 5src/main/java/vn/edu/hcmuaf/fit/filter/CerFilter.java,3/0/30c4a09425222c4c598ff0d586311fcbea6e5b7d
 p
 @src/main/webapp/views/admin/manage/cer/certificateManagement.jsp,7/e/7e5dc7589b67221dcac9174ec5854b509bfa4dc3
+`
+0src/main/webapp/views/admin/manage/cer/index.jsp,6/0/604ab0c28c02ff4e8af1c83bfaf4b03463922388

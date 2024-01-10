@@ -53,6 +53,9 @@
 
                     <div>
                         <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
+                            <i class="fa-solid fa-check-to-slot"></i>
+                        </button>
+                        <button type="button" class="btn btn-outline-white btn-rounded btn-sm px-2">
                             <i class="fa-solid fa-rotate-left"></i>
                         </button>
                         <button id="btn_show" type="button"
@@ -305,18 +308,44 @@
                     url: "/api/verify-bill?id=" + id_o,
                 }).done(function (responseText) {
                     console.log(responseText)
-                    if (responseText === "true") {
+                    if (responseText === "success") {
                         alert(' đã ký và thành công', 'success')
-                    } else {
-                        alert('chưa ký hoặc ký thất bại', 'warning')
+                    }
+                    if (responseText === "warning") {
+                        alert('chưa ký  ', 'warning')
+                    }
+                    if (responseText === "error") {
+                        alert('ký thất bại', 'error')
                     }
                 }).fail(function () {
+                    let jqXHR = $.ajax();
                     if (jqXHR.status !== 500) {
                         warningAlert('Lỗi liệu lỗi');
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
                 });
             });
 
+            function check() {
+                $.ajax({
+                    url: "/api/verify-bill"
+                }).done(function (responseText) {
+                    if (responseText) {
+                        alert('tất cả đều ổn', 'success')
+                    } else {
+                        alert('bị lỗi chũ ký', 'error')
+                    }
+                }).fail(function () {
+                    let jqXHR = $.ajax();
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                });
+            }
+
+            check();
+            $(".fa-check-to-slot").click(function () {
+                check();
+            });
             $('table#detail').DataTable({
                 "scrollY": "100vh",
                 "scrollCollapse": true,
