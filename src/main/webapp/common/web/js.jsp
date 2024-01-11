@@ -9,9 +9,14 @@
 <script src="<c:url value='/lib/jquery.serializejson.js'/>"></script>
 <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.17/dist/fancybox/fancybox.umd.js"></script>
 
+
+<script src="<c:url value='/js/web/highcharts.js'/>"></script>
+
+<script src="<c:url value='/js/web/accessibility.js'/>"></script>
+
+<script src="<c:url value='/js/web/export-data.js'/>"></script>
+
+<script src="<c:url value='/js/web/timeline.js'/>"></script>
+<script src="<c:url value='/js/web/exporting.js'/>"></script>
+
 <!-- Nhúng thư viện Highcharts -->
-<script src="https://code.highcharts.com/highcharts.js"></script>
-<script src="https://code.highcharts.com/modules/exporting.js"></script>
-<script src="https://code.highcharts.com/modules/export-data.js"></script>
-<script src="https://code.highcharts.com/modules/accessibility.js"></script>
-<script src="https://code.highcharts.com/modules/timeline.js"></script>

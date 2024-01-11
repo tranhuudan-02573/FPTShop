@@ -13,9 +13,7 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.io.BufferedInputStream;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
+import java.io.*;
 import java.util.Optional;
 
 @WebServlet(name = "DownloadBillServlet", value = "/download-bill")
@@ -33,15 +31,15 @@ public class DownloadAPI extends HttpServlet {
                 response.setHeader("Content-Disposition", "attachment; filename=\"bill-" + id + ".pdf\"");
 
                 // Read the entire input stream into a byte array
-                byte[] dataBytes = optionalBill.get().getData().readAllBytes();
+                InputStream dataBytes = optionalBill.get().getData();
 
-                // Create PdfDocument and Document objects
-                try (ByteArrayInputStream bis = new ByteArrayInputStream(dataBytes);
-                     PdfReader pdfReader = new PdfReader(bis);
-                     PdfWriter pdfWriter = new PdfWriter(response.getOutputStream());
-                     PdfDocument pdfDocument = new PdfDocument(pdfReader, pdfWriter);
-                     Document document = new Document(pdfDocument)) {
-                    // Perform operations on the Document here if needed
+                // Use try-with-resources for better resource management
+                try (OutputStream os = response.getOutputStream(); ByteArrayInputStream bis = new ByteArrayInputStream(dataBytes.readAllBytes())) {
+                    byte[] buffer = new byte[8192];
+                    int bytesRead;
+                    while ((bytesRead = bis.read(buffer, 0, 8192)) != -1) {
+                        os.write(buffer, 0, bytesRead);
+                    }
                 }
             } catch (IOException e) {
                 response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);

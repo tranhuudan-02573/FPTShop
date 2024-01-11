@@ -1,6 +1,7 @@
 package vn.edu.hcmuaf.fit.api.bills;
 
 import com.google.gson.Gson;
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import vn.edu.hcmuaf.fit.helper.pdf.PDFChecker;
 
 import javax.servlet.ServletException;
@@ -12,10 +13,11 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.security.GeneralSecurityException;
+import java.security.Security;
 import java.util.List;
 
 
-@WebServlet(name = "ViewBillServlet", value = "/api/verify-bill")
+@WebServlet(value = "/api/verify-bill")
 public class VerifyAPI extends HttpServlet {
     public static InputStream get(InputStream in) throws IOException {
         if (in.markSupported()) {
@@ -33,17 +35,18 @@ public class VerifyAPI extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String id = request.getParameter("id");
-        System.out.println(id);
         if (id == null) {
             List<Bill> bills = BillDAO.getInstance().listBill("");
             boolean json = true;
             Gson gson = new Gson();
-            for (Bill bill : bills
-            ) {
-                try {
-                    PDFChecker.checkDigitalSignPDF(bill.getDataSign(), "sig");
-                } catch (GeneralSecurityException e) {
-                    json = false;
+            for (Bill bill : bills) {
+                if (bill.getDataSign() != null) {
+                    try {
+
+                        PDFChecker.checkDigitalSignPDF(bill.getDataSign(), "sig");
+                    } catch (GeneralSecurityException e) {
+                        json = false;
+                    }
                 }
             }
 
@@ -53,19 +56,27 @@ public class VerifyAPI extends HttpServlet {
             response.getWriter().write(json1);
         } else {
             Bill bill = BillDAO.getInstance().getBill(" and id=" + id).get();
-            String json;
+            String json = "warning";
             Gson gson = new Gson();
-            try {
-                boolean verificationResult = PDFChecker.checkDigitalSignPDF(bill.getDataSign(), "sig");
-                json = gson.toJson(verificationResult ? "success" : "warning");
-            } catch (GeneralSecurityException e) {
+            if (bill.getDataSign() != null) {
+                try {
+                    boolean verificationResult = PDFChecker.checkDigitalSignPDF(bill.getDataSign(), "sig");
+                    json = gson.toJson(verificationResult ? "success" : "error");
 
-                json = gson.toJson("error");
+                } catch (GeneralSecurityException e) {
+                    json = gson.toJson("warning");
+                }
             }
 
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
             response.getWriter().write(json);
         }
+    }
+
+    @Override
+    public void init() throws ServletException {
+        Security.addProvider(new BouncyCastleProvider());
+        super.init();
     }
 }

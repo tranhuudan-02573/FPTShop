@@ -850,6 +850,7 @@
                             }
 
                         %>
+                        <input type="hidden" name="cerId" id="cerId5"/>
                         <div class="md-form mb-5">
                             <i class="fas fa-lock prefix grey-text text-danger"></i>
                             <input type="password" id="password_cer_old_2" name="password_cer_old_2" required
@@ -1999,7 +2000,8 @@
                                             download detail cer </a>
                                         <% if (h.getStatus().equals("EXPIRED")) { %>
                                         <br/>
-                                        <a class="extend-cer"> <i class="fa-solid fa-recycle"></i> gia hạn</a>
+                                        <a val="<%=h.getId()%>" class="extend-cer"> <i class="fa-solid fa-recycle"></i>
+                                            gia hạn</a>
                                         <%}%>
                                     </td>
                                 </tr>
@@ -2381,6 +2383,56 @@
             %>
         let table2;
         let table4;
+        <%
+                  List<Order> os = user.tranning();
+                  if(!os.isEmpty()){
+                  for (Order ooo:os){%>
+        $('<div>').attr('id', 'timeline<%=ooo.getId()%>').appendTo('#timeline');
+        Highcharts.chart('timeline<%=ooo.getId()%>', {
+            chart: {
+                type: 'timeline'
+            },
+            accessibility: {
+                screenReaderSection: {
+                    beforeChartFormat: '<h5>{chartTitle}</h5>' +
+                        '<div>{typeDescription}</div>' +
+                        '<div>{chartSubtitle}</div>' +
+                        '<div>{chartLongdesc}</div>' +
+                        '<div>{viewTableButton}</div>'
+                },
+                point: {
+                    valueDescriptionFormat: '{index}. {point.label}. {point.description}.'
+                }
+            },
+            xAxis: {
+                visible: false
+            },
+            yAxis: {
+                visible: false
+            },
+            title: {
+                text: 'Order <%=ooo.getId()%> '
+            },
+            colors: [
+                '#4185F3',
+                '#427CDD',
+                '#406AB2',
+            ],
+            series: [{
+                data: [{
+                    name: '<%=ooo.getCreated_at()%> ngày tạo',
+                    description: '<%=ooo.getTotalMount()%> cái'
+                }, {
+                    name: '<%=ooo.getUpdated_at()%> ngày xác nhận',
+                    description: '<%=ooo.getTotal()%> đ '
+                }, {
+                    name: '<%=ooo.getTimeTran()%> ngày đến',
+                    description: '<%=ooo.getFeeship()%> đ '
+                }]
+            }]
+        });
+        <%}%>
+        <%}%>
 
         function checkPasswordMatch2() {
             const password = $("#password");
@@ -2622,6 +2674,7 @@
                 $('#modal_change_pass_cer').modal();
             });
             $(".extend-cer").click(function () {
+                $('#cerId5').val($(this).attr('val'));
                 const newUrl = "/user-profile" + tabId + "#show7";
                 window.history.replaceState("", "", newUrl);
                 $('#modal_extend_cer').modal();
@@ -2945,56 +2998,7 @@
             $('#dtMaterialDesignExample_wrapper .dataTables_filter').find('label').remove();
             $('#dtMaterialDesignExample_paginate .pagination').addClass('pg-red');
 
-            <%
-            List<Order> os = user.tranning();
-            if(!os.isEmpty()){
-            for (Order ooo:os){%>
-            $('<div>').attr('id', 'timeline<%=ooo.getId()%>').appendTo('#timeline');
-            Highcharts.chart('timeline<%=ooo.getId()%>', {
-                chart: {
-                    type: 'timeline'
-                },
-                accessibility: {
-                    screenReaderSection: {
-                        beforeChartFormat: '<h5>{chartTitle}</h5>' +
-                            '<div>{typeDescription}</div>' +
-                            '<div>{chartSubtitle}</div>' +
-                            '<div>{chartLongdesc}</div>' +
-                            '<div>{viewTableButton}</div>'
-                    },
-                    point: {
-                        valueDescriptionFormat: '{index}. {point.label}. {point.description}.'
-                    }
-                },
-                xAxis: {
-                    visible: false
-                },
-                yAxis: {
-                    visible: false
-                },
-                title: {
-                    text: 'Order <%=ooo.getId()%> '
-                },
-                colors: [
-                    '#4185F3',
-                    '#427CDD',
-                    '#406AB2',
-                ],
-                series: [{
-                    data: [{
-                        name: '<%=ooo.getCreated_at()%> ngày tạo',
-                        description: '<%=ooo.getTotalMount()%> cái'
-                    }, {
-                        name: '<%=ooo.getUpdated_at()%> ngày xác nhận',
-                        description: '<%=ooo.getTotal()%> đ '
-                    }, {
-                        name: '<%=ooo.getTimeTran()%> ngày đến',
-                        description: '<%=ooo.getFeeship()%> đ '
-                    }]
-                }]
-            });
-            <%}%>
-            <%}%>
+
         });
         <%}%>
         $(document).ready(function () {

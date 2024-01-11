@@ -20,7 +20,7 @@ public class Bill extends Base<Bill> implements Serializable {
     private transient InputStream dataSign;
     private String status;
     private Integer cerId;
-
+    private String hash;
     public Certificate _cer() {
         return CerDAO.getInstance().getCer(" and id = " + cerId).get();
     }

@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.web.cer;
 
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.api.cer.Certificate;
 import vn.edu.hcmuaf.fit.api.users.User;
@@ -14,6 +15,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.security.Security;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +29,6 @@ public class ExtendCertificate extends HttpServlet {
             // If mark is not supported, create a new ByteArrayInputStream
             byte[] billBytes = in.readAllBytes();
             in = new ByteArrayInputStream(billBytes);
-
         }
         return in;
     }
@@ -35,10 +36,13 @@ public class ExtendCertificate extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         try {
+            String cerId = req.getParameter("cerId");
             String passwordCerOld = req.getParameter("password_cer_old_2");
+            System.out.println(passwordCerOld);
             String passwordCerNew = req.getParameter("password_cer_new_2");
+            System.out.println(passwordCerNew);
             User user = (User) SessionUntil.get(req, "USER");
-            Certificate certificate = CerDAO.getInstance().getCer(" and userId = " + user.getId() + " and status='SELECTED'").get();
+            Certificate certificate = CerDAO.getInstance().getCer(" and userId = " + user.getId() + " and status='EXPIRED' and id = " + cerId).get();
             InputStream cer = certificate.getData();
             InputStream inputStream = Cer.changePasswordKeyStore(cer, passwordCerOld, passwordCerNew);
             if (inputStream == null) {
@@ -68,5 +72,9 @@ public class ExtendCertificate extends HttpServlet {
         }
     }
 
-
+    @Override
+    public void init() throws ServletException {
+        Security.addProvider(new BouncyCastleProvider());
+        super.init();
+    }
 }

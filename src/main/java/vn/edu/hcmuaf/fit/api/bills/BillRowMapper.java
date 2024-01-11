@@ -20,6 +20,7 @@ public class BillRowMapper implements RowMapper<Bill> {
         bill.setCreated_at(rs.getTimestamp("created_at"));
         bill.setUpdated_at(rs.getTimestamp("updated_at"));
         bill.setStatus(rs.getString("status"));
+        bill.setHash(rs.getString("hash"));
         if (rs.getBlob("data_sign") != null) {
             bill.setDataSign(rs.getBlob("data_sign").getBinaryStream());
         }

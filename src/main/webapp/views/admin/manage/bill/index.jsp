@@ -170,7 +170,7 @@
 
                     <div class="table-wrapper">
                         <!--Table-->
-                        <table id="detail" class="table border table-hover mb-0">
+                        <table id="detail5" class="table border table-hover mb-0">
 
                             <!--Table head-->
                             <thead>
@@ -224,11 +224,8 @@
                                 </td>
 
                                 <td>
-
-                                    <a><i val="<%=bills.get(i).getId()%>" class="far fa-trash-alt"></i></a>
-
-                                    <a val="<%=bills.get(i).getId()%>" class="sign_document"><i
-                                            class="fa-solid fa-signature"></i></a>
+                                    <a class="sign_document"><i
+                                            val="<%=bills.get(i).getId()%>" class="fa-solid fa-signature"></i></a>
                                     <%if (bills.get(i).getStatus().equals("đã ký")) {%>
                                     <a><i val="<%=bills.get(i).getId()%>"
                                           class="fa-solid fa-arrows-to-eye"></i></a>
@@ -257,6 +254,7 @@
 
     <script>
         $(document).ready(function () {
+
             $(".fa-arrows-to-eye").click(function () {
                 let id_o = $(this).attr('val')
                 $.ajax({
@@ -288,42 +286,7 @@
                     } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
                 });
             });
-            $(' tbody').on('click', 'i.fa-trash-alt', function () {
-                data = {
 
-                    id: $(this).attr('val')
-                }
-                dele(data, "/api/cap");
-            });
-            $('#delete').on('click', function () {
-                data = {
-
-                    id: $(this).attr('val')
-                }
-                dele(data, "/api/cap");
-            })
-            $(".sign_document").click(function () {
-                let id_o = $(this).attr('val')
-                $.ajax({
-                    url: "/api/verify-bill?id=" + id_o,
-                }).done(function (responseText) {
-                    console.log(responseText)
-                    if (responseText === "success") {
-                        alert(' đã ký và thành công', 'success')
-                    }
-                    if (responseText === "warning") {
-                        alert('chưa ký  ', 'warning')
-                    }
-                    if (responseText === "error") {
-                        alert('ký thất bại', 'error')
-                    }
-                }).fail(function () {
-                    let jqXHR = $.ajax();
-                    if (jqXHR.status !== 500) {
-                        warningAlert('Lỗi liệu lỗi');
-                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
-                });
-            });
 
             function check() {
                 $.ajax({
@@ -346,15 +309,62 @@
             $(".fa-check-to-slot").click(function () {
                 check();
             });
-            $('table#detail').DataTable({
+            // $('table#detail').DataTable({
+            //     "scrollY": "100vh",
+            //     "scrollCollapse": true,
+            //     "paging": true,
+            //     "pagingType": "full_numbers"
+            // });
+            // $('.dataTables_length').addClass('bs-select');
+            // // SideNav Initialization
+            $("i.fa-signature").click(function () {
+                let id_o = $(this).attr('val')
+                console.log(id_o)
+                $.ajax({
+                    url: "/api/verify-bill?id=" + id_o,
+                }).done(function (responseText) {
+                    console.log(responseText)
+                    if (responseText === "success") {
+                        alert(' đã ký và thành công', 'success')
+                    }
+                    if (responseText === "warning") {
+                        alert('chưa ký  ', 'warning')
+                    }
+                    if (responseText === "error") {
+                        alert('ký thất bại', 'error')
+                    }
+                }).fail(function () {
+                    let jqXHR = $.ajax();
+                    if (jqXHR.status !== 500) {
+                        warningAlert('Lỗi liệu lỗi');
+                    } else warningAlert("Xảy ra lỗi. <br/>Vui lòng liên hệ Admin.");
+                });
+            });
+            $('table#detail5').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print', {
+                        text: 'JSON',
+                        action: function (e, dt, button, config) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob([JSON.stringify(data)]),
+                                'Export.json'
+                            );
+                        }
+                    }, {
+                        extend: 'colvis',
+                        collectionLayout: 'fixed columns',
+                        collectionTitle: 'Column visibility control'
+                    }
+                ],
                 "scrollY": "100vh",
                 "scrollCollapse": true,
                 "paging": true,
-                "pagingType": "full_numbers"
-            });
-            $('.dataTables_length').addClass('bs-select');
-            // SideNav Initialization
+                "pagingType": "full_numbers",
 
+            });
 
         })
     </script>

@@ -4,6 +4,7 @@ import com.itextpdf.kernel.colors.ColorConstants;
 import com.itextpdf.kernel.colors.DeviceRgb;
 import com.itextpdf.kernel.geom.PageSize;
 import com.itextpdf.kernel.pdf.PdfDocument;
+import com.itextpdf.kernel.pdf.PdfDocumentInfo;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
 import com.itextpdf.layout.borders.Border;
@@ -12,16 +13,22 @@ import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Table;
 import com.itextpdf.layout.properties.TextAlignment;
 import com.itextpdf.layout.properties.VerticalAlignment;
+import vn.edu.hcmuaf.fit.api.caps.Cap;
+import vn.edu.hcmuaf.fit.api.colors.Color;
+import vn.edu.hcmuaf.fit.api.orderDetail.OrderDetail;
+import vn.edu.hcmuaf.fit.api.phones.Phone;
 import vn.edu.hcmuaf.fit.controller.web.cart.PaymentController;
 import vn.edu.hcmuaf.fit.helper.format.FormatMoney;
 import vn.edu.hcmuaf.fit.helper.format.FormatTime;
 
 import java.io.*;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 
 public class GenderPdf {
 
 
-    public static InputStream generatePDF(PaymentController.Order2 orders) {
+    public static InputStream generatePDF(PaymentController.Order2 orders, String hash) {
 
         DeviceRgb deviceRgb = new DeviceRgb(63, 169, 219);
         try (ByteArrayOutputStream outputStream = new ByteArrayOutputStream()) {
@@ -30,7 +37,8 @@ public class GenderPdf {
             PdfDocument pdfDocument = new PdfDocument(pdfWriter);
             Document document = new Document(pdfDocument);
             pdfDocument.setDefaultPageSize(PageSize.A4);
-
+            PdfDocumentInfo documentInfo = pdfDocument.getDocumentInfo();
+            documentInfo.setMoreInfo("hash", hash);
             float col = 280f;
             float[] columnWidth = {col, col};
             Table table = new Table(columnWidth);

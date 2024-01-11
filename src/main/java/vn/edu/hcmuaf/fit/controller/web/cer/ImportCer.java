@@ -36,7 +36,7 @@ public class ImportCer extends HttpServlet {
         String password = request.getParameter("import-pass-cer");
         Part filePart = request.getPart("file_cer");
         InputStream inputStream1 = filePart.getInputStream();
-        if (!Cer.verifyKeyStorePassword(inputStream1, password)) {
+        if (Cer.verifyKeyStorePassword(inputStream1, password)) {
             InputStream inputStream = filePart.getInputStream();
             saveCertificateToDatabase(user, inputStream);
             SessionUntil.set(request, "type", "success");

@@ -1,21 +1,13 @@
 package vn.edu.hcmuaf.fit.api.bills;
 
-
-import com.itextpdf.kernel.pdf.PdfDocument;
-import com.itextpdf.kernel.pdf.PdfReader;
-import com.itextpdf.kernel.pdf.PdfWriter;
-import com.itextpdf.layout.Document;
 import vn.edu.hcmuaf.fit.until.SessionUntil;
 
 import javax.servlet.ServletException;
-import javax.servlet.ServletOutputStream;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.io.BufferedInputStream;
-import java.io.ByteArrayInputStream;
-import java.io.IOException;
+import java.io.*;
 import java.util.Optional;
 
 @WebServlet(value = "/download-bill-signed")
@@ -27,21 +19,21 @@ public class DownloadSignedAPI extends HttpServlet {
 
         if (optionalBill.isPresent()) {
             try {
-                // Set response headers for PDF download
                 response.setContentType("application/pdf");
-                response.setHeader("Content-Disposition", "attachment; filename=\"bill-signed" + id + ".pdf\"");
+                response.setHeader("Content-Disposition", "attachment; filename=bill-signed" + id + ".pdf");
 
                 // Read the entire input stream into a byte array
-                byte[] dataBytes = optionalBill.get().getDataSign().readAllBytes();
+                InputStream dataBytes = optionalBill.get().getDataSign();
 
-                // Create PdfDocument and Document objects
-                try (ByteArrayInputStream bis = new ByteArrayInputStream(dataBytes);
-                     PdfReader pdfReader = new PdfReader(bis);
-                     PdfWriter pdfWriter = new PdfWriter(response.getOutputStream());
-                     PdfDocument pdfDocument = new PdfDocument(pdfReader, pdfWriter);
-                     Document document = new Document(pdfDocument)) {
-                    // Perform operations on the Document here if needed
+                // Use try-with-resources for better resource management
+                try (OutputStream os = response.getOutputStream(); ByteArrayInputStream bis = new ByteArrayInputStream(dataBytes.readAllBytes())) {
+                    byte[] buffer = new byte[8192];
+                    int bytesRead;
+                    while ((bytesRead = bis.read(buffer, 0, 8192)) != -1) {
+                        os.write(buffer, 0, bytesRead);
+                    }
                 }
+
                 SessionUntil.set(request, "type", "success");
                 SessionUntil.set(request, "message", "Download thành công!");
             } catch (IOException e) {

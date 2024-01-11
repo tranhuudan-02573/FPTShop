@@ -11,6 +11,7 @@
 <%@ page import="vn.edu.hcmuaf.fit.api.nhapxuat.chitietnhap.ImportInvoiceDetailDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phones.PhoneDAO" %>
 <%@ page import="vn.edu.hcmuaf.fit.api.phones.Phone" %>
+<%@ page import="vn.edu.hcmuaf.fit.until.CookieUntil" %>
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%@include file="/common/taglib.jsp" %>
 
@@ -276,7 +277,7 @@
                             <!--Table body-->
                             <tbody>
                             <% String id = request.getParameter("id");
-                                List<ImportInvoiceDetail> ods =   ImportInvoiceDetailDAO.getInstance().list(" and import_invoiceId = " + id, ImportInvoiceDetail.class, null, null, null, null);
+                                List<ImportInvoiceDetail> ods = ImportInvoiceDetailDAO.getInstance().list(" and import_invoiceId = " + id, ImportInvoiceDetail.class, null, null, null, null);
                                 if (ods != null && !ods.isEmpty()) {
                                     for (int i = 0; i < ods.size(); i++) {
 
@@ -285,7 +286,7 @@
 
                                 <td><%=i%>
                                 </td>
-                                <td><%=ods.get(i)._phone().getPhoneCap2().buildName()%>
+                                <td><%=ods.get(i)._phone().getPhoneCap2(CookieUntil.get("tinh", request)).buildName()%>
                                 </td>
                                 <td><img src="<%=ods.get(i)._phone().getThumbnail()%>" width="50px" height="50px"/>
                                 </td>

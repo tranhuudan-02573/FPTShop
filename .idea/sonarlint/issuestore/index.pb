@@ -361,3 +361,17 @@ p
 @src/main/webapp/views/admin/manage/cer/certificateManagement.jsp,7/e/7e5dc7589b67221dcac9174ec5854b509bfa4dc3
 `
 0src/main/webapp/views/admin/manage/cer/index.jsp,6/0/604ab0c28c02ff4e8af1c83bfaf4b03463922388
+r
+Bsrc/main/java/vn/edu/hcmuaf/fit/controller/web/user/ResetPass.java,9/9/99efb59f4263956a0f3eff0334cfb7bb36538f01
+k
+;src/main/webapp/views/admin/manage/import/import_detail.jsp,b/4/b4253edc5e8afb784b62f15f756597355d276ec1
+f
+6src/main/java/vn/edu/hcmuaf/fit/filter/CerFilter2.java,f/5/f51b5a47b7c9a5091bf89b868574ef1c1da1179c
+n
+>src/main/java/vn/edu/hcmuaf/fit/config/google/GoogleUtils.java,d/0/d089db3f802a4d6e7a766d698bccd8b71378ac05
+p
+@src/main/java/vn/edu/hcmuaf/fit/api/orderDetail/OrderDetail.java,b/3/b3b74218dc998df3d9b12d68cc453bb15e8bb3c2
+e
+5src/main/java/vn/edu/hcmuaf/fit/api/colors/Color.java,6/7/6727e2b4ac02e806da6935b9f2b25ad1179a28a7
+a
+1src/main/java/vn/edu/hcmuaf/fit/api/caps/Cap.java,f/3/f35d9c1f483eab96778b4fcae0d9f4b7edd21135

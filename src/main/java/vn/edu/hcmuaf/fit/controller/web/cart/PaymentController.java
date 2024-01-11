@@ -44,6 +44,8 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.*;
 import java.net.URISyntaxException;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
@@ -196,10 +198,13 @@ public class PaymentController extends HttpServlet {
             SessionUntil.set(request, "message", "Kiểm tra email để xem chi tiết đơn hàng và xác nhận đặt hàng");
             int idcus2 = user != null ? user.getId() : order.getCustomerId();
 
-            InputStream check = GenderPdf.generatePDF(order2);
+            String hash = hashString(order2.toString());
+
+            InputStream check = GenderPdf.generatePDF(order2, hash);
 
             Bill bill = new Bill();
             bill.setStatus("chưa ký");
+            bill.setHash(hash);
             bill.setData(check);
             bill.setTimestamp(System.currentTimeMillis());
             bill.setUserId(idcus2);
@@ -211,6 +216,30 @@ public class PaymentController extends HttpServlet {
         }
     }
 
+    public static String hashString(String input) {
+        try {
+            // Tạo đối tượng MessageDigest với thuật toán SHA-256
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+
+            // Chuyển đổi chuỗi thành mảng byte
+            byte[] encodedhash = digest.digest(input.getBytes());
+
+            // Chuyển đổi mảng byte thành chuỗi hex
+            StringBuilder hexString = new StringBuilder();
+            for (byte b : encodedhash) {
+                String hex = Integer.toHexString(0xff & b);
+                if (hex.length() == 1) hexString.append('0');
+                hexString.append(hex);
+            }
+
+            return hexString.toString();
+
+        } catch (NoSuchAlgorithmException e) {
+            // Xử lý nếu thuật toán không được hỗ trợ
+            e.printStackTrace();
+            return null;
+        }
+    }
 
     @Override
     protected void doPut(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
@@ -247,7 +276,7 @@ public class PaymentController extends HttpServlet {
 
     @AllArgsConstructor
     @Data
-    public class Order2 extends Base<vn.edu.hcmuaf.fit.api.orders.Order> implements Serializable {
+    public static class Order2 extends Base<vn.edu.hcmuaf.fit.api.orders.Order> implements Serializable {
 
         private Order order;
         private List<OrderDetail2> orderDetails;
@@ -264,7 +293,7 @@ public class PaymentController extends HttpServlet {
     @AllArgsConstructor
     @NoArgsConstructor
     @Data
-    public class OrderDetail2 extends Base<vn.edu.hcmuaf.fit.api.orders.Order> implements Serializable {
+    public static class OrderDetail2 extends Base<vn.edu.hcmuaf.fit.api.orders.Order> implements Serializable {
         private OrderDetail orderDetail;
         private Phone phone;
         private Color color;

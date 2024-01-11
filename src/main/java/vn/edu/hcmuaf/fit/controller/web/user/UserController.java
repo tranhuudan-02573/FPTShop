@@ -32,7 +32,8 @@ public class UserController extends HttpServlet {
             Optional<Certificate> certificate = CerDAO.getInstance().getCer(" and status ='SELECTED' and userId  = " + u.getId());
             if (certificate.isPresent()) {
 
-                if (certificate.get().getEndDate().before(new Timestamp(System.currentTimeMillis())) && certificate.get().getStatus().equals("SELECTED")) {
+                if (certificate.get().getEndDate().before(
+                        new Timestamp(System.currentTimeMillis())) && certificate.get().getStatus().equals("SELECTED")) {
                     CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where id = " + certificate.get().getId(), null);
                 }
             }
