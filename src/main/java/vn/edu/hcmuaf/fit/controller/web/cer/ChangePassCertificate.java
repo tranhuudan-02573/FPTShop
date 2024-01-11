@@ -1,5 +1,6 @@
 package vn.edu.hcmuaf.fit.controller.web.cer;
 
+import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import vn.edu.hcmuaf.fit.api.cer.CerDAO;
 import vn.edu.hcmuaf.fit.api.cer.Certificate;
 import vn.edu.hcmuaf.fit.api.users.User;
@@ -14,6 +15,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.security.Security;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -35,14 +37,18 @@ public class ChangePassCertificate extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         try {
             String passwordCerOld = req.getParameter("password_cer_old");
+            System.out.println(passwordCerOld);
             String passwordCerNew = req.getParameter("password_cer_new");
+            System.out.println(passwordCerNew);
             User user = (User) SessionUntil.get(req, "USER");
             Certificate certificate = CerDAO.getInstance().getCer(" and userId = " + user.getId() + " and status='SELECTED'").get();
-            InputStream cer = certificate.getData();
-            InputStream inputStream = Cer.changePasswordKeyStore(cer, passwordCerOld, passwordCerNew);
+            System.out.println(certificate);
+            InputStream inputStream = Cer.changePasswordKeyStore(certificate.getData(), passwordCerOld, passwordCerNew);
             if (inputStream == null) {
                 List<String> err = new ArrayList<>();
                 err.add("mật khẩu cũ không đúng");
+                SessionUntil.set(req, "type", "error");
+                SessionUntil.set(req, "message", "mật khẩu cũ không đúng");
                 SessionUntil.set(req, "errors5", err);
                 resp.sendRedirect("/user-profile#panel25#show8");
             } else {
@@ -63,5 +69,9 @@ public class ChangePassCertificate extends HttpServlet {
         }
     }
 
-
+    @Override
+    public void init() throws ServletException {
+        Security.addProvider(new BouncyCastleProvider());
+        super.init();
+    }
 }

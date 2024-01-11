@@ -232,7 +232,7 @@
                     <%}%>
                     <li>
                         <a class="collapsible-header waves-effect arrow-r"><i
-                                class="sv-slim-icon fa-solid fa-comment"></i>Chữ ký điện tử<i
+                                class="sv-slim-icon fa-solid fa-certificate"></i>Chữ ký điện tử<i
                                 class="fas fa-angle-down rotate-icon"></i></a>
                         <div class="collapsible-body">
                             <ul>

@@ -83,13 +83,16 @@ public class SignBill extends HttpServlet {
 
                     MailReceipt.send(o.getEmail(), isok);
                     response.sendRedirect("/user-profile#panel27");
-                } else {
+                } else {   SessionUntil.set(request, "type", "error");
+                    SessionUntil.set(request, "message", "Mật khẩu không đúng");
                     errors.add("Mật khẩu không đúng");
                     SessionUntil.set(request, "error4", errors);
                     response.sendRedirect("/user-profile#panel22");
                 }
             }
         } else {
+            SessionUntil.set(request, "type", "error");
+            SessionUntil.set(request, "message", "File không đúng với đơn hàng đang ký");
             errors.add("File không đúng với đơn hàng đang ký");
             SessionUntil.set(request, "error4", errors);
             response.sendRedirect("/user-profile#panel22");

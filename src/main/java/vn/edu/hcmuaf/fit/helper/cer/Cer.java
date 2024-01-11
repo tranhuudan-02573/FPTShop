@@ -33,7 +33,9 @@ import java.util.*;
 
 public class Cer {
     static {
-        Security.addProvider(new BouncyCastleProvider());
+        if (Security.getProvider("BC") == null) {
+            Security.addProvider(new BouncyCastleProvider());
+        }
     }
 
     public static InputStream signBill(InputStream billInputStream, InputStream keyStoreInputStream, String keyStorePassword) {
@@ -206,6 +208,7 @@ public class Cer {
 
 
     public static void saveCertificateToDatabase(User acc, InputStream byteArr) {
+        CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(), null);
         vn.edu.hcmuaf.fit.api.cer.Certificate myCertificate = new vn.edu.hcmuaf.fit.api.cer.Certificate();
         myCertificate.setUserId(acc.getId());
         java.sql.Timestamp timestamp = new java.sql.Timestamp(System.currentTimeMillis());
@@ -214,8 +217,7 @@ public class Cer {
         myCertificate.setCreated_at(timestamp);
         myCertificate.setUpdated_at(timestamp);
         myCertificate.setEndDate(new Timestamp(System.currentTimeMillis() + 365 * 24 * 60 * 60 * 1000L));
-        myCertificate.setStatus(vn.edu.hcmuaf.fit.constant.Certificate.SELECTED.getQuery());
-        CerDAO.getInstance().update(" update certificates set status = 'EXPIRED' where userId = " + acc.getId(), null);
+        myCertificate.setStatus("SELECTED");
         CerDAO.getInstance().create(myCertificate);
     }
 
@@ -249,7 +251,7 @@ public class Cer {
             PEMKeyPair pemKeyPair = (PEMKeyPair) pemObject;
 
             // Decrypt the PEM private key with the new password
-            JcaPEMKeyConverter converter = new JcaPEMKeyConverter().setProvider("BC");
+            JcaPEMKeyConverter converter = new JcaPEMKeyConverter().setProvider(new BouncyCastleProvider());
             PrivateKey decryptedPrivateKey = converter.getPrivateKey(pemKeyPair.getPrivateKeyInfo());
 
             // Update the keystore with the new password
@@ -261,10 +263,10 @@ public class Cer {
             ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
             keystore.store(outputStream, newPassword.toCharArray());
             InputStream updatedKeystoreInputStream = new ByteArrayInputStream(outputStream.toByteArray());
-
-            System.out.println("Keystore password changed successfully.");
+            outputStream.close();
             return updatedKeystoreInputStream;
         } catch (Exception e) {
+            e.printStackTrace();
             return null;
         }
     }

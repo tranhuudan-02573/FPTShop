@@ -38,7 +38,7 @@ public class CheckoutController extends HttpServlet {
             if (cer.isPresent()) {
                 if (new Timestamp(System.currentTimeMillis()).after(cer.get().getEndDate())) {
                     SessionUntil.set(request, "type", "error3");
-                    SessionUntil.set(request, "message", "bạn cần đăng nhập để đặt hàng");
+                    SessionUntil.set(request, "message", "chứng thư đã hết hạn");
                     response.sendRedirect("/user-profile#panel25#show5");
                 } else {
                     if (carts.getAll(false).size() == 0) {
@@ -57,6 +57,8 @@ public class CheckoutController extends HttpServlet {
                     }
                 }
             } else {
+                SessionUntil.set(request, "type", "error");
+                SessionUntil.set(request, "message", "bạn cần tạo chứng chỉ để đặt hàng");
                 List<String> err = new ArrayList<>();
                 err.add(" tạo chứng thư trước khi đặt hàng");
                 SessionUntil.set(request, "errors3", err);

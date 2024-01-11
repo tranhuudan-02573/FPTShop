@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebFilter(urlPatterns = {"/download-bill", "/view-cer", "/download-bill-signed", "/api/verify-bill", "/api/view-bill", "/download-cer", "/change-pass-cer", "/create-cer", "/download-csr", "/extend-cer", "/import_bill_signed", "/import-cer", "/revealed-cer", "/sign-bill"})
+@WebFilter(urlPatterns = {"/download-bill", "/view-cer", "/download-bill-signed", "/download-cer", "/change-pass-cer", "/create-cer", "/download-csr", "/extend-cer", "/import_bill_signed", "/import-cer", "/revealed-cer", "/sign-bill"})
 public class CerFilter implements Filter {
 
     @Override
